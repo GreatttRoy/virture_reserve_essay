@@ -1,0 +1,3199 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        510,
+                        243
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                238,
+                                74,
+                                356,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        240,
+                                        74,
+                                        354,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                240,
+                                                74,
+                                                354,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 1场景 1供应商 S1 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                216,
+                                89,
+                                404,
+                                101
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        217,
+                                        90,
+                                        402,
+                                        100
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                217,
+                                                90,
+                                                402,
+                                                100
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 1 Parameters of Supplier S1 in Scenario 1",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                510,
+                                243
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        510,
+                                        243
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                510,
+                                                243
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                                            "image_path": "021598b3c1870314025f98ded4f37681f8cfbf66f12e26700fe5924bc68a1bea.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                238,
+                                245,
+                                356,
+                                257
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        240,
+                                        246,
+                                        354,
+                                        256
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                240,
+                                                246,
+                                                354,
+                                                256
+                                            ],
+                                            "type": "text",
+                                            "content": "表 2场景 1供应商 S2 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        279,
+                        509,
+                        414
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                203,
+                                261,
+                                390,
+                                272
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        205,
+                                        263,
+                                        389,
+                                        271
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                205,
+                                                263,
+                                                389,
+                                                271
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 2 Parameters of Supplier S2 in Scenario 1",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                279,
+                                509,
+                                414
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        279,
+                                        509,
+                                        414
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                279,
+                                                509,
+                                                414
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta {R}_{g}^{n}</eq> (MW)</td><td><eq>{\\lambda }_{g}^{n}</eq>(元/MWh)</td></tr><tr><td rowspan=\"3\">G2-1</td><td>1</td><td>20</td><td>62</td></tr><tr><td>2</td><td>20</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr><tr><td rowspan=\"2\">G2-2</td><td>1</td><td>15</td><td>72</td></tr><tr><td>2</td><td>20</td><td>80</td></tr></table>",
+                                            "image_path": "65db76139210911d289421934503bed776042cdadea671bbae947f96ced7ef9a.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                227,
+                                417,
+                                367,
+                                428
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        417,
+                                        365,
+                                        428
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                417,
+                                                365,
+                                                428
+                                            ],
+                                            "type": "text",
+                                            "content": "表 3场景 2DCO—1数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        450,
+                        509,
+                        629
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                184,
+                                433,
+                                410,
+                                444
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        433,
+                                        408,
+                                        442
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                185,
+                                                433,
+                                                408,
+                                                442
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 3 Parameters of Data Center DCO—1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                450,
+                                509,
+                                629
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        450,
+                                        509,
+                                        629
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                450,
+                                                509,
+                                                629
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq> (任务/h)</td><td><eq>a_{u}</eq> (MW/任务)</td><td><eq>q_{u,t}</eq> (任务/h)</td></tr><tr><td><eq>u_{1}</eq></td><td>i</td><td>200000</td><td>0.00050</td><td>50000</td></tr><tr><td><eq>u_{2}</eq></td><td>i</td><td>150000</td><td>0.00048</td><td>40000</td></tr><tr><td><eq>v_{1}</eq></td><td>j</td><td>180000</td><td>0.00040</td><td>60000</td></tr><tr><td><eq>v_{2}</eq></td><td>j</td><td>200000</td><td>0.00045</td><td>50000</td></tr></table>",
+                                            "image_path": "c0af51849aa7e64e6979a410124208314f4a0c297adb9e7e93b3adfc0b9982f7.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ],
+            "discarded_blocks": [],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 0,
+            "para_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        510,
+                        243
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                238,
+                                74,
+                                356,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        240,
+                                        74,
+                                        354,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                240,
+                                                74,
+                                                354,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 1场景 1供应商 S1 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                216,
+                                89,
+                                404,
+                                101
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        217,
+                                        90,
+                                        402,
+                                        100
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                217,
+                                                90,
+                                                402,
+                                                100
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 1 Parameters of Supplier S1 in Scenario 1",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                510,
+                                243
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        510,
+                                        243
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                510,
+                                                243
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                                            "image_path": "021598b3c1870314025f98ded4f37681f8cfbf66f12e26700fe5924bc68a1bea.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                238,
+                                245,
+                                356,
+                                257
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        240,
+                                        246,
+                                        354,
+                                        256
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                240,
+                                                246,
+                                                354,
+                                                256
+                                            ],
+                                            "type": "text",
+                                            "content": "表 2场景 1供应商 S2 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        279,
+                        509,
+                        414
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                203,
+                                261,
+                                390,
+                                272
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        205,
+                                        263,
+                                        389,
+                                        271
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                205,
+                                                263,
+                                                389,
+                                                271
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 2 Parameters of Supplier S2 in Scenario 1",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                279,
+                                509,
+                                414
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        279,
+                                        509,
+                                        414
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                279,
+                                                509,
+                                                414
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta {R}_{g}^{n}</eq> (MW)</td><td><eq>{\\lambda }_{g}^{n}</eq>(元/MWh)</td></tr><tr><td rowspan=\"3\">G2-1</td><td>1</td><td>20</td><td>62</td></tr><tr><td>2</td><td>20</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr><tr><td rowspan=\"2\">G2-2</td><td>1</td><td>15</td><td>72</td></tr><tr><td>2</td><td>20</td><td>80</td></tr></table>",
+                                            "image_path": "65db76139210911d289421934503bed776042cdadea671bbae947f96ced7ef9a.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                227,
+                                417,
+                                367,
+                                428
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        417,
+                                        365,
+                                        428
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                417,
+                                                365,
+                                                428
+                                            ],
+                                            "type": "text",
+                                            "content": "表 3场景 2DCO—1数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        450,
+                        509,
+                        629
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                184,
+                                433,
+                                410,
+                                444
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        433,
+                                        408,
+                                        442
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                185,
+                                                433,
+                                                408,
+                                                442
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 3 Parameters of Data Center DCO—1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                450,
+                                509,
+                                629
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        450,
+                                        509,
+                                        629
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                450,
+                                                509,
+                                                629
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq> (任务/h)</td><td><eq>a_{u}</eq> (MW/任务)</td><td><eq>q_{u,t}</eq> (任务/h)</td></tr><tr><td><eq>u_{1}</eq></td><td>i</td><td>200000</td><td>0.00050</td><td>50000</td></tr><tr><td><eq>u_{2}</eq></td><td>i</td><td>150000</td><td>0.00048</td><td>40000</td></tr><tr><td><eq>v_{1}</eq></td><td>j</td><td>180000</td><td>0.00040</td><td>60000</td></tr><tr><td><eq>v_{2}</eq></td><td>j</td><td>200000</td><td>0.00045</td><td>50000</td></tr></table>",
+                                            "image_path": "c0af51849aa7e64e6979a410124208314f4a0c297adb9e7e93b3adfc0b9982f7.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ]
+        },
+        {
+            "preproc_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        511,
+                        285
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                226,
+                                74,
+                                367,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        74,
+                                        365,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                74,
+                                                365,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 4场景 2DCO—1传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                171,
+                                89,
+                                423,
+                                101
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        173,
+                                        90,
+                                        421,
+                                        100
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                173,
+                                                90,
+                                                421,
+                                                100
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 4 Transmission path parameters of DCO—1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                511,
+                                285
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        511,
+                                        285
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                511,
+                                                285
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq>(任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq>(元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq>(元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq>(元/任务)</td></tr><tr><td><eq>(u_1,v_1)</eq></td><td>80000</td><td>0.0015</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_1,v_2)</eq></td><td>60000</td><td>0.0018</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_2,v_1)</eq></td><td>70000</td><td>0.0016</td><td>0.0048</td><td>0.00005</td></tr><tr><td><eq>(u_2,v_2)</eq></td><td>50000</td><td>0.0020</td><td>0.0048</td><td>0.00005</td></tr></table>",
+                                            "image_path": "e045673e704dedf30c41754033c4e30345855f6723bbd5942a3c77460ddbd087.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "cell_merge": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                209,
+                                288,
+                                385,
+                                300
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        211,
+                                        289,
+                                        382,
+                                        299
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                211,
+                                                289,
+                                                382,
+                                                299
+                                            ],
+                                            "type": "text",
+                                            "content": "表5 场景2 备用机组运营商 GO—j—1参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "cell_merge": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        322,
+                        510,
+                        488
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                161,
+                                304,
+                                432,
+                                316
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        163,
+                                        304,
+                                        430,
+                                        315
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                163,
+                                                305,
+                                                336,
+                                                315
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 5 Parameters of standby unit operator",
+                                            "score": 1.0
+                                        },
+                                        {
+                                            "bbox": [
+                                                337,
+                                                304,
+                                                379,
+                                                315
+                                            ],
+                                            "type": "inline_equation",
+                                            "content": "\\mathbf { G O - j - 1 }",
+                                            "score": 0.4677
+                                        },
+                                        {
+                                            "bbox": [
+                                                379,
+                                                305,
+                                                430,
+                                                314
+                                            ],
+                                            "type": "text",
+                                            "content": "in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                322,
+                                510,
+                                488
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        322,
+                                        510,
+                                        488
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                322,
+                                                510,
+                                                488
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\"><eq>g_1</eq></td><td>1</td><td>15</td><td>24</td></tr><tr><td>2</td><td>15</td><td>28</td></tr><tr><td>3</td><td>10</td><td>32</td></tr><tr><td rowspan=\"2\"><eq>g_2</eq></td><td>1</td><td>20</td><td>26</td></tr><tr><td>2</td><td>15</td><td>30</td></tr></table>",
+                                            "image_path": "df14ce9fc37909993081c083272a0bfdec6098ce2a71e3ce14c63564e157fdf8.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                238,
+                                491,
+                                356,
+                                502
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        239,
+                                        491,
+                                        354,
+                                        502
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                239,
+                                                491,
+                                                354,
+                                                502
+                                            ],
+                                            "type": "text",
+                                            "content": "表 6场景 2供应商 S1 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        525,
+                        510,
+                        661
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                202,
+                                507,
+                                392,
+                                518
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        204,
+                                        508,
+                                        389,
+                                        518
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                204,
+                                                508,
+                                                389,
+                                                518
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 6 Parameters of Supplier S1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                525,
+                                510,
+                                661
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        525,
+                                        510,
+                                        661
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                525,
+                                                510,
+                                                661
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta {R}_{g}^{n}</eq> (MW)</td><td><eq>{\\lambda }_{g}^{n}</eq>(元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                                            "image_path": "572f97a5cc189fa94d104d90b3513733ed635c9480fbe0610bb66f2a23e51c44.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ],
+            "discarded_blocks": [],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 1,
+            "para_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        511,
+                        285
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                226,
+                                74,
+                                367,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        74,
+                                        365,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                74,
+                                                365,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 4场景 2DCO—1传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                171,
+                                89,
+                                423,
+                                101
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        173,
+                                        90,
+                                        421,
+                                        100
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                173,
+                                                90,
+                                                421,
+                                                100
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 4 Transmission path parameters of DCO—1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                511,
+                                285
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        511,
+                                        285
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                511,
+                                                285
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq>(任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq>(元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq>(元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq>(元/任务)</td></tr><tr><td><eq>(u_1,v_1)</eq></td><td>80000</td><td>0.0015</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_1,v_2)</eq></td><td>60000</td><td>0.0018</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_2,v_1)</eq></td><td>70000</td><td>0.0016</td><td>0.0048</td><td>0.00005</td></tr><tr><td><eq>(u_2,v_2)</eq></td><td>50000</td><td>0.0020</td><td>0.0048</td><td>0.00005</td></tr></table>",
+                                            "image_path": "e045673e704dedf30c41754033c4e30345855f6723bbd5942a3c77460ddbd087.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "cell_merge": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                209,
+                                288,
+                                385,
+                                300
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        211,
+                                        289,
+                                        382,
+                                        299
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                211,
+                                                289,
+                                                382,
+                                                299
+                                            ],
+                                            "type": "text",
+                                            "content": "表5 场景2 备用机组运营商 GO—j—1参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "cell_merge": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        322,
+                        510,
+                        488
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                161,
+                                304,
+                                432,
+                                316
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        163,
+                                        304,
+                                        430,
+                                        315
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                163,
+                                                305,
+                                                336,
+                                                315
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 5 Parameters of standby unit operator",
+                                            "score": 1.0
+                                        },
+                                        {
+                                            "bbox": [
+                                                337,
+                                                304,
+                                                379,
+                                                315
+                                            ],
+                                            "type": "inline_equation",
+                                            "content": "\\mathbf { G O - j - 1 }",
+                                            "score": 0.4677
+                                        },
+                                        {
+                                            "bbox": [
+                                                379,
+                                                305,
+                                                430,
+                                                314
+                                            ],
+                                            "type": "text",
+                                            "content": "in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                322,
+                                510,
+                                488
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        322,
+                                        510,
+                                        488
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                322,
+                                                510,
+                                                488
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\"><eq>g_1</eq></td><td>1</td><td>15</td><td>24</td></tr><tr><td>2</td><td>15</td><td>28</td></tr><tr><td>3</td><td>10</td><td>32</td></tr><tr><td rowspan=\"2\"><eq>g_2</eq></td><td>1</td><td>20</td><td>26</td></tr><tr><td>2</td><td>15</td><td>30</td></tr></table>",
+                                            "image_path": "df14ce9fc37909993081c083272a0bfdec6098ce2a71e3ce14c63564e157fdf8.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                238,
+                                491,
+                                356,
+                                502
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        239,
+                                        491,
+                                        354,
+                                        502
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                239,
+                                                491,
+                                                354,
+                                                502
+                                            ],
+                                            "type": "text",
+                                            "content": "表 6场景 2供应商 S1 的参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        525,
+                        510,
+                        661
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                202,
+                                507,
+                                392,
+                                518
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        204,
+                                        508,
+                                        389,
+                                        518
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                204,
+                                                508,
+                                                389,
+                                                518
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 6 Parameters of Supplier S1 in Scenario 2",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                525,
+                                510,
+                                661
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        525,
+                                        510,
+                                        661
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                525,
+                                                510,
+                                                661
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta {R}_{g}^{n}</eq> (MW)</td><td><eq>{\\lambda }_{g}^{n}</eq>(元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                                            "image_path": "572f97a5cc189fa94d104d90b3513733ed635c9480fbe0610bb66f2a23e51c44.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ]
+        },
+        {
+            "preproc_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        112,
+                        510,
+                        291
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                227,
+                                74,
+                                367,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        74,
+                                        365,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                74,
+                                                365,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 7场景 3DCO—2数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                183,
+                                95,
+                                410,
+                                106
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        96,
+                                        408,
+                                        105
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                185,
+                                                96,
+                                                408,
+                                                105
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 7 Parameters of Data Center DCO—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                112,
+                                510,
+                                291
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        112,
+                                        510,
+                                        291
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                112,
+                                                510,
+                                                291
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq>(任务/h)</td><td><eq>a_{u}</eq>(MW/任务)</td><td><eq>q_{u,t}</eq>(任务/h)</td></tr><tr><td><eq>u_{3}</eq></td><td>i</td><td>180000</td><td>0.00047</td><td>45000</td></tr><tr><td><eq>u_{4}</eq></td><td>i</td><td>160000</td><td>0.00050</td><td>50000</td></tr><tr><td><eq>v_{3}</eq></td><td>j</td><td>200000</td><td>0.00042</td><td>55000</td></tr><tr><td><eq>v_{4}</eq></td><td>j</td><td>190000</td><td>0.00048</td><td>60000</td></tr></table>",
+                                            "image_path": "824875af7613f127e14bfa423a596b1bd95c8db5751f2eb2c36cf7daa4c19f36.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                226,
+                                294,
+                                367,
+                                306
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        295,
+                                        365,
+                                        305
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                295,
+                                                365,
+                                                305
+                                            ],
+                                            "type": "text",
+                                            "content": "表 8场景 3DCO—2传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        329,
+                        510,
+                        507
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                171,
+                                310,
+                                423,
+                                322
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        173,
+                                        312,
+                                        421,
+                                        320
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                173,
+                                                312,
+                                                421,
+                                                320
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 8 Transmission path parameters of DCO—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                329,
+                                510,
+                                507
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        329,
+                                        510,
+                                        507
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                329,
+                                                510,
+                                                507
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq> (任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq> (元/任务)</td></tr><tr><td><eq>(u_3,v_3)</eq></td><td>75000</td><td>0.0016</td><td>0.0047</td><td>0.00005</td></tr><tr><td><eq>(u_3,v_4)</eq></td><td>65000</td><td>0.0019</td><td>0.0047</td><td>0.00005</td></tr><tr><td><eq>(u_4,v_3)</eq></td><td>70000</td><td>0.0017</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_4,v_4)</eq></td><td>60000</td><td>0.0021</td><td>0.0050</td><td>0.00005</td></tr></table>",
+                                            "image_path": "f139d0d1c9fecd2808bae631340756cf3c62bee152d669aa10f62c6458e620b7.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                242,
+                                508,
+                                352,
+                                520
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        244,
+                                        509,
+                                        350,
+                                        521
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                244,
+                                                509,
+                                                350,
+                                                521
+                                            ],
+                                            "type": "text",
+                                            "content": "表 9 场景 3 GO—j—2 参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        543,
+                        511,
+                        710
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                205,
+                                524,
+                                389,
+                                536
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        206,
+                                        525,
+                                        387,
+                                        535
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                206,
+                                                525,
+                                                387,
+                                                535
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 9 Parameters of GO—j—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                543,
+                                511,
+                                710
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        543,
+                                        511,
+                                        710
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                543,
+                                                511,
+                                                710
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n (MW)</eq></td><td><eq>λ_g^n (元/MWh)</eq></td></tr><tr><td rowspan=\"3\"><eq>g_3</eq></td><td>1</td><td>18</td><td>27</td></tr><tr><td>2</td><td>18</td><td>31</td></tr><tr><td>3</td><td>14</td><td>36</td></tr><tr><td rowspan=\"2\"><eq>g_4</eq></td><td>1</td><td>22</td><td>29</td></tr><tr><td>2</td><td>18</td><td>34</td></tr></table>",
+                                            "image_path": "4d871f7f2a4dc0f39d28eca1131115f12437f61d86a941335c73c0bb59e57f33.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ],
+            "discarded_blocks": [],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 2,
+            "para_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        112,
+                        510,
+                        291
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                227,
+                                74,
+                                367,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        74,
+                                        365,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                74,
+                                                365,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表 7场景 3DCO—2数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                183,
+                                95,
+                                410,
+                                106
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        96,
+                                        408,
+                                        105
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                185,
+                                                96,
+                                                408,
+                                                105
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 7 Parameters of Data Center DCO—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                112,
+                                510,
+                                291
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        112,
+                                        510,
+                                        291
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                112,
+                                                510,
+                                                291
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq>(任务/h)</td><td><eq>a_{u}</eq>(MW/任务)</td><td><eq>q_{u,t}</eq>(任务/h)</td></tr><tr><td><eq>u_{3}</eq></td><td>i</td><td>180000</td><td>0.00047</td><td>45000</td></tr><tr><td><eq>u_{4}</eq></td><td>i</td><td>160000</td><td>0.00050</td><td>50000</td></tr><tr><td><eq>v_{3}</eq></td><td>j</td><td>200000</td><td>0.00042</td><td>55000</td></tr><tr><td><eq>v_{4}</eq></td><td>j</td><td>190000</td><td>0.00048</td><td>60000</td></tr></table>",
+                                            "image_path": "824875af7613f127e14bfa423a596b1bd95c8db5751f2eb2c36cf7daa4c19f36.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                226,
+                                294,
+                                367,
+                                306
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        295,
+                                        365,
+                                        305
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                295,
+                                                365,
+                                                305
+                                            ],
+                                            "type": "text",
+                                            "content": "表 8场景 3DCO—2传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        329,
+                        510,
+                        507
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                171,
+                                310,
+                                423,
+                                322
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        173,
+                                        312,
+                                        421,
+                                        320
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                173,
+                                                312,
+                                                421,
+                                                320
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 8 Transmission path parameters of DCO—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                329,
+                                510,
+                                507
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        329,
+                                        510,
+                                        507
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                329,
+                                                510,
+                                                507
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq> (任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq> (元/任务)</td></tr><tr><td><eq>(u_3,v_3)</eq></td><td>75000</td><td>0.0016</td><td>0.0047</td><td>0.00005</td></tr><tr><td><eq>(u_3,v_4)</eq></td><td>65000</td><td>0.0019</td><td>0.0047</td><td>0.00005</td></tr><tr><td><eq>(u_4,v_3)</eq></td><td>70000</td><td>0.0017</td><td>0.0050</td><td>0.00005</td></tr><tr><td><eq>(u_4,v_4)</eq></td><td>60000</td><td>0.0021</td><td>0.0050</td><td>0.00005</td></tr></table>",
+                                            "image_path": "f139d0d1c9fecd2808bae631340756cf3c62bee152d669aa10f62c6458e620b7.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                242,
+                                508,
+                                352,
+                                520
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        244,
+                                        509,
+                                        350,
+                                        521
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                244,
+                                                509,
+                                                350,
+                                                521
+                                            ],
+                                            "type": "text",
+                                            "content": "表 9 场景 3 GO—j—2 参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        543,
+                        511,
+                        710
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                205,
+                                524,
+                                389,
+                                536
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        206,
+                                        525,
+                                        387,
+                                        535
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                206,
+                                                525,
+                                                387,
+                                                535
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 9 Parameters of GO—j—2 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                543,
+                                511,
+                                710
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        543,
+                                        511,
+                                        710
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                543,
+                                                511,
+                                                710
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n (MW)</eq></td><td><eq>λ_g^n (元/MWh)</eq></td></tr><tr><td rowspan=\"3\"><eq>g_3</eq></td><td>1</td><td>18</td><td>27</td></tr><tr><td>2</td><td>18</td><td>31</td></tr><tr><td>3</td><td>14</td><td>36</td></tr><tr><td rowspan=\"2\"><eq>g_4</eq></td><td>1</td><td>22</td><td>29</td></tr><tr><td>2</td><td>18</td><td>34</td></tr></table>",
+                                            "image_path": "4d871f7f2a4dc0f39d28eca1131115f12437f61d86a941335c73c0bb59e57f33.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ]
+        },
+        {
+            "preproc_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        510,
+                        285
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                224,
+                                74,
+                                370,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        226,
+                                        74,
+                                        367,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                226,
+                                                74,
+                                                367,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表10 场景 3DCO—3数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                181,
+                                89,
+                                413,
+                                100
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        183,
+                                        90,
+                                        411,
+                                        99
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                183,
+                                                90,
+                                                411,
+                                                99
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 10 Parameters of Data Center DCO—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                510,
+                                285
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        510,
+                                        285
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                510,
+                                                285
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq> (任务/h)</td><td><eq>a_{u}</eq> (MW/任务)</td><td><eq>q_{u,t}</eq> (任务/h)</td></tr><tr><td><eq>u_{5}</eq></td><td>i</td><td>190000</td><td>0.00046</td><td>48000</td></tr><tr><td><eq>u_{6}</eq></td><td>i</td><td>170000</td><td>0.00049</td><td>42000</td></tr><tr><td><eq>v_{5}</eq></td><td>j</td><td>185000</td><td>0.00046</td><td>58000</td></tr><tr><td><eq>v_{6}</eq></td><td>j</td><td>195000</td><td>0.00044</td><td>52000</td></tr></table>",
+                                            "image_path": "d7ea77f4bf756c7e3f5e118f7c9feb91bd56e199340fda6014f63f6c5e53d74f.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                224,
+                                288,
+                                370,
+                                300
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        227,
+                                        289,
+                                        367,
+                                        299
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                227,
+                                                289,
+                                                367,
+                                                299
+                                            ],
+                                            "type": "text",
+                                            "content": "表11 场景 3DCO—3传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        322,
+                        510,
+                        501
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                168,
+                                304,
+                                425,
+                                316
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        171,
+                                        306,
+                                        423,
+                                        315
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                171,
+                                                306,
+                                                423,
+                                                315
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 11 Transmission path parameters of DCO—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                322,
+                                510,
+                                501
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        322,
+                                        510,
+                                        501
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                322,
+                                                510,
+                                                501
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq> (任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq> (元/任务)</td></tr><tr><td><eq>(u_5,v_5)</eq></td><td>78000</td><td>0.0017</td><td>0.0046</td><td>0.00005</td></tr><tr><td><eq>(u_5,v_6)</eq></td><td>68000</td><td>0.0020</td><td>0.0046</td><td>0.00005</td></tr><tr><td><eq>(u_6,v_5)</eq></td><td>72000</td><td>0.0018</td><td>0.0049</td><td>0.00005</td></tr><tr><td><eq>(u_6,v_6)</eq></td><td>62000</td><td>0.0022</td><td>0.0049</td><td>0.00005</td></tr></table>",
+                                            "image_path": "e56b02c56d8ad3c565fc6f50ec94661caf9e036b18c49e82e5f2be9a6827ef0a.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                239,
+                                502,
+                                355,
+                                514
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        241,
+                                        503,
+                                        352,
+                                        514
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                241,
+                                                503,
+                                                352,
+                                                514
+                                            ],
+                                            "type": "text",
+                                            "content": "表 12 场景 3 GO—j—3 参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        537,
+                        511,
+                        728
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                203,
+                                518,
+                                391,
+                                530
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        204,
+                                        519,
+                                        389,
+                                        528
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                204,
+                                                519,
+                                                389,
+                                                528
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 12 Parameters of GO—j—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                537,
+                                511,
+                                728
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        537,
+                                        511,
+                                        728
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                537,
+                                                511,
+                                                728
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n (MW)</eq></td><td><eq>λ_g^n (元/MWh)</eq></td></tr><tr><td rowspan=\"2\"><eq>g_5</eq></td><td>1</td><td>20</td><td>28</td></tr><tr><td>2</td><td>18</td><td>33</td></tr><tr><td rowspan=\"2\"><eq>g_6</eq></td><td>1</td><td>16</td><td>30</td></tr><tr><td>2</td><td>16</td><td>35</td></tr></table>",
+                                            "image_path": "5a9ce2abe085deb4888125edca1d18c8251304a970faa1211375b42d68c70b81.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ],
+            "discarded_blocks": [],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 3,
+            "para_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        107,
+                        510,
+                        285
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                224,
+                                74,
+                                370,
+                                85
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        226,
+                                        74,
+                                        367,
+                                        84
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                226,
+                                                74,
+                                                367,
+                                                84
+                                            ],
+                                            "type": "text",
+                                            "content": "表10 场景 3DCO—3数据中心参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                181,
+                                89,
+                                413,
+                                100
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        183,
+                                        90,
+                                        411,
+                                        99
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                183,
+                                                90,
+                                                411,
+                                                99
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 10 Parameters of Data Center DCO—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                107,
+                                510,
+                                285
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        107,
+                                        510,
+                                        285
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                107,
+                                                510,
+                                                285
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>数据中心</td><td>区域</td><td><eq>\\bar{p}_{u}</eq> (任务/h)</td><td><eq>a_{u}</eq> (MW/任务)</td><td><eq>q_{u,t}</eq> (任务/h)</td></tr><tr><td><eq>u_{5}</eq></td><td>i</td><td>190000</td><td>0.00046</td><td>48000</td></tr><tr><td><eq>u_{6}</eq></td><td>i</td><td>170000</td><td>0.00049</td><td>42000</td></tr><tr><td><eq>v_{5}</eq></td><td>j</td><td>185000</td><td>0.00046</td><td>58000</td></tr><tr><td><eq>v_{6}</eq></td><td>j</td><td>195000</td><td>0.00044</td><td>52000</td></tr></table>",
+                                            "image_path": "d7ea77f4bf756c7e3f5e118f7c9feb91bd56e199340fda6014f63f6c5e53d74f.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2
+                        },
+                        {
+                            "bbox": [
+                                224,
+                                288,
+                                370,
+                                300
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 3,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        227,
+                                        289,
+                                        367,
+                                        299
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                227,
+                                                289,
+                                                367,
+                                                299
+                                            ],
+                                            "type": "text",
+                                            "content": "表11 场景 3DCO—3传输途径参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        322,
+                        510,
+                        501
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                168,
+                                304,
+                                425,
+                                316
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 4,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        171,
+                                        306,
+                                        423,
+                                        315
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                171,
+                                                306,
+                                                423,
+                                                315
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 11 Transmission path parameters of DCO—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                322,
+                                510,
+                                501
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        322,
+                                        510,
+                                        501
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                322,
+                                                510,
+                                                501
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>传输途径</td><td><eq>\\bar{y}_{u\\rightarrow v}</eq> (任务/h)</td><td><eq>C_{\\text{mig}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{opp}}^{u,v}</eq> (元/任务)</td><td><eq>C_{\\text{risk}}^{u,v}</eq> (元/任务)</td></tr><tr><td><eq>(u_5,v_5)</eq></td><td>78000</td><td>0.0017</td><td>0.0046</td><td>0.00005</td></tr><tr><td><eq>(u_5,v_6)</eq></td><td>68000</td><td>0.0020</td><td>0.0046</td><td>0.00005</td></tr><tr><td><eq>(u_6,v_5)</eq></td><td>72000</td><td>0.0018</td><td>0.0049</td><td>0.00005</td></tr><tr><td><eq>(u_6,v_6)</eq></td><td>62000</td><td>0.0022</td><td>0.0049</td><td>0.00005</td></tr></table>",
+                                            "image_path": "e56b02c56d8ad3c565fc6f50ec94661caf9e036b18c49e82e5f2be9a6827ef0a.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5
+                        },
+                        {
+                            "bbox": [
+                                239,
+                                502,
+                                355,
+                                514
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 6,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        241,
+                                        503,
+                                        352,
+                                        514
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                241,
+                                                503,
+                                                352,
+                                                514
+                                            ],
+                                            "type": "text",
+                                            "content": "表 12 场景 3 GO—j—3 参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        537,
+                        511,
+                        728
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                203,
+                                518,
+                                391,
+                                530
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 7,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        204,
+                                        519,
+                                        389,
+                                        528
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                204,
+                                                519,
+                                                389,
+                                                528
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 12 Parameters of GO—j—3 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                537,
+                                511,
+                                728
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        537,
+                                        511,
+                                        728
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                537,
+                                                511,
+                                                728
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n (MW)</eq></td><td><eq>λ_g^n (元/MWh)</eq></td></tr><tr><td rowspan=\"2\"><eq>g_5</eq></td><td>1</td><td>20</td><td>28</td></tr><tr><td>2</td><td>18</td><td>33</td></tr><tr><td rowspan=\"2\"><eq>g_6</eq></td><td>1</td><td>16</td><td>30</td></tr><tr><td>23</td><td>1612</td><td>3540</td></tr><tr><td><eq>g_{7}</eq></td><td>1</td><td>22</td><td>32</td></tr><tr><td></td><td>2</td><td>20</td><td>38</td></tr></table>",
+                                            "image_path": "5a9ce2abe085deb4888125edca1d18c8251304a970faa1211375b42d68c70b81.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8
+                        }
+                    ],
+                    "index": 8
+                }
+            ]
+        },
+        {
+            "preproc_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        69,
+                        509,
+                        190
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                83,
+                                69,
+                                509,
+                                190
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        69,
+                                        509,
+                                        190
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                69,
+                                                509,
+                                                190
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td></td><td>3</td><td>12</td><td>40</td></tr><tr><td><eq>g_{7}</eq></td><td>1</td><td>22</td><td>32</td></tr><tr><td></td><td>2</td><td>20</td><td>38</td></tr></table>",
+                                            "image_path": "4ec3307122d4dd5debb7b1a7d80f82d3f7b716b2970c31e1f8814a2abd066ddb.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 0,
+                            "cell_merge": [
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                222,
+                                193,
+                                371,
+                                206
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 1,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        224,
+                                        195,
+                                        370,
+                                        204
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                224,
+                                                195,
+                                                370,
+                                                204
+                                            ],
+                                            "type": "text",
+                                            "content": "表 13场景 3传统备用供应商 S1参数",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0,
+                    "cell_merge": [
+                        1,
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        227,
+                        510,
+                        421
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                162,
+                                209,
+                                431,
+                                222
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 2,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        164,
+                                        211,
+                                        430,
+                                        221
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                164,
+                                                211,
+                                                430,
+                                                221
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 13 Parameters of traditional standby Supplier S1 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                227,
+                                510,
+                                421
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        227,
+                                        510,
+                                        421
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                227,
+                                                510,
+                                                421
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr><tr><td rowspan=\"3\">G1-3</td><td>1</td><td>18</td><td>62</td></tr><tr><td>2</td><td>17</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr></table>",
+                                            "image_path": "ab4da52da1af5628838dd57576daa8b13e9fc226f9f25948f785e01f194c6d62.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3
+                        }
+                    ],
+                    "index": 3
+                }
+            ],
+            "discarded_blocks": [],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 4,
+            "para_blocks": [
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        69,
+                        509,
+                        190
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                83,
+                                69,
+                                509,
+                                190
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [],
+                            "index": 0,
+                            "cell_merge": [
+                                1,
+                                1,
+                                1,
+                                1
+                            ],
+                            "lines_deleted": true
+                        }
+                    ],
+                    "index": 0,
+                    "cell_merge": [
+                        1,
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "bbox": [
+                        222,
+                        193,
+                        371,
+                        206
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "index": 1,
+                    "lines": [
+                        {
+                            "bbox": [
+                                224,
+                                195,
+                                370,
+                                204
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        224,
+                                        195,
+                                        370,
+                                        204
+                                    ],
+                                    "type": "text",
+                                    "content": "表 13场景 3传统备用供应商 S1参数",
+                                    "score": 1.0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        83,
+                        227,
+                        510,
+                        421
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                162,
+                                209,
+                                431,
+                                222
+                            ],
+                            "type": "table_caption",
+                            "angle": 0,
+                            "index": 2,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        164,
+                                        211,
+                                        430,
+                                        221
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                164,
+                                                211,
+                                                430,
+                                                221
+                                            ],
+                                            "type": "text",
+                                            "content": "Table 13 Parameters of traditional standby Supplier S1 in Scenario 3",
+                                            "score": 1.0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                83,
+                                227,
+                                510,
+                                421
+                            ],
+                            "type": "table_body",
+                            "angle": 0,
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        83,
+                                        227,
+                                        510,
+                                        421
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                83,
+                                                227,
+                                                510,
+                                                421
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>机组</td><td>档位</td><td><eq>\\Delta R_g^n</eq> (MW)</td><td><eq>λ_g^n</eq> (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr><tr><td rowspan=\"3\">G1-3</td><td>1</td><td>18</td><td>62</td></tr><tr><td>2</td><td>17</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr></table>",
+                                            "image_path": "ab4da52da1af5628838dd57576daa8b13e9fc226f9f25948f785e01f194c6d62.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3
+                        }
+                    ],
+                    "index": 3
+                }
+            ]
+        }
+    ],
+    "_backend": "hybrid",
+    "_effort": "medium",
+    "_ocr_enable": false,
+    "_version_name": "3.4.4"
+}

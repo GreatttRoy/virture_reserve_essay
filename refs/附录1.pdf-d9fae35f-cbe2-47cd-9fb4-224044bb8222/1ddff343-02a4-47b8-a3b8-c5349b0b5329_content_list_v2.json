@@ -1,0 +1,416 @@
+[
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/021598b3c1870314025f98ded4f37681f8cfbf66f12e26700fe5924bc68a1bea.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "表 1场景 1供应商 S1 的参数"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Table 1 Parameters of Supplier S1 in Scenario 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 2场景 1供应商 S2 的参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta R_g^n$  (MW)</td><td> $λ_g^n$  (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                127,
+                857,
+                288
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/65db76139210911d289421934503bed776042cdadea671bbae947f96ced7ef9a.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 2 Parameters of Supplier S2 in Scenario 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 3场景 2DCO—1数据中心参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta {R}_{g}^{n}$  (MW)</td><td> ${\\lambda }_{g}^{n}$ (元/MWh)</td></tr><tr><td rowspan=\"3\">G2-1</td><td>1</td><td>20</td><td>62</td></tr><tr><td>2</td><td>20</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr><tr><td rowspan=\"2\">G2-2</td><td>1</td><td>15</td><td>72</td></tr><tr><td>2</td><td>20</td><td>80</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                331,
+                855,
+                492
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/c0af51849aa7e64e6979a410124208314f4a0c297adb9e7e93b3adfc0b9982f7.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 3 Parameters of Data Center DCO—1 in Scenario 2"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>数据中心</td><td>区域</td><td> $\\bar{p}_{u}$  (任务/h)</td><td> $a_{u}$  (MW/任务)</td><td> $q_{u,t}$  (任务/h)</td></tr><tr><td> $u_{1}$ </td><td>i</td><td>200000</td><td>0.00050</td><td>50000</td></tr><tr><td> $u_{2}$ </td><td>i</td><td>150000</td><td>0.00048</td><td>40000</td></tr><tr><td> $v_{1}$ </td><td>j</td><td>180000</td><td>0.00040</td><td>60000</td></tr><tr><td> $v_{2}$ </td><td>j</td><td>200000</td><td>0.00045</td><td>50000</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                535,
+                855,
+                747
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/e045673e704dedf30c41754033c4e30345855f6723bbd5942a3c77460ddbd087.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "表 4场景 2DCO—1传输途径参数"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Table 4 Transmission path parameters of DCO—1 in Scenario 2"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表5 场景2 备用机组运营商 GO—j—1参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>传输途径</td><td> $\\bar{y}_{u\\rightarrow v}$ (任务/h)</td><td> $C_{\\text{mig}}^{u,v}$ (元/任务)</td><td> $C_{\\text{opp}}^{u,v}$ (元/任务)</td><td> $C_{\\text{risk}}^{u,v}$ (元/任务)</td></tr><tr><td> $(u_1,v_1)$ </td><td>80000</td><td>0.0015</td><td>0.0050</td><td>0.00005</td></tr><tr><td> $(u_1,v_2)$ </td><td>60000</td><td>0.0018</td><td>0.0050</td><td>0.00005</td></tr><tr><td> $(u_2,v_1)$ </td><td>70000</td><td>0.0016</td><td>0.0048</td><td>0.00005</td></tr><tr><td> $(u_2,v_2)$ </td><td>50000</td><td>0.0020</td><td>0.0048</td><td>0.00005</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                127,
+                858,
+                338
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/df14ce9fc37909993081c083272a0bfdec6098ce2a71e3ce14c63564e157fdf8.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 5 Parameters of standby unit operator "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathbf { G O - j - 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in Scenario 2"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 6场景 2供应商 S1 的参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta R_g^n$  (MW)</td><td> $λ_g^n$  (元/MWh)</td></tr><tr><td rowspan=\"3\"> $g_1$ </td><td>1</td><td>15</td><td>24</td></tr><tr><td>2</td><td>15</td><td>28</td></tr><tr><td>3</td><td>10</td><td>32</td></tr><tr><td rowspan=\"2\"> $g_2$ </td><td>1</td><td>20</td><td>26</td></tr><tr><td>2</td><td>15</td><td>30</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                382,
+                857,
+                580
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/572f97a5cc189fa94d104d90b3513733ed635c9480fbe0610bb66f2a23e51c44.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 6 Parameters of Supplier S1 in Scenario 2"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta {R}_{g}^{n}$  (MW)</td><td> ${\\lambda }_{g}^{n}$ (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                624,
+                857,
+                785
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/824875af7613f127e14bfa423a596b1bd95c8db5751f2eb2c36cf7daa4c19f36.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "表 7场景 3DCO—2数据中心参数"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Table 7 Parameters of Data Center DCO—2 in Scenario 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 8场景 3DCO—2传输途径参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>数据中心</td><td>区域</td><td> $\\bar{p}_{u}$ (任务/h)</td><td> $a_{u}$ (MW/任务)</td><td> $q_{u,t}$ (任务/h)</td></tr><tr><td> $u_{3}$ </td><td>i</td><td>180000</td><td>0.00047</td><td>45000</td></tr><tr><td> $u_{4}$ </td><td>i</td><td>160000</td><td>0.00050</td><td>50000</td></tr><tr><td> $v_{3}$ </td><td>j</td><td>200000</td><td>0.00042</td><td>55000</td></tr><tr><td> $v_{4}$ </td><td>j</td><td>190000</td><td>0.00048</td><td>60000</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                133,
+                857,
+                346
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/f139d0d1c9fecd2808bae631340756cf3c62bee152d669aa10f62c6458e620b7.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 8 Transmission path parameters of DCO—2 in Scenario 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 9 场景 3 GO—j—2 参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>传输途径</td><td> $\\bar{y}_{u\\rightarrow v}$  (任务/h)</td><td> $C_{\\text{mig}}^{u,v}$  (元/任务)</td><td> $C_{\\text{opp}}^{u,v}$  (元/任务)</td><td> $C_{\\text{risk}}^{u,v}$  (元/任务)</td></tr><tr><td> $(u_3,v_3)$ </td><td>75000</td><td>0.0016</td><td>0.0047</td><td>0.00005</td></tr><tr><td> $(u_3,v_4)$ </td><td>65000</td><td>0.0019</td><td>0.0047</td><td>0.00005</td></tr><tr><td> $(u_4,v_3)$ </td><td>70000</td><td>0.0017</td><td>0.0050</td><td>0.00005</td></tr><tr><td> $(u_4,v_4)$ </td><td>60000</td><td>0.0021</td><td>0.0050</td><td>0.00005</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                391,
+                857,
+                602
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/4d871f7f2a4dc0f39d28eca1131115f12437f61d86a941335c73c0bb59e57f33.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 9 Parameters of GO—j—2 in Scenario 3"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta R_g^n (MW)$ </td><td> $λ_g^n (元/MWh)$ </td></tr><tr><td rowspan=\"3\"> $g_3$ </td><td>1</td><td>18</td><td>27</td></tr><tr><td>2</td><td>18</td><td>31</td></tr><tr><td>3</td><td>14</td><td>36</td></tr><tr><td rowspan=\"2\"> $g_4$ </td><td>1</td><td>22</td><td>29</td></tr><tr><td>2</td><td>18</td><td>34</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                645,
+                858,
+                844
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/d7ea77f4bf756c7e3f5e118f7c9feb91bd56e199340fda6014f63f6c5e53d74f.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "表10 场景 3DCO—3数据中心参数"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Table 10 Parameters of Data Center DCO—3 in Scenario 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表11 场景 3DCO—3传输途径参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>数据中心</td><td>区域</td><td> $\\bar{p}_{u}$  (任务/h)</td><td> $a_{u}$  (MW/任务)</td><td> $q_{u,t}$  (任务/h)</td></tr><tr><td> $u_{5}$ </td><td>i</td><td>190000</td><td>0.00046</td><td>48000</td></tr><tr><td> $u_{6}$ </td><td>i</td><td>170000</td><td>0.00049</td><td>42000</td></tr><tr><td> $v_{5}$ </td><td>j</td><td>185000</td><td>0.00046</td><td>58000</td></tr><tr><td> $v_{6}$ </td><td>j</td><td>195000</td><td>0.00044</td><td>52000</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                127,
+                857,
+                338
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/e56b02c56d8ad3c565fc6f50ec94661caf9e036b18c49e82e5f2be9a6827ef0a.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 11 Transmission path parameters of DCO—3 in Scenario 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "表 12 场景 3 GO—j—3 参数"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>传输途径</td><td> $\\bar{y}_{u\\rightarrow v}$  (任务/h)</td><td> $C_{\\text{mig}}^{u,v}$  (元/任务)</td><td> $C_{\\text{opp}}^{u,v}$  (元/任务)</td><td> $C_{\\text{risk}}^{u,v}$  (元/任务)</td></tr><tr><td> $(u_5,v_5)$ </td><td>78000</td><td>0.0017</td><td>0.0046</td><td>0.00005</td></tr><tr><td> $(u_5,v_6)$ </td><td>68000</td><td>0.0020</td><td>0.0046</td><td>0.00005</td></tr><tr><td> $(u_6,v_5)$ </td><td>72000</td><td>0.0018</td><td>0.0049</td><td>0.00005</td></tr><tr><td> $(u_6,v_6)$ </td><td>62000</td><td>0.0022</td><td>0.0049</td><td>0.00005</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                382,
+                857,
+                595
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/5a9ce2abe085deb4888125edca1d18c8251304a970faa1211375b42d68c70b81.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 12 Parameters of GO—j—3 in Scenario 3"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta R_g^n (MW)$ </td><td> $λ_g^n (元/MWh)$ </td></tr><tr><td rowspan=\"2\"> $g_5$ </td><td>1</td><td>20</td><td>28</td></tr><tr><td>2</td><td>18</td><td>33</td></tr><tr><td rowspan=\"2\"> $g_6$ </td><td>1</td><td>16</td><td>30</td></tr><tr><td>23</td><td>1612</td><td>3540</td></tr><tr><td> $g_{7}$ </td><td>1</td><td>22</td><td>32</td></tr><tr><td></td><td>2</td><td>20</td><td>38</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                638,
+                858,
+                865
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/"
+                },
+                "table_caption": [],
+                "table_footnote": [],
+                "html": "",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                82,
+                855,
+                225
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "表 13场景 3传统备用供应商 S1参数"
+                    }
+                ]
+            },
+            "bbox": [
+                373,
+                229,
+                623,
+                244
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/ab4da52da1af5628838dd57576daa8b13e9fc226f9f25948f785e01f194c6d62.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 13 Parameters of traditional standby Supplier S1 in Scenario 3"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td>机组</td><td>档位</td><td> $\\Delta R_g^n$  (MW)</td><td> $λ_g^n$  (元/MWh)</td></tr><tr><td rowspan=\"3\">G1-1</td><td>1</td><td>15</td><td>48</td></tr><tr><td>2</td><td>15</td><td>52</td></tr><tr><td>3</td><td>10</td><td>58</td></tr><tr><td rowspan=\"2\">G1-2</td><td>1</td><td>20</td><td>54</td></tr><tr><td>2</td><td>15</td><td>60</td></tr><tr><td rowspan=\"3\">G1-3</td><td>1</td><td>18</td><td>62</td></tr><tr><td>2</td><td>17</td><td>68</td></tr><tr><td>3</td><td>15</td><td>75</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                139,
+                269,
+                857,
+                500
+            ]
+        }
+    ]
+]
