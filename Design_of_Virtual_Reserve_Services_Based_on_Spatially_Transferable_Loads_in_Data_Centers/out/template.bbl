@@ -1,0 +1,82 @@
+\begin{thebibliography}{999}
+
+\bibitem[Dong et~al.(2017)Dong, Li, and Li]{ref1}
+Dong, Z.; Li, Y.; Li, H.
+\newblock Reserve capacity allocation considering uncertainties of wind power output and demand response.
+\newblock {\em Power Demand Side Management} {\bf 2017}, {\em 19},~29--34, 44.
+\newblock In Chinese.
+
+\bibitem[Holttinen et~al.(2012)]{ref2}
+Holttinen, H.;  et~al.
+\newblock Methodologies to determine operating reserves due to increased wind power.
+\newblock {\em IEEE Transactions on Sustainable Energy} {\bf 2012}, {\em 3},~713--723.
+
+\bibitem[Li et~al.(2025)Li, Wang, Huang, et~al.]{ref3}
+Li, Q.; Wang, Y.; Huang, M.;  et~al.
+\newblock Research on multi-energy joint optimal peak-shaving dispatching of large power grid considering reserve optimization.
+\newblock {\em Water Resources and Power} {\bf 2025}, {\em 43},~222--226.
+\newblock In Chinese.
+
+\bibitem[Cai et~al.(2023{\natexlab{a}})Cai, Dai, Cui, et~al.]{ref4}
+Cai, Z.; Dai, S.; Cui, H.;  et~al.
+\newblock Provincial reserve capacity retention scheme for regional power grid ({I}): Mechanism design.
+\newblock {\em Proceedings of the CSEE} {\bf 2023}, {\em 43},~61--69.
+\newblock In Chinese.
+
+\bibitem[Cai et~al.(2023{\natexlab{b}})Cai, Ding, Cui, et~al.]{ref5}
+Cai, Z.; Ding, Q.; Cui, H.;  et~al.
+\newblock Provincial reserve capacity retention scheme for regional power grid ({II}): Optimization model.
+\newblock {\em Proceedings of the CSEE} {\bf 2023}, {\em 43},~1037--1047.
+\newblock In Chinese.
+
+\bibitem[Zhang et~al.(2024)Zhang, Zhou, You, et~al.]{ref6}
+Zhang, W.; Zhou, H.; You, P.;  et~al.
+\newblock Research on optimal load allocation model of data center workflow considering bandwidth and electricity cost.
+\newblock {\em Power Demand Side Management} {\bf 2024}, {\em 26},~48--54.
+\newblock In Chinese.
+
+\bibitem[Yang et~al.(2021)]{ref7}
+Yang, T.;  et~al.
+\newblock Carbon management of multi-datacenter based on spatio-temporal task migration.
+\newblock {\em IEEE Transactions on Cloud Computing} {\bf 2021}, {\em 11},~1078--1090.
+
+\bibitem[Lindberg et~al.(2022)Lindberg, Lesieutre, and Roald]{ref8}
+Lindberg, J.; Lesieutre, B.C.; Roald, L.A.
+\newblock Using geographic load shifting to reduce carbon emissions.
+\newblock {\em Electric Power Systems Research} {\bf 2022}, {\em 212},~108586.
+
+\bibitem[Wu et~al.(2023)]{ref9}
+Wu, Z.;  et~al.
+\newblock Incentivizing the spatiotemporal flexibility of data centers toward power system coordination.
+\newblock {\em IEEE Transactions on Network Science and Engineering} {\bf 2023}, {\em 10},~1766--1778.
+
+\bibitem[Yang et~al.(2024)Yang, Yu, and Ren]{ref10}
+Yang, P.; Yu, S.; Ren, F.
+\newblock Collaborative innovation framework of computing power and electric power.
+\newblock {\em Control Theory \& Applications} {\bf 2024}, {\em 41},~1181--1186.
+\newblock In Chinese.
+
+\bibitem[Wan et~al.(2023)]{ref11}
+Wan, T.;  et~al.
+\newblock Internet data centers participating in electricity network transition considering carbon-oriented demand response.
+\newblock {\em Applied Energy} {\bf 2023}, {\em 329},~120305.
+
+\bibitem[Gao et~al.(2025)Gao, Yang, Tian, et~al.]{ref12}
+Gao, D.; Yang, S.; Tian, X.;  et~al.
+\newblock Collaborative optimal scheduling of port logistics-energy flow considering reserve services in electricity market.
+\newblock {\em Port Operation} {\bf 2025}.
+\newblock In Chinese.
+
+\bibitem[Zou et~al.(2024)Zou, Cui, He, et~al.]{ref13}
+Zou, P.; Cui, X.; He, X.;  et~al.
+\newblock Design and practice of ancillary service market mechanism for power reserve in Shanxi Province.
+\newblock {\em Power System Technology} {\bf 2024}, {\em 48},~2490--2501.
+\newblock In Chinese.
+
+\bibitem[Zhang(2021)]{ref14}
+Zhang, P.
+\newblock Optimization operation method of virtual data center clusters considering demand response.
+\newblock PhD thesis, North China Electric Power University,  2021.
+\newblock In Chinese.
+
+\end{thebibliography}
