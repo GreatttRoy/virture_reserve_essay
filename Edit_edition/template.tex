@@ -1,0 +1,697 @@
+% LaTeX support: latex@mdpi.com
+
+\documentclass[energies,article,submit,moreauthors]{Definitions/mdpi}
+\setlength{\headheight}{20pt}
+\newcommand{\indicator}[1]{\mathbf{1}_{\{#1\}}}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\Title{Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers}
+
+\newcommand{\orcidauthorA}{0009-0001-1704-0725} % Jiaming Lu
+\newcommand{\orcidauthorB}{0009-0005-4288-9543} % Ping Yang
+
+\Author{Jing Zuo $^{1}$, Jiaming Lu $^{2,}$*\orcidA{}, Haoyang Feng $^{1}$, Qingling Wang $^{1}$, Yibo Wang $^{1}$, Wenjiao Du $^{1}$, Zhenyang Zeng $^{2}$ and Ping Yang $^{2,}$*\orcidB{}}
+
+\AuthorNames{Jing Zuo, Jiaming Lu, Haoyang Feng, Qingling Wang, Yibo Wang, Wenjiao Du, Zhenyang Zeng and Ping Yang}
+
+\address{%
+$^{1}$ \quad Management Science Research Institute of Guangdong Power Grid Co., Ltd., Guangzhou 510220, China\\
+$^{2}$ \quad South China University of Technology, Guangzhou 510641, China}
+
+\corres{Correspondence: 202511083602@mail.scut.edu.cn (J.L.); eppyang@scut.edu.cn (P.Y.)}
+
+\abstract{With the increasing penetration of renewable energy, cross-regional reserve sharing faces transmission congestion and high reserve procurement costs. This paper proposes a virtual reserve service framework based on spatially transferable loads in data centers. First, a data center migration capability assessment model and a cross-regional generator--data center joint reserve capacity optimization model are established to characterize the multi-constraint mechanism of virtual reserve provision. Second, a cross-regional virtual reserve consortium (CRVRC) mechanism is designed, incorporating joint quantity--price bidding and tiered pricing. Curve aggregation and tier-based allocation are used to coordinate reserve procurement between data center operators and generation operators. Finally, three representative case studies are constructed. The results show that the proposed method can integrate geographically distributed low-cost reserve resources, reduce reserve procurement costs, and support high-cost regions by coordinating data center task migration.}
+
+\keyword{virtual reserve service; data center; spatially transferable load; joint pricing mechanism; computing-power--electricity coordination; market clearing}
+
+\begin{document}
+
+\section{Introduction}
+
+The large-scale integration of renewable energy has substantially increased reserve capacity requirements in power systems. Cross-regional reserve resource allocation has therefore become an important issue for maintaining secure and economic system operation. Existing studies have mainly focused on reserve demand assessment, regional reserve sharing, and multi-energy coordinated dispatch. References \cite{ref1,ref2,ref3,ref4,ref5} improve reserve allocation efficiency from perspectives such as dynamic reserve configuration and regional joint optimization. However, these studies primarily focus on supply-side flexible resources and have not fully exploited the cross-regional reserve potential of demand-side adjustable loads.
+
+Compared with conventional adjustable loads, data center loads have high power density and strong spatial-temporal transferability. By migrating computing tasks, data centers can reshape the distribution of electricity demand across regions and form cross-regional virtual reserve resources. This provides a new path for alleviating transmission congestion and improving reserve resource utilization. Data centers are therefore important demand-side flexible resources in new power systems, and their participation in reserve optimization and market clearing requires load models and coordination mechanisms that capture spatial-temporal migration characteristics.
+
+For data center load modeling, references \cite{ref6,ref7,ref8} study workload allocation optimization, cross-regional migration, and carbon-oriented regulation, respectively, demonstrating the feasibility of data centers participating in optimized grid operation.
+
+For scheduling optimization and market mechanisms, references \cite{ref9,ref10,ref11} further investigate incentive allocation, computing-power--electricity coordination, and carbon-oriented demand response mechanisms for data centers participating in grid operation. Nevertheless, existing work mainly focuses on demand response, energy consumption optimization, and carbon emission reduction. Joint modeling, joint quantity--price bidding, and market clearing for spatially transferable data center loads participating in cross-regional reserve services remain insufficiently studied. In particular, a declaration and trading framework is still needed for data centers and reserve generators to jointly form virtual reserve resources.
+
+To address these gaps, this paper proposes a virtual reserve service design based on spatially transferable loads in data centers. The main contributions are as follows: (1) a migration capability and constraint model is constructed for data centers; and (2) a thermal generator--data center joint virtual reserve service is designed, together with a joint bidding model for multiple data centers and thermal generating units.
+
+\section{Data Center Load Modeling for Virtual Reserve Services}
+
+\subsection{Migration Capability and Constraint Modeling}
+
+The spatial-temporal transferability of data center loads is the basis of virtual reserve services. According to delay sensitivity, data center loads can be divided into online and offline loads. Online loads have limited temporal elasticity and therefore limited virtual reserve potential. Offline loads have stronger temporal flexibility; among them, compute-intensive tasks have relatively low migration costs and high spatial-temporal elasticity, making them the main resources for virtual reserve services.
+
+This paper focuses on spatially migratable compute-intensive tasks. The task migration volume is modeled as a decision variable, and the unit server processing capability is used to characterize task processing capability. Under scheduling periods $t = 1,2,\ldots,T$, data center load migration is subject to the following constraints:
+
+\begin{equation}
+s \cdot {y_{u \to v,t}} \le {\overline{B}_{uv}},\forall \left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}
+\label{eq:1}
+\end{equation}
+
+\begin{equation}
+{P_{IDC,i,t}} = \mathop \sum \limits_{u \in {U_i}} {\alpha _{u,t}}{q_{u,t}} + {\beta _{u,t}},\forall i \in IDC
+\label{eq:2}
+\end{equation}
+
+\begin{equation}
+{p_{u,t}} = {q_{u,t}} + \mathop \sum \limits_{v:{\rm{ }}\left( {v,u} \right) \in \mathcal{E}} {y_{v \to u,t}} - \mathop \sum \limits_{v:{\rm{ }}\left( {u,v} \right) \in \mathcal{E}} {y_{u \to v,t}}
+\label{eq:3}
+\end{equation}
+
+\begin{equation}
+{p_{u,t}} \le {\overline{p}_u},\forall u \in U,t \in T
+\label{eq:4}
+\end{equation}
+
+\begin{equation}
+{p_{u,t}} \ge 0,\forall u \in {U_{}},t \in T
+\label{eq:5}
+\end{equation}
+
+where $s$ is the bandwidth occupied by a unit task volume; ${\overline{B}_{uv}}$ is the bandwidth limit between data centers $u$ and $v$; $B_{{\rm{IDC}}}^{ij}$ is the set of connected data center pairs between regions $i$ and $j$; ${P_{IDC,i,t}}$ is the power consumption of data centers at node $i$ in period $t$; ${\alpha _{u,t}}$ and ${\beta _{u,t}}$ are power consumption coefficients; ${U_i}$ is the set of data centers at node $i$; ${q_{u,t}}$ and ${p_{u,t}}$ are the task arrival and processing volumes of data center $u$ in period $t$, respectively; ${\overline{p}_u}$ is the maximum task processing volume of data center $u$; ${y_{v \to u,t}}$ is the task volume migrated from data center $v$ to data center $u$; and ${y_{u \to v,t}}$ is the task volume migrated from data center $u$ to data center $v$.
+
+Based on these constraints, the cross-regional migration capability of data centers is defined. Consider regions $i$ and $j$, where the data center sets are ${U_i}$ and ${V_j}$, respectively. The migration capability between two data centers and the total interregional migration capability are:
+
+\begin{equation}
+M_{u \to v}^{i \to j}\left( t \right) = {y_{u \to v,t}} \cdot {\alpha _u},u \in {U_i},v \in {V_j}
+\label{eq:6}
+\end{equation}
+
+\begin{equation}
+M_{{\rm{total}}}^{i \to j}\left( t \right) = \mathop \sum \limits_{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}} {y_{u \to v,t}} \cdot {\alpha _u}
+\label{eq:7}
+\end{equation}
+
+where $M_{u \to v}^{i \to j}\left( t \right)$ is the migratable load capacity from data center $u$ in region $i$ to data center $v$ in region $j$ at time $t$; ${\alpha _u}$ is the power conversion coefficient of data center $u$; and $M_{{\rm{total}}}^{i \to j}\left( t \right)$ is the total migratable load capacity from region $i$ to region $j$ at time $t$.
+
+\subsection{Cross-Regional Generator--Data Center Joint Reserve Capacity Modeling}
+
+The virtual reserve service proposed in this paper migrates data center loads from region $i$ to region $j$, thereby reducing the load in region $i$. Meanwhile, reserve generating units in region $j$ support the additional migrated load in region $j$. This process provides cross-regional virtual reserve support for region $i$, and the released load in region $i$ is the virtual reserve capacity obtained by region $i$. The following constraints are established:
+
+\begin{equation}
+R_{{\rm{release}}}^{i,u}\left( t \right) = {\alpha _{u,t}} \cdot {y_{u \to v,t}}
+\label{eq:8}
+\end{equation}
+
+\begin{equation}
+R_{{\rm{release}}}^i\left( t \right) = \mathop \sum \limits_{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}} {\alpha _{u,t}} \cdot {y_{u \to v,t}}
+\label{eq:9}
+\end{equation}
+
+\begin{equation}
+R_{{\rm{consume}}}^{j,v}\left( t \right) = {\alpha _{v,t}} \cdot \mathop \sum \limits_{\begin{array}{*{20}{c}}{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}}\\{u \in {U_i}}\end{array}} {y_{u \to v,t}}
+\label{eq:10}
+\end{equation}
+
+\begin{equation}
+R_{{\rm{consume}}}^j\left( t \right) = \mathop \sum \limits_{v \in {V_j}} {\alpha _{v,t}} \cdot \mathop \sum \limits_{\begin{array}{*{20}{c}}{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}}\\{u \in {U_i}}\end{array}} {y_{u \to v,t}}
+\label{eq:11}
+\end{equation}
+
+\begin{equation}
+R_{{\rm{consume}}}^j\left( t \right) \le \mathop \sum \limits_{g \in {G_j}} R_{g,t}^{{\rm{gen}}}
+\label{eq:12}
+\end{equation}
+
+\begin{equation}
+s \cdot {y_{u \to v,t}} \le {\overline{B}_{uv}},\forall \left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}
+\label{eq:13}
+\end{equation}
+
+where $R_{{\rm{release}}}^{i,u}\left( t \right)$ and $R_{{\rm{release}}}^i\left( t \right)$ are the releasable load of data center $u$ and all data centers in region $i$ at time $t$, respectively; $R_{{\rm{consume}}}^{j,v}\left( t \right)$ and $R_{{\rm{consume}}}^j\left( t \right)$ are the additional power consumption caused by migrated tasks at data center $v$ and all data centers in region $j$, respectively; ${\alpha _{v,t}}$ is the unit task power consumption coefficient of data center $v$; ${G_j}$ is the set of reserve generating units in region $j$; $R_{g,t}^{{\rm{gen}}}$ is the available reserve capacity of unit $g$; and ${\overline{B}_{uv}}$ is the bandwidth limit between data centers $u$ and $v$.
+
+Considering these constraints, the maximum reserve capacity optimization model for cross-regional virtual reserve services is:
+
+\begin{equation}
+\mathop {{\rm{max}}}\limits_{{y_{u \to v,t}}} R_{{\rm{virtual}}}^{i \leftarrow j}\left( t \right) = \mathop \sum \limits_{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}} {\alpha _{u,t}} \cdot {y_{u \to v,t}}
+\label{eq:14}
+\end{equation}
+
+subject to:
+
+\begin{equation}
+s \cdot {y_{u \to v,t}} \le {\overline{B}_{uv}},\forall \left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}
+\label{eq:15}
+\end{equation}
+
+\begin{equation}
+\mathop \sum \limits_{\begin{array}{*{20}{c}}{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}}\\{u \in {U_i}}\end{array}} {y_{u \to v,t}} \le {\overline{p}_v} - {q_{v,t}},\forall v \in {V_j}
+\label{eq:16}
+\end{equation}
+
+\begin{equation}
+\mathop \sum \limits_{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}} {\alpha _{v,t}} \cdot {y_{u \to v,t}} \le \mathop \sum \limits_{g \in {G_j}} R_{g,t}^{{\rm{gen}}}
+\label{eq:17}
+\end{equation}
+
+\begin{equation}
+\mathop \sum \limits_{\begin{array}{*{20}{c}}{\left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}}\\{v \in {V_j}}\end{array}} {y_{u \to v,t}} \le {q_{u,t}},\forall u \in {U_i}
+\label{eq:18}
+\end{equation}
+
+\begin{equation}
+{y_{u \to v,t}} \ge 0,\forall \left( {u,v} \right) \in B_{{\rm{IDC}}}^{ij}
+\label{eq:19}
+\end{equation}
+
+where $R_{{\rm{virtual}}}^{i \leftarrow j}\left( t \right)$ is the virtual reserve capacity obtained by region $i$ from region $j$; and ${q_{v,t}}$ is the task arrival volume of data center $v$ in period $t$.
+
+\section{Virtual Reserve Service Design Based on Spatially Transferable Data Center Loads}
+
+\subsection{Product Design}
+
+This paper proposes a cross-regional virtual reserve consortium (CRVRC) business model that participates in the reserve market through a joint quantity--price bidding mechanism.
+
+\subsubsection{Organizational Structure of the CRVRC}
+
+The CRVRC consists of a data center operator (DCO) and a reserve generation operator in region $j$ (GO--$j$). The DCO owns data center facilities in both regions $i$ and $j$. Contracts within the consortium define the rights and responsibilities of each participant.
+
+The DCO provides the transferable task volume $\mathop \sum \limits_{u \in {U_i}} \mathop \sum \limits_{v \in {V_j}} {y_{u \to v,t}}$ from the data center set ${U_i}$ in region $i$ to the data center set ${V_j}$ in region $j$. It receives migrated tasks in region $j$, provides bandwidth resources ${\overline{B}_{uv}}$, implements data migration, guarantees service quality, shares reserve service revenue, and bears migration and operating costs.
+
+GO--$j$ provides generation reserve capacity $\mathop \sum \limits_{g \in {G_j}} R_{g,t}^{{\rm{gen}}}$ to support the increased power load in region $j$. It helps ensure secure grid operation, shares reserve service revenue, and receives reserve capacity payments.
+
+\subsubsection{Joint Quantity--Price Bidding Mechanism}
+
+The CRVRC participates in the reserve market of region $i$ as a unified entity. Its quantity and price bids follow the principles below.
+
+First, for the joint quantity constraint, the declared reserve capacity $R_{{\rm{bid}}}^{i \leftarrow j}\left( t \right)$ of the consortium must satisfy the solution of Equation~\eqref{eq:14}:
+
+\begin{equation}
+R_{{\rm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\rm{virtual}}}^{i \leftarrow j{\rm{*}}}\left( t \right)
+\label{eq:20}
+\end{equation}
+
+where $R_{{\rm{virtual}}}^{i \leftarrow j{\rm{*}}}\left( t \right)$ is the optimal solution of Equation~\eqref{eq:14} subject to Equations~\eqref{eq:15}--\eqref{eq:19}.
+
+Second, for tiered quantity--price bidding, the consortium submits a reserve capacity--price curve for period $t$ to the dispatcher for market clearing:
+
+\begin{equation}
+{\rm{Curv}}{{\rm{e}}_m}\left( t \right) = \{ \left( {R_m^k\left( t \right),\lambda _m^k\left( t \right)} \right)\mid k = 1,2, \ldots ,{K_m}\}
+\label{eq:21}
+\end{equation}
+
+where $R_m^k\left( t \right)$ is the cumulative reserve capacity of tier $k$ of consortium $m$, and $\lambda _m^k\left( t \right)$ is the corresponding bid price.
+
+\section{Pricing Method for Virtual Reserve Services}
+
+\subsection{Comprehensive Cost Analysis of Virtual Reserve Services}
+
+The total cost of cross-regional virtual reserve services consists of data center migration cost, opportunity cost, risk cost, and reserve generation cost:
+
+\begin{equation}
+{C_{{\rm{total}}}}\left( t \right) = {C_{{\rm{mig}}}}\left( t \right) + {C_{{\rm{opp}}}}\left( t \right) + {C_{{\rm{risk}}}}\left( t \right) + {C_{{\rm{gen}}}}\left( t \right)
+\label{eq:22}
+\end{equation}
+
+where ${C_{{\rm{mig}}}}\left( t \right)$ is the migration cost, including migration action cost and energy cost; $C_{{\rm{opp}}}\left( t \right)$ is the opportunity cost of participating in electricity ancillary services; ${C_{{\rm{risk}}}}\left( t \right)$ is the risk cost caused by potential service quality degradation during migration; and ${C_{{\rm{gen}}}}\left( t \right)$ is the reserve generation cost paid by the CRVRC to generation operators.
+
+\subsection{Joint Pricing Model for Data Centers and Reserve Generators}
+
+Because the reliability of virtual reserve services decreases as capacity increases, operators adopt tiered pricing strategies.
+
+For DCO tiered pricing, the same data center $u$ may appear in multiple transmission paths. The construction of tiers must therefore consider the cumulative occupation of each data center.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=9.2cm,height=.85\textheight,keepaspectratio]{Figures/figure-1.png}
+\caption{Flowchart of the tiered pricing mechanism for DCO services.\label{fig:1}}
+\end{figure}
+
+As shown in Figure~\ref{fig:1}, $N$ is the number of transmission paths. $\overline{y}_{{u_k}}^{{\rm{out}},k}\left( t \right) = {q_{{u_k},t}} - \mathop \sum \limits_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \indicator{{u_n} = {u_k}}$ is the remaining outbound capability of data center ${u_k}$ in tier $k$; $\overline{y}_{{v_k}}^{{\rm{in}},k}\left( t \right) = {\overline{p}_{{v_k}}} - {q_{{v_k},t}} - \mathop \sum \limits_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \indicator{{v_n} = {v_k}}$ is the remaining receiving capability of data center ${v_k}$ in tier $k$; ${\overline{y}_{{u_k} \to {v_k}}}$ is the bandwidth capacity limit of path $\left( {{u_k},{v_k}} \right)$; and $\indicator{\cdot}$ is an indicator function, which equals one when the condition is satisfied and zero otherwise.
+
+For GO--$j$ tiered pricing, each unit $g \in {G_j}$ divides its reserve capacity into several tiers according to operating cost and capacity constraints, forming a unit-level tiered bidding curve:
+
+\begin{equation}
+{\rm{Curv}}{{\rm{e}}_g}\left( t \right) = \left\{ {\left( {\Delta R_g^n\left( t \right),\lambda _g^n\left( t \right)} \right)|n = 1,2, \ldots ,{N_g}} \right\}
+\label{eq:23}
+\end{equation}
+
+where $\Delta R_g^n\left( t \right)$ is the incremental reserve capacity of unit $g$ in tier $n$; $\lambda _g^n\left( t \right) = {C_{{\rm{gen}}}}\left( t \right)$ is the unit reserve cost of tier $n$; and $\lambda _g^1\left( t \right) \le \lambda _g^2\left( t \right) \le  \cdots  \le \lambda _g^{{N_g}}\left( t \right)$, meaning that tier prices are nondecreasing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.0cm,height=.85\textheight,keepaspectratio]{Figures/figure-2.png}
+\caption{Flowchart of the tiered pricing mechanism for GO--$j$ services.\label{fig:2}}
+\end{figure}
+
+As shown in Figure~\ref{fig:2}, ${K_{{\rm{GO - j}}}} = \mathop \sum \limits_{g \in {G_j}} {N_g}$ is the total number of tiers, and ${\tau _k} = \left( {{g_k},{n_k},\Delta {R_k},{\lambda _k}} \right)$ denotes the unit, internal tier index, incremental capacity, and unit cost corresponding to tier $k$.
+
+For the CRVRC tiered pricing, the capacity tiers in the DCO and GO--$j$ quantity--price curves are not in one-to-one correspondence. A curve aggregation algorithm is therefore required to build a unified quantity--price curve for the consortium.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.0cm,height=.85\textheight,keepaspectratio]{Figures/figure-3.png}
+\caption{Flowchart of the tiered pricing mechanism for the consortium.\label{fig:3}}
+\end{figure}
+
+As shown in Figure~\ref{fig:3}, ${K_m} \le {K_{{\rm{DCO}}}} + {K_{{\rm{GO - j}}}} + 1$ is the number of distinct breakpoints after deduplication. $\lambda _{{\rm{DCO}}}\left( {{b_k},t} \right) = \lambda _{{\rm{DCO}}}^i\left( t \right)$ and $\lambda _{{\rm{GO - j}}}\left( {{b_k},t} \right) = \lambda _{{\rm{GO - j}}}^j\left( t \right)$ are the marginal costs of the DCO and GO--$j$ at capacity ${b_k}$, respectively. They satisfy $R_{{\rm{DCO}}}^{i - 1}\left( t \right) < {b_k} \le R_{{\rm{DCO}}}^i\left( t \right)$ and $R_{{\rm{GO - j}}}^{j - 1}\left( t \right) < {b_k} \le R_{{\rm{GO - j}}}^j\left( t \right)$, respectively. $\lambda _{{\rm{profit}}}^k\left( t \right)$ is the profit margin of the consortium in tier $k$; $R_m^k\left( t \right) = {b_k}$ is the cumulative reserve capacity in tier $k$; and ${K_m}{\rm{'}}$ is the number of valid tiers satisfying the capacity constraint. The tiered bids satisfy $\lambda _m^1\left( t \right) \le \lambda _m^2\left( t \right) \le  \cdots  \le \lambda _m^{{K_m}{\rm{'}}}\left( t \right)$.
+
+If consortium $m$ clears capacity $r_m^k\left( t \right)$ in tier $k$, the revenue of that tier is:
+
+\begin{equation}
+{\mathrm{Rev}}^{m,k}\left( t \right) = {\lambda _{{\rm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)
+\label{eq:24}
+\end{equation}
+
+where ${\lambda _{{\rm{clear}}}}\left( t \right)$ is the uniform market clearing price. Here, ${\mathrm{Rev}}^{m,k}\left( t \right)$ denotes gross settlement revenue and is not equivalent to profit.
+
+Assuming a perfectly competitive market, all parties bid based on cost. The tier-$k$ revenue of the DCO and GO--$j$ is allocated according to their cost contribution ratios:
+
+\begin{equation}
+\begin{array}{*{20}{r}}{{\mathrm{Rev}}_{{\rm{DCO}}}^{m,k}\left( t \right)}&{ = \phi _1^{m,k} \cdot {\mathrm{Rev}}^{m,k}\left( t \right)}\\{{\mathrm{Rev}}_{{\rm{GO - j}}}^{m,k}\left( t \right)}&{ = \phi _2^{m,k} \cdot {\mathrm{Rev}}^{m,k}\left( t \right)}\end{array}
+\label{eq:25}
+\end{equation}
+
+where $\phi _1^{m,k} + \phi _2^{m,k} = 1$.
+
+The allocation coefficients of tier $k$ are:
+
+\begin{equation}
+\begin{array}{*{20}{c}}{\phi _1^{m,k} = \frac{{{\lambda _{{\rm{DCO}}}}\left( {{b_k},t} \right)}}{{{\lambda _{{\rm{DCO}}}}\left( {{b_k},t} \right) + {\lambda _{{\rm{GO - j}}}}\left( {{b_k},t} \right)}},}\\{\phi _2^{m,k} = \frac{{{\lambda _{{\rm{GO - j}}}}\left( {{b_k},t} \right)}}{{{\lambda _{{\rm{DCO}}}}\left( {{b_k},t} \right) + {\lambda _{{\rm{GO - j}}}}\left( {{b_k},t} \right)}}}\end{array}
+\label{eq:26}
+\end{equation}
+
+The total revenue of each party in the consortium is:
+
+\begin{equation}
+\begin{array}{*{20}{r}}{{\mathrm{Rev}}_{{\rm{DCO}}}^m\left( t \right)}&{ = \mathop \sum \limits_{k = 1}^{{K_m}{\rm{'}}} {\mathrm{Rev}}_{{\rm{DCO}}}^{m,k}\left( t \right)}\\{{\mathrm{Rev}}_{{\rm{GO - j}}}^m\left( t \right)}&{ = \mathop \sum \limits_{k = 1}^{{K_m}{\rm{'}}} {\mathrm{Rev}}_{{\rm{GO - j}}}^{m,k}\left( t \right)}\end{array}
+\label{eq:27}
+\end{equation}
+
+\section{Simulation Analysis}
+
+\subsection{Simulation Model Design}
+
+To verify the economics of cross-regional virtual reserve services, a two-region virtual reserve simulation model is constructed \cite{ref12,ref13}.
+
+Assume that $M$ cross-regional virtual reserve consortia $\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$ and $N$ traditional reserve generating units in region $i$, $G_{{\rm{trad}}}^i = \left\{ {1,2, \ldots ,N} \right\}$, participate in market bidding. Only virtual reserve services from region $j$ to region $i$ are considered. After all participants submit tiered bidding curves, market clearing is optimized by minimizing the total cost in region $i$ \cite{ref14}.
+
+The objective function of the simulation model is:
+
+\begin{equation}
+{\rm{min}}\mathop \sum \limits_{m \in \mathcal{M}} \mathop \sum \limits_{k = 1}^{{K_m}} \lambda _m^k\left( t \right) \cdot r_m^k\left( t \right) + \mathop \sum \limits_{g \in G_{{\rm{trad}}}^i} \mathop \sum \limits_{n = 1}^{{N_g}} \lambda _g^n\left( t \right) \cdot r_g^n\left( t \right)
+\label{eq:28}
+\end{equation}
+
+where $\mathcal{M}$ is the set of all CRVRCs; $r_m^k\left( t \right)$ and $\lambda _m^k\left( t \right)$ are the cleared reserve capacity and bid price of tier $k$ of consortium $m$, respectively; $G_{{\rm{trad}}}^i$ is the set of traditional reserve generating units in region $i$; and $\lambda _g^n\left( t \right)$ and $r_g^n\left( t \right)$ are the unit reserve cost and reserve capacity of tier $n$ of traditional reserve unit $g$, respectively.
+
+The constraints are:
+
+\begin{equation}
+\mathop \sum \limits_{m \in \mathcal{M}} \mathop \sum \limits_{k = 1}^{{K_m}} r_m^k\left( t \right) + \mathop \sum \limits_{g \in G_{{\rm{trad}}}^i} \mathop \sum \limits_{n = 1}^{{N_g}} r_g^n\left( t \right) \ge D_i^{{\rm{res}}}\left( t \right)
+\label{eq:29}
+\end{equation}
+
+\begin{equation}
+r_m^k\left( t \right) \ge 0\qquad r_g^n\left( t \right) \ge 0
+\label{eq:30}
+\end{equation}
+
+\begin{equation}
+r_m^k\left( t \right) \le R_m^k\left( t \right) - R_m^{k - 1}\left( t \right),\forall m,k,(R_m^0 = 0)
+\label{eq:31}
+\end{equation}
+
+\begin{equation}
+\sum\limits_k {r_m^k\left( t \right) \le R_m^{{\rm{max}}}\left( t \right)} ,\forall m \in \mathcal{M}
+\label{eq:32}
+\end{equation}
+
+\begin{equation}
+r_g^n\left( t \right) \le \Delta R_g^n\left( t \right),\forall g \in G_{{\rm{trad}}}^i,\forall n = 1,..,N_g^{}
+\label{eq:33}
+\end{equation}
+
+where $D_i^{{\rm{res}}}\left( t \right)$ is the reserve demand of region $i$ at time $t$; $R_m^k\left( t \right)$ is the cumulative reserve capacity of tier $k$ of consortium $m$; $R_m^{{\rm{max}}}\left( t \right) = {\rm{min}}\left\{ {R_{{\rm{DCO,m}}}^{{K_{{\rm{DCO,m}}}}}\left( t \right),R_{{\rm{GO - j}}}^{{K_{{\rm{GO - j}}}}}\left( t \right)} \right\}$ is the maximum available reserve capacity of the consortium; and $\Delta R_g^n\left( t \right)$ is the maximum available reserve capacity of tier $n$ of traditional reserve unit $g$ at time $t$.
+
+The clearing price is:
+
+\begin{equation}
+{\lambda _{{\rm{clear}}}}\left( t \right) = \max \{ \mathop {{\rm{max}}}\limits_{m,k:r_m^k > 0} \lambda _m^k\left( t \right),\mathop {{\rm{max}}}\limits_{g,n{\rm{: }}r_g^n > 0} \lambda _g^n\left( t \right)\}
+\label{eq:34}
+\end{equation}
+
+The inner maxima are evaluated only over tiers with positive cleared capacity, so only accepted bids participate in price formation, while the outer maximum selects the highest accepted bid as the uniform marginal clearing price.
+
+The revenue obtained by winning consortium $m$ in tier $k$ is:
+
+\begin{equation}
+{\mathrm{Rev}}^{m,k}\left( t \right) = {\lambda _{{\rm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)
+\label{eq:35}
+\end{equation}
+
+\subsection{Simulation Scenario Settings}
+
+The scenario settings are shown in Table~\ref{tab:scenario-settings}, and the ranges of key parameters are shown in Table~\ref{tab:parameter-ranges}. Detailed parameter settings are provided in Appendix~\ref{app:parameters}. The reserve demand is uniformly set to 100 MW, and $\lambda _{{\rm{profit}}}^k\left( t \right)$ is uniformly set to 0.5.
+
+\begin{table}[H]
+\caption{Scenario settings.\label{tab:scenario-settings}}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Scenario} & \textbf{Setting}\\
+\midrule
+Scenario 1 (baseline) & Traditional suppliers S1 and S2 participate.\\
+Scenario 2 & CRVRC--1 and traditional supplier S1 participate.\\
+Scenario 3 & CRVRC--1, CRVRC--2, CRVRC--3, and traditional supplier S1 participate; CRVRC--1 is the same as in Scenario 2.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Ranges of key parameters.\label{tab:parameter-ranges}}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+\textbf{Parameter} & \textbf{Range}\\
+\midrule
+$\Delta R_g^n$ of traditional supplier units (MW) & 15--22\\
+$\lambda _g^n$ of traditional supplier units (CNY/MWh) & 24--80\\
+${\overline{p}_u}$ of data centers (tasks/h) & 60,000--200,000\\
+${\alpha _u}$ of data centers (MW/task) & 0.00040--0.00050\\
+${q_{u,t}}$ of data centers (tasks/h) & 40,000--60,000\\
+${\overline{y}_{u \to v}}$ of data centers (tasks/h) & 50,000--80,000\\
+$C_{{\rm{mig}}}^{u,v}$ of data centers (CNY/task) & 0.0015--0.0022\\
+$C_{{\rm{opp}}}^{u,v}$ of data centers (CNY/task) & 0.0047--0.0050\\
+$C_{{\rm{risk}}}^{u,v}$ of data centers (CNY/task) & 0.00005\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Simulation Results}
+
+\subsubsection{Scenario 1: Market Clearing Results in the Baseline Scenario}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-4.png}
+\caption{Traditional reserve supply curve.\label{fig:4}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-5.png}
+\caption{Market clearing results in Scenario 1.\label{fig:5}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-6.png}
+\caption{Cost and revenue analysis in Scenario 1.\label{fig:6}}
+\end{figure}
+
+As shown in Figures~\ref{fig:4}--\ref{fig:6}, the clearing price is 68 CNY/MWh. Units G1--1 and G1--2 of S1 clear 40 MW and 35 MW, respectively, accounting for 75\% in total. Unit G2--1 of S2 clears 25 MW, accounting for 25\%. The total supplier revenue is CNY 6800, including CNY 5100 for S1 and CNY 1700 for S2. The total supplier cost, here and below referring to cost bids, is CNY 5640, including CNY 4060 for S1 (72.8\%) and CNY 1580 for S2 (27.2\%). This scenario serves as the baseline for comparing the effects of introducing virtual reserve services.
+
+\subsubsection{Scenario 2: Market Clearing Results with a Single CRVRC}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-7.png}
+\caption{Total market supply curve in Scenario 2.\label{fig:7}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-8.png}
+\caption{Market clearing results in Scenario 2.\label{fig:8}}
+\end{figure}
+
+As shown in Figure~\ref{fig:7}, when the reserve demand is 100 MW, the clearing price is 58.00 CNY/MWh. CRVRC--1 clears its full capacity of 44.20 MW, and S1 clears 55.80 MW. Thus, CRVRC--1 is cleared first, while S1 supplements the remaining demand.
+
+As shown in Figure~\ref{fig:8}, the total service cost is CNY 4661.60. CRVRC--1 and S1 bear costs of CNY 1745.2 and CNY 2916.4, respectively. The revenue of CRVRC--1 is CNY 2563.6, while the revenue of S1 is CNY 3236.4.
+
+\subsubsection{Scenario 3: Market Clearing Results with Multiple CRVRCs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-9.png}
+\caption{Total market supply curve in Scenario 3.\label{fig:9}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11.5cm,height=.85\textheight,keepaspectratio]{Figures/figure-10.png}
+\caption{Market clearing results in Scenario 3.\label{fig:10}}
+\end{figure}
+
+As shown in Figure~\ref{fig:9}, when the reserve demand is 100 MW, the clearing price is 43.01 CNY/MWh. CRVRC--1 clears its full capacity of 44.20 MW, CRVRC--2 clears 35.80 MW, CRVRC--3 clears 20.00 MW, and S1 does not clear. Compared with the clearing price of 58 CNY/MWh in Scenario 2, competition among multiple consortia reduces the clearing price by 14.99 CNY/MWh, corresponding to a decrease of 25.8\%.
+
+As shown in Figure~\ref{fig:10}, the costs and revenues of CRVRC--1 are CNY 1745.2 and CNY 1901.07, respectively; those of CRVRC--2 are CNY 1503.51 and CNY 1539.78, respectively; and those of CRVRC--3 are CNY 845.51 and CNY 860.21, respectively. The total system cost is CNY 4094.23, which is 12.2\% lower than that in Scenario 2. However, marginal profits decline across the three consortia, and CRVRC--2 and CRVRC--3 approach zero profit. This indicates that competition among consortia significantly compresses profit margins, while the high bid of S1 causes it to be fully displaced from the market. Traditional reserves therefore face displacement risk when virtual reserve supply is sufficient.
+
+\section{Conclusions}
+
+This paper proposes a cross-regional virtual reserve service method based on spatially transferable loads in data centers. A data center migration model considering bandwidth, power, and task processing constraints is constructed to quantitatively characterize cross-regional migratable loads. Based on this model, a CRVRC market mechanism integrating data centers and reserve generators is designed. Joint quantity--price bidding and tiered pricing are used to enable unified reserve resource clearing.
+
+The simulation results show that the proposed method can effectively reduce system reserve costs and improve market clearing efficiency in a multi-participant competitive environment while maintaining the basic revenue of participating entities.
+
+Future work will focus on incorporating power flow and transmission congestion constraints, as well as modeling data center reserve reliability and task uncertainty, to further improve the engineering applicability and robustness of the proposed model.
+
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, J.Z., W.D. and P.Y.; methodology, J.L. and Z.Z.; software, J.L., Y.W. and Z.Z.; validation, J.L., H.F., Q.W., Y.W. and Z.Z.; formal analysis, J.L. and Z.Z.; investigation, J.L. and Z.Z.; resources, H.F., Q.W. and P.Y.; data curation, J.L., H.F., Q.W. and Y.W.; writing---original draft preparation, J.L. and Z.Z.; writing---review and editing, J.Z., J.L., H.F., Q.W., Y.W., W.D., Z.Z. and P.Y.; visualization, J.L., Y.W. and Z.Z.; supervision, J.Z., W.D. and P.Y.; project administration, J.Z. and P.Y.; funding acquisition, J.Z. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research was funded by the Science and Technology Project of Guangdong Power Grid Co., Ltd. (No. GDKJXM20250212 (038100KC25020001)).}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{No new data were created or analyzed in this study. Data sharing is not applicable to this article.}
+
+\acknowledgments{Not applicable.}
+
+\conflictsofinterest{The authors declare no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
+
+\abbreviations{Abbreviations}{%
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+CRVRC & Cross-regional virtual reserve consortium\\
+DCO & Data center operator\\
+GO & Generation operator\\
+IDC & Internet data center\\
+\end{tabular}
+}
+
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section{Simulation Parameters}
+\label{app:parameters}
+
+\begin{table}[H]
+\caption{Parameters of Supplier S1 in Scenario 1.\label{tab:A1}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+G1--1 & 1 & 15 & 48\\
+G1--1 & 2 & 15 & 52\\
+G1--1 & 3 & 10 & 58\\
+G1--2 & 1 & 20 & 54\\
+G1--2 & 2 & 15 & 60\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of Supplier S2 in Scenario 1.\label{tab:A2}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+G2--1 & 1 & 20 & 62\\
+G2--1 & 2 & 20 & 68\\
+G2--1 & 3 & 15 & 75\\
+G2--2 & 1 & 15 & 72\\
+G2--2 & 2 & 20 & 80\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of Data Center DCO--1 in Scenario 2.\label{tab:A3}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Data Center} & \textbf{Region} & $\boldsymbol{\bar{p}_u}$ \textbf{(tasks/h)} & $\boldsymbol{\alpha_u}$ \textbf{(MW/task)} & $\boldsymbol{q_{u,t}}$ \textbf{(tasks/h)}\\
+\midrule
+$u_1$ & $i$ & 200000 & 0.00050 & 50000\\
+$u_2$ & $i$ & 150000 & 0.00048 & 40000\\
+$v_1$ & $j$ & 180000 & 0.00040 & 60000\\
+$v_2$ & $j$ & 200000 & 0.00045 & 50000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Transmission path parameters of DCO--1 in Scenario 2.\label{tab:A4}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Path} & $\boldsymbol{\bar{y}_{u\to v}}$ \textbf{(tasks/h)} & $\boldsymbol{C_{\rm mig}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm opp}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm risk}^{u,v}}$ \textbf{(CNY/task)}\\
+\midrule
+$(u_1,v_1)$ & 80000 & 0.0015 & 0.0050 & 0.00005\\
+$(u_1,v_2)$ & 60000 & 0.0018 & 0.0050 & 0.00005\\
+$(u_2,v_1)$ & 70000 & 0.0016 & 0.0048 & 0.00005\\
+$(u_2,v_2)$ & 50000 & 0.0020 & 0.0048 & 0.00005\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of GO--$j$--1 in Scenario 2.\label{tab:A5}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+$g_1$ & 1 & 15 & 24\\
+$g_1$ & 2 & 15 & 28\\
+$g_1$ & 3 & 10 & 32\\
+$g_2$ & 1 & 20 & 26\\
+$g_2$ & 2 & 15 & 30\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of Supplier S1 in Scenario 2.\label{tab:A6}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+G1--1 & 1 & 15 & 48\\
+G1--1 & 2 & 15 & 52\\
+G1--1 & 3 & 10 & 58\\
+G1--2 & 1 & 20 & 54\\
+G1--2 & 2 & 15 & 60\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of Data Center DCO--2 in Scenario 3.\label{tab:A7}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Data Center} & \textbf{Region} & $\boldsymbol{\bar{p}_u}$ \textbf{(tasks/h)} & $\boldsymbol{\alpha_u}$ \textbf{(MW/task)} & $\boldsymbol{q_{u,t}}$ \textbf{(tasks/h)}\\
+\midrule
+$u_3$ & $i$ & 180000 & 0.00047 & 45000\\
+$u_4$ & $i$ & 160000 & 0.00050 & 50000\\
+$v_3$ & $j$ & 200000 & 0.00042 & 55000\\
+$v_4$ & $j$ & 190000 & 0.00048 & 60000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Transmission path parameters of DCO--2 in Scenario 3.\label{tab:A8}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Path} & $\boldsymbol{\bar{y}_{u\to v}}$ \textbf{(tasks/h)} & $\boldsymbol{C_{\rm mig}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm opp}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm risk}^{u,v}}$ \textbf{(CNY/task)}\\
+\midrule
+$(u_3,v_3)$ & 75000 & 0.0016 & 0.0047 & 0.00005\\
+$(u_3,v_4)$ & 65000 & 0.0019 & 0.0047 & 0.00005\\
+$(u_4,v_3)$ & 70000 & 0.0017 & 0.0050 & 0.00005\\
+$(u_4,v_4)$ & 60000 & 0.0021 & 0.0050 & 0.00005\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of GO--$j$--2 in Scenario 3.\label{tab:A9}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+$g_3$ & 1 & 18 & 27\\
+$g_3$ & 2 & 18 & 31\\
+$g_3$ & 3 & 14 & 36\\
+$g_4$ & 1 & 22 & 29\\
+$g_4$ & 2 & 18 & 34\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of Data Center DCO--3 in Scenario 3.\label{tab:A10}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Data Center} & \textbf{Region} & $\boldsymbol{\bar{p}_u}$ \textbf{(tasks/h)} & $\boldsymbol{\alpha_u}$ \textbf{(MW/task)} & $\boldsymbol{q_{u,t}}$ \textbf{(tasks/h)}\\
+\midrule
+$u_5$ & $i$ & 190000 & 0.00046 & 48000\\
+$u_6$ & $i$ & 170000 & 0.00049 & 42000\\
+$v_5$ & $j$ & 185000 & 0.00046 & 58000\\
+$v_6$ & $j$ & 195000 & 0.00044 & 52000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Transmission path parameters of DCO--3 in Scenario 3.\label{tab:A11}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Path} & $\boldsymbol{\bar{y}_{u\to v}}$ \textbf{(tasks/h)} & $\boldsymbol{C_{\rm mig}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm opp}^{u,v}}$ \textbf{(CNY/task)} & $\boldsymbol{C_{\rm risk}^{u,v}}$ \textbf{(CNY/task)}\\
+\midrule
+$(u_5,v_5)$ & 78000 & 0.0017 & 0.0046 & 0.00005\\
+$(u_5,v_6)$ & 68000 & 0.0020 & 0.0046 & 0.00005\\
+$(u_6,v_5)$ & 72000 & 0.0018 & 0.0049 & 0.00005\\
+$(u_6,v_6)$ & 62000 & 0.0022 & 0.0049 & 0.00005\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of GO--$j$--3 in Scenario 3.\label{tab:A12}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+$g_5$ & 1 & 20 & 28\\
+$g_5$ & 2 & 18 & 33\\
+$g_6$ & 1 & 16 & 30\\
+$g_6$ & 2 & 16 & 35\\
+$g_6$ & 3 & 12 & 40\\
+$g_7$ & 1 & 22 & 32\\
+$g_7$ & 2 & 20 & 38\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Parameters of traditional reserve Supplier S1 in Scenario 3.\label{tab:A13}}
+\begin{tabularx}{\textwidth}{lCCC}
+\toprule
+\textbf{Unit} & \textbf{Tier} & $\boldsymbol{\Delta R_g^n}$ \textbf{(MW)} & $\boldsymbol{\lambda_g^n}$ \textbf{(CNY/MWh)}\\
+\midrule
+G1--1 & 1 & 15 & 48\\
+G1--1 & 2 & 15 & 52\\
+G1--1 & 3 & 10 & 58\\
+G1--2 & 1 & 20 & 54\\
+G1--2 & 2 & 15 & 60\\
+G1--3 & 1 & 18 & 62\\
+G1--3 & 2 & 17 & 68\\
+G1--3 & 3 & 15 & 75\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\end{adjustwidth}
+
+\PublishersNote{}
+\end{document}

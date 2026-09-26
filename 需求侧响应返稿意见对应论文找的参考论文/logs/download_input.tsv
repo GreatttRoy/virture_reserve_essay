@@ -1,0 +1,17 @@
+rank	title	doi	url	pdf_url	filename
+1	Provincial reserve capacity retention scheme for regional power grid (I): mechanism design				01_cai_2023_mechanism_design.pdf
+2	Contingency-Constrained Reserve Requirements in Joint Energy and Ancillary Services Auction	10.1109/TPWRS.2009.2022983	https://doi.org/10.1109/TPWRS.2009.2022983		02_wang_scuc_transmission_constrained_reserve.pdf
+3	Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination	10.1109/TNSE.2023.3234445	https://doi.org/10.1109/TNSE.2023.3234445		03_wu_2023_datacenter_spatiotemporal_flexibility.pdf
+4	Internet data centers participating in electricity network transition considering carbon-oriented demand response	10.1016/j.apenergy.2022.120305	https://doi.org/10.1016/j.apenergy.2022.120305		04_wan_2023_idc_carbon_demand_response.pdf
+5	Aggregation and Disaggregation of Energetic Flexibility from Distributed Energy Resources	10.1109/TSG.2017.2761439	https://doi.org/10.1109/TSG.2017.2761439		05_muller_2017_aggregation_disaggregation.pdf
+6	A game-theoretic, market-based approach to extract flexibility from distributed energy resources	10.1016/j.ifacol.2025.01.174	https://doi.org/10.1016/j.ifacol.2025.01.174		06_nair_2024_game_theoretic_flexibility.pdf
+7	Design and practice of ancillary service market mechanism for power reserve in Shanxi Province				07_zou_2024_shanxi_reserve_market.pdf
+8	A Distributionally Robust Chance-Constrained Offering Strategy for Distributed Energy Resources in Joint Energy and Frequency Regulation Markets	10.1016/j.epsr.2024.111106	https://doi.org/10.1016/j.epsr.2024.111106		08_dai_2025_dro_offering_strategy.pdf
+10	Integrating High-DER-Penetrated Distribution Systems into Energy Market with Feasible Region and Accompanying Strategic Bidding	10.3390/en18215630	https://doi.org/10.3390/en18215630		10_zhao_feasible_region_strategic_bidding.pdf
+11	Provincial reserve capacity retention scheme for regional power grid (II): optimization model				11_cai_2023_optimization_model.pdf
+12	Aggregate Flexibility of Virtual Power Plants With Temporal Coupling Constraints	10.1109/TSG.2021.3106646	https://doi.org/10.1109/TSG.2021.3106646		12_wang_2021_aggregate_flexibility_vpp.pdf
+13	Offering Strategy of Wind-Power Producer: A Multi-Stage Risk-Constrained Approach	10.1109/TPWRS.2015.2411332	https://doi.org/10.1109/TPWRS.2015.2411332		13_baringo_offering_strategy_wind.pdf
+14	Linear Complementarity Models of Nash-Cournot Competition in Bilateral and POOLCO Power Markets	10.1109/59.918286	https://doi.org/10.1109/59.918286		14_hobbs_2001_linear_complementarity.pdf
+15	Aggregate Feasible Region of DERs: Exact Formulation and Approximate Models	10.1109/TSG.2022.3179998	https://doi.org/10.1109/TSG.2022.3179998		15_wang_2022_aggregate_feasible_region_ders.pdf
+16	AC-Feasible Power Transfer Regions of Virtual Power Plants: Characterization and Application	10.48550/arXiv.2202.04456	https://arxiv.org/abs/2202.04456		16_lin_ac_feasible_power_transfer_regions.pdf
+17	On Feasibility and Flexibility Operating Regions of Virtual Power Plants and TSO/DSO Interfaces	10.1109/PTC.2019.8810638	https://doi.org/10.1109/PTC.2019.8810638		17_riaz_feasibility_flexibility_operating_regions.pdf

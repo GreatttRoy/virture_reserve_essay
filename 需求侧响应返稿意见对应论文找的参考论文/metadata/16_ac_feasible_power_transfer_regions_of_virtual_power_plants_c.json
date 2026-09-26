@@ -1,0 +1,20 @@
+{
+  "rank": 16,
+  "title": "AC-Feasible Power Transfer Regions of Virtual Power Plants: Characterization and Application",
+  "resolved": {
+    "openalex": {
+      "id": "https://openalex.org/W4221138544",
+      "doi": "https://doi.org/10.48550/arxiv.2202.04456",
+      "title": "AC-Feasible Power Transfer Regions of Virtual Power Plants: Characterization and Application",
+      "year": 2022,
+      "is_oa": true,
+      "oa_status": "green",
+      "pdf_urls": [
+        "https://arxiv.org/pdf/2202.04456",
+        "http://arxiv.org/abs/2202.04456",
+        "https://doi.org/10.48550/arxiv.2202.04456"
+      ]
+    }
+  },
+  "crossref_error": "crossref no confident match (best=0.69)"
+}

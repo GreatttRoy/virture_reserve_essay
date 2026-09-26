@@ -1,0 +1,23 @@
+{
+  "rank": 5,
+  "title": "Aggregation and Disaggregation of Energetic Flexibility from Distributed Energy Resources",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1109/tsg.2017.2761439",
+      "title": "Aggregation and Disaggregation of Energetic Flexibility From Distributed Energy Resources",
+      "journal": "IEEE Transactions on Smart Grid",
+      "year": "2019",
+      "score": 1.0,
+      "url": "https://doi.org/10.1109/tsg.2017.2761439"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W2613262164",
+      "doi": "https://doi.org/10.1109/tsg.2017.2761439",
+      "title": "Aggregation and Disaggregation of Energetic Flexibility From Distributed Energy Resources",
+      "year": 2017,
+      "is_oa": false,
+      "oa_status": "closed",
+      "pdf_urls": []
+    }
+  }
+}

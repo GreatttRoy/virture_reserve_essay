@@ -1,0 +1,23 @@
+{
+  "rank": 9,
+  "title": "Aggregation Method and Bidding Strategy for Virtual Power Plants in Energy and Frequency Regulation Markets Using Zonotopes",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1016/j.energy.2025.135018",
+      "title": "Evaluation and analysis from pressure and component in the single-stage mixed-refrigerant Joule-Thomson cooler from 100 to 200 K",
+      "journal": "Energy",
+      "year": "2025",
+      "score": 1.0,
+      "url": "https://doi.org/10.1016/j.energy.2025.135018"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W4407425680",
+      "doi": "https://doi.org/10.1016/j.energy.2025.135018",
+      "title": "Evaluation and analysis from pressure and component in the single-stage mixed-refrigerant Joule-Thomson cooler from 100 to 200 K",
+      "year": 2025,
+      "is_oa": false,
+      "oa_status": "closed",
+      "pdf_urls": []
+    }
+  }
+}

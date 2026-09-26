@@ -1,0 +1,23 @@
+{
+  "rank": 13,
+  "title": "Offering strategy of a wind-power producer in the day-ahead market",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1109/eurocon.2015.7313683",
+      "title": "Offer strategy for a wind power producer in day-ahead market",
+      "journal": "IEEE EUROCON 2015 - International Conference on Computer as a Tool (EUROCON)",
+      "year": "2015",
+      "score": 0.9206349206349206,
+      "url": "https://doi.org/10.1109/eurocon.2015.7313683"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W1928142011",
+      "doi": "https://doi.org/10.1109/eurocon.2015.7313683",
+      "title": "Offer strategy for a wind power producer in day-ahead market",
+      "year": 2015,
+      "is_oa": false,
+      "oa_status": "closed",
+      "pdf_urls": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rank": 6,
+  "title": "A game-theoretic, market-based approach to extract flexibility from distributed energy resources",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1016/j.ifacol.2025.01.174",
+      "title": "A game-theoretic, market-based approach to extract flexibility from distributed energy resources",
+      "journal": "IFAC-PapersOnLine",
+      "year": "2024",
+      "score": 1.0,
+      "url": "https://doi.org/10.1016/j.ifacol.2025.01.174"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W4406619920",
+      "doi": "https://doi.org/10.1016/j.ifacol.2025.01.174",
+      "title": "A game-theoretic, market-based approach to extract flexibility from distributed energy resources",
+      "year": 2024,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "pdf_urls": [
+        "https://doi.org/10.1016/j.ifacol.2025.01.174"
+      ]
+    }
+  }
+}

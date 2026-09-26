@@ -1,0 +1,16 @@
+{
+  "rank": 3,
+  "title": "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination",
+  "resolved": {
+    "openalex": {
+      "id": "https://openalex.org/W4313886755",
+      "doi": "https://doi.org/10.1109/tnse.2023.3234445",
+      "title": "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination",
+      "year": 2023,
+      "is_oa": false,
+      "oa_status": "closed",
+      "pdf_urls": []
+    }
+  },
+  "crossref_error": "crossref error: [SSL: BLOCK_CIPHER_PAD_IS_WRONG] block cipher pad is wrong (_ssl.c:2633)"
+}

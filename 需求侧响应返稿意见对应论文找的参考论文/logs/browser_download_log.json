@@ -1,0 +1,44 @@
+[
+  {
+    "rank": 4,
+    "publisher": "sciencedirect",
+    "article": "https://doi.org/10.1016/j.apenergy.2022.120305",
+    "page_title": "请稍候…",
+    "page_url": "https://www.sciencedirect.com/science/article/pii/S0306261922015628?via%3Dihub",
+    "pdf_link": "",
+    "status": "captcha",
+    "reason": "page indicates captcha"
+  },
+  {
+    "rank": 6,
+    "publisher": "sciencedirect",
+    "article": "https://doi.org/10.1016/j.ifacol.2025.01.174",
+    "page_title": "请稍候…",
+    "page_url": "https://www.sciencedirect.com/science/article/pii/S2405896325001740?via%3Dihub",
+    "pdf_link": "",
+    "status": "captcha",
+    "reason": "page indicates captcha"
+  },
+  {
+    "rank": 8,
+    "publisher": "sciencedirect",
+    "article": "https://doi.org/10.1016/j.epsr.2024.111106",
+    "page_title": "请稍候…",
+    "page_url": "https://www.sciencedirect.com/science/article/pii/S037877962400991X?via%3Dihub",
+    "pdf_link": "",
+    "status": "captcha",
+    "reason": "page indicates captcha"
+  },
+  {
+    "rank": 12,
+    "publisher": "ieee",
+    "article": "https://doi.org/10.1109/TSG.2021.3106646",
+    "page_title": "Aggregate Flexibility of Virtual Power Plants With Temporal Coupling Constraints | IEEE Journals & Magazine | IEEE Xplore",
+    "page_url": "https://ieeexplore.ieee.org/document/9520661",
+    "pdf_link": "https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&arnumber=9520661&ref=",
+    "status": "downloaded",
+    "reason": "1276686 bytes application/pdf",
+    "pages": "9",
+    "saved": "/Users/roy/virture_reserve_essay/需求侧响应返稿意见对应论文找的参考论文/pdfs/12_wang_2021_aggregate_flexibility_vpp.pdf"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "rank": 2,
+  "title": "Security-Constrained Unit Commitment With Transmission-Constrained Reserve",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1109/naps46351.2019.9000308",
+      "title": "Security Constrained Unit Commitment with Corrective Transmission Switching",
+      "journal": "2019 North American Power Symposium (NAPS)",
+      "year": "2019",
+      "score": 0.7785234899328859,
+      "url": "https://doi.org/10.1109/naps46351.2019.9000308"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W3007554768",
+      "doi": "https://doi.org/10.1109/naps46351.2019.9000308",
+      "title": "Security Constrained Unit Commitment with Corrective Transmission Switching",
+      "year": 2019,
+      "is_oa": false,
+      "oa_status": "closed",
+      "pdf_urls": []
+    }
+  }
+}

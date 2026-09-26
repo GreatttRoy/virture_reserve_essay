@@ -1,0 +1,28 @@
+{
+  "rank": 17,
+  "title": "On Feasibility and Flexibility Operating Regions of Virtual Power Plants and TSO/DSO Interfaces",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1109/ptc.2019.8810638",
+      "title": "On Feasibility and Flexibility Operating Regions of Virtual Power Plants and TSO/DSO Interfaces",
+      "journal": "2019 IEEE Milan PowerTech",
+      "year": "2019",
+      "score": 1.0,
+      "url": "https://doi.org/10.1109/ptc.2019.8810638"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W2951301791",
+      "doi": "https://doi.org/10.1109/ptc.2019.8810638",
+      "title": "On Feasibility and Flexibility Operating Regions of Virtual Power Plants and TSO/DSO Interfaces",
+      "year": 2019,
+      "is_oa": true,
+      "oa_status": "green",
+      "pdf_urls": [
+        "https://arxiv.org/pdf/1906.05472",
+        "http://arxiv.org/abs/1906.05472",
+        "http://export.arxiv.org/pdf/1906.05472",
+        "https://doi.org/10.48550/arxiv.1906.05472"
+      ]
+    }
+  }
+}

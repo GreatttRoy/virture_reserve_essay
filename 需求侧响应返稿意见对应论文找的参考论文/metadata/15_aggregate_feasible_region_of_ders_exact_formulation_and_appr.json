@@ -1,0 +1,25 @@
+{
+  "rank": 15,
+  "title": "Aggregate Feasible Region of DERs: Exact Formulation and Approximate Models",
+  "resolved": {
+    "crossref": {
+      "doi": "10.1109/tsg.2022.3179998",
+      "title": "Aggregate Feasible Region of DERs: Exact Formulation and Approximate Models",
+      "journal": "IEEE Transactions on Smart Grid",
+      "year": "2022",
+      "score": 1.0,
+      "url": "https://doi.org/10.1109/tsg.2022.3179998"
+    },
+    "openalex": {
+      "id": "https://openalex.org/W4285181031",
+      "doi": "https://doi.org/10.1109/tsg.2022.3179998",
+      "title": "Aggregate Feasible Region of DERs: Exact Formulation and Approximate Models",
+      "year": 2022,
+      "is_oa": true,
+      "oa_status": "green",
+      "pdf_urls": [
+        "https://orbit.dtu.dk/en/publications/be4b1b13-e3bd-4ec6-8cfd-55019275b78c"
+      ]
+    }
+  }
+}
