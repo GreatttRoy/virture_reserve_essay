@@ -46,43 +46,93 @@ $$
  p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
 $$
 
-$$
-0\le p_{u,t}\le\overline p_u,\quad u\in U,t\in T\qquad (4)
-$$
+数据中心持续接收不同批次的任务，各批次到达时间不同；同一批次内的任务同时到达，并具有共同截止时间。参照 Zhang（2021）的离散队列结构，以下以一个给定批次为对象描述队列递推及截止风险，其到达时段和截止时段分别记为 $t_0$ 和 $t_D$，以 $t_D$ 时段结束为该批次的完成截止时刻。式（3a）中 $t>t_0$ 时到达速率为零仅针对该批次，不表示数据中心停止接收其他批次；不同批次各有对应的到达时段和截止时段。$d$ 表示任务自释放以来的累计经过时段数，迁移不重置该批次的释放时段或截止时间；对给定批次，时段 $t$ 对应 $d=t-t_0$ 的队列层。下述队列量和截止损失均按该批次统计，多个批次并行运行时，处理能力上限须由各批次共同满足。
 
 $$
-S_{uv,t}=s y_{u\to v,t}\Delta t\quad[\mathrm{GB}],\qquad
-\tau_{uv,t}^{\mathrm{tx}}=\frac{S_{uv,t}}{B_{uv,t}},\qquad
-\tau_{uv}^{\mathrm{prop}}=\frac{d_{uv}}{c_f}\qquad (5)
+d=t-t_0,\qquad D=t_D-t_0,\qquad a_{u,t}(\xi)=0\quad(t>t_0).\qquad (3a)
 $$
 
-其中，$d_{uv}$ 为路由距离（km），$c_f$ 为光纤中的有效传播速度（km/h）。链路以 Gbps 给出时，按 $B[\mathrm{GB/h}]=450B[\mathrm{Gbps}]$ 换算。$\alpha_{u,t}$ 沿用原文称谓“单位任务功耗系数”，单位为 MW/(任务/小时)，不同中心因服务器、制冷和运行状态不同而取值不同。相同迁移速率在源端释放 $\alpha_{u,t}y_{u\to v,t}$ MW，在目的端增加 $\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW，两者通常不相等；目的端备用约束采用目的中心自身系数。$\beta_{i,t}$ 为固定功率（MW）。
-
-参照 Zhang（2021）的离散多级队列，$d$ 表示任务等待年龄。假设任务具有共同释放时段 $t_0$ 和共同截止时段 $t_D$，令 $D=t_D-t_0$。新到达和迁移到达的任务进入年龄为零的队列，未处理任务每周期推进一个年龄层：
+仅任务外部到达速率存在不确定性。$\widehat a_{u,t}$ 为预测到达速率，$\xi_{u,t}$ 为随机预测误差，单位均为任务/小时。外部到达仅指用户新提交的任务，中心间迁入任务不重复计入。$\ell$ 是误差样本 $\xi_\ell$ 的编号，不是另一项不确定性；样本须满足到达速率非负。
 
 $$
-q_{u,t}^{(0)}=a_{u,t}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(0)},\qquad (3a)
+a_{u,t}(\xi)=\widehat a_{u,t}+\xi_{u,t}\ge0,\qquad a_{u,t,\ell}=a_{u,t}(\xi_\ell),\quad \ell=1,\ldots,L.\qquad (3b)
 $$
 
-$$
-q_{u,t}^{(d)}=r_{u,t-1}^{(d-1)}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(d)},\quad d=1,\ldots,D,\qquad (3b)
-$$
+队列层按任务自释放以来的累计经过时段数划分，第 $k$ 层任务迁出表示其迁出时已累计经过 $k$ 个时段。对给定批次，$k=h-t_0$。
+
+$\mathcal M_{u,t,d,\ell}$ 定义为样本 $\ell$ 下，恰好在时段 $t$ 到达中心 $u$ 并进入第 $d$ 层的所有迁移记录 $(v,h,k)$ 的集合。其中，$v$ 为源中心，$h$ 为迁出时段，$k$ 为迁出时的队列层编号；$\mathcal E$ 为可用迁移链路集合，$n_{vu,h,\ell}$ 为迁移到达所需的时段偏移，见式 (5a)。集合中的两项等式分别限定到达时段和到达时的累计经过时段数。该集合是用于筛选迁入项的索引集合，不是新增决策变量；没有符合条件的迁移时，对应求和为零。
 
 $$
-r_{u,t}^{(d)}=q_{u,t}^{(d)}-p_{u,t}^{(d)}-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t}^{(d)},\quad d=0,\ldots,D,\qquad (3c)
+\mathcal M_{u,t,d,\ell}=\left\{\begin{aligned}
+(v,h,k):\ &(v,u)\in\mathcal E,\quad t_0\le h\le t,\quad 0\le k\le D,\\
+&h+n_{vu,h,\ell}=t,\quad k+n_{vu,h,\ell}=d
+\end{aligned}\right\}.\qquad (3c)
 $$
 
-$$
-r_{u,t}^{(D)}=0,\quad u\in U,\ t\le t_D.\qquad (3d)
-$$
+式 (3d) 第一条表示：当前层可用任务 = 本时段新释放的任务 + 上一时段未完成且留在本中心的任务 + 本时段恰好迁移到达的任务。指示函数用于把前两种来源放入正确的层：新释放任务仅进入 $d=0$ 层，所以乘以 $\mathbf 1_{\{d=0\}}$；上一时段第 $d-1$ 层的剩余任务经过一个时段后进入第 $d$ 层，所以仅在 $d\ge1$ 时加入。迁入任务按式 (3c) 归入到达时的层，迁移期间经过的时段也计入 $d$。指示函数仅用于统一书写各层递推，不表示额外的概率或调度决策。
 
-末式为名义计划下的硬截止约束。不确定场景中的截止未完成量保留为非负违约变量，用于后续风险计量。迁移数据到达前，目的中心不得处理相应任务。对一次迁移批次，纯传输占用的离散时段数为 $n_{uv,t}^{\mathrm{tx}}=\lceil\tau_{uv,t}^{\mathrm{tx}}/\Delta t\rceil$；含传播时延的到达时段偏移为：
+队列递推及任务守恒关系为：
 
 $$
-n_{uv,t}=\left\lceil\frac{\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil,\quad 0\le n_{uv,t}\le D.\qquad (5a)
+\left\{\begin{aligned}
+q_{u,t,\ell}^{(d)}
+&=\mathbf 1_{\{d=0\}}a_{u,t,\ell}
++\mathbf 1_{\{d\ge1\}}r_{u,t-1,\ell}^{(d-1)}
++\sum_{(v,h,k)\in\mathcal M_{u,t,d,\ell}}y_{v\to u,h,\ell}^{(k)},\\
+r_{u,t,\ell}^{(d)}
+&=q_{u,t,\ell}^{(d)}-p_{u,t,\ell}^{(d)}
+-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t,\ell}^{(d)}\ge0,\\
+p_{u,t,\ell}^{(d)}&\ge0,\qquad y_{u\to v,t,\ell}^{(d)}\ge0,
+\qquad d=0,\ldots,D.
+\end{aligned}\right.\qquad (3d)
 $$
 
-因此，任务速率（任务/小时）、数据量（GB）、带宽（GB/小时）和调度周期（小时）量纲一致。队列显式表示等待过程，不另对可中断批处理任务套用 M/M/1 近似。
+其中，$q_{u,t,\ell}^{(d)}$ 为可用队列量，$p_{u,t,\ell}^{(d)}$ 为实际完成任务速率，$y_{u\to v,t,\ell}^{(d)}$ 为迁出速率，$r_{u,t,\ell}^{(d)}$ 为时段结束后的队列剩余量。以上均采用任务/小时表达，乘以 $\Delta t$ 后得到任务数。因此，$r_{u,t_D,\ell}^{(d)}\Delta t$ 为截止时第 $d$ 层的未完成任务数。$t_0$ 前的剩余量和迁移量均为零，第零层不存在上一层，故其前一层剩余项取零（定义 $r_{u,t,\ell}^{(-1)}=0$），但第零层本时段处理后的剩余量 $r_{u,t,\ell}^{(0)}$ 可以大于零，并在下一时段转入第一层。指示函数 $\mathbf 1_{\{A\}}$ 在条件 $A$ 成立时为 1，否则为 0；总迁移速率为 $y_{u\to v,t,\ell}=\sum_{d=0}^{D}y_{u\to v,t,\ell}^{(d)}$。任务到达前不得处理，不得重复处理。已迁移一次的任务不得再次计入迁出量，与本文单次迁移假设一致。截止后才到达的任务保留为在途未完成任务，不能从任务守恒中删除。
+
+名义计划是在预测到达量（$\xi=0$）下制定的调度计划，必须满足任务提交者或服务协议规定的截止要求：
+
+$$
+H(x,0)=0.\qquad (3e)
+$$
+
+$H$ 在式（22a）定义，同时包含中心内剩余任务和在途未完成任务。因此，名义截止要求针对全部任务，而不是只清零某一队列层。不确定样本保留截止剩余量，不再强制剩余量或 $H_\ell$ 为零。
+
+每个中心、每个时段的处理能力上限为给定的确定参数：
+
+$$
+0\le p_{u,t,\ell}=\sum_{d=0}^{D}p_{u,t,\ell}^{(d)}\le\overline p_{u,t},\quad u\in U,\ t\in T,\ \ell=1,\ldots,L.\qquad (4)
+$$
+
+原基线使用的 $\overline p_u$ 是 $\overline p_{u,t}=\overline p_u$ 的时不变特例。不引入处理能力、故障或带宽的不确定性。不同样本的带宽分配是调度决策，均受式（1）中相同的确定链路上限限制；式（1）逐样本成立。全文其他位置未标样本下标的调度变量表示名义量。
+
+一次迁移批次的数据量、传输时间和传播时延为：
+
+$$
+S_{uv,t,\ell}=s\,y_{u\to v,t,\ell}\Delta t,\qquad
+\tau_{uv,t,\ell}^{\mathrm{tx}}=\frac{S_{uv,t,\ell}}{B_{uv,t,\ell}},\qquad
+\tau_{uv}^{\mathrm{prop}}=\frac{d_{uv}}{3600\,c_f}.\qquad (5)
+$$
+
+其中，$s$ 的单位为 GB/任务，$B$ 为 GB/小时，$\Delta t$ 为小时，$d_{uv}$ 为路由距离（km），$c_f$ 为光纤中的有效传播速度，取 $c_f\approx2\times10^5$ km/s（约 $0.67c$，$c$ 为真空光速）。$d_{uv}/c_f$ 得到秒，除以 3600 后转换为小时；因此式 (5) 中的传播时延与传输时间、调度周期均以小时计。纯传输占用时段数和含传播时延的到达偏移为：
+
+$$
+\left\{\begin{aligned}
+n_{uv,t,\ell}^{\mathrm{tx}}
+&=\left\lceil\frac{\tau_{uv,t,\ell}^{\mathrm{tx}}}{\Delta t}\right\rceil,\\
+n_{uv,t,\ell}
+&=\left\lceil\frac{\tau_{uv,t,\ell}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil.
+\end{aligned}\right.\qquad (5a)
+$$
+
+$\lceil z\rceil$ 表示不小于 $z$ 的最小整数，例如 1.2 个周期向上取整为 2 个周期。数据于 $t+n_{uv,t,\ell}$ 时段到达，到达前不得处理。正迁移量须分配正带宽；无迁移时传输时间和时段偏移取零，不计算 $0/0$。名义备用迁移须满足式（7a）的响应窗口与截止条件，并同时满足队列和处理约束；截止前到达本身不保证截止前完成。
+
+链路带宽换算为：
+
+$$
+B[\mathrm{GB/h}]=450\,B[\mathrm{Gbps}].\qquad (5b)
+$$
+
+$\alpha_{u,t}$ 沿用原文称谓“单位任务功耗系数”，单位为 MW/(任务/小时)，等价于 MWh/任务；$\beta_{i,t}$ 为固定功率（MW）。不同中心的系数不同，相同迁移速率在源端释放 $\alpha_{u,t}y_{u\to v,t}$ MW，在目的端增加 $\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW，两者通常不相等。目的端备用约束采用目的中心自身系数。迁移改变处理位置及可处理时刻，需要兑现的备用报量限制可执行负荷，两者影响实际完成量；单纯的报价价格不直接改变处理量。本文用离散队列描述该批可暂停任务，CVaR 计算方法参考 Han 等（2026），不对同一批任务另加其式（9）的短时间尺度排队时延近似。后续可再生能源盒式不确定集须在建立电网联合模型时明确衔接，本节不加入电网不确定性模型。
 
 基于上述约束，定义跨区域数据中心迁移能力。考虑区域$i$和区域$j$，其中区域$i$数据中心集合为${U_i}$，区域$j$数据中心集合为${V_j}$。两个数据中心之间及区域间总迁移能力为：
 
@@ -175,7 +225,7 @@ $$
 
 其中，$R_{\mathrm{virtual}}^{i\leftarrow j}(t)$ 为区域 $i$ 从区域 $j$ 获得的虚拟备用容量；$p_{v,t}^{\mathrm{base}}$ 为目的数据中心迁移前的基线处理速率。
 
-式（3a）—（5a）及共同截止时间约束同时作用于上述优化。因而，在其他输入固定时，增加队列、迁移完成时间和截止时间约束只会缩小或保持可行域，计算得到的虚拟备用容量不会增加；若备用响应窗口相对迁移时间足够宽，最优容量可能不变；窗口过短时，部分链路无法提供即时备用。
+式（3a）—（5b）及共同截止时间约束同时作用于上述优化。因而，在其他输入固定时，增加队列、迁移完成时间和截止时间约束只会缩小或保持可行域，计算得到的虚拟备用容量不会增加；若备用响应窗口相对迁移时间足够宽，最优容量可能不变；窗口过短时，部分链路无法提供即时备用。
 
 # 基于数据中心空间可转移负荷的虚拟备用服务设计
 
@@ -225,55 +275,119 @@ $$
 
 ## 虚拟备用服务综合成本分析
 
-跨区域虚拟备用服务总成本由数据中心迁移成本、机会成本、风险成本和备用机组成本组成：
+本文计算已选择参与虚拟备用的单一数据中心资源池，常规需求响应收益作为机会成本基准另行计算，不组合两种服务，也不组合相反方向的调节行为。因此，选择虚拟备用所产生的机会成本，是放弃不进行跨区域迁移、仅参与常规需求响应时可获得的最优收益。令 $\boldsymbol{\gamma}$ 表示常规需求响应调度决策，其在调度区间内的收益为
 
 $$
-{C_{{\mathrm{total}}}}\left( t \right) = {C_{{\mathrm{mig}}}}\left( t \right) + {C_{{\mathrm{opp}}}}\left( t \right) + {C_{{\mathrm{risk}}}}\left( t \right) + {C_{{\mathrm{gen}}}}\left( t \right)\qquad (22)
+\Pi_{\mathrm{DR}}(\boldsymbol{\gamma})
+=\sum_{\tau\in\mathcal T}\sum_{w\in U_i\cup V_j}
+\left[\lambda_{w,\tau}^{\downarrow}R_{w,\tau}^{\downarrow}(\boldsymbol{\gamma})
++\lambda_{w,\tau}^{\uparrow}R_{w,\tau}^{\uparrow}(\boldsymbol{\gamma})\right]\Delta t.
 $$
 
-其中，$C_{\mathrm{mig}}(t)$ 为迁移成本，$C_{\mathrm{opp}}(t)$ 为机会成本，$C_{\mathrm{risk}}(t)$ 为服务质量风险成本，$C_{\mathrm{gen}}(t)$ 为向发电运营商购买备用的成本。风险项按下述 CVaR 模型计算，不再仅采用固定经验系数。
-
-名义调度强制满足式（3d）；不确定样本中则保留截止时的未完成量，并作为非负违约变量进行风险计量。令 $\ell=1,\ldots,L$ 表示任务到达和处理需求的不确定样本，决策 $x$ 包含处理速率和迁移速率。共同截止时刻 $t_D$ 未完成的任务数为：
+其中，$R^{\downarrow}$ 和 $R^{\uparrow}$ 分别为符合需求响应结算条件的下调、上调功率，单位为 MW；$\lambda^{\downarrow}$ 和 $\lambda^{\uparrow}$ 为相应的电量补偿价格，单位为元/MWh。需求响应收益的单位为元。响应量须满足相应项目的基线、任务和处理能力约束。需求响应可行集合通过以下约束保证资源池每个响应时段只选择一个调节方向：
 
 $$
-H_\ell(x)=\sum_{u\in U}\sum_{d=0}^{D}r_{u,t_D,\ell}^{(d)}\ge0,
-\quad [\mathrm{任务}]\qquad (22a)
+\sum_{w\in U_i\cup V_j}R_{w,\tau}^{\downarrow}
+\le \overline R_{\tau}^{\downarrow}b_{\tau},\qquad
+\sum_{w\in U_i\cup V_j}R_{w,\tau}^{\uparrow}
+\le \overline R_{\tau}^{\uparrow}(1-b_{\tau}),\qquad
+b_{\tau}\in\{0,1\}.
 $$
 
-置信水平 $\theta\in(0,1)$ 下，样本条件风险价值（CVaR）按 Han 等（2026）的线性化形式计算：
+其中，$b_{\tau}=1$ 表示选择下调，$b_{\tau}=0$ 表示选择上调；$\overline R_{\tau}^{\downarrow}$ 和 $\overline R_{\tau}^{\uparrow}$ 分别为资源池可提供的下调、上调功率上限。常规需求响应基准方案在同一时段不组合相反方向的调节行为。
+
+相同数据中心在不进行跨区域任务迁移时可获得的最优常规需求响应收益为
 
 $$
-\operatorname{CVaR}_{\theta}(H)=\min_{\eta,z_\ell}
-\left\{\eta+\frac{1}{(1-\theta)L}\sum_{\ell=1}^{L}z_\ell\right\}
-\qquad (22b)
+V_{\mathrm{DR}}^{0}
+=\max_{\boldsymbol{\gamma}\in\mathcal Z_0}\Pi_{\mathrm{DR}}(\boldsymbol{\gamma}),
 $$
 
-$$
-z_\ell\ge H_\ell(x)-\eta,\quad z_\ell\ge0,
-\quad \ell=1,\ldots,L\qquad (22c)
-$$
-
-其中，$\eta$ 为 VaR 阈值，单位为任务；$z_\ell$ 为样本 $\ell$ 的非负尾部超额损失。可加入风险容忍约束 $\operatorname{CVaR}_{\theta}(H)\le\psi_t$，其中 $\psi_t$ 是允许的尾部平均未完成任务数。将任务数损失映射为货币成本：
+其中，$\mathcal Z_0$ 是相同数据中心和任务在不进行跨区域迁移、仅参与常规需求响应时的可行集合；该集合保留任务到达、处理能力上限、队列和截止时间约束，并允许不参加需求响应。选择虚拟备用所放弃的需求响应收益定义为机会成本：
 
 $$
-C_{\mathrm{risk}}(t)=\kappa_t\operatorname{CVaR}_{\theta}(H_t),
-\quad \kappa_t\ [\mathrm{元/任务}]\qquad (22d)
+\boxed{C_{\mathrm{opp}}^{\mathcal T}=V_{\mathrm{DR}}^{0}}.
 $$
 
-因此风险成本单位为元。$\kappa_t$ 表示每个逾期任务对应的合同补偿、服务等级罚款和业务损失；$\theta$ 越高、$\psi_t$ 越小或 $\kappa_t$ 越大，报价越保守或越高。
+本文资源池已选择参与虚拟备用，因此，$C_{\mathrm{opp}}^{\mathcal T}$ 是资源池在整个调度区间内的一次性机会成本，单位为元；不按迁移任务量、传输路径或调度时段重复计费。计算该放弃收益时，不再将相应的常规需求响应收益计入虚拟备用方案。
+
+基准调度变量 $\boldsymbol{\gamma}$ 单独优化以获得 $V_{\mathrm{DR}}^{0}$，不与虚拟备用调度变量 $x$ 同时执行。给定该基准收益，批次调度区间内的总成本为
+
+$$
+C_{\mathrm{total}}(x)
+=\sum_{\tau=t_0}^{t_D}\left[C_{\mathrm{mig}}(\tau,x)+C_{\mathrm{gen}}(\tau,x)\right]
++C_{\mathrm{risk}}(x)+C_{\mathrm{opp}}^{\mathcal T}.
+\qquad (22)
+$$
+
+截止风险成本对同一批任务只计入一次。对于包含迁移安排、备用报量及相应处理安排的 $x$，定义截止违约损失为
+$$
+H(x,\xi)=\Delta t\sum_{u\in U}\sum_{\tau=t_0}^{t_D}
+\left[a_{u,\tau}(\xi)-p_{u,\tau}(x,\xi)\right]\ge0,
+\qquad H_\ell(x)=H(x,\xi_\ell).\qquad (22a)
+$$
+
+$\xi$ 表示外部任务到达速率的随机预测误差，$\xi_\ell$ 为第 $\ell$ 个误差样本。样本下实际处理速率须遵守同一套任务守恒调度约束及调度可获得的信息，不能独立任意选择以降低损失。同一批次同时到达的假设下，该批任务量在到达时可观察；这不意味着提前知道其他未来不确定因素。处理能力上限始终为确定参数。
+
+$H(x,\xi)$ 是面向全部参与建模的数据中心、针对共同截止时段 $t_D$ 结束时的任务截止违约损失函数，表示累计外部到达任务数减去累计实际完成任务数，单位为任务。它不是单个中心、单个时段的响应时延裕度。$H>0$ 表示存在未按时完成的任务；$H=0$ 表示该批任务全部按时完成。该批任务在 $t_0$ 前没有初始积压，两项求和仅统计同一批任务；内部迁移不重复计为新提交，任务不得重复完成。截止时仍在队列、尚未完成执行或处于迁移途中的任务均未完成，已包含在累计差额中，无需增加独立在途决策变量。可用队列剩余量和在途库存核查这一任务守恒关系。
+
+名义计划满足式（3e）。不确定样本不强制截止清零，而保留非负未完成量，通过风险容忍约束和货币罚价限制它。参考 Han 等（2026）的样本 CVaR 线性化，在等权样本和置信水平 $\theta\in(0,1)$ 下：
+
+$$
+\operatorname{CVaR}_{\theta}(H)=\min_{\eta,\boldsymbol z}
+\left\{\eta+\frac{1}{(1-\theta)L}\sum_{\ell=1}^{L}z_\ell
+\;\middle|\;
+\begin{aligned}
+z_\ell&\ge H_\ell(x)-\eta,\\
+z_\ell&\ge0,\quad \ell=1,\ldots,L
+\end{aligned}\right\}.\qquad (22b)
+$$
+
+正式加入风险容忍约束：
+
+$$
+\operatorname{CVaR}_{\theta}(H)\le\psi.
+$$
+
+其等价样本可行性约束组为：
+
+$$
+\left\{\begin{aligned}
+\eta+\frac{1}{(1-\theta)L}\sum_{\ell=1}^{L}z_\ell&\le\psi,\\
+z_\ell&\ge H_\ell(x)-\eta,\quad \ell=1,\ldots,L,\\
+z_\ell&\ge0,\quad \ell=1,\ldots,L.
+\end{aligned}\right.\qquad (22c)
+$$
+
+其中，$\eta$ 为 VaR 辅助阈值，$z_\ell$ 为样本 $\ell$ 的非负超额损失，$\psi\ge0$ 为允许的最大尾部平均未完成任务数，三者单位均为任务。该约束限制既定截止时刻的损失，不改变截止时间，不保证每个样本均有 $H_\ell\le\psi$，也不限制逾期时长。例如，$\theta=0.95$ 时限制最差 5% 尾部的平均未完成量，样本分位点边界按需要采用分数权重。不在本轮指定高斯误差分布或编造样本数值。
+
+将截止任务损失映射为货币风险成本：
+
+$$
+C_{\mathrm{risk}}(x)=\kappa\,\operatorname{CVaR}_{\theta}(H(x)),\qquad \kappa\ [\mathrm{CNY/task}].\qquad (22d)
+$$
+
+其中，$H(x)$ 表示由固定损失样本 $\{H_\ell(x)\}_{\ell=1}^{L}$ 构成的损失分布。CVaR 已汇总各误差样本下的损失，因此风险成本只以调度决策 $x$ 为自变量，单位为元。正罚价 $\kappa$ 表示每个逾期任务的合同赔偿或业务损失；原稿按迁移任务计费的经验风险参数含义不同，不能未经校准直接沿用数值。在成本最小化目标中以正系数计入该风险项后，CVaR 辅助表达式取到样本 CVaR 值。同一批任务的截止损失只计费一次。提高罚价会增加给定损失的成本，优化后的容量或价格变化方向和幅度仍须重算。
 
 ## 数据中心---备用机组联合定价模型
 
 考虑到虚拟备用服务的可靠性随容量增加而下降，各运营商采用阶梯定价策略。
 
-DCO 第 $k$ 档的边际报价由迁移成本、机会成本和增量 CVaR 风险成本构成：
+联合体的机会成本仅计入首个出清档位一次，不在不同数据中心、路径或档位重复收取。DCO 第 $k$ 档的边际报价由迁移成本、一次性机会成本分摊和增量 CVaR 风险成本构成：
 
 $$
-\lambda_{\mathrm{DCO}}^k(t)=
-\frac{\Delta C_{\mathrm{mig}}^k(t)+\Delta C_{\mathrm{opp}}^k(t)
-+\Delta C_{\mathrm{risk}}^k(t)}{\Delta R_{\mathrm{DCO}}^k(t)},\qquad
-\Delta C_{\mathrm{risk}}^k=\kappa_t\Delta\operatorname{CVaR}_{\theta}^k\qquad (22e)
+\left\{\begin{aligned}
+\lambda_{\mathrm{DCO}}^{k}(t)
+&=\frac{\Delta C_{\mathrm{mig}}^{k}(t)+\Delta C_{\mathrm{opp}}^{k}+\Delta C_{\mathrm{risk}}^{k}(t)}
+{\Delta R_{\mathrm{DCO}}^{k}(t)\Delta t},\\
+\Delta C_{\mathrm{opp}}^{k}&=\mathbf 1_{\{k=k_0\}}V_{\mathrm{DR}}^{0},\\
+\Delta C_{\mathrm{risk}}^{k}(t)
+&=\kappa\left[\operatorname{CVaR}_{\theta}(H(x^{k}))
+-\operatorname{CVaR}_{\theta}(H(x^{k-1}))\right].
+\end{aligned}\right.\qquad (22e)
 $$
+
+其中，$k_0$ 表示联合体范围内首个出清档位，故全部机会成本仅在该档计入，其他档位的 $\Delta C_{\mathrm{opp}}^{k}=0$。该报价分摊与式（22）中的机会成本表示同一项费用，计算总成本时不得再次叠加。$x^{k-1}$ 和 $x^k$ 是时段 $t$ 增加第 $k$ 档报量前后的完整调度区间计划，其他时段报量保持固定，并使用相同误差样本。重新评估一次区间风险，不把整批风险成本重复加到每一档。报价单位为元/MWh，因此分母为 $\Delta R\Delta t$；不预先假定风险成本增量一定为正。原一小时周期算例继续作为基线保留，不用于验证新增模型。
 
 一、DCO的阶梯定价：
 
@@ -281,12 +395,21 @@ $$
 
 ![图 1：DCO 阶梯报价流程图](Figures/figure-1.png)
 
-如图
-1所示，其中，N为可传输路径数；$\overline{y}_{{u_k}}^{{\mathrm{out}},k}\left( t \right) = {q_{{u_k},t}} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{u_n} = {u_k}} \right)$为数据中心${u_k}$在第$k$档剩余迁出能力；
+如图 1 所示，$N$ 为可传输路径数。用名义可用队列量与处理裕度初步构建档位：
 
-$\overline{y}_{{v_k}}^{{\mathrm{in}},k}\left( t \right) = {\overline{p}_{{v_k}}} - {q_{{v_k},t}} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{v_n} = {v_k}} \right)$为数据中心${v_k}$在第$k$档剩余接收能力；
+$$
+\overline y_{u_k}^{\mathrm{out},k}(t)
+=\sum_{d=0}^{D}q_{u_k,t}^{(d)}
+-\sum_{n=1}^{k-1}y_{u_n\to v_n,t}^{n}\mathbf 1_{\{u_n=u_k\}}.
+$$
 
-${\overline{y}_{{u_k} \to {v_k}}}$为传输途径$\left( {{u_k},{v_k}} \right)$带宽容量上限；$\mathbb{I}\left(  \cdot  \right)$为指示函数，满足条件时（第n档的迁入/迁出和第k档数据中心一致时候）为1，否则为0；
+$$
+\overline y_{v_k}^{\mathrm{in},k}(t)
+=\overline p_{v_k,t}-p_{v_k,t}^{\mathrm{base}}
+-\sum_{n=1}^{k-1}y_{u_n\to v_n,t}^{n}\mathbf 1_{\{v_n=v_k\}}.
+$$
+
+其中，$p_{v_k,t}^{\mathrm{base}}$ 为加入上述档位前的名义处理速率；路径速率上限 $\overline y_{u_k\to v_k}$ 由单任务数据量与物理带宽确定。初步裕度不能替代延迟到达约束：各档完整调度计划还须满足实际到达时段的目的端处理上限、队列守恒、响应窗口及名义截止要求。指示函数在对应条件成立时为 1，否则为 0。
 
 二、GO---j的阶梯定价：
 
@@ -316,10 +439,10 @@ GO---j在容量${b_k}$处边际成本，分别满足$R_{{\mathrm{DCO}}}^{i - 1}\
 联合体在第$k$档中标容量$r_m^k\left( t \right)$，该档收益为：
 
 $$
-R_{{\mathrm{revenue}}}^{m,k}\left( t \right) = {\lambda _{{\mathrm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)\qquad (24)
+R_{{\mathrm{revenue}}}^{m,k}\left( t \right) = {\lambda _{{\mathrm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)\Delta t\qquad (24)
 $$
 
-其中，${\lambda _{{\mathrm{clear}}}}\left( t \right)$为市场统一出清价格。
+其中，${\lambda _{{\mathrm{clear}}}}\left( t \right)$为市场统一出清价格（元/MWh），中标容量（MW）乘以 $\Delta t$（小时）得到计费备用量（MWh）。
 
 假设市场为完全竞争市场，各方报价基于成本，DCO和GO---j第$k$档收益按成本贡献比例分配：
 
@@ -415,7 +538,7 @@ $$
 
 ## 仿真场景设置
 
-以下场景、图表和数值结论均保留为原确定性模型的基线结果。它们尚未用于验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
+以下场景、图表和数值结论均保留为原确定性模型的基线结果。它们尚未用于验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、不确定性样本、$\theta$、$\psi$ 和 $\kappa$ 后重新计算。
 
 场景设置见表 1，主要参数范围见表 2，具体参数设置见附录 A。备用需求统一设为 100 MW，$\lambda_{\mathrm{profit}}^k(t)$ 统一取 0.5。
 
@@ -438,7 +561,7 @@ $$
 | 数据中心基线处理速率 $p_{u,t}^{\mathrm{base}}$（任务/小时） | 40,000–60,000 |
 | 迁移任务速率上限 $\overline y_{u\to v}$（任务/小时） | 50,000–80,000 |
 | 迁移成本 $C_{\mathrm{mig}}^{u,v}$（元/任务） | 0.0015–0.0022 |
-| 机会成本 $C_{\mathrm{opp}}^{u,v}$（元/任务） | 0.0047–0.0050 |
+| 原模型机会成本参数 $C_{\mathrm{opp}}^{u,v}$（元/任务，仅用于复现基线） | 0.0047–0.0050 |
 | 原模型风险成本系数（元/任务） | 0.00005 |
 
 ## 仿真分析
@@ -510,6 +633,19 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 
 作者声明不存在利益冲突。资助方未参与研究设计、数据收集、分析或解释、论文撰写及发表决定。
 
+## 数据中心模型符号
+
+| 符号 | 定义 | 单位 |
+|---|---|---|
+| $t_0,t_D$ | 给定批次的到达、截止时段 | 时段索引 |
+| $d$ | 任务自释放以来的累计经过时段数 | 无量纲 |
+| $\xi,\xi_\ell$ | 到达速率预测误差及第 $\ell$ 个样本 | 任务/小时 |
+| $\overline p_{u,t}$ | 给定的确定处理能力上限 | 任务/小时 |
+| $r_{u,t,\ell}^{(d)}$ | 时段结束后的队列剩余量 | 任务/小时 |
+| $H,H_\ell$ | 整批任务的截止未完成任务数 | 任务 |
+| $\eta,z_\ell,\psi$ | VaR 阈值、尾部超额量、风险容忍上限 | 任务 |
+| $\kappa$ | 单个逾期任务罚价 | 元/任务 |
+
 ## 缩略语
 
 | 缩略语 | 含义 |
@@ -548,7 +684,7 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 | $v_2$ | $j$ | 200000 | 0.00045 | 50000 |
 
 **表 A4：场景2中DCO—1的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
 |---|---|---|---|---|
 | $(u_1,v_1)$ | 80000 | 0.0015 | 0.0050 | 0.00005 |
 | $(u_1,v_2)$ | 60000 | 0.0018 | 0.0050 | 0.00005 |
@@ -582,7 +718,7 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 | $v_4$ | $j$ | 190000 | 0.00048 | 60000 |
 
 **表 A8：场景3中DCO—2的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
 |---|---|---|---|---|
 | $(u_3,v_3)$ | 75000 | 0.0016 | 0.0047 | 0.00005 |
 | $(u_3,v_4)$ | 65000 | 0.0019 | 0.0047 | 0.00005 |
@@ -607,7 +743,7 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 | $v_6$ | $j$ | 195000 | 0.00044 | 52000 |
 
 **表 A11：场景3中DCO—3的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
 |---|---|---|---|---|
 | $(u_5,v_5)$ | 78000 | 0.0017 | 0.0046 | 0.00005 |
 | $(u_5,v_6)$ | 68000 | 0.0020 | 0.0046 | 0.00005 |
