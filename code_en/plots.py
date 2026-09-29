@@ -169,9 +169,9 @@ def generate_flowchart_figures(output_dir):
         (
             r"Sort paths $(u,v)\in B_{\rm IDC}^{ij}$",
             "Sort by unit cost in ascending order:\n"
-            r"$c_{u_1v_1}^{\rm unit}(t)\leq c_{u_2v_2}^{\rm unit}(t)\leq\cdots\leq c_{u_Nv_N}^{\rm unit}(t)$"
+            r"$c_{u_1v_1}^{\rm unit}(t)\leq c_{u_2v_2}^{\rm unit}(t)\leq\cdots\leq c_{u_{N_{\rm path}}v_{N_{\rm path}}}^{\rm unit}(t)$"
             "\n"
-            r"$\mathcal{P}=\{(u_1,v_1),(u_2,v_2),\ldots,(u_N,v_N)\}$",
+            r"$\mathcal{P}=\{(u_1,v_1),(u_2,v_2),\ldots,(u_{N_{\rm path}},v_{N_{\rm path}})\}$",
             "#fff2cc",
         ),
         (
@@ -320,8 +320,12 @@ def plot_market_supply_curve(individual_curves, total_curve, reserve_demand,
     save_figure(fig, filename, output_dir)
 
 
-def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir, filename):
+def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir, filename,
+                         panel_labels=False):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
+    if panel_labels:
+        ax1.set_title("(a)", loc="left", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+        ax2.set_title("(b)", loc="left", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
     names = list(allocations.keys())
     capacities = [allocations[n]["capacity"] for n in names]
     colors = ["red", "green", "purple", "blue", "orange"][:len(names)]
@@ -356,6 +360,8 @@ def plot_clearing_result(allocations, clearing_price, total_cost, title, output_
 def plot_cost_analysis(allocations, clearing_price, total_cost, reserve_demand,
                        title, output_dir, filename, y_max=None):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
+    ax1.set_title("(a)", loc="left", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax2.set_title("(b)", loc="left", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
 
     names = [n for n in allocations if allocations[n]["cost"] > 0]
     costs = [allocations[n]["cost"] for n in names]

@@ -14,17 +14,21 @@
 
 # 引言
 
-随着可再生能源大规模并网，电力系统备用容量需求显著增加，跨区域备用资源优化配置成为保障系统安全经济运行的重要问题。现有研究主要围绕备用需求评估、区域备用共享及多能协同调度展开。相关研究（Dong 等，2017；Holttinen 等，2012；Li 等，2025；Cai 等，2023a；Cai 等，2023b）分别从动态备用配置和区域联合优化等角度提升了备用资源配置效率，但研究对象主要集中于供给侧灵活资源，尚未充分挖掘需求侧可调节负荷的跨区域备用潜力。
+在全球能源低碳转型和新型电力系统建设背景下，风电、光伏等可再生能源大量接入电网，其出力的不确定性和波动性增加了电力系统的负荷变化，也对运行备用和多时间尺度调节能力提出了更高要求（Holttinen 等，2012；Lechl 等，2023）。传统备用主要由发电侧资源提供，但随着需求侧数字化设备和可控负荷快速增长，需求侧资源也开始成为系统灵活性的重要来源。
 
-相比传统可调节负荷，数据中心负荷具有高功率密度、时空可转移性强等特点，可通过算力任务迁移改变区域间电力需求分布，形成跨区域虚拟备用资源，为缓解输电阻塞、提高备用资源利用效率提供了新的途径。因此，数据中心被认为是新型电力系统的重要需求侧灵活资源，其参与备用优化与市场出清亟需建立能够反映时空迁移特性的负荷模型及协同调度机制。
+数据中心具有负荷规模大、任务可调度和用电功率可调等特点，因而具备参与电力系统调节的潜力。早期研究已验证数据中心提供调频和备用服务的可行性（Aikema 等，2013），后续研究进一步考虑了调频竞价、价格不确定性以及信息技术设备与制冷系统的协调控制（Wang 等，2019；Fu 等，2020）。近年来，相关研究开始关注数据中心需求响应的实际部署条件，以及负荷灵活性对系统成本和碳排放的影响（Coskun 等，2024；Senga 等，2026）。与此同时，辅助服务对响应速度、持续时间、容量规模和可用性验证具有明确要求，需求侧资源还需满足相应的市场准入条件（Gulotta 等，2023）。因此，数据中心能否提供备用服务，既取决于其可调节功率，也取决于计算任务能否在规定时间内完成调整。
 
-本文考虑的参与者是以智算任务为主营业务的计算中心，主要执行模型训练、可中断批量推理、基因检测、动画渲染等可暂停、可检查点保存并可恢复的任务。任务输入或检查点数据可用 GB、TB 等数据量描述。虚拟备用的主要物理基础是任务的空间迁移灵活性，受任务可迁移性、源端与目的端处理能力以及中心间链路带宽共同制约。截止时间、排队、传播时延和迁移完成时间用于保证备用能力估计完整，不改变备用产品以空间迁移为核心的定义。
+数据中心的负荷调节能力主要来源于计算任务在时间和空间上的可调度性。在线交互任务对响应时间较为敏感，调节空间有限；具有期限容忍性的离线任务则可以通过延迟处理或跨中心迁移改变不同时间、不同区域的用电需求。已有研究利用区域间的电价、可再生能源和碳排放差异开展任务调度，以改善数据中心的运行经济性和环境效益（Yang 等，2023；Lindberg 等，2022；Zhu 等，2023）。在此基础上，Wan 等（2023）将数据中心的时间和空间需求响应纳入电力系统转型与输电扩展规划，并考虑碳价格、碳排放流和服务器扩展。该研究与本文均通过任务的时空调度建立计算负荷与电力系统之间的联系，但两者模型所服务的决策不同。Wan 等侧重数据中心需求响应与网络扩展、碳排放之间的长期协调，本文则关注运行阶段跨区域任务迁移能够形成的备用容量。
 
-针对数据中心负荷建模问题，相关研究（Zhang 等，2024；Yang 等，2021；Lindberg 等，2022）分别从负载分配优化、跨区域迁移、碳导向调节等方面开展研究，验证了数据中心参与电网优化运行的可行性。Han 等（2026）将任务数据量、分配带宽、传输时间和离散调度时段联系起来；Zhu 等（2023）以 Gbps 表示光链路带宽，并指出带宽和目的端处理能力可能成为空间迁移能力的限制因素。
+为确定这种备用容量，还需要描述任务迁移和处理过程。现有研究分别考虑了网络传输成本、异构处理能力、任务排队和截止时间等因素（Hogade 等，2022；Wang 等，2023；Ruiz Duarte 和 Fan，2023；Li 等，2023）。Han 等（2026）进一步将数据传输约束、工作负荷不确定性和时空灵活性纳入数据中心集群的调度能力评估。这些研究表明，任务迁移能力受到数据量、链路带宽、处理能力和时间要求的共同影响，不能简单等同于数据中心的可调节功率。
 
-在调度优化与市场机制方面，相关研究（Wu 等，2023；Yang 等，2024；Wan 等，2023）进一步研究了数据中心参与电网运行的激励分配、算电协同及碳导向需求响应等机制。然而，现有研究主要聚焦需求响应、能耗优化及碳减排，对数据中心空间可转移负荷参与跨区域备用服务的联合建模、联合报量报价及市场出清机制研究仍显不足，尤其缺乏数据中心与备用机组联合形成虚拟备用资源的申报与交易框架。
+在明确任务迁移条件后，还需分析任务迁移如何转化为电力系统可调用的备用容量。任务从数据中心迁出后，源端计算负荷随之下降；任务到达目的数据中心后，目的端则会因任务处理而增加用电。因此，源端释放的功率并不能直接全部视为系统备用，其可用规模还受到目的端处理能力、任务到达时间和新增用电支撑能力的限制。现有研究已从实时任务分配、输电约束和服务质量等方面分析数据中心的灵活调节能力（Dvorkin，2025；Tsiligkaridis 等，2025），并提出面向电—碳市场、隐私保护和负荷聚合商的协调方法（Zeng 等，2024；Ruan 等，2024；Zhang 等，2024）。相关研究还讨论了不依赖跨中心迁移的多数据中心协同需求响应，以及利用任务迁移辅助关键负荷恢复等应用（Acun 等，2024；Liu 等，2023）。其中，Wu 等（2023）考虑地理分散数据中心的时间、空间及综合能源灵活性，建立了电—热协调运行与双层交互模型，并通过激励和利润分享机制促进数据中心参与系统调节。该研究与本文均利用任务调度改变数据中心的用电需求，并考虑数据中心与电力系统参与者之间的经济协调。两者的模型差异主要体现在物理耦合关系和服务组织方式上。Wu 等重点研究数据中心时空灵活性参与电—热协调及其激励机制；本文则分别描述任务迁移引起的源端减载与目的端增载，并将目的区域发电备用与目的端新增用电相联系。在此基础上，数据中心与目的区域备用机组共同形成虚拟备用资源，并作为联合主体参与备用服务。
 
-本文针对上述问题，提出基于智算任务空间迁移的虚拟备用服务设计。主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个智算中心与火电机组联合参与的虚拟备用服务及报量报价机制。
+在确定虚拟备用资源的可用容量后，还需进一步明确其市场申报和定价方式。现有研究已经考虑数据中心参与需求响应市场时的负荷不确定性、分段报价和风险约束（Wang 等，2024）。在聚合灵活资源参与电力市场方面，文献[26]和Mei等（2023）分别研究了虚拟电厂参与能量、备用和调频市场的联合竞价，以及动态需求响应价格和用户满意度对报价决策的影响。文献[28]进一步考虑了多能虚拟电厂的能量—备用自调度、备用质量和未交付惩罚，文献[29]则研究了不确定性和偏差惩罚下的鲁棒报价。总体来看，现有研究已从联合竞价、备用质量、违约惩罚和不确定性处理等方面完善了聚合灵活资源的市场参与机制，为虚拟备用服务的报量报价研究提供了基础。
+
+然而，现有研究尚缺乏面向数据中心与目的区域备用机组联合参与备用市场的量价申报方法。此类虚拟备用服务不同于单一灵活资源独立提供的备用服务，其可用容量由任务迁移释放的源端功率和目的区域机组支撑新增用电的备用能力共同决定，申报价格也需综合反映任务迁移成本、截止违约风险成本和机组备用成本。基于这一耦合关系，需要将数据中心与目的区域备用机组组织为联合主体，并建立相应的报量报价机制，将物理可用容量、履约风险和服务成本映射为备用申报量及其价格。
+
+因此，本文提出基于计算任务空间迁移的虚拟备用服务设计，主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个数据中心与火电机组联合参与的虚拟备用服务及报量报价机制。
 
 # 适配虚拟备用服务的数据中心负荷建模
 
@@ -32,7 +36,7 @@
 
 数据中心负荷的时空转移特性是虚拟备用服务的基础,根据时间延迟敏感性，可将负荷划分为在线负载与离线负载两类。在线负载时间弹性低，参与虚拟备用的潜力有限；离线负载具有较强时间灵活性，其中计算密集型任务迁移成本较低、时空弹性较高，是虚拟备用的主要资源。
 
-本文以可空间迁移的计算密集型任务为研究对象，将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力。设调度周期为 $\Delta t$ 小时，任务到达、处理和迁移速率的单位均为任务/小时；$s$ 为单个任务的平均数据量，单位为 GB/任务；$B_{uv,t}$ 为链路带宽，单位为 GB/小时。因此，在一个调度周期内，迁移数据量和可用链路容量均以 GB 计：
+本文以可空间迁移的计算密集型任务为研究对象，将任务迁移速率建模为决策变量，并以单位服务器处理能力表征任务处理能力。设调度周期为 $\Delta t$ 小时；$a_{u,t}$、$q_{u,t}^{(d)}$和$r_{u,t}^{(d)}$分别表示新到达、待处理和期末未完成的任务数量，单位为$\mathrm{task}$；$p_{u,t}^{(d)}$和$y_{u\to v,t}^{(d)}$分别表示任务处理速率和迁移速率，单位为$\mathrm{task/h}$。$s$为单个任务的平均数据量，单位为$\mathrm{GB/task}$；$B_{uv,t}$为链路带宽，单位为$\mathrm{GB/h}$。因此，在一个调度周期内，迁移数据量和可用链路容量均以$\mathrm{GB}$计：
 
 $$
 s y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
@@ -56,20 +60,20 @@ S_{uv,t}=s y_{u\to v,t}\Delta t\quad[\mathrm{GB}],\qquad
 \tau_{uv}^{\mathrm{prop}}=\frac{d_{uv}}{c_f}\qquad (5)
 $$
 
-其中，$d_{uv}$ 为路由距离（km），$c_f$ 为光纤中的有效传播速度（km/h）。链路以 Gbps 给出时，按 $B[\mathrm{GB/h}]=450B[\mathrm{Gbps}]$ 换算。$\alpha_{u,t}$ 沿用原文称谓“单位任务功耗系数”，单位为 MW/(任务/小时)，不同中心因服务器、制冷和运行状态不同而取值不同。相同迁移速率在源端释放 $\alpha_{u,t}y_{u\to v,t}$ MW，在目的端增加 $\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW，两者通常不相等；目的端备用约束采用目的中心自身系数。$\beta_{i,t}$ 为固定功率（MW）。
+其中，$d_{uv}$为路由距离，单位为$\mathrm{km}$；$c_f$为光纤中的有效传播速度，单位为$\mathrm{km/h}$。链路带宽以$\mathrm{Gbps}$给出时，按$B[\mathrm{GB/h}]=450B[\mathrm{Gbps}]$换算。$\alpha_{u,t}$沿用原文称谓“单位任务功耗系数”，单位为$\mathrm{MWh/task}$，不同中心因服务器、制冷和运行状态不同而取值不同。相同迁移速率在源端释放$\alpha_{u,t}y_{u\to v,t}~\mathrm{MW}$，在目的端增加$\alpha_{v,t+n_{uv,t}}y_{u\to v,t}~\mathrm{MW}$，两者通常不相等；目的端备用约束采用目的中心自身系数。$\beta_{i,t}$为固定功率，单位为$\mathrm{MW}$。
 
-参照 Zhang（2021）的离散多级队列，$d$ 表示任务等待年龄。假设任务具有共同释放时段 $t_0$ 和共同截止时段 $t_D$，令 $D=t_D-t_0$。新到达和迁移到达的任务进入年龄为零的队列，未处理任务每周期推进一个年龄层：
-
-$$
-q_{u,t}^{(0)}=a_{u,t}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(0)},\qquad (3a)
-$$
+参照 Zhang（2021）的离散多级队列，$d$表示任务等待年龄。假设任务具有共同释放时段$t_0$和共同截止时段$t_D$，令$D=t_D-t_0$。新到达和迁移到达的任务进入年龄为零的队列，未处理任务每周期推进一个年龄层。由于$p$和$y$为速率变量，进入队列平衡式时均乘以调度周期$\Delta t$转换为任务数量：
 
 $$
-q_{u,t}^{(d)}=r_{u,t-1}^{(d-1)}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(d)},\quad d=1,\ldots,D,\qquad (3b)
+q_{u,t}^{(0)}=a_{u,t}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(0)}\Delta t,\qquad (3a)
 $$
 
 $$
-r_{u,t}^{(d)}=q_{u,t}^{(d)}-p_{u,t}^{(d)}-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t}^{(d)},\quad d=0,\ldots,D,\qquad (3c)
+q_{u,t}^{(d)}=r_{u,t-1}^{(d-1)}+\sum_{v:(v,u)\in\mathcal E}y_{v\to u,t-n_{vu,t}}^{(d)}\Delta t,\quad d=1,\ldots,D,\qquad (3b)
+$$
+
+$$
+r_{u,t}^{(d)}=q_{u,t}^{(d)}-p_{u,t}^{(d)}\Delta t-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t}^{(d)}\Delta t,\quad d=0,\ldots,D,\qquad (3c)
 $$
 
 $$
@@ -82,16 +86,16 @@ $$
 n_{uv,t}=\left\lceil\frac{\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil,\quad 0\le n_{uv,t}\le D.\qquad (5a)
 $$
 
-因此，任务速率（任务/小时）、数据量（GB）、带宽（GB/小时）和调度周期（小时）量纲一致。队列显式表示等待过程，不另对可中断批处理任务套用 M/M/1 近似。
+因此，任务速率、任务数量、数据量、带宽和调度周期之间的量纲保持一致。队列显式表示等待过程，不另对可中断批处理任务套用M/M/1近似。
 
-基于上述约束，定义跨区域数据中心迁移能力。考虑区域$i$和区域$j$，其中区域$i$数据中心集合为${U_i}$，区域$j$数据中心集合为${V_j}$。两个数据中心之间及区域间总迁移能力为：
+基于上述约束，定义跨区域数据中心迁移能力。考虑区域$i$和区域$j$，其中区域$i$数据中心集合为${U_i}$，区域$j$数据中心集合为${V_j}$，$B_{\mathrm{IDC}}^{ij}$为两个区域之间允许任务迁移的路径集合。两个数据中心之间及区域间总迁移能力为：
 
 $$
 M_{u \to v}^{i \to j}\left( t \right) = {y_{u \to v,t}} \cdot {\alpha _u},u \in {U_i},v \in {V_j}\qquad (6)
 $$
 
 $$
-M_{{\mathrm{total}}}^{i \to j}\left( t \right) = \sum_{\left( {u,v} \right) \in B_{{\mathrm{IDC}}}^{ij}} {y_{u \to v,t}} \cdot {\alpha _u}\qquad (7)
+M_{{\mathrm{total}}}^{i \to j}\left( t \right) = \sum_{\left( {u,v} \right) \in B_{\mathrm{IDC}}^{ij}} {y_{u \to v,t}} \cdot {\alpha _u}\qquad (7)
 $$
 
 其中，$M_{u \to v}^{i \to j}\left( t \right)$为时刻$t$从区域$i$的数据中心$u$迁移至区域$j$的数据中心$v$的可迁移负荷容量，${\alpha _u}$为数据中心$u$的功率转换系数,
@@ -163,7 +167,7 @@ $$
 $$
 
 $$
-\sum_{v:(u,v)\in\mathcal E_t^{\mathrm{res}}}y_{u\to v,t}
+\sum_{v:(u,v)\in\mathcal E_t^{\mathrm{res}}}y_{u\to v,t}\Delta t
 \le\sum_{d=0}^{D}q_{u,t}^{(d)},\quad \forall u\in U_i
 \qquad (18)
 $$
@@ -190,7 +194,7 @@ CRVRC由数据中心运营商（DCO）和区域$j$备用机组运营商（GO---j
 
 1）DCO：
 
-在区域$i$数据中心集合${U_i}$，在区域$j$数据中心集合${V_j}$，提供可迁移任务量$\sum_{u \in {U_i}} \sum_{v \in {V_j}} {y_{u \to v,t}}$；在区域$j$数据中心接收来自区域$i$的迁移任务；提供带宽资源${\overline{B}_{uv}}$；负责数据迁移技术实施和服务质量保障；分享备用服务收益，承担迁移成本和运营成本。
+在区域$i$数据中心集合${U_i}$，在区域$j$数据中心集合${V_j}$，提供可迁移任务速率$\sum_{u \in {U_i}} \sum_{v \in {V_j}} {y_{u \to v,t}}$；在区域$j$数据中心接收来自区域$i$的迁移任务；提供带宽资源${\overline{B}_{uv}}$；负责数据迁移技术实施和服务质量保障；分享备用服务收益，承担迁移成本和运营成本。
 
 2）GO---j：
 
@@ -257,7 +261,7 @@ $$
 
 $$
 C_{\mathrm{risk}}(t)=\kappa_t\operatorname{CVaR}_{\theta}(H_t),
-\quad \kappa_t\ [\mathrm{元/任务}]\qquad (22d)
+\quad \kappa_t\ [\mathrm{CNY/task}]\qquad (22d)
 $$
 
 因此风险成本单位为元。$\kappa_t$ 表示每个逾期任务对应的合同补偿、服务等级罚款和业务损失；$\theta$ 越高、$\psi_t$ 越小或 $\kappa_t$ 越大，报价越保守或越高。
@@ -281,10 +285,9 @@ $$
 
 ![图 1：DCO 阶梯报价流程图](Figures/figure-1.png)
 
-如图
-1所示，其中，N为可传输路径数；$\overline{y}_{{u_k}}^{{\mathrm{out}},k}\left( t \right) = {q_{{u_k},t}} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{u_n} = {u_k}} \right)$为数据中心${u_k}$在第$k$档剩余迁出能力；
+如图1所示，其中，$N_{\mathrm{path}}$为可传输路径数，$q_{u,t}=\sum_{d=0}^{D}q_{u,t}^{(d)}$为数据中心$u$在时段$t$的待处理任务总量；$\overline{y}_{{u_k}}^{{\mathrm{out}},k}\left( t \right) = {q_{{u_k},t}}/{\Delta t} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{u_n} = {u_k}} \right)$为数据中心${u_k}$在第$k$档剩余迁出能力；
 
-$\overline{y}_{{v_k}}^{{\mathrm{in}},k}\left( t \right) = {\overline{p}_{{v_k}}} - {q_{{v_k},t}} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{v_n} = {v_k}} \right)$为数据中心${v_k}$在第$k$档剩余接收能力；
+$\overline{y}_{{v_k}}^{{\mathrm{in}},k}\left( t \right) = {\overline{p}_{{v_k}}} - p_{{v_k},t}^{\mathrm{base}} - \sum_{n = 1}^{k - 1} y_{{u_n} \to {v_n},t}^n \cdot \mathbb{I}\left( {{v_n} = {v_k}} \right)$为数据中心${v_k}$在第$k$档剩余接收能力；
 
 ${\overline{y}_{{u_k} \to {v_k}}}$为传输途径$\left( {{u_k},{v_k}} \right)$带宽容量上限；$\mathbb{I}\left(  \cdot  \right)$为指示函数，满足条件时（第n档的迁入/迁出和第k档数据中心一致时候）为1，否则为0；
 
@@ -296,7 +299,7 @@ $$
 {\mathrm{Curv}}{{\mathrm{e}}_g}\left( t \right) = \left\{ {\left( {\Delta R_g^n\left( t \right),\lambda _g^n\left( t \right)} \right)|n = 1,2, \ldots ,{N_g}} \right\}\qquad (23)
 $$
 
-其中，$\Delta R_g^n\left( t \right)$为机组$g$第$n$档增量备用容量，$\lambda _g^n\left( t \right) = {C_{{\mathrm{gen}}}}\left( t \right)$为第$n$档单位备用成本，$\lambda _g^1\left( t \right) \le \lambda _g^2\left( t \right) \le  \cdots  \le \lambda _g^{{N_g}}\left( t \right)$，阶梯价格满足递增性。
+其中，$\Delta R_g^n\left( t \right)$为机组$g$第$n$档增量备用容量，$\lambda _g^n\left( t \right)$为第$n$档单位备用成本，$\lambda _g^1\left( t \right) \le \lambda _g^2\left( t \right) \le  \cdots  \le \lambda _g^{{N_g}}\left( t \right)$，阶梯价格满足递增性。
 
 ![图 2：GO—j 阶梯报价流程图](Figures/figure-2.png)
 
@@ -309,9 +312,7 @@ $$
 
 ![图 3：联合体阶梯报价流程图](Figures/figure-3.png)
 
-如图 3所示，其中，
-${K_m} \le {K_{{\mathrm{DCO}}}} + {K_{{\mathrm{GO - j}}}} + 1$为去重后总断点数；${\lambda _{{\mathrm{DCO}}}}\left( {{b_k},t} \right) = \lambda _{{\mathrm{DCO}}}^i\left( t \right)$、${\lambda _{{\mathrm{GO - j}}}}\left( {{b_k},t} \right) = \lambda _{{\mathrm{GO - j}}}^j\left( t \right)$分别为DCO、
-GO---j在容量${b_k}$处边际成本，分别满足$R_{{\mathrm{DCO}}}^{i - 1}\left( t \right) < {b_k} \le R_{{\mathrm{DCO}}}^i\left( t \right)$，、$R_{{\mathrm{GO - j}}}^{j - 1}\left( t \right) < {b_k} \le R_{{\mathrm{GO - j}}}^j\left( t \right)$，；$\lambda _{{\mathrm{profit}}}^k\left( t \right)$为第$k$档联合体利润空间；$R_m^k\left( t \right) = {b_k}$为第$k$档累计备用容量，${K_m}{\mathrm{'}}$为满足容量约束有效档位数。$\lambda _m^1\left( t \right) \le \lambda _m^2\left( t \right) \le  \cdots  \le \lambda _m^{{K_m}{\mathrm{'}}}\left( t \right)$，阶梯报价满足单调递增性。
+如图3所示，其中，${K_m} \le {K_{{\mathrm{DCO}}}} + {K_{{\mathrm{GO - j}}}} + 1$为去重后的总断点数。对任一容量断点${b_k}$，${\lambda _{{\mathrm{DCO}}}}\left( {{b_k},t} \right)$与${\lambda _{{\mathrm{GO - j}}}}\left( {{b_k},t} \right)$分别取覆盖该断点的DCO和GO---j边际档位报价，即分别取满足$R_{{\mathrm{DCO}}}^{k_{\mathrm D}-1}\left( t \right) < {b_k} \le R_{{\mathrm{DCO}}}^{k_{\mathrm D}}\left( t \right)$和$R_{{\mathrm{GO - j}}}^{k_{\mathrm G}-1}\left( t \right) < {b_k} \le R_{{\mathrm{GO - j}}}^{k_{\mathrm G}}\left( t \right)$的$\lambda _{{\mathrm{DCO}}}^{k_{\mathrm D}}\left( t \right)$与$\lambda _{{\mathrm{GO - j}}}^{k_{\mathrm G}}\left( t \right)$；$\lambda _{{\mathrm{profit}}}^k\left( t \right)$为第$k$档联合体利润空间；$R_m^k\left( t \right) = {b_k}$为第$k$档累计备用容量，${K_m}{\mathrm{'}}$为满足容量约束的有效档位数。$\lambda _m^1\left( t \right) \le \lambda _m^2\left( t \right) \le  \cdots  \le \lambda _m^{{K_m}{\mathrm{'}}}\left( t \right)$，阶梯报价满足单调递增性。
 
 联合体在第$k$档中标容量$r_m^k\left( t \right)$，该档收益为：
 
@@ -367,7 +368,7 @@ $$
 
 为验证跨区域虚拟备用服务的经济性，构建两区域虚拟备用仿真模型（Gao 等，2025；Zou 等，2024）。
 
-假设$M$个跨区域虚拟备用联合体$\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$和$N$个区域$i$传统备用机组$G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N} \right\}$参与市场竞价，仅考虑区域$j$向区域$i$提供虚拟备用服务。各主体提交阶梯报价曲线后，以最小化区域$i$的总成本为目标进行优化（Zhang，2021）。
+假设$M$个跨区域虚拟备用联合体$\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$和$N_{\mathrm{trad}}$个区域$i$传统备用机组$G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N_{\mathrm{trad}}} \right\}$参与市场竞价，仅考虑区域$j$向区域$i$提供虚拟备用服务。各主体提交阶梯报价曲线后，以最小化区域$i$的总成本为目标进行优化（Zhang，2021）。
 
 仿真模型目标函数为：
 
@@ -399,7 +400,7 @@ $$
 r_g^n\left( t \right) \le \Delta R_g^n\left( t \right),\forall g \in G_{{\mathrm{trad}}}^i,\forall n = 1,..,N_g^{}\qquad (33)
 $$
 
-其中，$D_i^{{\mathrm{res}}}\left( t \right)$为区域$i$在时刻$t$备用需求，$R_m^k\left( t \right)$为联合体$m$第$k$档的累计备用容量，$R_m^{{\mathrm{max}}}\left( t \right) = {\mathrm{min}}\left\{ {R_{{\mathrm{DCO,m}}}^{{K_{{\mathrm{DCO,m}}}}}\left( t \right),R_{{\mathrm{GO - j}}}^{{K_{{\mathrm{GO - j}}}}}\left( t \right)} \right\}$为联合体最大可用备用容量，$\Delta R_g^n\left( t \right)$为传统备用机组$g$第n档在时刻$t$最大可用备用容量。
+其中，$D_i^{{\mathrm{res}}}\left( t \right)$为区域$i$在时刻$t$备用需求，$R_m^k\left( t \right)$为联合体$m$第$k$档的累计备用容量，$R_m^{{\mathrm{max}}}\left( t \right) = {\mathrm{min}}\left\{ {R_{{\mathrm{DCO}}}^{{K_{{\mathrm{DCO}}}}}\left( t \right),R_{{\mathrm{GO - j}}}^{{K_{{\mathrm{GO - j}}}}}\left( t \right)} \right\}$为联合体最大可用备用容量，$\Delta R_g^n\left( t \right)$为传统备用机组$g$第$n$档在时刻$t$最大可用备用容量。
 
 出清价格为：
 
@@ -417,64 +418,183 @@ $$
 
 以下场景、图表和数值结论均保留为原确定性模型的基线结果。它们尚未用于验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
 
-场景设置见表 1，主要参数范围见表 2，具体参数设置见附录 A。备用需求统一设为 100 MW，$\lambda_{\mathrm{profit}}^k(t)$ 统一取 0.5。
+为便于比较不同市场参与结构对出清结果的影响，三个仿真场景的配置差异汇总于表1。其中，场景1仅考虑传统备用资源；场景2引入一个跨区域虚拟备用联合体CRVRC-1；场景3在保持CRVRC-1配置不变的基础上，进一步引入CRVRC-2和CRVRC-3，并扩展传统备用供应商S1的报价容量。三个场景的备用需求均设为100 MW，涉及虚拟备用联合体的场景中，利润系数$\lambda_{\mathrm{profit}}^k(t)$均取0.5。各场景的逐项参数见表2—表14。
 
-**表 1. 场景设置**
+**表 1. 三个仿真场景的配置对比**
 
-| 场景 | 设置 |
-|---|---|
-| 场景1（基准场景） | 传统供应商 S1、S2 参与 |
-| 场景2 | CRVRC—1 和传统供应商 S1 参与 |
-| 场景3 | CRVRC—1、CRVRC—2、CRVRC—3 和传统供应商 S1 参与；CRVRC—1 与场景2相同 |
-
-**表 2. 主要参数范围**
-
-| 参数 | 范围 |
-|---|---:|
-| 传统备用机组单档容量 $\Delta R_g^n$（MW） | 15–22 |
-| 传统备用机组单档报价 $\lambda_g^n$（元/MWh） | 24–80 |
-| 数据中心最大处理速率 $\overline p_u$（任务/小时） | 60,000–200,000 |
-| 单位任务功耗系数 $\alpha_u$（MW/(任务/小时)） | 0.00040–0.00050 |
-| 数据中心基线处理速率 $p_{u,t}^{\mathrm{base}}$（任务/小时） | 40,000–60,000 |
-| 迁移任务速率上限 $\overline y_{u\to v}$（任务/小时） | 50,000–80,000 |
-| 迁移成本 $C_{\mathrm{mig}}^{u,v}$（元/任务） | 0.0015–0.0022 |
-| 机会成本 $C_{\mathrm{opp}}^{u,v}$（元/任务） | 0.0047–0.0050 |
-| 原模型风险成本系数（元/任务） | 0.00005 |
+| 对比项目 | 场景1：传统备用基准场景 | 场景2：单联合体场景 | 场景3：多联合体场景 |
+|---|---|---|---|
+| 场景目的 | 建立仅由传统备用资源参与的基准场景 | 评估引入单个虚拟备用联合体后的市场影响 | 评估多个虚拟备用联合体竞争产生的市场影响 |
+| 市场参与者 | 传统供应商S1、S2 | CRVRC-1、传统供应商S1 | CRVRC-1、CRVRC-2、CRVRC-3、传统供应商S1 |
+| CRVRC数量 | 0 | 1 | 3 |
+| 数据中心运营商配置 | 无 | DCO-1：4个数据中心节点、4条任务迁移路径 | DCO-1、DCO-2、DCO-3：共12个数据中心节点、12条任务迁移路径 |
+| 发电运营商配置 | 无 | GO-$j$-1：2台机组、5档报价，机组备用容量合计75 MW | GO-$j$-1、GO-$j$-2、GO-$j$-3：共7台机组、17档报价，机组备用容量合计289 MW |
+| 传统备用配置 | S1：2台机组、5档报价、75 MW；S2：2台机组、5档报价、90 MW | S1：2台机组、5档报价、75 MW | S1：3台机组、8档报价、125 MW |
+| 传统备用报价范围 | S1：48–60元/MWh；S2：62–80元/MWh | S1：48–60元/MWh | S1：48–75元/MWh |
+| 备用需求 | 100 MW | 100 MW | 100 MW |
+| 联合体利润系数$\lambda_{\mathrm{profit}}^k(t)$ | 不适用 | 0.5 | 0.5 |
+| 相对前一场景的主要变化 | 基准场景 | 移除S2，引入CRVRC-1；S1配置与场景1相同 | 保持CRVRC-1不变，新增CRVRC-2和CRVRC-3；S1由2台机组扩展至3台机组 |
 
 ## 仿真分析
 
 ### 场景1：基准场景市场出清结果
 
+**表 2. 场景1中供应商S1的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| G1--1 | 1 | 15 | 48 |
+| G1--1 | 2 | 15 | 52 |
+| G1--1 | 3 | 10 | 58 |
+| G1--2 | 1 | 20 | 54 |
+| G1--2 | 2 | 15 | 60 |
+
+**表 3. 场景1中供应商S2的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| G2--1 | 1 | 20 | 62 |
+| G2--1 | 2 | 20 | 68 |
+| G2--1 | 3 | 15 | 75 |
+| G2--2 | 1 | 15 | 72 |
+| G2--2 | 2 | 20 | 80 |
+
 ![图 4：传统备用供应曲线](Figures/figure-4.png)
 
-![图 5：场景1市场出清结果](Figures/figure-5.png)
+![图 5：场景1市场出清结果：（a）各供应商的中标备用容量；（b）各供应商的成本与收益](Figures/figure-5.png)
 
-![图 6：场景1成本与收益分析](Figures/figure-6.png)
+![图 6：场景1成本与收益分析：（a）供应商成本构成；（b）系统总成本与总收益](Figures/figure-6.png)
 
-如图4---图6，出清价格为68元/MWh，S1的G1---1、G1---2分别中标40MW和35MW（合计75%），S2的G2---1中标25MW（合计25%），供应商收益总和为6800元，
-S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里及后续成本都是指成本报价），S1成本为4060元（合计72.8%），S2成本为1580元（合计27.2%）。该场景作为基准，用于对比引入虚拟备用服务后效果。
+如图4所示，场景1的备用需求为100 MW，市场出清价格为68元/MWh。如图5（a）所示，供应商S1的机组G1---1和G1---2分别中标40 MW和35 MW，S1合计中标75 MW，占总备用需求的75%；供应商S2的机组G2---1中标25 MW，占总备用需求的25%。如图5（b）所示，S1和S2的成本分别为4060元和1580元，收益分别为5100元和1700元。如图6（a）所示，S1和S2的成本分别占供应商总成本的72.0%和28.0%。如图6（b）所示，系统总成本为5640元，按统一出清价格计算的供应商总收益为6800元。本文此处及后续所述成本均指成本报价。该场景作为基准场景，用于比较引入虚拟备用服务后的市场出清结果和经济效益。
 
 ### 场景2：单个联合体虚拟备用服务市场出清结果
 
+**表 4. 场景2中数据中心运营商DCO-1的参数**
+
+| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$（$\mathrm{task/h}$） | $\boldsymbol{\alpha_u}$（$\mathrm{MWh/task}$） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（$\mathrm{task/h}$） |
+|---|---|---|---|---|
+| $u_1$ | $i$ | 200000 | 0.00050 | 50000 |
+| $u_2$ | $i$ | 150000 | 0.00048 | 40000 |
+| $v_1$ | $j$ | 180000 | 0.00040 | 60000 |
+| $v_2$ | $j$ | 200000 | 0.00045 | 50000 |
+
+**表 5. 场景2中DCO-1的传输路径参数**
+
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$（$\mathrm{task/h}$） | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$（$\mathrm{CNY/task}$） |
+|---|---|---|---|---|
+| $(u_1,v_1)$ | 80000 | 0.0015 | 0.0050 | 0.00005 |
+| $(u_1,v_2)$ | 60000 | 0.0018 | 0.0050 | 0.00005 |
+| $(u_2,v_1)$ | 70000 | 0.0016 | 0.0048 | 0.00005 |
+| $(u_2,v_2)$ | 50000 | 0.0020 | 0.0048 | 0.00005 |
+
+**表 6. 场景2中备用机组运营商GO-$j$-1的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| $g_1$ | 1 | 15 | 24 |
+| $g_1$ | 2 | 15 | 28 |
+| $g_1$ | 3 | 10 | 32 |
+| $g_2$ | 1 | 20 | 26 |
+| $g_2$ | 2 | 15 | 30 |
+
+**表 7. 场景2中传统备用供应商S1的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| G1--1 | 1 | 15 | 48 |
+| G1--1 | 2 | 15 | 52 |
+| G1--1 | 3 | 10 | 58 |
+| G1--2 | 1 | 20 | 54 |
+| G1--2 | 2 | 15 | 60 |
+
 ![图 7：场景2市场总供应曲线](Figures/figure-7.png)
 
-![图 8：场景2市场出清结果](Figures/figure-8.png)
+![图 8：场景2市场出清结果：（a）各市场主体的中标备用容量；（b）各市场主体的成本与收益](Figures/figure-8.png)
 
-如图7
-所示，备用需求100MW时，出清价格58.00元/MWh，CRVRC-1全部中标44.20MW，S1中标55.80MW，形成出CRVRC-1优先出清、S1补足剩余需求的情况。
-
-如图8所示，
-服务总成本为4661.60元，CRVRC-1与S1分别承担1745.2元与2916.4元，CRVRC-1的收益为2563.6元，S1的收益为3236.4元。
+如图7所示，当备用需求为100 MW时，场景2的市场出清价格为58.00元/MWh。由于CRVRC-1的报价低于传统备用供应商S1，CRVRC-1优先出清，S1补足剩余备用需求。如图8（a）所示，CRVRC-1的44.20 MW可用备用容量全部中标，S1中标55.80 MW，二者共同满足100 MW的备用需求。如图8（b）所示，CRVRC-1与S1的成本分别为1745.20元和2916.40元，收益分别为2563.60元和3236.40元，系统总成本为4661.60元。与场景1相比，引入CRVRC-1后，市场出清价格由68.00元/MWh下降至58.00元/MWh，系统总成本由5640.00元下降至4661.60元，表明虚拟备用服务能够以较低报价参与市场，并降低备用服务采购成本。
 
 ### 场景3：多联合体虚拟备用服务市场出清结果
 
+场景3中的CRVRC-1沿用场景2中CRVRC-1的全部配置，即DCO-1、传输路径和GO-$j$-1的参数分别与表4—表6相同。场景3新增的CRVRC-2、CRVRC-3及扩展后的传统备用供应商S1参数如下。
+
+**表 8. 场景3中数据中心运营商DCO-2的参数**
+
+| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$（$\mathrm{task/h}$） | $\boldsymbol{\alpha_u}$（$\mathrm{MWh/task}$） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（$\mathrm{task/h}$） |
+|---|---|---|---|---|
+| $u_3$ | $i$ | 180000 | 0.00047 | 45000 |
+| $u_4$ | $i$ | 160000 | 0.00050 | 50000 |
+| $v_3$ | $j$ | 200000 | 0.00042 | 55000 |
+| $v_4$ | $j$ | 190000 | 0.00048 | 60000 |
+
+**表 9. 场景3中DCO-2的传输路径参数**
+
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$（$\mathrm{task/h}$） | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$（$\mathrm{CNY/task}$） |
+|---|---|---|---|---|
+| $(u_3,v_3)$ | 75000 | 0.0016 | 0.0047 | 0.00005 |
+| $(u_3,v_4)$ | 65000 | 0.0019 | 0.0047 | 0.00005 |
+| $(u_4,v_3)$ | 70000 | 0.0017 | 0.0050 | 0.00005 |
+| $(u_4,v_4)$ | 60000 | 0.0021 | 0.0050 | 0.00005 |
+
+**表 10. 场景3中备用机组运营商GO-$j$-2的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| $g_3$ | 1 | 18 | 27 |
+| $g_3$ | 2 | 18 | 31 |
+| $g_3$ | 3 | 14 | 36 |
+| $g_4$ | 1 | 22 | 29 |
+| $g_4$ | 2 | 18 | 34 |
+
+**表 11. 场景3中数据中心运营商DCO-3的参数**
+
+| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$（$\mathrm{task/h}$） | $\boldsymbol{\alpha_u}$（$\mathrm{MWh/task}$） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（$\mathrm{task/h}$） |
+|---|---|---|---|---|
+| $u_5$ | $i$ | 190000 | 0.00046 | 48000 |
+| $u_6$ | $i$ | 170000 | 0.00049 | 42000 |
+| $v_5$ | $j$ | 185000 | 0.00046 | 58000 |
+| $v_6$ | $j$ | 195000 | 0.00044 | 52000 |
+
+**表 12. 场景3中DCO-3的传输路径参数**
+
+| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$（$\mathrm{task/h}$） | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$（$\mathrm{CNY/task}$） | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$（$\mathrm{CNY/task}$） |
+|---|---|---|---|---|
+| $(u_5,v_5)$ | 78000 | 0.0017 | 0.0046 | 0.00005 |
+| $(u_5,v_6)$ | 68000 | 0.0020 | 0.0046 | 0.00005 |
+| $(u_6,v_5)$ | 72000 | 0.0018 | 0.0049 | 0.00005 |
+| $(u_6,v_6)$ | 62000 | 0.0022 | 0.0049 | 0.00005 |
+
+**表 13. 场景3中备用机组运营商GO-$j$-3的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| $g_5$ | 1 | 20 | 28 |
+| $g_5$ | 2 | 18 | 33 |
+| $g_6$ | 1 | 16 | 30 |
+| $g_6$ | 2 | 16 | 35 |
+| $g_6$ | 3 | 12 | 40 |
+| $g_7$ | 1 | 22 | 32 |
+| $g_7$ | 2 | 20 | 38 |
+
+**表 14. 场景3中传统备用供应商S1的参数**
+
+| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$（MW） | $\boldsymbol{\lambda_g^n}$（$\mathrm{CNY/MWh}$） |
+|---|---|---|---|
+| G1--1 | 1 | 15 | 48 |
+| G1--1 | 2 | 15 | 52 |
+| G1--1 | 3 | 10 | 58 |
+| G1--2 | 1 | 20 | 54 |
+| G1--2 | 2 | 15 | 60 |
+| G1--3 | 1 | 18 | 62 |
+| G1--3 | 2 | 17 | 68 |
+| G1--3 | 3 | 15 | 75 |
+
 ![图 9：场景3市场总供应曲线](Figures/figure-9.png)
 
-![图 10：场景3市场出清结果](Figures/figure-10.png)
+![图 10：场景3市场出清结果：（a）各市场主体的中标备用容量；（b）各市场主体的成本与收益](Figures/figure-10.png)
 
-如图9所示，当备用需求为100MW时，出清价为43.01元/MWh，其中CRVRC-1全额中标44.20MW，CRVRC-2中标35.80MW，CRVRC-3中标20.00MW，S1未中标。与场景二的出清价58元/MWh相比，多联合体竞争使出清价下降14.99元/MWh，降幅为25.8%。
+如图9所示，当备用需求为100 MW时，场景3的市场出清价格为43.01元/MWh。多联合体参与竞争后，低报价的虚拟备用资源优先出清，传统备用供应商S1因报价较高而未中标。与场景2的58.00元/MWh相比，场景3的出清价格下降14.99元/MWh，降幅为25.8%。
 
-如图10所示，CRVRC-1的成本、收益分别为1745.2元、1901.07元，CRVRC-2成本、收益分别为1503.51、1539.78元，CRVRC-3的成本、收益分别为845.51元、860.21元，系统总成本为4094.23元，较场景二降低12.2%。然而，三联合体边际利润依次递减，CRVRC-2与CRVRC-3接近零利润，表明联合体间竞争已显著压缩利润空间，而S1报价过高被完全挤出市场，传统备用在虚拟备用充分供给下面临淘汰风险。
+如图10（a）所示，CRVRC-1的44.20 MW可用备用容量全部中标，CRVRC-2和CRVRC-3分别中标35.80 MW和20.00 MW，三者共同满足100 MW的备用需求，而S1的中标容量为0。如图10（b）所示，CRVRC-1、CRVRC-2和CRVRC-3的成本分别为1745.20元、1503.51元和845.51元，收益分别为1901.07元、1539.78元和860.21元，系统总成本为4094.23元，较场景2降低567.37元，降幅约为12.2%。三个联合体的利润分别为155.87元、36.27元和14.70元，呈依次下降趋势，且CRVRC-2和CRVRC-3的利润空间较小。这表明，多联合体竞争能够进一步降低市场出清价格和系统备用采购成本，但也会压缩虚拟备用服务提供者的利润空间。同时，S1因报价较高而未能中标，说明当虚拟备用供给充分且价格更具竞争力时，传统备用供应商将面临更强的市场竞争压力。
 
 # 结论与展望
 
@@ -510,164 +630,233 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 
 作者声明不存在利益冲突。资助方未参与研究设计、数据收集、分析或解释、论文撰写及发表决定。
 
-## 缩略语
+## 符号、参数、集合与缩写
 
-| 缩略语 | 含义 |
+为便于查阅，本文使用的集合、索引、变量、参数和缩写汇总如下。变量和参数的单位采用标准单位符号；集合与索引以及缩写不设置单位列。
+
+### 集合与索引
+
+| 符号 | 含义 |
 |---|---|
-| CRVRC | 跨区域虚拟备用联合体 |
-| CVaR | 条件风险价值 |
-| DCO | 数据中心运营商 |
-| GO | 发电运营商 |
-| IDC | 互联网数据中心 |
+| $i,j$ | 电力系统区域索引；$i$为备用需求区域，$j$为任务迁入及发电备用支持区域 |
+| $u,v$ | 数据中心索引；$u$表示任务迁出中心，$v$表示任务迁入中心 |
+| $g$ | 备用机组索引 |
+| $m$ | 跨区域虚拟备用联合体索引 |
+| $k$ | 联合体、DCO或合并报价曲线的档位索引 |
+| $k_{\mathrm D},k_{\mathrm G}$ | 容量断点处对应的DCO和GO边际档位索引 |
+| $n$ | 备用机组内部报价档位索引 |
+| $d$ | 任务等待年龄索引 |
+| $t,t'$ | 调度时段索引；$t'$通常表示迁移任务到达时段 |
+| $\ell$ | 不确定性样本索引 |
+| $U$ | 全部数据中心集合 |
+| $U_i$ | 区域$i$内承担任务迁出的数据中心集合 |
+| $V_j$ | 区域$j$内承担任务迁入的数据中心集合 |
+| $T$ | 调度时段集合 |
+| $\mathcal E$ | 允许任务迁移的数据中心路径集合 |
+| $B_{\mathrm{IDC}}^{ij}$ | 区域$i$与区域$j$之间允许任务迁移的路径集合 |
+| $\mathcal E_t^{\mathrm{res}}$ | 时段$t$内满足响应窗口和截止时间要求的备用迁移路径集合 |
+| $\mathcal A_{v,t'}$ | 在时段$t'$到达数据中心$v$的迁移任务批次集合 |
+| $\mathcal P$ | 按单位成本升序排列的迁移路径序列 |
+| $\mathcal B_m$ | 联合体$m$合并DCO与GO报价曲线形成的容量断点集合 |
+| $\mathcal B_{\mathrm{sorted}}$ | 按容量升序排列的断点序列 |
+| $\mathcal T_{\mathrm{GO}-j}$ | 区域$j$发电运营商全部机组报价档位的四元组集合 |
+| $\mathcal T_{\mathrm{sorted}}$ | 按单位备用成本升序排列的GO-$j$报价档位序列 |
+| $G_j$ | 区域$j$内支持迁入负荷的发电备用机组集合 |
+| $G_{\mathrm{trad}}^i$ | 区域$i$内参与市场竞价的传统备用机组集合 |
+| $\mathcal M$ | 参与市场竞价的跨区域虚拟备用联合体集合 |
+| $M$ | 跨区域虚拟备用联合体数量 |
+| $N_{\mathrm{path}}$ | 可传输路径数量 |
+| $N_{\mathrm{trad}}$ | 参与竞价的传统备用机组数量 |
+| $L$ | 不确定性样本数量 |
+| $D$ | 最大任务等待年龄对应的离散时段数 |
+| $K_m$ | 联合体$m$的阶梯报价档位数 |
+| $K_m'$ | 联合体$m$满足容量约束的有效报价档位数 |
+| $N_g$ | 备用机组$g$的报价档位数 |
+| $K_{\mathrm{DCO}}$ | DCO阶梯报价的档位数 |
+| $K_{\mathrm{GO}-j}$ | 区域$j$发电运营商阶梯报价的总档位数 |
 
-# 附录 A：仿真参数
-**表 A1：场景1中供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
+### 变量与函数
 
-**表 A2：场景1中供应商S2的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G2--1 | 1 | 20 | 62 |
-| G2--1 | 2 | 20 | 68 |
-| G2--1 | 3 | 15 | 75 |
-| G2--2 | 1 | 15 | 72 |
-| G2--2 | 2 | 20 | 80 |
+| 符号 | 含义 | 单位 |
+|---|---|---|
+| $p_{u,t}$ | 数据中心$u$在时段$t$的任务处理速率 | $\mathrm{task/h}$ |
+| $p_{u,t}^{(d)}$ | 数据中心$u$在时段$t$处理的年龄为$d$的任务速率 | $\mathrm{task/h}$ |
+| $y_{u\to v,t}$ | 时段$t$从数据中心$u$迁移至$v$的任务速率 | $\mathrm{task/h}$ |
+| $y_{u\to v,t}^{(d)}$ | 时段$t$从$u$迁移至$v$的年龄为$d$的任务速率 | $\mathrm{task/h}$ |
+| $q_{u,t}^{(d)}$ | 数据中心$u$在时段$t$年龄为$d$的待处理任务数量 | $\mathrm{task}$ |
+| $q_{u,t}$ | 数据中心$u$在时段$t$的待处理任务总量 | $\mathrm{task}$ |
+| $r_{u,t}^{(d)}$ | 数据中心$u$在时段$t$年龄为$d$的期末未完成任务数量 | $\mathrm{task}$ |
+| $B_{uv,t}$ | 时段$t$分配给路径$(u,v)$的链路带宽 | $\mathrm{GB/h}$ |
+| $S_{uv,t}$ | 一个调度周期内路径$(u,v)$上的迁移数据量 | $\mathrm{GB}$ |
+| $\tau_{uv,t}^{\mathrm{tx}}$ | 路径$(u,v)$上的纯传输时长 | $\mathrm{h}$ |
+| $n_{uv,t}^{\mathrm{tx}}$ | 纯传输过程占用的离散调度时段数 | — |
+| $n_{uv,t}$ | 包含传输和传播时延的到达时段偏移 | — |
+| $P_{\mathrm{IDC},i,t}$ | 区域$i$内数据中心在时段$t$的总功率 | $\mathrm{MW}$ |
+| $M_{u\to v}^{i\to j}(t)$ | 时段$t$由数据中心$u$迁移至$v$形成的迁移负荷容量 | $\mathrm{MW}$ |
+| $M_{\mathrm{total}}^{i\to j}(t)$ | 时段$t$从区域$i$迁移至区域$j$的总迁移负荷容量 | $\mathrm{MW}$ |
+| $R_{\mathrm{release}}^{i,u}(t)$ | 数据中心$u$在区域$i$释放的功率 | $\mathrm{MW}$ |
+| $R_{\mathrm{release}}^i(t)$ | 区域$i$因任务迁出释放的总功率 | $\mathrm{MW}$ |
+| $R_{\mathrm{consume}}^{j,v}(t')$ | 数据中心$v$在时段$t'$因任务迁入增加的功率 | $\mathrm{MW}$ |
+| $R_{\mathrm{consume}}^j(t')$ | 区域$j$在时段$t'$因任务迁入增加的总功率 | $\mathrm{MW}$ |
+| $R_{\mathrm{virtual}}^{i\leftarrow j}(t)$ | 区域$j$向区域$i$提供的虚拟备用容量 | $\mathrm{MW}$ |
+| $R_{\mathrm{virtual}}^{i\leftarrow j*}(t)$ | 最大备用容量优化模型得到的最优虚拟备用容量 | $\mathrm{MW}$ |
+| $R_{\mathrm{bid}}^{i\leftarrow j}(t)$ | 联合体向区域$i$市场申报的备用容量 | $\mathrm{MW}$ |
+| $R_{g,t}^{\mathrm{gen}}$ | 备用机组$g$在时段$t$的可用发电备用容量 | $\mathrm{MW}$ |
+| $R_m^k(t)$ | 联合体$m$第$k$档的累计申报备用容量 | $\mathrm{MW}$ |
+| $R_m^{\max}(t)$ | 联合体$m$的最大可用备用容量 | $\mathrm{MW}$ |
+| $\Delta R_g^n(t)$ | 备用机组$g$第$n$档的增量备用容量 | $\mathrm{MW}$ |
+| $r_m^k(t)$ | 联合体$m$第$k$档的中标备用容量 | $\mathrm{MW}$ |
+| $r_g^n(t)$ | 传统备用机组$g$第$n$档的中标备用容量 | $\mathrm{MW}$ |
+| $\overline y_{u_k}^{\mathrm{out},k}(t)$ | 数据中心$u_k$在第$k$档的剩余迁出能力 | $\mathrm{task/h}$ |
+| $\overline y_{v_k}^{\mathrm{in},k}(t)$ | 数据中心$v_k$在第$k$档的剩余接收能力 | $\mathrm{task/h}$ |
+| $c_{uv}^{\mathrm{unit}}(t)$ | 路径$(u,v)$的单位备用成本 | $\mathrm{CNY/MWh}$ |
+| $C_{\mathrm{mig}}^{u,v}(t)$ | 时段$t$路径$(u,v)$的单位任务迁移成本 | $\mathrm{CNY/task}$ |
+| $C_{\mathrm{opp}}^{u,v}(t)$ | 时段$t$路径$(u,v)$的单位任务机会成本 | $\mathrm{CNY/task}$ |
+| $C_{\mathrm{risk}}^{u,v}(t)$ | 时段$t$路径$(u,v)$的单位任务风险成本 | $\mathrm{CNY/task}$ |
+| $y_{u_k\to v_k,t}^{k,*}$ | 第$k$档路径的最优迁移速率 | $\mathrm{task/h}$ |
+| $\Delta R_{\mathrm{DCO}}^k(t)$ | DCO第$k$档的增量备用容量 | $\mathrm{MW}$ |
+| $R_{\mathrm{DCO}}^k(t)$ | DCO截至第$k$档的累计备用容量 | $\mathrm{MW}$ |
+| $\Delta C_{\mathrm{mig}}^k(t)$ | DCO第$k$档相对于前一档增加的迁移成本 | $\mathrm{CNY}$ |
+| $\Delta C_{\mathrm{opp}}^k(t)$ | DCO第$k$档相对于前一档增加的机会成本 | $\mathrm{CNY}$ |
+| $\Delta C_{\mathrm{risk}}^k(t)$ | DCO第$k$档相对于前一档增加的风险成本 | $\mathrm{CNY}$ |
+| $\Delta\operatorname{CVaR}_{\theta}^k$ | DCO第$k$档相对于前一档增加的尾部未完成任务风险 | $\mathrm{task}$ |
+| $\Delta R_{\mathrm{GO}-j}^k(t)$ | GO-$j$第$k$档的增量备用容量 | $\mathrm{MW}$ |
+| $R_{\mathrm{GO}-j}^k(t)$ | GO-$j$截至第$k$档的累计备用容量 | $\mathrm{MW}$ |
+| $\lambda_{\mathrm{GO}-j}^k(t)$ | GO-$j$第$k$档的单位备用报价 | $\mathrm{CNY/MWh}$ |
+| $\Delta R_k$ | 排序后GO-$j$第$k$档的增量备用容量 | $\mathrm{MW}$ |
+| $\lambda_k$ | 排序后GO-$j$第$k$档的单位备用成本 | $\mathrm{CNY/MWh}$ |
+| $\lambda(\tau_k)$ | GO-$j$报价四元组$\tau_k$中的单位备用成本 | $\mathrm{CNY/MWh}$ |
+| $H_\ell(x)$ | 样本$\ell$下共同截止时刻的未完成任务量 | $\mathrm{task}$ |
+| $\eta$ | CVaR线性化中的VaR阈值 | $\mathrm{task}$ |
+| $z_\ell$ | 样本$\ell$的非负尾部超额损失 | $\mathrm{task}$ |
+| $\operatorname{CVaR}_\theta(H)$ | 置信水平$\theta$下未完成任务量的条件风险价值 | $\mathrm{task}$ |
+| $C_{\mathrm{total}}(t)$ | 跨区域虚拟备用服务总成本 | $\mathrm{CNY}$ |
+| $C_{\mathrm{mig}}(t)$ | 数据中心任务迁移成本 | $\mathrm{CNY}$ |
+| $C_{\mathrm{opp}}(t)$ | 数据中心机会成本 | $\mathrm{CNY}$ |
+| $C_{\mathrm{risk}}(t)$ | 截止时间违约风险对应的货币成本 | $\mathrm{CNY}$ |
+| $C_{\mathrm{gen}}(t)$ | 向发电运营商购买备用的总成本 | $\mathrm{CNY}$ |
+| $\lambda_{\mathrm{DCO}}^k(t)$ | DCO第$k$档的单位备用报价 | $\mathrm{CNY/MWh}$ |
+| $\lambda_{\mathrm{DCO}}(b_k,t)$ | 容量断点$b_k$处DCO的边际档位报价 | $\mathrm{CNY/MWh}$ |
+| $\lambda_{\mathrm{GO}-j}(b_k,t)$ | 容量断点$b_k$处GO-$j$的边际档位报价 | $\mathrm{CNY/MWh}$ |
+| $\lambda_g^n(t)$ | 备用机组$g$第$n$档的单位备用报价 | $\mathrm{CNY/MWh}$ |
+| $\lambda_m^k(t)$ | 联合体$m$第$k$档的统一报价 | $\mathrm{CNY/MWh}$ |
+| $\lambda_{\mathrm{clear}}(t)$ | 备用市场统一出清价格 | $\mathrm{CNY/MWh}$ |
+| $\operatorname{Curve}_m(t)$ | 联合体$m$的容量—价格阶梯报价曲线 | — |
+| $\operatorname{Curve}_g(t)$ | 备用机组$g$的容量—价格阶梯报价曲线 | — |
+| $R_{\mathrm{revenue}}^{m,k}(t)$ | 联合体$m$第$k$档的市场收益 | $\mathrm{CNY}$ |
+| $R_{\mathrm{revenue}}^{\mathrm{DCO},m,k}(t)$ | DCO从联合体$m$第$k$档获得的收益 | $\mathrm{CNY}$ |
+| $R_{\mathrm{revenue}}^{\mathrm{GO}-j,m,k}(t)$ | 区域$j$发电运营商从联合体$m$第$k$档获得的收益 | $\mathrm{CNY}$ |
+| $R_{\mathrm{revenue}}^{\mathrm{DCO},m}(t)$ | DCO从联合体$m$获得的总收益 | $\mathrm{CNY}$ |
+| $R_{\mathrm{revenue}}^{\mathrm{GO}-j,m}(t)$ | 区域$j$发电运营商从联合体$m$获得的总收益 | $\mathrm{CNY}$ |
+| $\phi_1^{m,k},\phi_2^{m,k}$ | DCO和GO的收益分配比例 | — |
+| $b_k$ | 合并DCO和GO报价曲线后的第$k$个容量断点 | $\mathrm{MW}$ |
+| $\mathbb I(\cdot)$ | 指示函数 | — |
+| $x$ | CVaR模型中的决策向量 | — |
 
-**表 A3：场景2中数据中心运营商DCO—1的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$（任务/小时） | $\boldsymbol{\alpha_u}$（MW/(任务/小时)） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（任务/小时） |
-|---|---|---|---|---|
-| $u_1$ | $i$ | 200000 | 0.00050 | 50000 |
-| $u_2$ | $i$ | 150000 | 0.00048 | 40000 |
-| $v_1$ | $j$ | 180000 | 0.00040 | 60000 |
-| $v_2$ | $j$ | 200000 | 0.00045 | 50000 |
+### 参数
 
-**表 A4：场景2中DCO—1的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_1,v_1)$ | 80000 | 0.0015 | 0.0050 | 0.00005 |
-| $(u_1,v_2)$ | 60000 | 0.0018 | 0.0050 | 0.00005 |
-| $(u_2,v_1)$ | 70000 | 0.0016 | 0.0048 | 0.00005 |
-| $(u_2,v_2)$ | 50000 | 0.0020 | 0.0048 | 0.00005 |
+| 符号 | 含义 | 单位 |
+|---|---|---|
+| $\Delta t$ | 单个调度周期的持续时间 | $\mathrm{h}$ |
+| $s$ | 单个任务的平均数据量 | $\mathrm{GB/task}$ |
+| $a_{u,t}$ | 数据中心$u$在时段$t$的新到达任务数量 | $\mathrm{task}$ |
+| $\overline B_{uv}$ | 路径$(u,v)$的物理带宽上限 | $\mathrm{GB/h}$ |
+| $\overline p_u$ | 数据中心$u$的最大任务处理速率 | $\mathrm{task/h}$ |
+| $p_{u,t}^{\mathrm{base}}$ | 数据中心$u$在时段$t$的基线任务处理速率 | $\mathrm{task/h}$ |
+| $\alpha_{u,t}$（仿真中简写为$\alpha_u$） | 数据中心$u$在时段$t$的单位任务功耗系数 | $\mathrm{MWh/task}$ |
+| $\beta_{i,t}$ | 区域$i$内数据中心在时段$t$的固定功率 | $\mathrm{MW}$ |
+| $d_{uv}$ | 路径$(u,v)$的路由距离 | $\mathrm{km}$ |
+| $c_f$ | 光纤中的有效传播速度 | $\mathrm{km/h}$ |
+| $\tau_{uv}^{\mathrm{prop}}$ | 路径$(u,v)$的传播时延 | $\mathrm{h}$ |
+| $t_0$ | 任务共同释放时段 | — |
+| $t_D$ | 任务共同截止时段 | — |
+| $T_t^{\mathrm{res}}$ | 时段$t$的备用响应窗口 | $\mathrm{h}$ |
+| $\overline y_{u\to v}$ | 路径$(u,v)$的最大任务迁移速率 | $\mathrm{task/h}$ |
+| $C_{\mathrm{mig}}^{u,v}$ | 路径$(u,v)$的单位任务迁移成本 | $\mathrm{CNY/task}$ |
+| $C_{\mathrm{opp}}^{u,v}$ | 路径$(u,v)$的单位任务机会成本 | $\mathrm{CNY/task}$ |
+| $C_{\mathrm{risk,legacy}}^{u,v}$ | 原确定性基线仿真的单位任务经验风险成本系数 | $\mathrm{CNY/task}$ |
+| $\theta$ | CVaR模型的置信水平 | — |
+| $\psi_t$ | 允许的尾部平均未完成任务量 | $\mathrm{task}$ |
+| $\kappa_t$ | 每个逾期任务对应的合同补偿、罚款和业务损失 | $\mathrm{CNY/task}$ |
+| $\lambda_{\mathrm{profit}}^k(t)$ | 联合体第$k$档报价中的利润项 | $\mathrm{CNY/MWh}$ |
+| $D_i^{\mathrm{res}}(t)$ | 区域$i$在时段$t$的备用需求 | $\mathrm{MW}$ |
+| $\tau_k$ | GO报价合并时第$k$档对应的机组、机组内档位、增量容量和报价四元组 | — |
 
-**表 A5：场景2中备用机组运营商GO—j—1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_1$ | 1 | 15 | 24 |
-| $g_1$ | 2 | 15 | 28 |
-| $g_1$ | 3 | 10 | 32 |
-| $g_2$ | 1 | 20 | 26 |
-| $g_2$ | 2 | 15 | 30 |
+### 缩写
 
-**表 A6：场景2中供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
-
-**表 A7：场景3中数据中心运营商DCO—2的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
-|---|---|---|---|---|
-| $u_3$ | $i$ | 180000 | 0.00047 | 45000 |
-| $u_4$ | $i$ | 160000 | 0.00050 | 50000 |
-| $v_3$ | $j$ | 200000 | 0.00042 | 55000 |
-| $v_4$ | $j$ | 190000 | 0.00048 | 60000 |
-
-**表 A8：场景3中DCO—2的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_3,v_3)$ | 75000 | 0.0016 | 0.0047 | 0.00005 |
-| $(u_3,v_4)$ | 65000 | 0.0019 | 0.0047 | 0.00005 |
-| $(u_4,v_3)$ | 70000 | 0.0017 | 0.0050 | 0.00005 |
-| $(u_4,v_4)$ | 60000 | 0.0021 | 0.0050 | 0.00005 |
-
-**表 A9：场景3中GO—j—2的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_3$ | 1 | 18 | 27 |
-| $g_3$ | 2 | 18 | 31 |
-| $g_3$ | 3 | 14 | 36 |
-| $g_4$ | 1 | 22 | 29 |
-| $g_4$ | 2 | 18 | 34 |
-
-**表 A10：场景3中数据中心运营商DCO—3的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
-|---|---|---|---|---|
-| $u_5$ | $i$ | 190000 | 0.00046 | 48000 |
-| $u_6$ | $i$ | 170000 | 0.00049 | 42000 |
-| $v_5$ | $j$ | 185000 | 0.00046 | 58000 |
-| $v_6$ | $j$ | 195000 | 0.00044 | 52000 |
-
-**表 A11：场景3中DCO—3的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_5,v_5)$ | 78000 | 0.0017 | 0.0046 | 0.00005 |
-| $(u_5,v_6)$ | 68000 | 0.0020 | 0.0046 | 0.00005 |
-| $(u_6,v_5)$ | 72000 | 0.0018 | 0.0049 | 0.00005 |
-| $(u_6,v_6)$ | 62000 | 0.0022 | 0.0049 | 0.00005 |
-
-**表 A12：场景3中GO—j—3的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_5$ | 1 | 20 | 28 |
-| $g_5$ | 2 | 18 | 33 |
-| $g_6$ | 1 | 16 | 30 |
-| $g_6$ | 2 | 16 | 35 |
-| $g_6$ | 3 | 12 | 40 |
-| $g_7$ | 1 | 22 | 32 |
-| $g_7$ | 2 | 20 | 38 |
-
-**表 A13：场景3中传统备用供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
-| G1--3 | 1 | 18 | 62 |
-| G1--3 | 2 | 17 | 68 |
-| G1--3 | 3 | 15 | 75 |
-
+| 缩写 | 英文全称 |
+|---|---|
+| CRVRC | Cross-Regional Virtual Reserve Consortium |
+| CVaR | Conditional Value-at-Risk |
+| DCO | Data Center Operator |
+| GO | Generation Operator |
+| IDC | Internet Data Center |
+| VaR | Value-at-Risk |
 
 # 参考文献
 
-- Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
+[1] Holttinen, Hannele, Michael Milligan, Erik Ela, et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--723. https://doi.org/10.1109/TSTE.2012.2208207.
 
-- Cai, Zhi, Qiang Ding, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (II): Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
+[2] Lechl, Michael, Tim Fürmann, Hermann de Meer, and Anke Weidlich. 2023. "A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy." *Renewable and Sustainable Energy Reviews* 184: 113570. https://doi.org/10.1016/j.rser.2023.113570.
 
-- Dong, Zhenbin, Yirong Li, and Haisi Li. 2017. "Reserve Capacity Allocation Considering Uncertainties of Wind Power Output and Demand Response." *Power Demand Side Management* 19 (1): 29--34, 44.
+[3] Gulotta, Francesco, Edoardo Daccò, Alessandro Bosisio, and Davide Falabretti. 2023. "Opening of Ancillary Service Markets to Distributed Energy Resources: A Review." *Energies* 16 (6): 2814. https://doi.org/10.3390/en16062814.
 
-- Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
+[4] Aikema, David, Rob Simmonds, and Hamidreza Zareipour. 2013. "Delivering Ancillary Services with Data Centres." *Sustainable Computing: Informatics and Systems* 3 (3): 172--182. https://doi.org/10.1016/j.suscom.2013.01.012.
 
-- Holttinen, Hannele et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--23.
+[5] Wang, Wei, Amirali Abdolrashidi, Nanpeng Yu, and Daniel Wong. 2019. "Frequency Regulation Service Provision in Data Center with Computational Flexibility." *Applied Energy* 251: 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
 
-- Li, Qunshan, Yang Wang, Mutao Huang, et al. 2025. "Research on Multi-Energy Joint Optimal Peak-Shaving Dispatching of Large Power Grid Considering Reserve Optimization." *Water Resources and Power* 43 (10): 222--26.
+[6] Fu, Yangyang, Xu Han, Kyri Baker, and Wangda Zuo. 2020. "Assessments of Data Centers for Provision of Frequency Regulation." *Applied Energy* 277: 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
 
-- Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid*. https://doi.org/10.1109/TSG.2025.3623107.
+[7] Coskun, Ayse K., Fatih Acun, Quentin Clark, Can Hankendi, and Daniel C. Wilson. 2024. "Data Center Demand Response for Sustainable Computing: Myth or Opportunity?" In *2024 Design, Automation & Test in Europe Conference & Exhibition (DATE)*, 1--2. https://doi.org/10.23919/DATE58400.2024.10546839.
 
-- Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586.
+[8] Senga, Juan Ramon L., Shen Wang, and Christopher R. Knittel. 2026. "Flexible Data Centers Reduce Power System Costs but Can Increase Emissions." *iScience* 29 (7): 116497. https://doi.org/10.1016/j.isci.2026.116497.
 
-- Wan, Tong et al. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305.
+[9] Yang, Ting, Han Jiang, Yucheng Hou, and Yinan Geng. 2023. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--1090. https://doi.org/10.1109/TCC.2021.3130644.
 
-- Wu, Zhaoyuan et al. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--78.
+[10] Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586. https://doi.org/10.1016/j.epsr.2022.108586.
 
-- Yang, Ping, Shiyang Yu, and Feng Ren. 2024. "Collaborative Innovation Framework of Computing Power and Electric Power." *Control Theory & Applications* 41 (7): 1181--86.
+[11] Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
 
-- Yang, Ting et al. 2021. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--90.
+[12] Hogade, Ninad, Sudeep Pasricha, and Howard Jay Siegel. 2022. "Energy and Network Aware Workload Management for Geographically Distributed Data Centers." *IEEE Transactions on Sustainable Computing* 7 (2): 400--413. https://doi.org/10.1109/TSUSC.2021.3086087.
 
-- Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+[13] Wang, Jiangjiang, Hongda Deng, Yi Liu, Zeqing Guo, and Yongzhen Wang. 2023. "Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting." *Energy* 267: 126585. https://doi.org/10.1016/j.energy.2022.126585.
 
-- Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
+[14] Ruiz Duarte, José Luis, and Neng Fan. 2023. "Operations of Data Centers with Onsite Renewables Considering Greenhouse Gas Emissions." *Sustainable Computing: Informatics and Systems* 40: 100903. https://doi.org/10.1016/j.suscom.2023.100903.
 
-- Zhang, Wenhan, Hailang Zhou, Peipei You, et al. 2024. "Research on Optimal Load Allocation Model of Data Center Workflow Considering Bandwidth and Electricity Cost." *Power Demand Side Management* 26 (3): 48--54.
+[15] Li, Chuyi, Kedi Zheng, Hongye Guo, Yuanji Cai, and Qixin Chen. 2023. "Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs." *Energy Reports* 9: 1149--1159. https://doi.org/10.1016/j.egyr.2023.04.139.
 
-- Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--501.
+[16] Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid* 17 (2): 1180--1193. https://doi.org/10.1109/TSG.2025.3623107.
+
+[17] Wan, Tong, Yuechuan Tao, Jing Qiu, and Shuying Lai. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305. https://doi.org/10.1016/j.apenergy.2022.120305.
+
+[18] Dvorkin, Vladimir. 2025. "Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility." *IEEE Transactions on Power Systems* 40 (2): 1832--1842. https://doi.org/10.1109/TPWRS.2024.3442954.
+
+[19] Tsiligkaridis, Athanasios, Panagiotis Andrianesis, Ayse K. Coskun, Michael C. Caramanis, and Ioannis Ch. Paschalidis. 2025. "Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility." *IEEE Transactions on Sustainable Computing* 10 (4): 768--783. https://doi.org/10.1109/TSUSC.2025.3538817.
+
+[20] Zeng, Bo, Yinyu Zhou, Xinzhu Xu, and Danting Cai. 2024. "Bi-Level Planning Approach for Incorporating the Demand-Side Flexibility of Cloud Data Centers under Electricity-Carbon Markets." *Applied Energy* 357: 122406. https://doi.org/10.1016/j.apenergy.2023.122406.
+
+[21] Ruan, Jiaqi, Yifan Zhu, Yuji Cao, et al. 2024. "Privacy-Preserving Bi-Level Optimization of Internet Data Centers for Electricity-Carbon Collaborative Demand Response." *IEEE Internet of Things Journal* 11 (14): 24948--24959. https://doi.org/10.1109/JIOT.2024.3391762.
+
+[22] Zhang, Yijia, Athanasios Tsiligkaridis, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Data Center and Load Aggregator Coordination towards Electricity Demand Response." *Sustainable Computing: Informatics and Systems* 42: 100957. https://doi.org/10.1016/j.suscom.2024.100957.
+
+[23] Acun, Fatih, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Conductor: A Collaboration Framework for Multi-Data-Center Demand Response." In *2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC)*, 22--28. https://doi.org/10.1109/IGSC64514.2024.00013.
+
+[24] Liu, Yang, Yu Weng, Rufan Yang, Quoc-Tuan Tran, and Hung D. Nguyen. 2023. "Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme." *Sustainable Energy, Grids and Networks* 34: 101007. https://doi.org/10.1016/j.segan.2023.101007.
+
+[25] Wang, Zhuo, Jun Zhang, Jiantao Liu, et al. 2024. "Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response." *Energy Reports* 11: 483--497. https://doi.org/10.1016/j.egyr.2023.12.012.
+
+[26] Yang, Chen, Xiao Du, Dan Xu, et al. 2023. "Optimal Bidding Strategy of Renewable-Based Virtual Power Plant in the Day-Ahead Market." *International Journal of Electrical Power & Energy Systems* 144: 108557. https://doi.org/10.1016/j.ijepes.2022.108557.
+
+[27] Mei, Shufan, Qinliang Tan, Yuan Liu, Anupam Trivedi, and Dipti Srinivasan. 2023. "Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction." *Energy* 284: 128592. https://doi.org/10.1016/j.energy.2023.128592.
+
+[28] Wang, Jian, Valentin Ilea, Cristian Bovo, Ning Xie, and Yong Wang. 2023. "Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework." *Energy* 278: 127903. https://doi.org/10.1016/j.energy.2023.127903.
+
+[29] Li, Yong, Youyue Deng, Yahui Wang, Lin Jiang, and Mohammad Shahidehpour. 2023. "Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties." *International Journal of Electrical Power & Energy Systems* 151: 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
+
+[30] Wu, Zhaoyuan, Lin Chen, Jianxiao Wang, Ming Zhou, Gengyin Li, and Qing Xia. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--1778. https://doi.org/10.1109/TNSE.2023.3234445.
+
+[31] Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
+
+[32] Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+
+[33] Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--2501.

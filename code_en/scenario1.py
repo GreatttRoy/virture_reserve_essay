@@ -43,7 +43,7 @@ def run_scenario1():
                       "Scenario 1: Traditional Reserve Supply Curve", OUTPUT_DIR, "figure-4")
     plot_clearing_result(result["allocations"], result["clearing_price"],
                          result["total_cost"], "场景1：市场出清结果",
-                         OUTPUT_DIR, "figure-5")
+                         OUTPUT_DIR, "figure-5", panel_labels=True)
     plot_cost_analysis(result["allocations"], result["clearing_price"],
                        result["total_cost"], params["reserve_demand"],
                        "Scenario 1: Cost Analysis", OUTPUT_DIR, "figure-6", y_max=8000)
