@@ -30,7 +30,7 @@ coordinating data center task migration.
 load; joint pricing mechanism; computing-power--electricity coordination;
 market clearing
 
-# Introduction
+# 1 Introduction
 
 The large-scale integration of renewable energy has substantially
 increased reserve capacity requirements in power systems. Cross-regional
@@ -83,9 +83,9 @@ model is constructed for data centers; and (2) a thermal generator--data
 center joint virtual reserve service is designed, together with a joint
 bidding model for multiple data centers and thermal generating units.
 
-# Data Center Load Modeling for Virtual Reserve Services
+# 2 Data Center Load Modeling for Virtual Reserve Services
 
-## Migration Capability and Constraint Modeling
+## 2.1 Migration Capability and Constraint Modeling
 
 The spatial-temporal transferability of data center loads is the basis
 of virtual reserve services. According to delay sensitivity, data center
@@ -158,7 +158,7 @@ data center $u$; and $M_{{\mathrm{total}}}^{i \to j}\left( t \right)$ is the
 total migratable load capacity from region $i$ to region $j$ at time
 $t$.
 
-## Cross-Regional Generator--Data Center Joint Reserve Capacity Modeling
+## 2.2 Cross-Regional Generator--Data Center Joint Reserve Capacity Modeling
 
 The virtual reserve service proposed in this paper migrates data center
 loads from region $i$ to region $j$, thereby reducing the load in region
@@ -246,15 +246,15 @@ where $R_{{\mathrm{virtual}}}^{i \leftarrow j}\left( t \right)$ is the
 virtual reserve capacity obtained by region $i$ from region $j$; and
 ${q_{v,t}}$ is the task arrival volume of data center $v$ in period $t$.
 
-# Virtual Reserve Service Design Based on Spatially Transferable Data Center Loads
+# 3 Virtual Reserve Service Design Based on Spatially Transferable Data Center Loads
 
-## Product Design
+## 3.1 Product Design
 
 This paper proposes a cross-regional virtual reserve consortium (CRVRC)
 business model that participates in the reserve market through a joint
 quantity--price bidding mechanism.
 
-### Organizational Structure of the CRVRC
+### 3.1.1 Organizational Structure of the CRVRC
 
 The CRVRC consists of a data center operator (DCO) and a reserve
 generation operator in region $j$ (GO--$j$). The DCO owns data center
@@ -275,7 +275,7 @@ increased power load in region $j$. It helps ensure secure grid
 operation, shares reserve service revenue, and receives reserve capacity
 payments.
 
-### Joint Quantity--Price Bidding Mechanism
+### 3.1.2 Joint Quantity--Price Bidding Mechanism
 
 The CRVRC participates in the reserve market of region $i$ as a unified
 entity. Its quantity and price bids follow the principles below.
@@ -305,9 +305,9 @@ where $R_m^k\left( t \right)$ is the cumulative reserve capacity of tier
 $k$ of consortium $m$, and $\lambda _m^k\left( t \right)$ is the
 corresponding bid price.
 
-# Pricing Method for Virtual Reserve Services
+# 4 Pricing Method for Virtual Reserve Services
 
-## Comprehensive Cost Analysis of Virtual Reserve Services
+## 4.1 Comprehensive Cost Analysis of Virtual Reserve Services
 
 The total cost of cross-regional virtual reserve services consists of
 data center migration cost, opportunity cost, risk cost, and reserve
@@ -326,7 +326,7 @@ service quality degradation during migration; and
 ${C_{{\mathrm{gen}}}}\left( t \right)$ is the reserve generation cost paid
 by the CRVRC to generation operators.
 
-## Joint Pricing Model for Data Centers and Reserve Generators
+## 4.2 Joint Pricing Model for Data Centers and Reserve Generators
 
 Because the reliability of virtual reserve services decreases as
 capacity increases, operators adopt tiered pricing strategies.
@@ -461,9 +461,9 @@ R_{\mathrm{revenue}}^{\mathrm{GO}-j,m}(t)
 \qquad (27)
 $$
 
-# Simulation Analysis
+# 5 Simulation Analysis
 
-## Simulation Model Design
+## 5.1 Simulation Model Design
 
 To verify the economics of cross-regional virtual reserve services, a
 two-region virtual reserve simulation model is constructed ([Gao et
@@ -534,7 +534,7 @@ $$
 R_{{\mathrm{revenue}}}^{m,k}\left( t \right) = {\lambda _{{\mathrm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)\qquad (35)
 $$
 
-## Simulation Scenario Settings
+## 5.2 Simulation Scenario Settings
 
 The scenario settings are shown in
 Table [1](#tab:scenario-settings){reference-type="ref"
@@ -572,9 +572,9 @@ MW, and $\lambda _{{\mathrm{profit}}}^k\left( t \right)$ is uniformly set to
   : Ranges of key parameters.
 :::
 
-## Simulation Results
+## 5.3 Simulation Results
 
-### Scenario 1: Market Clearing Results in the Baseline Scenario
+### 5.3.1 Scenario 1: Market Clearing Results in the Baseline Scenario
 
 <figure id="fig:4" data-latex-placement="H">
 <img src="Figures/figure-4.png" style="width:11.5cm" />
@@ -605,7 +605,7 @@ cost, here and below referring to cost bids, is CNY 5640, including CNY
 the baseline for comparing the effects of introducing virtual reserve
 services.
 
-### Scenario 2: Market Clearing Results with a Single CRVRC
+### 5.3.2 Scenario 2: Market Clearing Results with a Single CRVRC
 
 <figure id="fig:7" data-latex-placement="H">
 <img src="Figures/figure-7.png" style="width:11.5cm" />
@@ -630,7 +630,7 @@ the total service cost is CNY 4661.60. CRVRC--1 and S1 bear costs of CNY
 1745.2 and CNY 2916.4, respectively. The revenue of CRVRC--1 is CNY
 2563.6, while the revenue of S1 is CNY 3236.4.
 
-### Scenario 3: Market Clearing Results with Multiple CRVRCs
+### 5.3.3 Scenario 3: Market Clearing Results with Multiple CRVRCs
 
 <figure id="fig:9" data-latex-placement="H">
 <img src="Figures/figure-9.png" style="width:11.5cm" />
@@ -664,7 +664,7 @@ compresses profit margins, while the high bid of S1 causes it to be
 fully displaced from the market. Traditional reserves therefore face
 displacement risk when virtual reserve supply is sufficient.
 
-# Conclusions
+# 6 Conclusions
 
 This paper proposes a cross-regional virtual reserve service method
 based on spatially transferable loads in data centers. A data center
