@@ -16,19 +16,23 @@
 
 在全球能源低碳转型和新型电力系统建设背景下，风电、光伏等可再生能源大量接入电网，其出力的不确定性和波动性增加了电力系统的负荷变化，也对运行备用和多时间尺度调节能力提出了更高要求（Holttinen 等，2012；Lechl 等，2023）。传统备用主要由发电侧资源提供，但随着需求侧数字化设备和可控负荷快速增长，需求侧资源也开始成为系统灵活性的重要来源。
 
-数据中心具有负荷规模大、任务可调度和用电功率可调等特点，因而具备参与电力系统调节的潜力。早期研究已验证数据中心提供调频和备用服务的可行性（Aikema 等，2013），后续研究进一步考虑了调频竞价、价格不确定性以及信息技术设备与制冷系统的协调控制（Wang 等，2019；Fu 等，2020）。近年来，相关研究开始关注数据中心需求响应的实际部署条件，以及负荷灵活性对系统成本和碳排放的影响（Coskun 等，2024；Senga 等，2026）。与此同时，辅助服务对响应速度、持续时间、容量规模和可用性验证具有明确要求，需求侧资源还需满足相应的市场准入条件（Gulotta 等，2023）。因此，数据中心能否提供备用服务，既取决于其可调节功率，也取决于计算任务能否在规定时间内完成调整。
+数据中心具有负荷规模大、任务可调度和用电功率可调等特点，因而具备参与电力系统调节的潜力。早期研究已验证数据中心提供调频和备用服务的可行性（Aikema 等，2013），后续研究进一步考虑了调频竞价、价格不确定性以及信息技术设备与制冷系统的协调控制（Wang 等，2019；Fu 等，2020）。近年来，相关研究开始关注数据中心需求响应的实际部署条件，以及负荷灵活性对系统成本和碳排放的影响（Coskun 等，2024；Senga 等，2026）。与此同时，辅助服务对响应速度、持续时间、容量规模和可用性验证具有明确要求，需求侧资源还需满足相应的市场准入条件（Gulotta 等，2023）。因此，数据中心能否提供备用服务，不仅取决于可参与调度的计算任务规模，还取决于这些任务能否通过延迟处理或跨数据中心迁移，在规定响应时间内形成可兑现的负荷调整。
 
-数据中心的负荷调节能力主要来源于计算任务在时间和空间上的可调度性。在线交互任务对响应时间较为敏感，调节空间有限；具有期限容忍性的离线任务则可以通过延迟处理或跨中心迁移改变不同时间、不同区域的用电需求。已有研究利用区域间的电价、可再生能源和碳排放差异开展任务调度，以改善数据中心的运行经济性和环境效益（Yang 等，2023；Lindberg 等，2022；Zhu 等，2023）。在此基础上，Wan 等（2023）将数据中心的时间和空间需求响应纳入电力系统转型与输电扩展规划，并考虑碳价格、碳排放流和服务器扩展。该研究与本文均通过任务的时空调度建立计算负荷与电力系统之间的联系，但两者模型所服务的决策不同。Wan 等侧重数据中心需求响应与网络扩展、碳排放之间的长期协调，本文则关注运行阶段跨区域任务迁移能够形成的备用容量。
+数据中心的负荷调节能力主要来源于计算任务在时间和空间上的可调度性。在线交互任务对响应时间较为敏感，调节空间有限；具有期限容忍性的离线任务则可以通过延迟处理或跨中心迁移，改变不同时段和区域的用电需求。已有研究利用区域间电价、可再生能源和碳排放差异开展任务调度，以改善数据中心的运行经济性和环境效益（Yang 等，2023；Lindberg 等，2022；Zhu 等，2023）。在此基础上，Wan 等（2023）将数据中心的时空需求响应纳入电力系统转型与输电扩展规划，并综合考虑碳价格、碳排放流和服务器扩展。该研究主要关注数据中心需求响应对电力网络扩展和碳排放的长期影响，并未进一步考虑备用调用发生后，计算任务能否在规定的响应时间内，满足链路带宽、传输时延和任务截止时间等约束并完成跨区域迁移。因此，规划层面得到的可转移负荷规模难以直接作为运行阶段可按时调用和兑现的备用容量。为进一步判断可转移负荷能否在运行阶段转化为可兑现的备用容量，现有研究从网络传输成本、异构处理能力、任务排队和截止时间等方面描述了任务迁移和处理过程（Hogade 等，2022；Wang 等，2023；Ruiz Duarte 和 Fan，2023；Li 等，2023）。Han 等（2026）进一步将数据传输约束、工作负荷不确定性和时空灵活性纳入数据中心集群的调度能力评估。上述研究表明，可转移任务形成的负荷调节容量受到任务数据量、链路带宽、目的数据中心处理能力和时间要求的共同约束；若仅根据可迁出任务量或源端可能下降的负荷估计调节容量，可能将无法在规定时间内完成迁移和处理的任务计入可用资源，从而高估实际可兑现的备用容量。
 
-为确定这种备用容量，还需要描述任务迁移和处理过程。现有研究分别考虑了网络传输成本、异构处理能力、任务排队和截止时间等因素（Hogade 等，2022；Wang 等，2023；Ruiz Duarte 和 Fan，2023；Li 等，2023）。Han 等（2026）进一步将数据传输约束、工作负荷不确定性和时空灵活性纳入数据中心集群的调度能力评估。这些研究表明，任务迁移能力受到数据量、链路带宽、处理能力和时间要求的共同影响，不能简单等同于数据中心的可调节功率。
+上述约束决定了任务迁移在规定时间内能够释放的负荷规模，但是这不能直接作为电力系统可调用的备用容量。任务从数据中心迁出后，源端计算负荷随之下降；任务到达目的数据中心后，目的端则会因任务处理而增加用电。因此，源端释放的功率并不能直接全部视为系统备用，其可用规模还受到目的端处理能力、任务到达时间和新增用电支撑能力的限制。现有研究已从实时任务分配、输电约束和服务质量等方面分析数据中心的灵活调节能力（Dvorkin，2025；Tsiligkaridis 等，2025），并提出面向电—碳市场、隐私保护和负荷聚合商的协调方法（Zeng 等，2024；Ruan 等，2024；Zhang 等，2024）。相关研究还讨论了不依赖跨中心迁移的多数据中心协同需求响应，以及利用任务迁移辅助关键负荷恢复等应用（Acun 等，2024；Liu 等，2023）。其中，Wu 等（2023）考虑地理分散数据中心的时间、空间及综合能源灵活性，建立了电—热协调运行与双层交互模型，并通过激励和利润分享机制促进数据中心参与系统调节。该研究主要关注数据中心时空灵活性参与电—热协调及其经济激励，尚未针对跨区域备用服务同时描述任务迁移造成的源端负荷下降、目的端新增用电及其发电备用支撑关系。若仅依据源端释放功率确定可用容量，可能将目的端新增用电无法获得相应支撑的部分计入申报容量，因而难以保证备用服务的完整履约条件。
 
-在明确任务迁移条件后，还需分析任务迁移如何转化为电力系统可调用的备用容量。任务从数据中心迁出后，源端计算负荷随之下降；任务到达目的数据中心后，目的端则会因任务处理而增加用电。因此，源端释放的功率并不能直接全部视为系统备用，其可用规模还受到目的端处理能力、任务到达时间和新增用电支撑能力的限制。现有研究已从实时任务分配、输电约束和服务质量等方面分析数据中心的灵活调节能力（Dvorkin，2025；Tsiligkaridis 等，2025），并提出面向电—碳市场、隐私保护和负荷聚合商的协调方法（Zeng 等，2024；Ruan 等，2024；Zhang 等，2024）。相关研究还讨论了不依赖跨中心迁移的多数据中心协同需求响应，以及利用任务迁移辅助关键负荷恢复等应用（Acun 等，2024；Liu 等，2023）。其中，Wu 等（2023）考虑地理分散数据中心的时间、空间及综合能源灵活性，建立了电—热协调运行与双层交互模型，并通过激励和利润分享机制促进数据中心参与系统调节。该研究与本文均利用任务调度改变数据中心的用电需求，并考虑数据中心与电力系统参与者之间的经济协调。两者的模型差异主要体现在物理耦合关系和服务组织方式上。Wu 等重点研究数据中心时空灵活性参与电—热协调及其激励机制；本文则分别描述任务迁移引起的源端减载与目的端增载，并将目的区域发电备用与目的端新增用电相联系。在此基础上，数据中心与目的区域备用机组共同形成虚拟备用资源，并作为联合主体参与备用服务。
+数据中心参与备用辅助服务市场还需进一步确定申报量及相应的申报价格，现有研究已经考虑数据中心参与需求响应市场时的负荷不确定性、分段报价和风险约束（Wang 等，2024），Wu 等（2026）采用博弈模型刻画地理分布式数据中心与电力系统参与者之间的策略互动，为分析数据中心在市场环境下的策略性申报提供了方法基础。同时随着数据中心用电规模扩大，其可能具备影响市场价格的能力，Sun 等（2020）将运营多个数据中心的云服务商视为价格制定者，分析了任务转移对节点边际电价和市场出清结果的影响。而对于多类灵活资源的联合市场参与，Yang 等（2023）和 Mei 等（2023）分别研究了虚拟电厂参与能量、备用和调频市场的联合竞价，以及动态需求响应价格和用户满意度对报价决策的影响；Wang 等（2023）进一步考虑了能量—备用自调度、备用质量和未交付惩罚，Li 等（2023）则研究了不确定性和偏差惩罚下的鲁棒报价。总体来看，现有研究已从报价风险、策略互动、市场力、联合竞价和履约约束等方面为灵活资源参与市场提供了方法基础。
 
-在确定虚拟备用资源的可用容量后，还需进一步明确其市场申报和定价方式。现有研究已经考虑数据中心参与需求响应市场时的负荷不确定性、分段报价和风险约束（Wang 等，2024）。在聚合灵活资源参与电力市场方面，文献[26]和Mei等（2023）分别研究了虚拟电厂参与能量、备用和调频市场的联合竞价，以及动态需求响应价格和用户满意度对报价决策的影响。文献[28]进一步考虑了多能虚拟电厂的能量—备用自调度、备用质量和未交付惩罚，文献[29]则研究了不确定性和偏差惩罚下的鲁棒报价。总体来看，现有研究已从联合竞价、备用质量、违约惩罚和不确定性处理等方面完善了聚合灵活资源的市场参与机制，为虚拟备用服务的报量报价研究提供了基础。
+然而，现有研究尚缺乏面向数据中心与目的区域备用机组联合参与备用市场的量价申报方法，此类虚拟备用服务不同于单一灵活资源独立提供的备用服务，其可用容量由任务迁移释放的源端功率和目的区域机组支撑新增用电的备用能力共同决定，申报价格也需综合反映任务迁移成本、截止违约风险成本和机组备用成本。基于这一耦合关系，需要将数据中心与目的区域备用机组组织为联合主体，并建立相应的报量报价机制，将物理可用容量、履约风险和服务成本映射为备用申报量及其价格。
 
-然而，现有研究尚缺乏面向数据中心与目的区域备用机组联合参与备用市场的量价申报方法。此类虚拟备用服务不同于单一灵活资源独立提供的备用服务，其可用容量由任务迁移释放的源端功率和目的区域机组支撑新增用电的备用能力共同决定，申报价格也需综合反映任务迁移成本、截止违约风险成本和机组备用成本。基于这一耦合关系，需要将数据中心与目的区域备用机组组织为联合主体，并建立相应的报量报价机制，将物理可用容量、履约风险和服务成本映射为备用申报量及其价格。
+因此，本文提出基于数据中心空间可转移负荷的虚拟备用服务设计。主要贡献包括：
 
-因此，本文提出基于计算任务空间迁移的虚拟备用服务设计，主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个数据中心与火电机组联合参与的虚拟备用服务及报量报价机制。
+1. 建立统一任务数据量、处理能力、带宽、传输与传播时间、队列、迁移完成时间和共同截止时间的迁移模型；
+2. 设计火电-数据中心联合虚拟备用服务，构建考虑机会成本、风险成本、迁移成本和博弈因素的数据中心报量报价报价策略；
+3. 构建了考虑可再生能源不确定性和功率缺失等方面的整体考虑分省别用的调用场景，提出电能量和备用鲁棒联合优化模型；
+4. 通过改进IEEE14 算例形成的多区域算例，验证了所提方法的有效性。
+
 
 # 适配虚拟备用服务的数据中心负荷建模
 
@@ -845,18 +849,22 @@ $$
 
 [25] Wang, Zhuo, Jun Zhang, Jiantao Liu, et al. 2024. "Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response." *Energy Reports* 11: 483--497. https://doi.org/10.1016/j.egyr.2023.12.012.
 
-[26] Yang, Chen, Xiao Du, Dan Xu, et al. 2023. "Optimal Bidding Strategy of Renewable-Based Virtual Power Plant in the Day-Ahead Market." *International Journal of Electrical Power & Energy Systems* 144: 108557. https://doi.org/10.1016/j.ijepes.2022.108557.
+[26] Wu, Jia-Kai, Zhi-Wei Liu, Yong Zhao, Wenqu Li, and Yuanzheng Li. 2026. "Game-Based Optimization Method for Geo-Distributed Data Centers Under Customer Directrix Load Demand Response Mechanism." *IEEE Transactions on Smart Grid* 17 (1): 283--296. https://doi.org/10.1109/TSG.2025.3612048.
 
-[27] Mei, Shufan, Qinliang Tan, Yuan Liu, Anupam Trivedi, and Dipti Srinivasan. 2023. "Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction." *Energy* 284: 128592. https://doi.org/10.1016/j.energy.2023.128592.
+[27] Sun, Jun, Minghua Chen, Haoyang Liu, Qinmin Yang, and Zaiyue Yang. 2020. "Workload Transfer Strategy of Urban Neighboring Data Centers With Market Power in Local Electricity Market." *IEEE Transactions on Smart Grid* 11 (4): 3083--3094. https://doi.org/10.1109/TSG.2020.2967803.
 
-[28] Wang, Jian, Valentin Ilea, Cristian Bovo, Ning Xie, and Yong Wang. 2023. "Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework." *Energy* 278: 127903. https://doi.org/10.1016/j.energy.2023.127903.
+[28] Yang, Chen, Xiao Du, Dan Xu, et al. 2023. "Optimal Bidding Strategy of Renewable-Based Virtual Power Plant in the Day-Ahead Market." *International Journal of Electrical Power & Energy Systems* 144: 108557. https://doi.org/10.1016/j.ijepes.2022.108557.
 
-[29] Li, Yong, Youyue Deng, Yahui Wang, Lin Jiang, and Mohammad Shahidehpour. 2023. "Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties." *International Journal of Electrical Power & Energy Systems* 151: 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
+[29] Mei, Shufan, Qinliang Tan, Yuan Liu, Anupam Trivedi, and Dipti Srinivasan. 2023. "Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction." *Energy* 284: 128592. https://doi.org/10.1016/j.energy.2023.128592.
 
-[30] Wu, Zhaoyuan, Lin Chen, Jianxiao Wang, Ming Zhou, Gengyin Li, and Qing Xia. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--1778. https://doi.org/10.1109/TNSE.2023.3234445.
+[30] Wang, Jian, Valentin Ilea, Cristian Bovo, Ning Xie, and Yong Wang. 2023. "Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework." *Energy* 278: 127903. https://doi.org/10.1016/j.energy.2023.127903.
 
-[31] Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
+[31] Li, Yong, Youyue Deng, Yahui Wang, Lin Jiang, and Mohammad Shahidehpour. 2023. "Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties." *International Journal of Electrical Power & Energy Systems* 151: 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
 
-[32] Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+[32] Wu, Zhaoyuan, Lin Chen, Jianxiao Wang, Ming Zhou, Gengyin Li, and Qing Xia. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--1778. https://doi.org/10.1109/TNSE.2023.3234445.
 
-[33] Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--2501.
+[33] Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
+
+[34] Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+
+[35] Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--2501.
