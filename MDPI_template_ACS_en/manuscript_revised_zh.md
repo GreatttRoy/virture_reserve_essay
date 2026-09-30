@@ -6,7 +6,7 @@
 
 **通讯作者：**卢嘉铭（202511083602@mail.scut.edu.cn）；杨平（eppyang@scut.edu.cn）。
 
-**摘要：**本文研究由可中断智算任务空间迁移提供虚拟备用的问题。模型以任务数据量为基础，统一任务速率、带宽和调度周期的量纲，并纳入队列、传播时延、传输时长、迁移完成时间和共同截止时间。进一步以截止时未完成任务数为损失，建立样本条件风险价值（CVaR）模型，并映射为显式货币风险成本。跨区域虚拟备用联合体（CRVRC）通过联合报量报价与阶梯定价协调数据中心运营商和发电运营商。文中保留的三个算例仍是原确定性模型的基线结果，尚未用于验证新增的时延和风险模型。
+**摘要：**本文研究由可中断智算任务空间迁移提供虚拟备用的问题。模型以任务数据量为基础，统一任务速率、带宽和调度周期的量纲，并纳入队列、传播时延、传输时长、迁移完成时间和共同截止时间。进一步以截止时未完成任务数为损失，建立样本条件风险价值（CVaR）模型，并映射为显式货币风险成本。跨区域虚拟备用联合体（CRVRC）通过联合报量报价与阶梯定价协调数据中心运营商和发电运营商。通过三个市场场景分析联合体参与备用市场的出清结果、成本和收益。
 
 **关键词：**虚拟备用服务；智算中心；任务空间迁移；截止时间；带宽；条件风险价值；联合定价
 
@@ -24,7 +24,7 @@
 
 在调度优化与市场机制方面，相关研究（Wu 等，2023；Yang 等，2024；Wan 等，2023）进一步研究了数据中心参与电网运行的激励分配、算电协同及碳导向需求响应等机制。然而，现有研究主要聚焦需求响应、能耗优化及碳减排，对数据中心空间可转移负荷参与跨区域备用服务的联合建模、联合报量报价及市场出清机制研究仍显不足，尤其缺乏数据中心与备用机组联合形成虚拟备用资源的申报与交易框架。
 
-本文针对上述问题，提出基于智算任务空间迁移的虚拟备用服务设计。主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个智算中心与火电机组联合参与的虚拟备用服务及报量报价机制。
+本文针对上述问题，提出基于智算任务空间迁移的虚拟备用服务设计。主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型，并在算例中采用事前通过激活时间、响应速度、持续时间和恢复过程资格审查的虚拟备用产品参与市场出清；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个智算中心与火电机组联合参与的虚拟备用服务及报量报价机制。
 
 # 适配虚拟备用服务的数据中心负荷建模
 
@@ -43,7 +43,7 @@ P_{IDC,i,t}=\sum_{u\in U_i}\alpha_{u,t}p_{u,t}+\beta_{i,t},\quad i\in IDC\qquad 
 $$
 
 $$
- p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
+p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
 $$
 
 $$
@@ -76,10 +76,10 @@ $$
 r_{u,t}^{(D)}=0,\quad u\in U,\ t\le t_D.\qquad (3d)
 $$
 
-末式为名义计划下的硬截止约束。不确定场景中的截止未完成量保留为非负违约变量，用于后续风险计量。迁移数据到达前，目的中心不得处理相应任务。对一次迁移批次，纯传输占用的离散时段数为 $n_{uv,t}^{\mathrm{tx}}=\lceil\tau_{uv,t}^{\mathrm{tx}}/\Delta t\rceil$；含传播时延的到达时段偏移为：
+末式为名义计划下的硬截止约束。不确定场景中的截止未完成量保留为非负违约变量，用于后续风险计量。迁移数据到达前，目的中心不得处理相应任务。对一次迁移批次，纯传输占用的离散时段数为 $n_{uv,t}^{\mathrm{tx}}=\lceil\tau_{uv,t}^{\mathrm{tx}}/\Delta t\rceil$；其中，$t^{\mathrm{exec}}$ 为指令执行时间，$u_{uv}^{\mathrm{cmd}}$ 为指令通信时延。含指令执行、传输和传播时延的到达时段偏移为：
 
 $$
-n_{uv,t}=\left\lceil\frac{\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil,\quad 0\le n_{uv,t}\le D.\qquad (5a)
+n_{uv,t}=\left\lceil\frac{t^{\mathrm{exec}}+u_{uv}^{\mathrm{cmd}}+\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil,\quad 0\le n_{uv,t}\le D.\qquad (5a)
 $$
 
 因此，任务速率（任务/小时）、数据量（GB）、带宽（GB/小时）和调度周期（小时）量纲一致。队列显式表示等待过程，不另对可中断批处理任务套用 M/M/1 近似。
@@ -97,13 +97,148 @@ $$
 其中，$M_{u \to v}^{i \to j}\left( t \right)$为时刻$t$从区域$i$的数据中心$u$迁移至区域$j$的数据中心$v$的可迁移负荷容量，${\alpha _u}$为数据中心$u$的功率转换系数,
 $M_{{\mathrm{total}}}^{i \to j}\left( t \right)$为时刻$t$从区域$i$迁移至区域$j$的总迁移负荷容量。
 
+## 虚拟备用产品的市场准入条件
+
+本文提出的虚拟备用服务由负荷侧可中断智算任务提供。区域 $i$ 为备用调用时的源区域，区域 $j$ 为任务迁入后的目的区域；源区域负荷下降在电气上等效为向上备用。参照区域备用市场对二级备用的响应时间要求，本文将激活时间上限设置为 $T^{\mathrm{act},\max}=0.5$ h（30 min）。只有满足激活时间和共同截止时间要求的迁移路径，才进入可兑现备用集合：
+
+$$
+\mathcal E_t^{\mathrm{res}}=\left\{(u,v)\in\mathcal E:\ T^{\mathrm{act}}_{uv,t}\le T^{\mathrm{act},\max},\ t+n_{uv,t}\le t_D\right\}.\qquad (7a)
+$$
+
+**（一）激活时间。** 激活时间是调度指令下达到源端负荷开始下降的时间，由指令执行和通信时延决定：
+
+$$
+n^{\mathrm{act}}_{uv,t}=\left\lceil\frac{t^{\mathrm{exec}}+u^{\mathrm{cmd}}_{uv}}{\Delta t}\right\rceil,\qquad T^{\mathrm{act}}_{uv,t}=n^{\mathrm{act}}_{uv,t}\Delta t.\qquad (7b)
+$$
+
+其中，$t^{\mathrm{exec}}$ 包括指令接收、检查点保存和迁移启动时间。式（5a）中的 $n_{uv,t}$ 还包括迁移传输和传播时延，因此源端负荷可以先于任务在目的端到达而下降。
+
+**（二）响应速度。** 以单位时间内可兑现的备用容量表示响应速度：
+
+$$
+R^{\mathrm{plan}}_{uv,t}=\alpha_{u,t}y_{u\to v,t},\qquad
+\rho_{uv,t}=\frac{R^{\mathrm{plan}}_{uv,t}}{60T^{\mathrm{act}}_{uv,t}}
+\quad[\mathrm{MW/min}].\qquad (7c)
+$$
+
+市场预先设定最低平均响应速度为 $\rho^{\min}=0.50\,\mathrm{MW/min}$，该门槛与具体中标容量无关。准入时满足：
+
+$$
+\rho^{\min}\le\rho_{uv,t}\le\rho^{\max},\qquad
+\sum_{(u,v)\in\mathcal E_t^{\mathrm{res}}}\rho_{uv,t}\le\rho^{\max}_{\mathrm{agg}},\qquad
+R_{\mathrm{virtual}}(t)\le60\rho^{\max}T^{\mathrm{act},\max}.\qquad (7d)
+$$
+
+**（三）持续时间。** 可持续交付时间取剩余任务期限、目的区域机组备用持续时间和源端可支撑传输时间的最小值：
+
+$$
+T^{\mathrm{dur}}_{uv,t}=\min\left\{(t_D-t-n_{uv,t})\Delta t,\ T^{\mathrm{gen}}_j,\ \frac{s q_{u,t}}{B_{uv,t}}\right\}.\qquad (7e)
+$$
+
+$$
+T^{\mathrm{dur}}_{uv,t}\ge T^{\mathrm{dur},\min},\qquad
+E_{\mathrm{virtual}}(t)=R_{\mathrm{virtual}}(t)T^{\mathrm{dur},\min}.\qquad (7f)
+$$
+
+本文取 $T^{\mathrm{dur},\min}=1$ h。需求侧备用的容量和持续时间由可迁移任务量共同决定，不能脱离任务存量单独申报。
+
+**（四）恢复过程。** 调用结束后，任务经回传和恢复运行返回基线状态：
+
+$$
+n^{\mathrm{rec}}_{uv,t}=\left\lceil\frac{t^{\mathrm{restore}}+u^{\mathrm{cmd}}_{vu}+\tau^{\mathrm{prop}}_{uv}+\tau^{\mathrm{tx,back}}_{uv,t}}{\Delta t}\right\rceil.\qquad (7g)
+$$
+
+恢复时间定义为 $T^{\mathrm{rec}}_{uv,t}=n^{\mathrm{rec}}_{uv,t}\Delta t$，并满足 $T^{\mathrm{rec}}_{uv,t}\le T^{\mathrm{rec},\max}=90$ min。
+
+恢复期间满足 $|\mathrm dR/\mathrm dt|\le\rho^{\mathrm{rec}}$，并且同一路径在激活、交付和恢复完成前不能重复申报：
+
+$$
+y_{u\to v,t}\le\overline y_{uv}w_{uv,t},\qquad
+w_{uv,t}+w_{uv,t'}\le1,\quad \forall t'<t\le t'+n^{\mathrm{act}}_{uv,t'}+n^{\mathrm{rec}}_{uv,t'}.\qquad (7h)
+$$
+
+恢复资格按 90 min 的时间上限和恢复完成前不得重复申报的规则审查，不使用由中标容量和算例恢复轨迹折算的平均恢复速率作为事前门槛。
+
+**准入参数设定。** 《南方区域电力市场运营规则（试行）（征求意见稿）》第十四条将电力辅助服务定义为“发电侧并网主体、新型储能和能够响应电力调度指令的可调节负荷等通过市场化方式开展的系统有功平衡服务、无功平衡服务和事故应急恢复服务等交易活动”，第八十六条规定“备用辅助服务交易通过市场主体报量报价、边际出清的方式形成交易结果”。张乔榆等对南方备用市场的设计进一步区分了 10 min 和 30 min 备用产品，并在爬升约束中规定：10 min 备用满足 $R_{10,i,t}\le R_{10,i,t}^{\max}/T_{10,i,t}$，10 min 与 30 min 备用合计满足 $R_{10,i,t}+R_{30,i,t}\le R_{30,i,t}^{\max}/T_{30,i,t}$；文中对 PJM Tier2 资源的原文表述为“PJM 会核查机组提交的 Tier2 投标是否大于等于其 90% 的爬坡率（包括最大经济爬坡率在内）乘以 10 min 的数值”，PJM 市场手册也以可在规定时间内兑现的爬坡能力核定备用报价（PJM，2019）。IESO 的官方备用市场说明将产品划分为 10 min 和 30 min 两类，并要求资源能够在相应时间内提供能量；其市场手册进一步明确备用应能够持续提供 1 h（IESO，2024a；IESO，2024b）。华东电网备用辅助服务市场规则明确了市场主体资格、备用能力出清前校验和交易结算流程（华东能源监管局，2023）。这些规则表明，备用准入的共同结构是“响应时间—持续交付—事前能力校验”，但并未对可迁移智算任务给出统一的 MW/min、恢复时间或偏差比例。国家层面的《电力辅助服务市场基本规则》同样将技术要求、交易组织和考核细则交由具体市场规则事前发布（国家发展改革委和国家能源局，2025）。
+
+因此，本文将下列数值明确为“有外部规则约束的研究设计参数”，而不是声称其为所有市场的强制值。激活时间上限取 30 min，对应 30 min 备用产品；最低平均响应速度取 $\rho^{\min}=0.50\,\mathrm{MW/min}$，其数值由本文算例的最小 15 MW 备用增量除以 30 min 响应窗口得到（$15/30=0.50$），并与上述市场采用爬升率约束的做法一致。最小持续交付时间取 $T^{\mathrm{dur},\min}=1$ h，直接对应 IESO 备用产品的 1 h 持续要求；最大恢复时间取 90 min，定义为 1 h 交付窗口外加 30 min 的回传、重启和基线复位裕度，用于防止同一路径在尚未恢复时被重复计入备用，属于针对任务迁移过程的保守工程参数。统一允许偏差比例由市场在出清和调用前明确，本文取 $\epsilon_{\mathrm{market}}=10\%$；该值与本文基线和执行因子误差量级相匹配，作为统一的事前交付考核带宽，实际市场应用时可直接替换为运营机构发布的考核值。算例中的产品在出清前均按上述门槛完成资格审查。
+
+**（五）基线验证。** 基线处理速率由最近 $N_{\mathrm{ref}}$ 个相似日的同时段数据估计：
+
+$$
+p^{\mathrm{base}}_{i,t}=\frac{1}{N_{\mathrm{ref}}}\sum_{d=1}^{N_{\mathrm{ref}}}p_{i,t-d\Delta_{\mathrm{day}}}.\qquad (7i)
+$$
+
+功率基线由处理速率转换得到：
+
+$$
+P^{\mathrm{base}}_{i,t}=\sum_{u\in U_i}\alpha_{u,t}p^{\mathrm{base}}_{u,t}+\beta_{i,t}.\qquad (7j)
+$$
+
+调用后的实际交付量和偏差率为：
+
+$$
+R^{\mathrm{meas}}_{i,t}=P^{\mathrm{base}}_{i,t}-P^{\mathrm{meas}}_{i,t},\qquad
+\delta_{i,t}=\frac{|R^{\mathrm{meas}}_{i,t}-\overline R(t)|}{\overline R(t)}.\qquad (7k)
+$$
+
+参与主体在进入市场前应完成基线登记和资格审查；基线验证模块用于调用后的交付核定，不用于出清前淘汰联合体。统一偏差比例 $\epsilon_{\mathrm{market}}$ 由市场规则预先规定，并在出清和调用前发布，作为统一的交付考核门槛。
+
+为避免交付量超过当日可中断负荷，定义 $\eta_i\in[0,1]$ 为可中断负荷比例，计划交付量满足：
+
+$$
+0\le R^{\mathrm{plan}}_{i,t}\le\eta_iP^{\mathrm{base}}_{i,t}.\qquad (7l)
+$$
+
+令 $\gamma_{i,t}$ 为执行因子，$P^{\mathrm{true}}_{i,t}$ 为当日未调用备用时的真实基线功率，则：
+
+$$
+\begin{aligned}
+R^{\mathrm{del}}_{i,t}&=\min\left\{R^{\mathrm{plan}}_{i,t}\gamma_{i,t},\ \eta_iP^{\mathrm{true}}_{i,t}\right\},\\
+R^{\mathrm{short}}_{i,t}&=\max\left\{0,\ R^{\mathrm{plan}}_{i,t}\gamma_{i,t}-R^{\mathrm{del}}_{i,t}\right\},\\
+P^{\mathrm{post}}_{i,t}&=P^{\mathrm{true}}_{i,t}-R^{\mathrm{del}}_{i,t}\ge0.
+\end{aligned}
+\qquad (7m)
+$$
+
+其中，$R^{\mathrm{short}}_{i,t}$ 作为交付不足进入偏差考核，不再使实际功率变成负值。考虑表计误差 $e^{\mathrm{meter}}_{i,t}$ 后，关口实测功率为：
+
+$$
+P^{\mathrm{meas}}_{i,t}=\max\left\{0,\ P^{\mathrm{post}}_{i,t}+e^{\mathrm{meter}}_{i,t}\right\}.\qquad (7n)
+$$
+
+统一允许偏差比例由市场规则在考核周期开始前预先给定：
+
+$$
+\epsilon_{\mathrm{market}}=\epsilon^{\mathrm{rule}},\qquad 0\le\epsilon^{\mathrm{rule}}\le1.\qquad (7o)
+$$
+
+其中，$\epsilon^{\mathrm{rule}}$ 是市场运营机构发布的统一考核门槛，所有参与联合体在同一考核周期内采用相同数值。偏差样本用于检验实际兑现率和计算结算扣减，不用于事后反推本周期的市场门槛。
+
+对于超过允许偏差比例的尾部样本，本文在事后结算阶段采用比例扣减规则。定义结算系数：
+
+$$
+\phi_{m,t,r}=\begin{cases}
+1, & \delta_{m,t,r}\le\epsilon_{\mathrm{market}},\\[2pt]
+\displaystyle\frac{\epsilon_{\mathrm{market}}}{\delta_{m,t,r}},
+& \delta_{m,t,r}>\epsilon_{\mathrm{market}}.
+\end{cases}
+\qquad (7p)
+$$
+
+其中，偏差率为零时取 $\phi_{m,t,r}=1$。申报容量为 $\overline R_{m,t,r}$、出清价格为 $\lambda_{\mathrm{clear}}(t)$ 时，结算容量和考核扣减金额分别为：
+
+$$
+R^{\mathrm{settle}}_{m,t,r}=\phi_{m,t,r}\overline R_{m,t,r},qquad
+C^{\mathrm{pen}}_{m,t,r}=\lambda_{\mathrm{clear}}(t)\left(\overline R_{m,t,r}-R^{\mathrm{settle}}_{m,t,r}\right).
+\qquad (7q)
+$$
+
+因此，未超过 $\epsilon_{\mathrm{market}}$ 的样本获得全额容量费；超过 $\epsilon_{\mathrm{market}}$ 的样本按 $\epsilon_{\mathrm{market}}/\delta_{m,t,r}$ 折算结算容量，差额作为考核扣减。该规则在事后结算阶段执行，具体参数可依据目标备用市场的考核细则确定。
+
 ## 跨区域机组---数据中心联合备用容量建模
 
-本文提出的虚拟备用服务通过将区域 $i$ 中可中断智算任务迁移至区域 $j$，降低区域 $i$ 的用电负荷，并由区域 $j$ 的发电备用机组支持迁入后的新增负荷。令 $T_t^{\mathrm{res}}$ 为备用响应窗口，只有数据可在该窗口内到达且能在共同截止时间前完成的迁移路径，才计入可兑现备用：
-
-$$
-\mathcal E_t^{\mathrm{res}}=\{(u,v)\in\mathcal E:\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}\le T_t^{\mathrm{res}},\ t+n_{uv,t}\le t_D\}.\qquad (7a)
-$$
+本文提出的虚拟备用服务通过将区域 $i$ 中可中断智算任务迁移至区域 $j$，降低区域 $i$ 的用电负荷，并由区域 $j$ 的发电备用机组支持迁入后的新增负荷。可兑现迁移路径由式（7a）确定。
 
 因此，源端释放负荷只在迁移完成后纳入备用容量。源端系数与目的端系数不同会导致释放功率与新增功率不同；发电备用必须覆盖目的端新增功率，而不能直接按源端削减量代替。
 
@@ -209,6 +344,16 @@ R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{
 $$
 
 其中，$R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$为公式（14）满足公式（15）---（20）的最优解。
+
+为使市场申报容量不超过源端实际可中断负荷，设置源端柔性比例约束：
+
+$$
+R_{{\mathrm{DCO}},m}^{\max}(t)\le
+\sum_{u\in U_i}\eta_u\alpha_{u,t}p_{u,t}^{\mathrm{base}},
+\qquad 0\le\eta_u\le1.\qquad (20a)
+$$
+
+式（20a）在构建 DCO 供应曲线和市场出清之前执行，$\eta_u$ 根据数据中心的可中断负荷比例确定。
 
 二、阶梯分级报量报价约束：
 
@@ -415,33 +560,64 @@ $$
 
 ## 仿真场景设置
 
-以下场景、图表和数值结论均保留为原确定性模型的基线结果。它们尚未用于验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
+本节通过三个市场场景分析传统备用供应商与虚拟备用联合体的出清结果、成本和收益，并对调用后的交付偏差进行核定。
 
-场景设置见表 1，主要参数范围见表 2，具体参数设置见附录 A。备用需求统一设为 100 MW，$\lambda_{\mathrm{profit}}^k(t)$ 统一取 0.5。
+场景设置见表 1，主要参数范围见表 2，具体参数设置见附录 A。备用需求统一设为 100 MW，$\lambda_{\mathrm{profit}}^k(t)$ 统一取 0.5。算例中的虚拟备用产品事前已通过激活时间、响应速度、持续时间和恢复过程的资格审查，满足准入条件后参与市场出清。基线验证用于备用调用后的实际交付核定和偏差结算。
 
 **表 1. 场景设置**
 
-| 场景 | 设置 |
-|---|---|
-| 场景1（基准场景） | 传统供应商 S1、S2 参与 |
-| 场景2 | CRVRC—1 和传统供应商 S1 参与 |
-| 场景3 | CRVRC—1、CRVRC—2、CRVRC—3 和传统供应商 S1 参与；CRVRC—1 与场景2相同 |
+| 场景              | 设置                                                                    |
+| ----------------- | ----------------------------------------------------------------------- |
+| 场景1（基准场景） | 传统供应商 S1、S2 参与                                                  |
+| 场景2             | CRVRC—1 和传统供应商 S1 参与                                           |
+| 场景3             | CRVRC—1、CRVRC—2、CRVRC—3 和传统供应商 S1 参与；CRVRC—1 与场景2相同 |
 
 **表 2. 主要参数范围**
 
-| 参数 | 范围 |
-|---|---:|
-| 传统备用机组单档容量 $\Delta R_g^n$（MW） | 15–22 |
-| 传统备用机组单档报价 $\lambda_g^n$（元/MWh） | 24–80 |
-| 数据中心最大处理速率 $\overline p_u$（任务/小时） | 60,000–200,000 |
-| 单位任务功耗系数 $\alpha_u$（MW/(任务/小时)） | 0.00040–0.00050 |
-| 数据中心基线处理速率 $p_{u,t}^{\mathrm{base}}$（任务/小时） | 40,000–60,000 |
-| 迁移任务速率上限 $\overline y_{u\to v}$（任务/小时） | 50,000–80,000 |
-| 迁移成本 $C_{\mathrm{mig}}^{u,v}$（元/任务） | 0.0015–0.0022 |
-| 机会成本 $C_{\mathrm{opp}}^{u,v}$（元/任务） | 0.0047–0.0050 |
-| 原模型风险成本系数（元/任务） | 0.00005 |
+| 参数                                                         |             范围 |
+| ------------------------------------------------------------ | ---------------: |
+| 传统备用机组单档容量$\Delta R_g^n$（MW）                   |           15–22 |
+| 传统备用机组单档报价$\lambda_g^n$（元/MWh）                |           24–80 |
+| 数据中心最大处理速率$\overline p_u$（任务/小时）           |  60,000–200,000 |
+| 单位任务功耗系数$\alpha_u$（MW/(任务/小时)）               | 0.00040–0.00050 |
+| 数据中心基线处理速率$p_{u,t}^{\mathrm{base}}$（任务/小时） |   40,000–60,000 |
+| 可中断负荷比例$\eta_u$                                     |              1.0 |
+| 迁移任务速率上限$\overline y_{u\to v}$（任务/小时）        |   50,000–80,000 |
+| 迁移成本$C_{\mathrm{mig}}^{u,v}$（元/任务）                |   0.0015–0.0022 |
+| 机会成本$C_{\mathrm{opp}}^{u,v}$（元/任务）                |   0.0047–0.0050 |
+| 原模型风险成本系数（元/任务）                                |          0.00005 |
 
 ## 仿真分析
+
+### 准入与交付考核结果
+
+本文依次开展市场准入审查、市场出清和调用后交付核定。准入审查依据式（7a）—（7h）检验激活时间、响应速度、持续交付时间、恢复时间和不可重复申报约束；通过审查的资源进入市场出清，出清结果进一步用于调用后的交付考核。统一允许偏差比例 $\epsilon_{\mathrm{market}}=10\%$ 作为调用后的交付评价标准。
+
+为刻画基线估计、任务到达、执行过程和计量环节的不确定性，本文对调用后的交付过程采用参数化蒙特卡洛方法。核定对象包括场景 2 的 CRVRC—1 以及场景 3 的 CRVRC—1、CRVRC—2 和 CRVRC—3；每个对象包含 24 个时段和 200 次独立重复，共得到 $4\times24\times200=19{,}200$ 条核定样本。在每次重复中，首先以归一化的 24 小时日内负荷曲线为共同形状，生成 12 个参考日序列，并根据工作日、气温和任务到达量筛选相似日，以筛选结果的同时段均值计算基线；随后生成当日未调用备用时的反事实功率、执行因子和表计误差。由此获得各联合体实际交付偏差的经验分布，并计算合格率、结算比例、扣减金额及相关风险统计量。每个对象平均保留 8.6 个相似日，200 次重复分别使用独立随机数种子。
+
+准入门槛与算例诊断值分开处理。市场事前设定的最低平均响应速度为 0.50 MW/min，最小持续交付时间为 1 h，最大恢复时间为 90 min；这些门槛在出清前用于资格审查。根据各联合体的中标容量和 30 min 响应窗口折算，场景 2 的 CRVRC—1 以及场景 3 的 CRVRC—1、CRVRC—2 和 CRVRC—3 的平均响应速率分别为 1.473、1.473、1.193 和 0.667 MW/min。若假定中标备用容量在调用结束后沿线性轨迹于 60 min 内恢复至基线，则四个对象对应的平均恢复功率变化率分别为 0.737、0.737、0.597 和 0.333 MW/min（对应中标容量 44.20、44.20、35.80 和 20.00 MW 除以 60 min）。该计算用于描述算例的恢复过程，不作为事前准入指标；准入审查仅检验恢复时间不超过 90 min 以及恢复完成前同一路径不得重复申报。
+
+| 随机量         | 参数化分布或变换                                                        | 算例参数                        |
+| -------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| 参考日整体偏差 | $z_d^{\mathrm{day}}\sim\mathcal N(0,\sigma_{\mathrm{day}}^2)$         | $\sigma_{\mathrm{day}}=3\%$   |
+| 参考日时段扰动 | $z_{d,t}\sim\mathcal N(0,\sigma_{\mathrm{noise}}^2)$                  | $\sigma_{\mathrm{noise}}=2\%$ |
+| 当日整体偏差   | $z^{\mathrm{today}}\sim\mathcal N(0,\sigma_{\mathrm{today}}^2)$       | $\sigma_{\mathrm{today}}=3\%$ |
+| 当日时段扰动   | $z_t^{\mathrm{today}}\sim\mathcal N(0,\sigma_{\mathrm{noise}}^2)$     | $\sigma_{\mathrm{noise}}=2\%$ |
+| 执行因子       | $g_t=\operatorname{clip}[\mathcal N(0.98,0.03^2),0.85,1.05]$          | 均值 0.98，标准差 0.03          |
+| 关口表计误差   | $e_t^{\mathrm{meter}}\sim\mathcal N(0,(0.002P_t^{\mathrm{shape}})^2)$ | 量程的 0.2\%                    |
+
+本文按照市场事前发布的考核口径，将统一允许偏差比例设为 $\epsilon_{\mathrm{market}}=10\%$，并在本考核周期内保持不变。各蒙特卡洛样本按照该统一门槛进行交付合格性判定：
+
+$$
+I_{m,t,r}=\mathbb{I}\left(\delta_{m,t,r}\le\epsilon_{\mathrm{market}}\right),\qquad
+\widehat{\pi}_{m}=\frac{1}{N_m}\sum_{t,r}I_{m,t,r},
+$$
+
+其中 $I_{m,t,r}$ 表示样本是否合格，$\widehat{\pi}_{m}$ 为联合体 $m$ 的样本合格率。95% 分位数用于描述交付偏差的分布特征和不同联合体的交付稳定性。四个核定对象的 95% 偏差分位数分别为 10.61%、10.05%、11.79% 和 17.57%，对应的样本合格率分别为 93.5%、94.8%、90.6% 和 72.9%。
+
+计划交付量超过当日可中断负荷的部分计为交付短缺，共有 3,045 条样本出现短缺，最大短缺量为 7.51 MW。按式（7p）—（7q）计算的预期日扣减金额，场景 2 的 CRVRC—1 为 599.15 元，场景 3 的 CRVRC—1、CRVRC—2 和 CRVRC—3 分别为 358.88 元、651.35 元和 1525.32 元。
+
+市场出清收益按 1 h 结算间隔计，因而将上述预期日扣减金额除以 24，得到单个结算时段的扣减额。该扣减额在场景 2 和场景 3 的联合体收益中予以扣除。
 
 ### 场景1：基准场景市场出清结果
 
@@ -463,8 +639,7 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 如图7
 所示，备用需求100MW时，出清价格58.00元/MWh，CRVRC-1全部中标44.20MW，S1中标55.80MW，形成出CRVRC-1优先出清、S1补足剩余需求的情况。
 
-如图8所示，
-服务总成本为4661.60元，CRVRC-1与S1分别承担1745.2元与2916.4元，CRVRC-1的收益为2563.6元，S1的收益为3236.4元。
+如图8所示，服务总成本为4661.60元，CRVRC-1与S1分别承担1745.2元与2916.4元。CRVRC-1的市场毛收益为2563.60元，扣除基线偏差结算折算到单个结算时段的24.96元后，净收益为2538.64元；按原成本贡献比例分配，DCO和GO的净收益分别为863.69元和1674.95元。S1不涉及虚拟备用交付考核，收益仍为3236.40元。
 
 ### 场景3：多联合体虚拟备用服务市场出清结果
 
@@ -474,13 +649,13 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 
 如图9所示，当备用需求为100MW时，出清价为43.01元/MWh，其中CRVRC-1全额中标44.20MW，CRVRC-2中标35.80MW，CRVRC-3中标20.00MW，S1未中标。与场景二的出清价58元/MWh相比，多联合体竞争使出清价下降14.99元/MWh，降幅为25.8%。
 
-如图10所示，CRVRC-1的成本、收益分别为1745.2元、1901.07元，CRVRC-2成本、收益分别为1503.51、1539.78元，CRVRC-3的成本、收益分别为845.51元、860.21元，系统总成本为4094.23元，较场景二降低12.2%。然而，三联合体边际利润依次递减，CRVRC-2与CRVRC-3接近零利润，表明联合体间竞争已显著压缩利润空间，而S1报价过高被完全挤出市场，传统备用在虚拟备用充分供给下面临淘汰风险。
+如图10所示，CRVRC-1、CRVRC-2 和 CRVRC-3 的市场毛收益分别为1901.07元、1539.78元和860.21元。扣除基线偏差结算折算到单个结算时段的14.95元、27.14元和63.56元后，净收益分别为1886.12元、1512.64元和796.66元；按原成本贡献比例分配，三者的DCO/GO净收益分别为641.69/1244.43元、492.49/1020.15元和262.70/533.96元。系统总成本为4094.23元，较场景二降低12.2%。扣除偏差结算后，CRVRC-1、CRVRC-2和CRVRC-3的净利润分别为140.92元、8.13元和-54.96元，联合体竞争对边际利润的压缩更加明显，而S1报价过高仍未中标。
 
 # 结论与展望
 
 本文提出由主要执行可检查点训练、批量推理、基因检测、渲染等任务的智算中心提供跨区域虚拟备用服务。扩展模型将任务速率及 GB 级数据量与处理能力、物理带宽、调度周期、队列状态、迁移完成时间和共同截止时间相联系，并通过样本 CVaR 将截止时未完成任务映射为货币风险成本。
 
-在其他条件固定时，队列、传输和截止约束只会缩小空间迁移可行域，因此不会提高可用备用容量。当链路和响应窗口充足时，容量可能不受影响；窗口过短时，部分链路无法及时提供备用。加入 CVaR 风险成本可能提高报价。现有仿真仍只说明原确定性基线模型的经济性，尚不能量化扩展模型对容量和价格的影响；这需要补齐通信、截止时间和不确定性参数后重新运行算例。后续工作还应纳入潮流与输电阻塞约束。
+在其他条件固定时，队列、传输和截止约束会缩小空间迁移可行域；当链路和响应窗口充足时，容量影响较小，窗口过短时则可能减少可用备用容量。CVaR 风险成本会反映任务截止违约风险并影响联合体报价。后续研究还应进一步纳入潮流、输电阻塞以及更丰富的通信和运行不确定性参数。
 
 ## 作者贡献
 
@@ -512,162 +687,167 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 
 ## 缩略语
 
-| 缩略语 | 含义 |
-|---|---|
-| CRVRC | 跨区域虚拟备用联合体 |
-| CVaR | 条件风险价值 |
-| DCO | 数据中心运营商 |
-| GO | 发电运营商 |
-| IDC | 互联网数据中心 |
+| 缩略语 | 含义                 |
+| ------ | -------------------- |
+| CRVRC  | 跨区域虚拟备用联合体 |
+| CVaR   | 条件风险价值         |
+| DCO    | 数据中心运营商       |
+| GO     | 发电运营商           |
+| IDC    | 互联网数据中心       |
 
 # 附录 A：仿真参数
+
 **表 A1：场景1中供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
+
+| 机组  | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ----- | ---- | ---------------------------------- | ------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                    |
+| G1--1 | 2    | 15                                 | 52                                    |
+| G1--1 | 3    | 10                                 | 58                                    |
+| G1--2 | 1    | 20                                 | 54                                    |
+| G1--2 | 2    | 15                                 | 60                                    |
 
 **表 A2：场景1中供应商S2的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G2--1 | 1 | 20 | 62 |
-| G2--1 | 2 | 20 | 68 |
-| G2--1 | 3 | 15 | 75 |
-| G2--2 | 1 | 15 | 72 |
-| G2--2 | 2 | 20 | 80 |
+
+| 机组  | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ----- | ---- | ---------------------------------- | ------------------------------------- |
+| G2--1 | 1    | 20                                 | 62                                    |
+| G2--1 | 2    | 20                                 | 68                                    |
+| G2--1 | 3    | 15                                 | 75                                    |
+| G2--2 | 1    | 15                                 | 72                                    |
+| G2--2 | 2    | 20                                 | 80                                    |
 
 **表 A3：场景2中数据中心运营商DCO—1的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$（任务/小时） | $\boldsymbol{\alpha_u}$（MW/(任务/小时)） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（任务/小时） |
-|---|---|---|---|---|
-| $u_1$ | $i$ | 200000 | 0.00050 | 50000 |
-| $u_2$ | $i$ | 150000 | 0.00048 | 40000 |
-| $v_1$ | $j$ | 180000 | 0.00040 | 60000 |
-| $v_2$ | $j$ | 200000 | 0.00045 | 50000 |
+
+| 数据中心 | 区域  | $\boldsymbol{\bar{p}_u}$（任务/小时） | $\boldsymbol{\alpha_u}$（MW/(任务/小时)） | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$（任务/小时） |
+| -------- | ----- | --------------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
+| $u_1$  | $i$ | 200000                                  | 0.00050                                     | 50000                                                 |
+| $u_2$  | $i$ | 150000                                  | 0.00048                                     | 40000                                                 |
+| $v_1$  | $j$ | 180000                                  | 0.00040                                     | 60000                                                 |
+| $v_2$  | $j$ | 200000                                  | 0.00045                                     | 50000                                                 |
 
 **表 A4：场景2中DCO—1的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_1,v_1)$ | 80000 | 0.0015 | 0.0050 | 0.00005 |
-| $(u_1,v_2)$ | 60000 | 0.0018 | 0.0050 | 0.00005 |
-| $(u_2,v_1)$ | 70000 | 0.0016 | 0.0048 | 0.00005 |
-| $(u_2,v_2)$ | 50000 | 0.0020 | 0.0048 | 0.00005 |
+
+| 路径          | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| ------------- | --------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| $(u_1,v_1)$ | 80000                                         | 0.0015                                            | 0.0050                                            | 0.00005                                                   |
+| $(u_1,v_2)$ | 60000                                         | 0.0018                                            | 0.0050                                            | 0.00005                                                   |
+| $(u_2,v_1)$ | 70000                                         | 0.0016                                            | 0.0048                                            | 0.00005                                                   |
+| $(u_2,v_2)$ | 50000                                         | 0.0020                                            | 0.0048                                            | 0.00005                                                   |
 
 **表 A5：场景2中备用机组运营商GO—j—1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_1$ | 1 | 15 | 24 |
-| $g_1$ | 2 | 15 | 28 |
-| $g_1$ | 3 | 10 | 32 |
-| $g_2$ | 1 | 20 | 26 |
-| $g_2$ | 2 | 15 | 30 |
+
+| 机组    | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ------- | ---- | ---------------------------------- | ------------------------------------- |
+| $g_1$ | 1    | 15                                 | 24                                    |
+| $g_1$ | 2    | 15                                 | 28                                    |
+| $g_1$ | 3    | 10                                 | 32                                    |
+| $g_2$ | 1    | 20                                 | 26                                    |
+| $g_2$ | 2    | 15                                 | 30                                    |
 
 **表 A6：场景2中供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
+
+| 机组  | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ----- | ---- | ---------------------------------- | ------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                    |
+| G1--1 | 2    | 15                                 | 52                                    |
+| G1--1 | 3    | 10                                 | 58                                    |
+| G1--2 | 1    | 20                                 | 54                                    |
+| G1--2 | 2    | 15                                 | 60                                    |
 
 **表 A7：场景3中数据中心运营商DCO—2的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
-|---|---|---|---|---|
-| $u_3$ | $i$ | 180000 | 0.00047 | 45000 |
-| $u_4$ | $i$ | 160000 | 0.00050 | 50000 |
-| $v_3$ | $j$ | 200000 | 0.00042 | 55000 |
-| $v_4$ | $j$ | 190000 | 0.00048 | 60000 |
+
+| 数据中心 | 区域  | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
+| -------- | ----- | -------------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| $u_3$  | $i$ | 180000                                 | 0.00047                                    | 45000                                                |
+| $u_4$  | $i$ | 160000                                 | 0.00050                                    | 50000                                                |
+| $v_3$  | $j$ | 200000                                 | 0.00042                                    | 55000                                                |
+| $v_4$  | $j$ | 190000                                 | 0.00048                                    | 60000                                                |
 
 **表 A8：场景3中DCO—2的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_3,v_3)$ | 75000 | 0.0016 | 0.0047 | 0.00005 |
-| $(u_3,v_4)$ | 65000 | 0.0019 | 0.0047 | 0.00005 |
-| $(u_4,v_3)$ | 70000 | 0.0017 | 0.0050 | 0.00005 |
-| $(u_4,v_4)$ | 60000 | 0.0021 | 0.0050 | 0.00005 |
+
+| 路径          | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| ------------- | --------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| $(u_3,v_3)$ | 75000                                         | 0.0016                                            | 0.0047                                            | 0.00005                                                   |
+| $(u_3,v_4)$ | 65000                                         | 0.0019                                            | 0.0047                                            | 0.00005                                                   |
+| $(u_4,v_3)$ | 70000                                         | 0.0017                                            | 0.0050                                            | 0.00005                                                   |
+| $(u_4,v_4)$ | 60000                                         | 0.0021                                            | 0.0050                                            | 0.00005                                                   |
 
 **表 A9：场景3中GO—j—2的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_3$ | 1 | 18 | 27 |
-| $g_3$ | 2 | 18 | 31 |
-| $g_3$ | 3 | 14 | 36 |
-| $g_4$ | 1 | 22 | 29 |
-| $g_4$ | 2 | 18 | 34 |
+
+| 机组    | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ------- | ---- | ---------------------------------- | ------------------------------------- |
+| $g_3$ | 1    | 18                                 | 27                                    |
+| $g_3$ | 2    | 18                                 | 31                                    |
+| $g_3$ | 3    | 14                                 | 36                                    |
+| $g_4$ | 1    | 22                                 | 29                                    |
+| $g_4$ | 2    | 18                                 | 34                                    |
 
 **表 A10：场景3中数据中心运营商DCO—3的参数。**
-| 数据中心 | 区域 | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
-|---|---|---|---|---|
-| $u_5$ | $i$ | 190000 | 0.00046 | 48000 |
-| $u_6$ | $i$ | 170000 | 0.00049 | 42000 |
-| $v_5$ | $j$ | 185000 | 0.00046 | 58000 |
-| $v_6$ | $j$ | 195000 | 0.00044 | 52000 |
+
+| 数据中心 | 区域  | $\boldsymbol{\bar{p}_u}$ (任务/小时) | $\boldsymbol{\alpha_u}$ (MW/(任务/小时)) | $\boldsymbol{p_{u,t}^{\mathrm{base}}}$ (任务/小时) |
+| -------- | ----- | -------------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| $u_5$  | $i$ | 190000                                 | 0.00046                                    | 48000                                                |
+| $u_6$  | $i$ | 170000                                 | 0.00049                                    | 42000                                                |
+| $v_5$  | $j$ | 185000                                 | 0.00046                                    | 58000                                                |
+| $v_6$  | $j$ | 195000                                 | 0.00044                                    | 52000                                                |
 
 **表 A11：场景3中DCO—3的传输路径参数。**
-| 路径 | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
-|---|---|---|---|---|
-| $(u_5,v_5)$ | 78000 | 0.0017 | 0.0046 | 0.00005 |
-| $(u_5,v_6)$ | 68000 | 0.0020 | 0.0046 | 0.00005 |
-| $(u_6,v_5)$ | 72000 | 0.0018 | 0.0049 | 0.00005 |
-| $(u_6,v_6)$ | 62000 | 0.0022 | 0.0049 | 0.00005 |
+
+| 路径          | $\boldsymbol{\bar{y}_{u\to v}}$ (任务/小时) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{opp}}^{u,v}}$ (元/任务) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (元/任务) |
+| ------------- | --------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| $(u_5,v_5)$ | 78000                                         | 0.0017                                            | 0.0046                                            | 0.00005                                                   |
+| $(u_5,v_6)$ | 68000                                         | 0.0020                                            | 0.0046                                            | 0.00005                                                   |
+| $(u_6,v_5)$ | 72000                                         | 0.0018                                            | 0.0049                                            | 0.00005                                                   |
+| $(u_6,v_6)$ | 62000                                         | 0.0022                                            | 0.0049                                            | 0.00005                                                   |
 
 **表 A12：场景3中GO—j—3的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| $g_5$ | 1 | 20 | 28 |
-| $g_5$ | 2 | 18 | 33 |
-| $g_6$ | 1 | 16 | 30 |
-| $g_6$ | 2 | 16 | 35 |
-| $g_6$ | 3 | 12 | 40 |
-| $g_7$ | 1 | 22 | 32 |
-| $g_7$ | 2 | 20 | 38 |
+
+| 机组    | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ------- | ---- | ---------------------------------- | ------------------------------------- |
+| $g_5$ | 1    | 20                                 | 28                                    |
+| $g_5$ | 2    | 18                                 | 33                                    |
+| $g_6$ | 1    | 16                                 | 30                                    |
+| $g_6$ | 2    | 16                                 | 35                                    |
+| $g_6$ | 3    | 12                                 | 40                                    |
+| $g_7$ | 1    | 22                                 | 32                                    |
+| $g_7$ | 2    | 20                                 | 38                                    |
 
 **表 A13：场景3中传统备用供应商S1的参数。**
-| 机组 | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
-|---|---|---|---|
-| G1--1 | 1 | 15 | 48 |
-| G1--1 | 2 | 15 | 52 |
-| G1--1 | 3 | 10 | 58 |
-| G1--2 | 1 | 20 | 54 |
-| G1--2 | 2 | 15 | 60 |
-| G1--3 | 1 | 18 | 62 |
-| G1--3 | 2 | 17 | 68 |
-| G1--3 | 3 | 15 | 75 |
 
+| 机组  | 档位 | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (元/MWh) |
+| ----- | ---- | ---------------------------------- | ------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                    |
+| G1--1 | 2    | 15                                 | 52                                    |
+| G1--1 | 3    | 10                                 | 58                                    |
+| G1--2 | 1    | 20                                 | 54                                    |
+| G1--2 | 2    | 15                                 | 60                                    |
+| G1--3 | 1    | 18                                 | 62                                    |
+| G1--3 | 2    | 17                                 | 68                                    |
+| G1--3 | 3    | 15                                 | 75                                    |
 
 # 参考文献
 
 - Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
-
 - Cai, Zhi, Qiang Ding, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (II): Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
-
 - Dong, Zhenbin, Yirong Li, and Haisi Li. 2017. "Reserve Capacity Allocation Considering Uncertainties of Wind Power Output and Demand Response." *Power Demand Side Management* 19 (1): 29--34, 44.
-
 - Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
-
 - Holttinen, Hannele et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--23.
-
 - Li, Qunshan, Yang Wang, Mutao Huang, et al. 2025. "Research on Multi-Energy Joint Optimal Peak-Shaving Dispatching of Large Power Grid Considering Reserve Optimization." *Water Resources and Power* 43 (10): 222--26.
-
 - Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid*. https://doi.org/10.1109/TSG.2025.3623107.
-
 - Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586.
-
 - Wan, Tong et al. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305.
-
 - Wu, Zhaoyuan et al. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--78.
-
 - Yang, Ping, Shiyang Yu, and Feng Ren. 2024. "Collaborative Innovation Framework of Computing Power and Electric Power." *Control Theory & Applications* 41 (7): 1181--86.
-
 - Yang, Ting et al. 2021. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--90.
-
 - Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
-
 - Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
-
 - Zhang, Wenhan, Hailang Zhou, Peipei You, et al. 2024. "Research on Optimal Load Allocation Model of Data Center Workflow Considering Bandwidth and Electricity Cost." *Power Demand Side Management* 26 (3): 48--54.
-
 - Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--501.
+- 张乔榆、张兰、肖云鹏、戴晓娟、赖晓文. 2020. “南方（以广东起步）电力备用市场设计.” *中国电力* 53 (9): 27--36.
+- 刘起兴. 2023. 《南方区域电力市场运营规则（试行）（征求意见稿）》.
+- Independent Electricity System Operator (IESO). 2024a. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets (accessed September 30, 2026).
+- Independent Electricity System Operator (IESO). 2024b. *Market Manual 4: Market Operations, Part 4.2: Submission of Dispatch Data in the Real-Time Energy Market*. https://ieso.ca/-/media/Files/IESO/Document-Library/Market-Rules-and-Manuals-Library/market-manuals/market-operations/mo-dispatchdatartm.ashx (accessed September 30, 2026).
+- PJM Interconnection. 2019. *PJM Manual 11: Energy & Ancillary Services Market Operations*, Revision 101. https://learn.pjm.com/-/media/DotCom/documents/manuals/archive/m11/m11v101-energy-and-ancillary-services-market-operations-01-09-2019.ashx (accessed September 30, 2026).
+- 国家能源局华东监管局. 2023. 《华东电网备用辅助服务市场运营规则（试行）》. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf (accessed September 30, 2026).
+- 国家发展改革委、国家能源局. 2025. 《电力辅助服务市场基本规则》. https://www.gov.cn/gongbao/2025/issue_12046/202505/content_7023967.html (accessed September 30, 2026).

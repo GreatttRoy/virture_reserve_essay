@@ -119,7 +119,8 @@ def plot_market_supply_curve(individual_curves, total_curve, reserve_demand,
     save_figure(fig, filename, output_dir)
 
 
-def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir, filename):
+def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir,
+                         filename, revenue_overrides=None):
     """中标容量柱状图 + 成本/收益对比"""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
     names = list(allocations.keys())
@@ -143,7 +144,11 @@ def plot_clearing_result(allocations, clearing_price, total_cost, title, output_
     x = np.arange(len(names))
     width = 0.35
     costs = [allocations[n]["cost"] for n in names]
-    revenues = [allocations[n]["capacity"] * clearing_price for n in names]
+    gross_revenues = [allocations[n]["capacity"] * clearing_price for n in names]
+    if revenue_overrides is None:
+        revenues = gross_revenues
+    else:
+        revenues = [revenue_overrides.get(n, gross_revenues[i]) for i, n in enumerate(names)]
     ax2.bar(x - width / 2, costs, width, label="成本", color="#ff9999", edgecolor="black", lw=1.5)
     ax2.bar(x + width / 2, revenues, width, label="收益", color="#66b3ff", edgecolor="black", lw=1.5)
     ax2.set_ylabel("金额 (元)", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
@@ -185,4 +190,50 @@ def plot_cost_analysis(allocations, clearing_price, total_cost, reserve_demand,
     ax2.grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
+    save_figure(fig, filename, output_dir)
+
+
+def plot_baseline_verification(unit_label, periods, curves, dev_profile, dev_p95,
+                               eps_star, output_dir, filename):
+    """基线验证示意图：左图四条功率曲线，右图偏差率剖面与市场考核门槛"""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.5))
+    styles = {"基线估计": ("black", "--"), "调用前实测": ("green", "-"),
+              "交付期间实测": ("red", "-"), "申报容量": ("blue", ":")}
+    for name, values in curves.items():
+        color, style = styles.get(name, ("gray", "-"))
+        ax1.plot(periods, values, style, color=color, lw=2.5, label=name)
+    ax1.set_xlabel("时段 (h)", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax1.set_ylabel("关口功率 (MW)", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax1.set_title(f"{unit_label}：基线、实测与申报容量",
+                  fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax1.legend(fontsize=DEFAULT_LEGEND_SIZE, loc="upper right")
+    ax1.grid(True, alpha=0.3)
+
+    ax2.bar(periods, dev_profile, color="#ff9999", edgecolor="black", lw=1.0,
+            label="平均偏差率")
+    ax2.plot(periods, dev_p95, "o-", color="darkred", lw=2.0, label="偏差率 95% 分位")
+    ax2.axhline(eps_star, color="blue", linestyle="--", lw=2.5,
+                label=f"市场预设 ε = {eps_star:.2%}")
+    ax2.set_xlabel("时段 (h)", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax2.set_ylabel("偏差率", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax2.set_title("偏差率剖面与考核门槛", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax2.legend(fontsize=DEFAULT_LEGEND_SIZE)
+    ax2.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+    save_figure(fig, filename, output_dir)
+
+
+def plot_epsilon_curve(grid, pass_rate, settle_ratio, eps_star, output_dir, filename):
+    """合格率与平均结算比例随允许偏差比例变化，并标出市场预设门槛"""
+    fig, ax = plt.subplots(figsize=(12, 7))
+    ax.plot(grid, pass_rate, "-", color="red", lw=2.5, label="合格率")
+    ax.plot(grid, settle_ratio, "-", color="blue", lw=2.5, label="平均结算容量比例")
+    ax.axvline(eps_star, color="black", linestyle="--", lw=2.5,
+               label=f"市场预设 ε = {eps_star:.2%}")
+    ax.set_xlabel("允许偏差比例 ε", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax.set_ylabel("比例", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    ax.set_title("ε 与合格率、结算比例的关系", fontsize=DEFAULT_TITLE_SIZE, fontweight="bold")
+    ax.set_ylim(0, 1.05)
+    ax.legend(fontsize=DEFAULT_LEGEND_SIZE, loc="lower right")
+    ax.grid(True, alpha=0.3)
     save_figure(fig, filename, output_dir)
