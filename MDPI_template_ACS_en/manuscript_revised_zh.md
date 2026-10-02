@@ -290,7 +290,7 @@ $$
 {\mathrm{Curv}}{{\mathrm{e}}_m}\left( t \right) = \{ \left( {R_m^k\left( t \right),\lambda _m^k\left( t \right)} \right)\mid k = 1,2, \ldots ,{K_m}\}\qquad (21)
 $$
 
-其中，$R_m^k\left( t \right)$为联合体$m$第$k$档累计备用容量，$\lambda _m^k\left( t \right)$为对应的报价。
+其中，$R_m^k\left( t \right)$为联合体$m$第$k$档累计备用容量，$\lambda _m^k\left( t \right)$为对应的报价。容量断点满足 $0=R_m^0(t)<R_m^1(t)<\cdots<R_m^{K_m}(t)$，各档报价满足 $\lambda_m^1(t)\le\lambda_m^2(t)\le\cdots\le\lambda_m^{K_m}(t)$。
 
 # 4 基于数据中心空间可转移负荷的虚拟备用服务定价方法
 
