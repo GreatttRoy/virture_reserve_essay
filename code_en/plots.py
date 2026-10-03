@@ -2,6 +2,9 @@
 import os
 
 import matplotlib
+# Rendering is performed non-interactively when figures are regenerated.
+# Selecting Agg before importing pyplot avoids a macOS GUI-backend crash.
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 

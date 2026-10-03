@@ -6,7 +6,7 @@
 
 **Correspondence:** Jiaming Lu (202511083602@mail.scut.edu.cn); Ping Yang (eppyang@scut.edu.cn).
 
-**Abstract:** This paper investigates virtual reserve provision through the spatial migration of interruptible AI computing tasks. The model uses task data size to establish consistent units for task rates, bandwidth, and scheduling-period duration, and incorporates task queues, propagation delay, transmission duration, migration completion time, and a common deadline. A sample-based conditional value-at-risk (CVaR) model is then formulated using the number of unfinished tasks at the deadline as the loss, which is mapped to an explicit monetary risk cost. A cross-regional virtual reserve consortium (CRVRC) coordinates data center operators and generation operators through joint quantity--price bidding and tiered pricing. The three retained case studies represent baseline results from the original deterministic model and have not yet been used to validate the additional delay and risk models.
+**Abstract:** This paper investigates virtual reserve provision through the spatial migration of interruptible AI computing tasks. The model uses task data size to establish consistent units for task rates, bandwidth, and scheduling-period duration, and incorporates task queues, propagation delay, transmission duration, migration completion time, and a common deadline. A sample-based conditional value-at-risk (CVaR) model is then formulated using the number of unfinished tasks at the deadline as the loss, which is mapped to an explicit monetary risk cost. A cross-regional virtual reserve consortium (CRVRC) has data center and generation operators submit separate quantity--price offers; market clearing jointly selects migration and generator support and adds their activation costs. The three retained case studies are baseline results of the original deterministic bidding algorithm and do not yet validate the revised clearing mechanism or the additional delay and risk models.
 
 **Keywords:** virtual reserve service; AI computing center; spatial task migration; deadline; bandwidth; conditional value-at-risk; joint pricing
 
@@ -248,11 +248,9 @@ Equations (4)--(12) and the common deadline constraints also apply to this optim
 
 # 3 Virtual Reserve Service Design Based on Spatially Transferable IDC Loads
 
-## 3.1 Product Design
+## 3.1 Consortium Organization and Quantity--Price Bidding
 
 This paper proposes a cross-regional virtual reserve consortium (CRVRC) business model that participates in the reserve market through joint quantity--price bidding.
-
-### 3.1.1 Organizational Structure of the CRVRC
 
 The CRVRC comprises a data center operator (DCO) and a generation operator in region $j$ (GO--$j$). The DCO owns IDC facilities in both regions $i$ and $j$. Contracts specify the participants' responsibilities and rights:
 
@@ -264,9 +262,7 @@ The DCO provides the transferable task rate $\sum_{u \in {U_i}} \sum_{v \in {V_j
 
 GO--$j$ provides generation reserve capacity $\sum_{g \in {G_j}} R_{\mathrm{gen},g,t}$ to support the increased electricity demand in region $j$. It ensures secure grid operation, shares reserve service revenue, and receives reserve capacity payments.
 
-### 3.1.2 Joint Quantity--Price Bidding Mechanism
-
-The CRVRC participates in the reserve market of region $i$ as a single entity under the following bidding principles.
+The CRVRC participates in the reserve market of region $i$ as a single entity. The DCO and GO--$j$ submit the quantities and prices of their own resources separately; market clearing jointly selects migration and destination generation support. Neither all migration paths nor all generator blocks are ranked in advance, and their capacity breakpoints are not merged in advance.
 
 **Joint quantity bidding constraint.**
 
@@ -276,27 +272,34 @@ $$
 R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)\qquad (29)
 $$
 
-Here, $R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$ is the optimal solution of (23) subject to (24)--(29).
+Here, $R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$ is the optimal value of (23) subject to (24)--(28) and the delay, queue, and deadline constraints of Section 2.
 
-**Tiered quantity--price bidding constraints.**
+**Separate quantity--price offers and joint activation.**
 
-When participating in the reserve market, the consortium submits a reserve capacity--price curve for period $t$ to the dispatch authority for market clearing:
-
-$$
-{\mathrm{Curv}}{{\mathrm{e}}_m}\left( t \right) = \{ \left( {R_m^k\left( t \right),\lambda _m^k\left( t \right)} \right)\mid k = 1,2, \ldots ,{K_m}\}\qquad (30)
-$$
-
-Here, $R_m^k\left( t \right)$ is the cumulative reserve capacity at tier $k$ of consortium $m$, and $\lambda _m^k\left( t \right)$ is its corresponding bid price. Capacity breakpoints satisfy $0=R_m^0(t)<R_m^1(t)<\cdots<R_m^{K_m}(t)$, and bid prices satisfy $\lambda_m^1(t)\le\lambda_m^2(t)\le\cdots\le\lambda_m^{K_m}(t)$.
+For each feasible migration path $p\in\mathcal P_m$, the DCO offers a deliverable source-side net reserve limit $\overline d_{m,p,t}$ (MW) and a unit reserve price $\lambda_{\mathrm{DCO},m,p,t}$ (CNY/MWh), including migration, opportunity, and risk costs. GO--$j$ offers a support limit $\overline z_{g,n,t}$ (MW) and unit support price $\lambda_{\mathrm{GO},g,n,t}$ (CNY/MWh) for each existing block $n\in\mathcal N_g$ of generator $g$. Each participant submits only its own quantity--price information:
 
 $$
 \begin{aligned}
-R_{\mathrm{revenue,DCO}}^{m}(t)
-  &= \sum_{k=1}^{K'_m}R_{\mathrm{revenue,DCO}}^{m,k}(t),\\
-R_{\mathrm{revenue,GO}-j}^{m}(t)
-  &= \sum_{k=1}^{K'_m}R_{\mathrm{revenue,GO}-j}^{m,k}(t).
-\end{aligned}
-\qquad (31)
+\mathcal B_{\mathrm{DCO},m,t}&=\{(\overline d_{m,p,t},\lambda_{\mathrm{DCO},m,p,t}):p\in\mathcal P_m\},\\
+\mathcal B_{\mathrm{GO},m,t}&=\{(\overline z_{g,n,t},\lambda_{\mathrm{GO},g,n,t}):g\in G_j,\ n\in\mathcal N_g\}.
+\end{aligned}\tag{30}
 $$
+
+![Figure 1. Separate DCO and GO offers, joint market clearing, and formation of the consortium activation cost](Figures/revised/figure-1.png)
+
+As shown in Figure 1, the dispatcher jointly selects DCO paths and GO support subject to migration feasibility, net source load reduction, and destination load-increase constraints. Let $d_{m,p,t}$ and $z_{m,g,n,t}$ denote the cleared source reserve and destination support, respectively, and let $r_{m,t}=\sum_p d_{m,p,t}$ be the deliverable source reserve. Destination support depends on the actual load increase and generally differs from $r_{m,t}$. Each party is therefore paid according to its selected quantity, with consortium profit $\lambda_{\mathrm{profit},m,t}$ applied per unit of source reserve. The activation offer cost is
+
+$$
+\begin{aligned}
+C_{m,t}^{\mathrm{bid}}
+  &=\Delta t\left[\sum_{p\in\mathcal P_m}\lambda_{\mathrm{DCO},m,p,t}d_{m,p,t}
+  +\sum_{g\in G_j}\sum_{n\in\mathcal N_g}\lambda_{\mathrm{GO},g,n,t}z_{m,g,n,t}
+  +\lambda_{\mathrm{profit},m,t}r_{m,t}\right].
+\end{aligned}
+\tag{31}
+$$
+
+The three terms in (31) represent the DCO offer, GO support offer, and consortium margin. If expressed as a unit price per MW of source reserve, the GO price must be weighted by the actual support-to-source-reserve ratio; equal quantities on the two sides cannot be assumed.
 
 # 4 Joint Energy and Reserve Optimization Model
 
@@ -320,10 +323,10 @@ $$
 \min\ C_{\mathrm{market}}=\sum_{t\in\mathcal T}\left\{
 \sum_{g\in\mathcal G}\left[F_g(P_{g,t})+SU_{g,t}
 +\left(\lambda_{g,t}^{+}r_{g,t}^{+}+\lambda_{g,t}^{-}r_{g,t}^{-}\right)\Delta t\right]
-+\sum_{m\in\mathcal M}\sum_{k=1}^{K_m}\lambda_{m,t}^{k}r_{m,t}^{k}\Delta t\right\}.\tag{33}
++\sum_{m\in\mathcal M}C_{m,t}^{\mathrm{bid}}\right\}.\tag{33}
 $$
 
-Destination generation support costs are included in the consortium bid, so $R_{\mathrm{gen},g,t}$ is not charged again as directly sold generation reserve. In (33), multiplying reserve capacity by its offer price and $\Delta t$ gives a procurement cost in CNY.
+The consortium activation cost $C_{m,t}^{\mathrm{bid}}$ is defined in (31) and includes destination generation support. Thus, $R_{\mathrm{gen},g,t}$ is not charged again as directly sold generation reserve. Multiplying each accepted quantity by its offer price and $\Delta t$ gives a procurement cost in CNY.
 
 Under forecast renewable generation $\widehat W_{n,t}$, the system power balance and generating unit capacity constraints are given below.
 
@@ -438,32 +441,35 @@ Let $D_{a,t}^{+}$ and $D_{a,t}^{-}$ denote the upward and downward load-followin
 
 $$
 \sum_{g\in\mathcal G_a}r_{g,t}^{+}
-+\sum_{m\in\mathcal M_a}\sum_{k=1}^{K_m}r_{m,t}^{k}
++\sum_{m\in\mathcal M_a}r_{m,t}
 \ge D_{a,t}^{+},\qquad
 \sum_{g\in\mathcal G_a}r_{g,t}^{-}\ge D_{a,t}^{-}.\tag{57}
 $$
 
-Here, $\mathcal M_a$ is the set of consortia providing virtual reserve to region $a$. Each consortium comprises a DCO and the operators of participating thermal generating units. A DCO may own multiple source and destination IDCs, and a generation operator may provide one or several units. Accepted consortium capacity is jointly determined by migration completion time, link bandwidth, queues, task deadlines, net source load reduction, and destination generation support. The following acceptance constraints apply to consortium tiered bids:
+Here, $\mathcal M_a$ is the set of consortia providing virtual reserve to region $a$. Each consortium comprises a DCO and the operators of participating thermal generating units. A DCO may own multiple source and destination IDCs, and a generation operator may provide one or several units. Accepted consortium capacity is jointly determined by migration completion time, link bandwidth, queues, task deadlines, net source load reduction, and destination generation support. The market selects quantities from the participants' separate offers subject to
 
 $$
 \left\{\begin{aligned}
-r_{m,t}^{k}&=\chi_{m,t}^{k}\Delta R_{m,t}^{k},
-\quad\chi_{m,t}^{k}\in\{0,1\},\quad k=1,\ldots,K_m,\\
-\chi_{m,t}^{k+1}&\le\chi_{m,t}^{k},\quad
-\lambda_{m,t}^{k+1}\ge\lambda_{m,t}^{k},\quad k=1,\ldots,K_m-1.
+r_{m,t}&=\sum_{p\in\mathcal P_m}d_{m,p,t},\qquad
+0\le d_{m,p,t}\le\overline d_{m,p,t},\\
+0&\le\sum_{m:g\in G_j(m)}z_{m,g,n,t}\le\overline z_{g,n,t},\qquad
+R_{\mathrm{gen},g,t}=\sum_{m:g\in G_j(m)}\sum_{n\in\mathcal N_g}z_{m,g,n,t},\\
+r_{m,t}&\le R_{\mathrm{bid},m,t}^{i\leftarrow j}.
 \end{aligned}\right.\tag{58}
 $$
 
-Here, $\Delta R_{m,t}^{k}=R_m^k(t)-R_m^{k-1}(t)$ is the capacity of tier $k$ of consortium $m$, with $R_m^0(t)=0$; $\chi_{m,t}^{k}$ is a binary indicator of full acceptance of that tier. Tiers are accepted in capacity order, and each tier is either accepted in full or rejected. Bid prices $\lambda_{m,t}^{k}$ are nondecreasing across tiers, consistent with the cumulative capacity breakpoints in (30). Total accepted tier capacity cannot exceed the deliverable capacity of the migration plan. To avoid a reserve shortfall due to task arrival errors, the following constraint holds for each task sample $e=0,\ldots,L$:
+Here, $\mathcal P_m$ is the set of feasible migration paths of consortium $m$, $G_j(m)$ is its set of eligible destination generators, $d_{m,p,t}$ is the accepted source-side net reserve from path $p$, $z_{m,g,n,t}$ is the accepted destination support from generator $g$'s existing block $n$, and $R_{\mathrm{bid},m,t}^{i\leftarrow j}$ denotes the offer capacity in (29) for consortium $m$. Equation (58) bounds each offered quantity and aggregates support from the same generator across all consortia. It imposes no common consortium block order. The required destination support is constrained by actual power differences in (60). Equation (36) prevents direct generator reserve sales and consortium support from using the same physical headroom twice. To avoid a reserve shortfall due to task arrival errors, the following constraint holds for each task sample $e=0,\ldots,L$:
 
 $$
-\sum_{m\in\mathcal M_a}\sum_k r_{m,t}^{k}
-\le\sum_{u\in\mathcal U_a}\left[
-P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)
-\right],\quad e=0,\ldots,L.\tag{59}
+\begin{aligned}
+r_{m,t}&\le\sum_{u\in\mathcal U_m^{\mathrm{src}}}\left[
+P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)\right],\quad m\in\mathcal M_a,\ e=0,\ldots,L,\\
+\sum_{m\in\mathcal M_a}r_{m,t}&\le\sum_{u\in\mathcal U_a}\left[
+P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)\right],\quad e=0,\ldots,L.
+\end{aligned}\tag{59}
 $$
 
-Here, $\mathcal U_a$ is the set of IDCs providing virtual reserve in region $a$, with each physical center counted once. The quantities $P_{\mathrm{DC},u,t,e}(x^0)$ and $P_{\mathrm{DC},u,t,e}(x^c)$ are the powers of IDC $u$ under the no-migration and migration activation plans for the same sample, respectively. Equation (59) bounds the total accepted capacity of all regional consortia by their total deliverable net load reduction. No-migration power follows the prescribed baseline, and precommitted migration quantities are constrained by task availability in every sample.
+Here, $\mathcal U_m^{\mathrm{src}}$ is the set of source IDCs of consortium $m$, and $\mathcal U_a$ is the set of IDCs providing virtual reserve in region $a$, with each physical center counted once in the latter. The quantities $P_{\mathrm{DC},u,t,e}(x^0)$ and $P_{\mathrm{DC},u,t,e}(x^c)$ are the powers of IDC $u$ under the no-migration and migration activation plans for the same sample, respectively. Equation (59) bounds both each consortium award and the regional total by deliverable net load reduction, preventing the same IDC reduction from being counted by several consortia. No-migration power follows the prescribed baseline, and precommitted migration quantities are constrained by task availability in every sample.
 
 After migrated tasks arrive in the destination region, processing, receiving, and restoration increase local load. Queueing may delay processing beyond the arrival period. Support requirements are therefore determined from the actual power difference in each sample. Denote this difference by $\Delta D_{j,t,e}^{\mathrm{dest}}$:
 
@@ -477,7 +483,7 @@ R_{\mathrm{consume},e}^{j}(t)&\le\sum_{g\in G_j}R_{\mathrm{gen},g,t},\qquad e=0,
 \end{aligned}\right.\tag{60}
 $$
 
-The nonnegative auxiliary quantity $R_{\mathrm{consume},e}^{j}(t)$ represents the generation support capacity required in the destination region. These linear constraints ensure that consortium-purchased capacity covers at least the positive destination load increment. At its minimum feasible value, $R_{\mathrm{consume},e}^{j}(t)=[\Delta D_{j,t,e}^{\mathrm{dest}}]_+$. The nominal sample $e=0$ corresponds to $R_{\mathrm{consume}}^{j}(t)$ in (20). Generation capacity remains subject to (36) and (41). The cost of $R_{\mathrm{gen},g,t}$ is included in the consortium bid, while directly sold $r_{g,t}^{+}$ is charged at the generating unit's bid price. Migration that cannot be completed within the response window is excluded from immediate reserve provision.
+The nonnegative auxiliary quantity $R_{\mathrm{consume},e}^{j}(t)$ represents the generation support capacity required in the destination region. These linear constraints ensure that consortium-purchased capacity covers at least the positive destination load increment. At its minimum feasible value, $R_{\mathrm{consume},e}^{j}(t)=[\Delta D_{j,t,e}^{\mathrm{dest}}]_+$. The nominal sample $e=0$ corresponds to $R_{\mathrm{consume}}^{j}(t)$ in (20). Generation capacity remains subject to (36) and (41). The cost of $R_{\mathrm{gen},g,t}$ is included in the GO activation term of (31), while directly sold $r_{g,t}^{+}$ is charged at the generating unit's bid price. Migration that cannot be completed within the response window is excluded from immediate reserve provision.
 
 ## 4.3 Load-Following Reserve Adjustment under Renewable Generation Fluctuations
 
@@ -752,7 +758,7 @@ The master problem and all sample subproblems are solved alternately until the g
 
 ## 6.1 Simulation Scenario Settings
 
-The following scenarios, figures, tables, and numerical results remain baseline results of the original deterministic model. They do not yet validate the newly introduced queue, migration completion time, deadline, or CVaR constraints. These constraints may reduce feasible reserve capacity and increase bid prices. Quantifying these effects requires recalculation with task data sizes, distances, bandwidth, deadlines, uncertainty samples, $\theta$, and $\kappa_t$.
+The following scenarios, figures, tables, and numerical results remain baseline results of the original deterministic model and its original participant-sorting, breakpoint-merging bidding algorithm. They do not validate the separate-offer and joint-clearing mechanism revised in Section 3, nor the newly introduced queue, migration completion time, deadline, or CVaR constraints. These constraints may reduce feasible reserve capacity and increase bid prices. Quantifying these effects requires recalculation with task data sizes, distances, bandwidth, deadlines, uncertainty samples, $\theta$, and $\kappa_t$.
 
 Table 1 compares the three market participation structures. Scenario 1 includes conventional reserve resources only. Scenario 2 introduces one cross-regional virtual reserve consortium, CRVRC-1. Scenario 3 retains CRVRC-1 and adds CRVRC-2 and CRVRC-3, while expanding the bid capacity of conventional reserve supplier S1. Reserve demand is 100 MW in all three scenarios. For scenarios involving virtual reserve, the profit coefficient $\lambda_{\mathrm{profit}}^k(t)$ is 0.5. Tables 2–14 give the scenario parameters.
 
@@ -795,13 +801,13 @@ Table 1 compares the three market participation structures. Scenario 1 includes 
 | G2--2 | 1    | 15                                  | 72                                                   |
 | G2--2 | 2    | 20                                  | 80                                                   |
 
-![Figure 4. Conventional reserve supply curve](Figures/figure-4.png)
+![Figure 2. Conventional reserve supply curve](Figures/revised/figure-2.png)
 
-![Figure 5. Market clearing results in Scenario 1: (a) awarded reserve capacity by supplier; (b) supplier costs and revenues](Figures/figure-5.png)
+![Figure 3. Market clearing results in Scenario 1: (a) awarded reserve capacity by supplier; (b) supplier costs and revenues](Figures/revised/figure-3.png)
 
-![Figure 6. Cost and revenue analysis in Scenario 1: (a) supplier cost breakdown; (b) total system cost and supplier revenue](Figures/figure-6.png)
+![Figure 4. Cost and revenue analysis in Scenario 1: (a) supplier cost breakdown; (b) total system cost and supplier revenue](Figures/revised/figure-4.png)
 
-As shown in Figure 4, the reserve requirement in Scenario 1 is 100 MW and the market clearing price is 68 CNY/MWh. Figure 5(a) shows that units G1--1 and G1--2 of supplier S1 are awarded 40 MW and 35 MW, respectively. S1 thus supplies 75 MW, or 75% of the reserve requirement. Unit G2--1 of supplier S2 supplies the remaining 25 MW, or 25%. Figure 5(b) shows costs of 4060 CNY for S1 and 1580 CNY for S2, with corresponding revenues of 5100 CNY and 1700 CNY. In Figure 6(a), S1 and S2 account for 72.0% and 28.0% of total supplier costs, respectively. Figure 6(b) gives a total system cost of 5640 CNY and aggregate supplier revenue of 6800 CNY at the uniform clearing price. Here and below, costs refer to cost bids. This scenario provides the baseline for comparing market clearing and economic outcomes after virtual reserve is introduced.
+As shown in Figure 2, the reserve requirement in Scenario 1 is 100 MW and the market clearing price is 68 CNY/MWh. Figure 3(a) shows that units G1--1 and G1--2 of supplier S1 are awarded 40 MW and 35 MW, respectively. S1 thus supplies 75 MW, or 75% of the reserve requirement. Unit G2--1 of supplier S2 supplies the remaining 25 MW, or 25%. Figure 3(b) shows costs of 4060 CNY for S1 and 1580 CNY for S2, with corresponding revenues of 5100 CNY and 1700 CNY. In Figure 4(a), S1 and S2 account for 72.0% and 28.0% of total supplier costs, respectively. Figure 4(b) gives a total system cost of 5640 CNY and aggregate supplier revenue of 6800 CNY at the uniform clearing price. Here and below, costs refer to cost bids. This scenario provides the baseline for comparing market clearing and economic outcomes after virtual reserve is introduced.
 
 ### 6.2.2 Scenario 2: Market Clearing Results with One Virtual Reserve Consortium
 
@@ -843,11 +849,11 @@ As shown in Figure 4, the reserve requirement in Scenario 1 is 100 MW and the ma
 | G1--2 | 1    | 20                                  | 54                                                   |
 | G1--2 | 2    | 15                                  | 60                                                   |
 
-![Figure 7. Aggregate market supply curve in Scenario 2](Figures/figure-7.png)
+![Figure 5. Aggregate market supply curve in Scenario 2](Figures/revised/figure-5.png)
 
-![Figure 8. Market clearing results in Scenario 2: (a) awarded reserve capacity by market participant; (b) participant costs and revenues](Figures/figure-8.png)
+![Figure 6. Market clearing results in Scenario 2: (a) awarded reserve capacity by market participant; (b) participant costs and revenues](Figures/revised/figure-6.png)
 
-As shown in Figure 7, with a reserve requirement of 100 MW, the clearing price in Scenario 2 is 58.00 CNY/MWh. CRVRC-1 clears before conventional supplier S1 because its bid is lower; S1 meets the remaining requirement. Figure 8(a) shows that CRVRC-1 is awarded its entire available capacity of 44.20 MW and S1 is awarded 55.80 MW. Figure 8(b) gives costs of 1745.20 CNY for CRVRC-1 and 2916.40 CNY for S1, and revenues of 2563.60 CNY and 3236.40 CNY, respectively. Total system cost is 4661.60 CNY. Compared with Scenario 1, the clearing price falls from 68.00 to 58.00 CNY/MWh and total system cost falls from 5640.00 to 4661.60 CNY. In this baseline case, introducing virtual reserve therefore reduces the reserve procurement cost.
+As shown in Figure 5, with a reserve requirement of 100 MW, the clearing price in Scenario 2 is 58.00 CNY/MWh. CRVRC-1 clears before conventional supplier S1 because its bid is lower; S1 meets the remaining requirement. Figure 6(a) shows that CRVRC-1 is awarded its entire available capacity of 44.20 MW and S1 is awarded 55.80 MW. Figure 6(b) gives costs of 1745.20 CNY for CRVRC-1 and 2916.40 CNY for S1, and revenues of 2563.60 CNY and 3236.40 CNY, respectively. Total system cost is 4661.60 CNY. Compared with Scenario 1, the clearing price falls from 68.00 to 58.00 CNY/MWh and total system cost falls from 5640.00 to 4661.60 CNY. In this baseline case, introducing virtual reserve therefore reduces the reserve procurement cost.
 
 ### 6.2.3 Scenario 3: Market Clearing Results with Multiple Virtual Reserve Consortia
 
@@ -924,13 +930,13 @@ CRVRC-1 retains its configuration from Scenario 2. The parameters of DCO-1, its 
 | G1--3 | 2    | 17                                  | 68                                                   |
 | G1--3 | 3    | 15                                  | 75                                                   |
 
-![Figure 9. Aggregate market supply curve in Scenario 3](Figures/figure-9.png)
+![Figure 7. Aggregate market supply curve in Scenario 3](Figures/revised/figure-7.png)
 
-![Figure 10. Market clearing results in Scenario 3: (a) awarded reserve capacity by market participant; (b) participant costs and revenues](Figures/figure-10.png)
+![Figure 8. Market clearing results in Scenario 3: (a) awarded reserve capacity by market participant; (b) participant costs and revenues](Figures/revised/figure-8.png)
 
-Figure 9 shows a clearing price of 43.01 CNY/MWh for the 100 MW reserve requirement. With multiple consortia competing, the lower-priced virtual reserve resources clear first, while conventional supplier S1 receives no award. Relative to the 58.00 CNY/MWh price in Scenario 2, the price falls by 14.99 CNY/MWh, or 25.8%.
+Figure 7 shows a clearing price of 43.01 CNY/MWh for the 100 MW reserve requirement. With multiple consortia competing, the lower-priced virtual reserve resources clear first, while conventional supplier S1 receives no award. Relative to the 58.00 CNY/MWh price in Scenario 2, the price falls by 14.99 CNY/MWh, or 25.8%.
 
-As shown in Figure 10(a), all 44.20 MW of CRVRC-1's available reserve capacity is awarded. CRVRC-2 and CRVRC-3 receive awards of 35.80 MW and 20.00 MW, respectively, jointly meeting the 100 MW requirement; S1 receives 0 MW. Figure 10(b) shows costs of 1745.20, 1503.51, and 845.51 CNY for CRVRC-1, CRVRC-2, and CRVRC-3, respectively, and corresponding revenues of 1901.07, 1539.78, and 860.21 CNY. Total system cost is 4094.23 CNY, which is 567.37 CNY, or approximately 12.2%, below that in Scenario 2. Consortium profits are 155.87, 36.27, and 14.70 CNY, respectively. Thus, competition among consortia reduces the clearing price and reserve procurement cost while narrowing their profit margins, particularly for CRVRC-2 and CRVRC-3. S1's lack of an award indicates stronger competitive pressure on conventional reserve suppliers when virtual reserve is abundant and priced more competitively.
+As shown in Figure 8(a), all 44.20 MW of CRVRC-1's available reserve capacity is awarded. CRVRC-2 and CRVRC-3 receive awards of 35.80 MW and 20.00 MW, respectively, jointly meeting the 100 MW requirement; S1 receives 0 MW. Figure 8(b) shows costs of 1745.20, 1503.51, and 845.51 CNY for CRVRC-1, CRVRC-2, and CRVRC-3, respectively, and corresponding revenues of 1901.07, 1539.78, and 860.21 CNY. Total system cost is 4094.23 CNY, which is 567.37 CNY, or approximately 12.2%, below that in Scenario 2. Consortium profits are 155.87, 36.27, and 14.70 CNY, respectively. Thus, competition among consortia reduces the clearing price and reserve procurement cost while narrowing their profit margins, particularly for CRVRC-2 and CRVRC-3. S1's lack of an award indicates stronger competitive pressure on conventional reserve suppliers when virtual reserve is abundant and priced more competitively.
 
 # 7 Conclusions and Outlook
 
@@ -1031,11 +1037,12 @@ Symbols are grouped by model component. In combined entries, units follow the or
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
 | $R_{\mathrm{virtual}}^{i\leftarrow j}(t),R_{\mathrm{bid}}^{i\leftarrow j}(t)$ | Available interregional virtual reserve and consortium offer capacity | MW |
-| $R_m^k(t),\Delta R_{m,t}^{k},r_{m,t}^{k}$ | Consortium cumulative capacity breakpoint, block increment, and cleared capacity | MW |
-| $\chi_{m,t}^{k},K_m$ | Full-block clearing indicator and number of bid blocks | — |
-| $K'_m,R_{\mathrm{revenue,DCO}}^{m,k}(t),R_{\mathrm{revenue,GO}-j}^{m,k}(t)$ | Number of valid blocks and revenue allocated to the DCO and GO from consortium block $k$ | —; CNY; CNY |
-| $R_{\mathrm{revenue,DCO}}^{m}(t),R_{\mathrm{revenue,GO}-j}^{m}(t)$ | Total consortium revenue received by the DCO and GO | CNY |
-| $\lambda_{m,t}^{k},\lambda_{g,t}^{+},\lambda_{g,t}^{-}$ | Consortium block offer and generator direct positive/negative reserve offers | CNY/MWh |
+| $\mathcal P_m,G_j(m),\mathcal N_g$ | Feasible migration paths, destination generators, and existing generator offer blocks | — |
+| $\overline d_{m,p,t},d_{m,p,t},r_{m,t}$ | DCO path offer limit, accepted source net reserve, and consortium award | MW |
+| $\overline z_{g,n,t},z_{m,g,n,t}$ | GO generator-block support limit and support accepted for a consortium | MW |
+| $\lambda_{\mathrm{DCO},m,p,t},\lambda_{\mathrm{GO},g,n,t},\lambda_{\mathrm{profit},m,t}$ | DCO and GO unit offers and margin per unit of source reserve | CNY/MWh |
+| $\lambda_{g,t}^{+},\lambda_{g,t}^{-}$ | Direct generator positive and negative reserve offers | CNY/MWh |
+| $C_{m,t}^{\mathrm{bid}}$ | Consortium activation cost including both participants' offers and margin | CNY |
 | $C_{\mathrm{market}},F_g(P_{g,t}),SU_{g,t},c_g^{\mathrm{on}}$ | Market procurement cost, generator energy cost, start-up cost, and cost per start | CNY |
 | $\bar y_{u\to v},C_{\mathrm{mig}}^{u,v},C_{\mathrm{opp}}^{u,v},C_{\mathrm{risk},legacy}^{u,v}$ | Case-study path migration-rate limit and per-task migration, opportunity, and empirical risk costs used in the baseline case | tasks/h; CNY/task; CNY/task; CNY/task |
 
