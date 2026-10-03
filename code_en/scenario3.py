@@ -79,7 +79,7 @@ def run_scenario3():
 
     plot_clearing_result(result["allocations"], result["clearing_price"],
                          result["total_cost"], "场景3：市场出清结果",
-                         OUTPUT_DIR, "figure-10")
+                         OUTPUT_DIR, "figure-10", panel_labels=True)
 
     return result, rev_dist
 

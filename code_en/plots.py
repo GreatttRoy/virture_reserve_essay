@@ -169,9 +169,9 @@ def generate_flowchart_figures(output_dir):
         (
             r"Sort paths $(u,v)\in B_{\rm IDC}^{ij}$",
             "Sort by unit cost in ascending order:\n"
-            r"$c_{u_1v_1}^{\rm unit}(t)\leq c_{u_2v_2}^{\rm unit}(t)\leq\cdots\leq c_{u_Nv_N}^{\rm unit}(t)$"
+            r"$c_{u_1v_1}^{\rm unit}(t)\leq c_{u_2v_2}^{\rm unit}(t)\leq\cdots\leq c_{u_{N_{\rm path}}v_{N_{\rm path}}}^{\rm unit}(t)$"
             "\n"
-            r"$\mathcal{P}=\{(u_1,v_1),(u_2,v_2),\ldots,(u_N,v_N)\}$",
+            r"$\mathcal{P}=\{(u_1,v_1),(u_2,v_2),\ldots,(u_{N_{\rm path}},v_{N_{\rm path}})\}$",
             "#fff2cc",
         ),
         (
@@ -320,7 +320,8 @@ def plot_market_supply_curve(individual_curves, total_curve, reserve_demand,
     save_figure(fig, filename, output_dir)
 
 
-def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir, filename):
+def plot_clearing_result(allocations, clearing_price, total_cost, title, output_dir, filename,
+                         panel_labels=False):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
     names = list(allocations.keys())
     capacities = [allocations[n]["capacity"] for n in names]
@@ -349,7 +350,14 @@ def plot_clearing_result(allocations, clearing_price, total_cost, title, output_
     ax2.legend(fontsize=DEFAULT_LEGEND_SIZE)
     ax2.grid(axis="y", alpha=0.3)
 
-    plt.tight_layout()
+    # MDPI-style panel identifiers are placed below each panel, rather than
+    # inside a plot, so that they remain visually distinct from chart content.
+    plt.tight_layout(rect=(0, 0.07, 1, 1))
+    if panel_labels:
+        fig.text(0.25, 0.018, "(a)", ha="center", va="bottom",
+                 fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+        fig.text(0.75, 0.018, "(b)", ha="center", va="bottom",
+                 fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
     save_figure(fig, filename, output_dir)
 
 
@@ -373,5 +381,11 @@ def plot_cost_analysis(allocations, clearing_price, total_cost, reserve_demand,
     ax2.set_ylabel("Amount (CNY)", fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
     ax2.grid(axis="y", alpha=0.3)
 
-    plt.tight_layout()
+    # Keep the two panel identifiers below the figure panels, matching the
+    # journal template's subfigure convention.
+    plt.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.text(0.25, 0.018, "(a)", ha="center", va="bottom",
+             fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
+    fig.text(0.75, 0.018, "(b)", ha="center", va="bottom",
+             fontsize=DEFAULT_LABEL_SIZE, fontweight="bold")
     save_figure(fig, filename, output_dir)
