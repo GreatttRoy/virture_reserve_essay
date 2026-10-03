@@ -494,6 +494,14 @@ $$
 \qquad (26)
 $$
 
+DCO与GO---j按式（26）确定的成本贡献比例$\phi _1^{m,k}$与$\phi _2^{m,k}$分摊第$k$档收益，即按各自边际成本贡献比例分配。该规则具有明确的合作博弈与电力市场经济学依据，并非任意约定。
+
+首先，从成本分摊的合作博弈视角看，联合体内部可视为一个两人成本分摊博弈。任一成员单独参与区域$i$备用市场时只能按自身边际成本${\lambda _{{\mathrm{DCO}}}}\left( {{b_k},t} \right)$或${\lambda _{{\mathrm{GO - j}}}}\left( {{b_k},t} \right)$获得收益，只有联合投标才能形成被市场接纳的容量---价格曲线；因此第$k$档收益$R_{{\mathrm{revenue}}}^{m,k}\left( t \right)$是两方资源共同贡献的结果，需要在两方之间分摊。当联合体的联合成本函数对各成员贡献可分离、且关于容量规模一次齐次时，Aumann---Shapley（A---S）分摊值是在有效性（收益恰好分配完毕）、可加性、对称性与规模不变性等公理下唯一确定的成本分摊程序，其分摊结果为各成员按其边际成本贡献${\lambda _{{\mathrm{DCO}}}}\left( {{b_k},t} \right)r_m^k\left( t \right)$与${\lambda _{{\mathrm{GO - j}}}}\left( {{b_k},t} \right)r_m^k\left( t \right)$承担联合成本（Aumann 和 Shapley，1974；Billera 和 Heath，1982）。在此基础上，出清价格高于联合边际成本所形成的合作剩余$\left[ {{\lambda _{{\mathrm{clear}}}}\left( t \right) - {\lambda _{{\mathrm{DCO}}}}\left( {{b_k},t} \right) - {\lambda _{{\mathrm{GO - j}}}}\left( {{b_k},t} \right)} \right]r_m^k\left( t \right)$按同一权重分摊，等价于将总收益按成本贡献比例分配。Moulin（1987）对合作剩余分配进行了公理化分析，指出按各方贡献（权利要求）比例分配是满足对称性、尺度不变性与一致性等公理的自然比例规则。
+
+其次，从博弈稳定性看，由于$\phi _1^{m,k},\phi _2^{m,k} \in \left[ {0,1} \right]$且$\phi _1^{m,k} + \phi _2^{m,k} = 1$，式（27）的分配满足整体理性（预算平衡）；只要出清价格不低于联合边际成本，各成员所得均不低于其自身成本贡献，满足个体理性，分配结果落入该合作博弈的核心，从而保证DCO与GO---j均有动机维持联合体。
+
+最后，从电力市场定价实践看，按边际成本贡献比例分摊是成本归因（cost-causation）原则的直接体现，与边际定价下盈余/亏损的Aumann---Shapley再分摊方法一致，已被用于备用等辅助服务的成本分摊与定价（Ju 和 Zhang，2006）。与平均分配、按容量均分或按报价高低分配等其他机制相比，成本贡献比例分配将各方收益与其实际承担的成本责任直接挂钩，避免了成员间的交叉补贴，在成员成本差异较大时仍能保持个体理性与联盟稳定。综上，式（25）---（26）可视为Aumann---Shapley分摊值在联合体线性成本结构下的具体实现，其分配比例由各成员的边际成本贡献内生决定。
+
 联合体各方总收益为：
 
 $$
@@ -851,3 +859,7 @@ S1收益为5100元，S2收益为1700元，供应商总成本为5640元（这里�
 - PJM Interconnection. 2019. *PJM Manual 11: Energy & Ancillary Services Market Operations*, Revision 101. https://learn.pjm.com/-/media/DotCom/documents/manuals/archive/m11/m11v101-energy-and-ancillary-services-market-operations-01-09-2019.ashx (accessed September 30, 2026).
 - 国家能源局华东监管局. 2023. 《华东电网备用辅助服务市场运营规则（试行）》. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf (accessed September 30, 2026).
 - 国家发展改革委、国家能源局. 2025. 《电力辅助服务市场基本规则》. https://www.gov.cn/gongbao/2025/issue_12046/202505/content_7023967.html (accessed September 30, 2026).
+- Aumann, Robert J., and Lloyd S. Shapley. 1974. *Values of Non-Atomic Games*. Princeton, NJ: Princeton University Press.
+- Billera, Louis J., and David C. Heath. 1982. "Allocation of Shared Costs: A Set of Axioms Yielding a Unique Procedure." *Mathematics of Operations Research* 7 (1): 32--39.
+- Moulin, Hervé. 1987. "Equal or Proportional Division of a Surplus, and Other Methods." *International Journal of Game Theory* 16 (3): 161--86.
+- Ju, Ge, and Lizi Zhang. 2006. "A Study of Reserve Aumann-Shapley Pricing Mechanism in a Competitive Electricity Market." In *2006 International Conference on Power System Technology*, 1--4. IEEE.
