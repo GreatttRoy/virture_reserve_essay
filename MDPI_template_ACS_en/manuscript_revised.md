@@ -1,284 +1,188 @@
 # Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers
 
-**Authors:** Jing Zuo, Jiaming Lu, Haoyang Feng, Qingling Wang, Yibo Wang,
-Wenjiao Du, Zhenyang Zeng, and Ping Yang
+**Authors:** Jing Zuo, Jiaming Lu, Haoyang Feng, Qingling Wang, Yibo Wang, Wenjiao Du, Zhenyang Zeng, and Ping Yang
 
-**Affiliations:** (1) Management Science Research Institute of Guangdong
-Power Grid Co., Ltd., Guangzhou 510220, China; (2) South China University of
-Technology, Guangzhou 510641, China.
+**Affiliations:** (1) Management Science Research Institute of Guangdong Power Grid Co., Ltd., Guangzhou 510220, China; (2) South China University of Technology, Guangzhou 510641, China.
 
-**Correspondence:** 202511083602@mail.scut.edu.cn (J.L.);
-eppyang@scut.edu.cn (P.Y.).
+**Correspondence:** Jiaming Lu (202511083602@mail.scut.edu.cn); Ping Yang (eppyang@scut.edu.cn).
 
-**Abstract.** With the increasing penetration of renewable energy,
-cross-regional reserve sharing faces transmission congestion and high reserve
-procurement costs. This paper proposes a virtual reserve service framework in
-which computing centers provide reserve by spatially migrating interruptible
-computing tasks. A dimensionally consistent task-flow model is established
-with task size, bandwidth, scheduling-period duration, queue dynamics,
-propagation and transmission delays, migration completion time, and a common
-task deadline. A sample-based conditional value-at-risk (CVaR) model then maps
-deadline violations into an explicit monetary risk cost. On this basis, a
-cross-regional virtual reserve consortium (CRVRC) mechanism coordinates data
-center operators and generation operators through joint quantity--price
-bidding and tiered pricing. The original three case studies are retained as
-baseline results for the deterministic model; numerical evaluation of the
-extended delay- and risk-aware model is left for subsequent recalculation.
+**Abstract:** This paper investigates virtual reserve provision through the spatial migration of interruptible AI computing tasks. The model uses task data size to establish consistent units for task rates, bandwidth, and scheduling-period duration, and incorporates task queues, propagation delay, transmission duration, migration completion time, and a common deadline. A sample-based conditional value-at-risk (CVaR) model is then formulated using the number of unfinished tasks at the deadline as the loss, which is mapped to an explicit monetary risk cost. A cross-regional virtual reserve consortium (CRVRC) coordinates data center operators and generation operators through joint quantity--price bidding and tiered pricing. The three retained case studies represent baseline results from the original deterministic model and have not yet been used to validate the additional delay and risk models.
 
-**Keywords:** virtual reserve service; computing center; spatial task
-migration; deadline; bandwidth; conditional value-at-risk; joint pricing
+**Keywords:** virtual reserve service; AI computing center; spatial task migration; deadline; bandwidth; conditional value-at-risk; joint pricing
+
+**Chinese Library Classification:** TM73; F123.9. **Document Code:** A
 
 # 1 Introduction
 
-The large-scale integration of renewable energy has substantially
-increased reserve capacity requirements in power systems. Cross-regional
-reserve resource allocation has therefore become an important issue for
-maintaining secure and economic system operation. Existing studies have
-mainly focused on reserve demand assessment, regional reserve sharing,
-and multi-energy coordinated dispatch. References (Dong et al. 2017;
-[Holttinen et al.]{.nocase} 2012; [Li et al.]{.nocase} 2025; [Cai, Dai,
-et al.]{.nocase} 2023; [Cai, Ding, et al.]{.nocase} 2023) improve
-reserve allocation efficiency from perspectives such as dynamic reserve
-configuration and regional joint optimization. However, these studies
-primarily focus on supply-side flexible resources and have not fully
-exploited the cross-regional reserve potential of demand-side adjustable
-loads.
+The large-scale integration of renewable energy has substantially increased reserve capacity requirements in power systems. Cross-regional allocation of reserve resources has therefore become an important issue for secure and economic system operation. Existing studies mainly address reserve requirement assessment, regional reserve sharing, and coordinated multi-energy dispatch. Dong et al. (2017), Holttinen et al. (2012), Li et al. (2025), and Cai et al. (2023a, 2023b) improve reserve allocation efficiency through dynamic reserve allocation and regional joint optimization. However, these studies primarily focus on supply-side flexible resources, leaving the cross-regional reserve potential of adjustable demand-side loads insufficiently explored.
 
-Compared with conventional adjustable loads, computing-center loads have high
-power density and strong spatial-temporal transferability. The participants
-considered here are computing centers whose primary business is model
-training, interruptible batch inference, genetic testing, animation rendering,
-and similar jobs that can be paused, checkpointed, and resumed at another
-site. Such a job has a measurable input or checkpoint-data size, commonly in
-GB or TB. Migrating these jobs reshapes electricity demand across regions and
-forms a cross-regional virtual reserve resource. Its principal physical basis
-is spatial migration flexibility, which is determined by whether a task is
-migratable, the source and destination processing limits, and inter-center
-bandwidth. Deadline, queueing, propagation, and migration-completion
-constraints are included to prevent this flexibility from being overstated.
+Compared with conventional adjustable loads, Internet data center (IDC) loads have high power density and substantial spatiotemporal flexibility. Task migration can redistribute electricity demand across regions and create cross-regional virtual reserve resources, offering a means to alleviate transmission congestion and improve reserve resource utilization. IDCs are therefore important demand-side flexible resources in renewable-rich power systems. Their participation in reserve optimization and market clearing requires load models and coordinated dispatch mechanisms that represent spatial and temporal task migration.
 
-For data center load modeling, references ([Zhang et al.]{.nocase} 2024;
-[Yang et al.]{.nocase} 2021; Lindberg et al. 2022) study workload allocation,
-cross-regional migration, and carbon-oriented regulation. Han et al. (2026)
-couple workload data size, allocated bandwidth, transmission time, and
-discrete scheduling periods. Zhu et al. (2023) further model optical-link
-bandwidth in Gbps and show that bandwidth and destination processing capacity
-can become binding limits on spatial migration potential.
+The participants considered in this paper are AI computing centers primarily performing model training, interruptible batch inference, genetic testing, animation rendering, and similar tasks that can be paused, checkpointed, and resumed. Task inputs or checkpoint data can be measured in GB or TB. Spatial task migration provides the principal physical basis for virtual reserve provision, subject to task migratability, source and destination processing capacity, and inter-center communication bandwidth. Deadline, queueing, propagation delay, and migration completion constraints ensure a complete assessment of reserve capability while preserving spatial migration as the defining feature of the product.
 
-For scheduling optimization and market mechanisms, references ([Wu et
-al.]{.nocase} 2023; Yang et al. 2024; [Wan et al.]{.nocase} 2023)
-further investigate incentive allocation, computing-power--electricity
-coordination, and carbon-oriented demand response mechanisms for data
-centers participating in grid operation. Nevertheless, existing work
-mainly focuses on demand response, energy consumption optimization, and
-carbon emission reduction. Joint modeling, joint quantity--price
-bidding, and market clearing for spatially transferable data center
-loads participating in cross-regional reserve services remain
-insufficiently studied. In particular, a declaration and trading
-framework is still needed for data centers and reserve generators to
-jointly form virtual reserve resources.
+For IDC load modeling, Zhang et al. (2024), Yang et al. (2021), and Lindberg et al. (2022) investigate workload allocation, cross-regional migration, and carbon-oriented load adjustment, respectively, demonstrating the feasibility of IDC participation in power system operation. Han et al. (2026) relate task data size, allocated bandwidth, transmission time, and discrete scheduling periods. Zhu et al. (2023) express optical-link bandwidth in Gbps and identify bandwidth and destination processing capacity as potential limits on spatial migration capability.
 
-To address these gaps, this paper proposes a virtual reserve service design
-based on spatially transferable computing loads. The contributions are: (1) a
-dimensionally consistent migration and queue model that accounts for task
-data size, processing limits, bandwidth, propagation and transmission time,
-completion time, and a common deadline; (2) a sample-based CVaR model that
-maps deadline violations into monetary risk cost; and (3) a thermal
-generator--computing-center joint virtual reserve service with joint bidding
-by multiple computing centers and generating units.
+For dispatch optimization and market mechanisms, Wu et al. (2023), Yang et al. (2024), and Wan et al. (2023) investigate incentive allocation, coordination of computing and electric power, and carbon-oriented demand response for IDCs. Nevertheless, existing research mainly focuses on demand response, energy optimization, and carbon reduction. Joint modeling, joint quantity--price bidding, and market clearing for cross-regional reserve services provided by spatially transferable IDC loads remain insufficiently studied. In particular, a bidding and trading framework is needed for IDCs and reserve generating units to jointly provide virtual reserve resources.
 
-# 2 Data Center Load Modeling for Virtual Reserve Services
+To address these issues, this paper proposes virtual reserve services based on the spatial migration of AI computing tasks. The main contributions are: (1) a migration model with consistent units for task data size, processing capacity, bandwidth, propagation and transmission time, task queues, migration completion time, and a common deadline; (2) a sample-based CVaR model that maps deadline violations to monetary risk costs; and (3) a virtual reserve service and joint quantity--price bidding mechanism involving multiple AI computing centers and thermal generating units.
+
+# 2 IDC Load Modeling for Virtual Reserve Services
 
 ## 2.1 Migration Capability and Constraint Modeling
 
-The spatial-temporal transferability of computing-center loads is the basis of
-the proposed service. Online interactive traffic is excluded because its
-strict real-time latency leaves little dependable reserve potential. The model
-instead covers checkpointable compute-intensive jobs, including training,
-batch inference, genetic testing, and rendering. Each task is described by a
-data size and may be queued, processed locally, or migrated once to another
-center.
+The spatiotemporal flexibility of IDC loads is the basis of virtual reserve provision. According to their sensitivity to delay, workloads can be classified as online and offline workloads. Online workloads have limited temporal flexibility and thus limited potential for virtual reserve provision. Offline workloads are more flexible in time; compute-intensive tasks, with relatively low migration costs and substantial spatiotemporal flexibility, are the principal resources considered for virtual reserve provision.
 
-Let each scheduling period have duration $\Delta t$ hours. Task arrival,
-processing, and migration variables are rates in tasks/h; $s$ is the average
-data size in GB/task; and $B_{uv,t}$ is link bandwidth in GB/h. The amount of
-data sent and link capacity available during a period are therefore both in
-GB, giving the dimensionally consistent constraint
+This paper considers spatially migratable compute-intensive tasks, treats task migration volume as a decision variable, and characterizes processing capacity using per-server processing capability. Let the scheduling-period duration be $\Delta t$ hours. Task arrival, processing, and migration rates are measured in tasks/h; $s$ is the average data size per task, in GB/task; and $B_{uv,t}$ is link bandwidth, in GB/h. The migrated data volume and available link capacity within a scheduling period are therefore both measured in GB:
 
 $$
-s\,y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad
-0\le B_{uv,t}\le \overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
+s y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
 $$
-
-Bandwidth reported in Gbps is converted before use according to
-$B[\mathrm{GB/h}]=450\,B[\mathrm{Gbps}]$, because 1 byte equals 8 bits and 1 h
-equals 3600 s. Equivalently, $B[\mathrm{Gbps}]=B[\mathrm{GB/h}]/450$.
-
-The power model uses the executed-task rate:
 
 $$
 \left\{\begin{aligned}
 P_{IDC,i,t}
-&=\sum_{u\in U_i}\left[\alpha_{u,t}p_{u,t}+P_{u,t}^{\mathrm{mig}}\right]+\beta_{i,t},\\
-P_{u,t}^{\mathrm{mig}}
-&=\frac{\displaystyle\sum_{v:(u,v)\in\mathcal E}E_{uv,t}^{\mathrm{send}}
-+\displaystyle\sum_{v:(v,u)\in\mathcal E}E_{vu,t}^{\mathrm{recv}}}{1000\Delta t}.
+&=\sum_{u\in U_i}\left[\alpha_{u,t}p_{u,t}+P_{\mathrm{mig},u,t}\right]+\beta_{i,t},\\
+P_{\mathrm{mig},u,t}
+&=\frac{\displaystyle\sum_{v:(u,v)\in\mathcal E}E_{\mathrm{send},uv,t}
++\displaystyle\sum_{v:(v,u)\in\mathcal E}E_{\mathrm{recv},vu,t}}{1000\Delta t}.
 \end{aligned}\right.\qquad (2)
 $$
 
-Equation (2) uses facility-level quantities. The terms $\alpha_{u,t}p_{u,t}$ and $\beta_{i,t}$ represent normal task execution and baseline operation, including routine communication. The additional power $P_{u,t}^{\mathrm{mig}}$ covers only migration-induced checkpoint saving, packing, sending, receiving, and restoration. The nonnegative quantities $E^{\mathrm{send}}$ and $E^{\mathrm{recv}}$ are the additional facility-level energy actually consumed in each slot, in kWh; they exclude normal computation and routine communication already included in the baseline model. Since $\Delta t$ is in hours, division by $1000\Delta t$ gives MW. Facility overhead is included in the energy coefficients, so no explicit PUE multiplier is used.
-
-Here $p_{u,t}$ is the total processing rate, not the arrival rate. Here $\alpha_{u,t}$ is the **unit task power consumption
-coefficient** of computing center $u$ in period $t$. It can differ across
-centers because their servers, cooling systems, and operating states differ.
-Consequently, migrating the same task rate $y_{u\to v,t}$ reduces source computation power by
-$\alpha_{u,t}y_{u\to v,t}$ MW and adds
-$\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW at the destination; these two power
-computation-power changes are generally unequal; net reserve also accounts for the migration power in Equation (2). The model therefore does not assume that task
-migration conserves electricity consumption across locations, and the
-destination-side generator-reserve constraint is evaluated using the actual
-destination coefficient.
+Equation (2) uses facility-level power and energy quantities. The terms $\alpha_{u,t}p_{u,t}$ and $\beta_{i,t}$ represent normal task processing and baseline operating power, respectively, including routine communication overhead. The term $P_{\mathrm{mig},u,t}$ represents only the additional power required for checkpointing, packaging, sending, receiving, and restoring tasks during cross-center migration. The quantities $E_{\mathrm{send}}$ and $E_{\mathrm{recv}}$ are the additional facility-level energy consumption occurring in each period, in kWh, excluding normal computing and routine communication already included in the baseline model. Since $\Delta t$ is measured in hours, division by $1000\Delta t$ converts energy to power in MW. Facility auxiliary consumption is included in the energy coefficients, so no explicit PUE multiplier is applied.
 
 $$
-p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad
-y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
+p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
 $$
 
-Data centers continuously receive different task batches at different times; tasks within each batch arrive simultaneously and share a common deadline. Following the discrete queue structure in Zhang (2021), the equations below describe a given batch with arrival slot $t_0$ and deadline slot $t_D$, whose end is its completion deadline. The zero arrivals after $t_0$ in (3a) apply only to this batch and do not preclude arrivals of other batches. Each batch has its own arrival and deadline slots. The index $d$ denotes elapsed slots since task release; migration resets neither release nor deadline. For a given batch, the active layer at slot $t$ is $d=t-t_0$. Queue quantities and deadline losses below are batch-specific; concurrent batches must jointly satisfy the processing-capacity limits.
+An IDC continuously receives different task batches with different arrival times. Tasks within the same batch arrive simultaneously and share a common deadline. Following the discrete task queue structure of Zhang (2021), queue evolution and deadline risk are described for a given batch. Its arrival and deadline periods are denoted by $t_0$ and $t_D$, respectively, and its completion deadline is the end of period $t_D$. The zero arrival rate for $t>t_0$ in (3a) applies only to this batch and does not imply that the IDC stops receiving other batches. Each batch has its own arrival period and deadline. The index $d$ denotes the cumulative number of periods elapsed since task release; migration does not reset the batch release time or deadline. For a given batch, period $t$ corresponds to queue layer $d=t-t_0$. The queue quantities and deadline loss below are evaluated for that batch. When multiple batches run concurrently, their combined processing rates must satisfy the processing capacity upper bound.
 
 $$
 d=t-t_0,\qquad D=t_D-t_0,\qquad a_{u,t}(\xi)=0\quad(t>t_0).\qquad (3a)
 $$
 
-Only external task arrivals are uncertain. Here $\widehat a_{u,t}$ is the predicted arrival rate and $\xi_{u,t}$ is its random prediction error, both in tasks/h. External arrivals are new submissions by users; transfers between centers are not counted as new arrivals. The index $\ell$ identifies a sample $\xi_\ell$, not a second uncertainty. Samples must satisfy nonnegative arrivals.
+Only the external task arrival rate is uncertain. The forecast arrival rate $\widehat a_{u,t}$ and random forecast error $\xi_{u,t}$ are both measured in tasks/h. External arrivals refer only to tasks newly submitted by users; migrated tasks are not counted again as external arrivals. The index $e$ identifies the error sample $\xi_e$ rather than another source of uncertainty. All samples must yield nonnegative arrival rates.
 
 $$
-a_{u,t}(\xi)=\widehat a_{u,t}+\xi_{u,t}\ge0,\qquad a_{u,t,\ell}=a_{u,t}(\xi_\ell),\quad \ell=1,\ldots,L.\qquad (3b)
+a_{u,t}(\xi)=\widehat a_{u,t}+\xi_{u,t}\ge0,\qquad a_{u,t,e}=a_{u,t}(\xi_e),\quad e=1,\ldots,L.\qquad (3b)
 $$
 
-Here $P_{IDC,i,t}$ is the data-center power consumption at node $i$ in slot $t$, in MW; $IDC$ is the set of nodes hosting data centers, $U_i$ is the set of data centers at node (region) $i$, and $U$ is the set of all modeled data centers. The power-model coefficients are $\alpha_{u,t}$ and $\beta_{i,t}$, with the latter representing fixed power at node $i$. The deterministic processing-rate limit of center $u$ in slot $t$ is $\overline p_{u,t}$. Incoming and outgoing migration rates are $y_{v\to u,t}$ and $y_{u\to v,t}$, respectively, in tasks/h; $\overline B_{uv}$ is the link bandwidth limit, and $B_{\mathrm{IDC}}^{ij}$ is the set of connected center pairs between regions $i$ and $j$. In the model, $q_{u,t}^{(d)}$ is the available queue quantity in layer $d$, including waiting tasks and arrived transfers; external arrivals of newly submitted tasks are separately denoted by $a_{u,t}$ to distinguish arrivals from the queue state.
+Here, $P_{IDC,i,t}$ is the IDC power consumption at bus $i$ in period $t$, in MW; $IDC$ is the set of buses with IDCs; $U_i$ is the set of IDCs at bus (region) $i$; and $U$ is the set of all modeled IDCs. The quantities $\alpha_{u,t}$ and $\beta_{i,t}$ are power consumption model coefficients, with the latter representing the fixed power at bus $i$. The parameter $\overline p_{u,t}$ is the deterministic processing rate upper bound of IDC $u$ in period $t$. The variables $y_{v\to u,t}$ and $y_{u\to v,t}$ are incoming and outgoing task migration rates, respectively, in tasks/h; $\overline B_{uv}$ is the link bandwidth upper bound; and $B_{\mathrm{IDC}}^{ij}$ is the set of communication-connected IDC pairs between regions $i$ and $j$. The quantity $q_{u,t}^{(d)}$ represents the available queue in layer $d$, including waiting tasks and migrated tasks that have arrived. Newly submitted external tasks are represented separately by the arrival rate $a_{u,t}$ to distinguish task arrivals from queue states.
 
-Queue layers classify tasks by elapsed slots since release; departure from layer $k$ means that $k$ slots have elapsed at departure. For a given batch, $k=h-t_0$.
+Queue layers are indexed by the cumulative number of periods elapsed since task release. A task migrating from layer $k$ has already spent $k$ periods in the system at departure. For a given batch, $k=h-t_0$.
 
-The set $\mathcal M_{u,t,d,\ell}$ contains all transfer records $(v,h,k)$ that arrive at center $u$ in slot $t$ and enter layer $d$ under sample $\ell$. Here $v$ is the source center, $h$ the departure slot, and $k$ the departure layer; $\mathcal E$ is the available-link set and $n_{vu,h,\ell}$ is the arrival offset defined in (5a). The two equalities select the arrival slot and elapsed-slot layer. This is an indexing set, not an additional decision variable; summation over an empty set is zero:
+The set $\mathcal M_{u,t,d,e}$ contains all migration records $(v,h,k)$ for sample $e$ that arrive at IDC $u$ in period $t$ and enter queue layer $d$. Here, $v$ is the source IDC, $h$ is the departure period, and $k$ is the queue layer at departure; $\mathcal E$ is the set of available migration links; and $n_{vu,h,e}$ is the arrival-period offset defined in (5a). The two equalities in the set specify the arrival period and the cumulative number of elapsed periods at arrival, respectively. This is an index set for selecting incoming migration terms, rather than an additional decision variable. The corresponding sum is zero when no migration record satisfies these conditions.
 
 $$
-\mathcal M_{u,t,d,\ell}=\left\{\begin{aligned}
+\mathcal M_{u,t,d,e}=\left\{\begin{aligned}
 (v,h,k):\ &(v,u)\in\mathcal E,\quad t_0\le h\le t,\quad 0\le k\le D,\\
-&h+n_{vu,h,\ell}=t,\quad k+n_{vu,h,\ell}=d
+&h+n_{vu,h,e}=t,\quad k+n_{vu,h,e}=d
 \end{aligned}\right\}.\qquad (3c)
 $$
 
-The first equation in (3d) adds newly released tasks, residual tasks retained locally from the preceding slot, and transfers arriving in the current slot. The indicator $\mathbf 1_{\{d=0\}}$ places new releases only in layer zero. The indicator $\mathbf 1_{\{d\ge1\}}$ moves residual tasks from layer $d-1$ to layer $d$ after one elapsed slot. Arriving transfers are assigned by (3c), including the slots spent in transit. These indicators merely write the layer transitions compactly; they are neither probabilities nor scheduling decisions.
+The first equation in (3d) states that the available tasks in the current layer equal newly released tasks in the current period, unfinished tasks remaining at the same IDC from the preceding period, and migrated tasks arriving in the current period. Indicator functions assign the first two sources to the appropriate layers. Newly released tasks enter only layer $d=0$, hence the multiplier $\mathbf 1_{\{d=0\}}$. The remaining tasks in layer $d-1$ of the preceding period move to layer $d$ after one period and are included only when $d\ge1$. Incoming migrated tasks are assigned to their arrival layers according to (3c), with migration time included in $d$. The indicator functions provide a unified expression for queue evolution and do not represent additional probabilities or scheduling decisions.
 
-The queue dynamics and task conservation are
+Queue evolution and task conservation are expressed as follows:
 
 $$
 \left\{\begin{aligned}
-q_{u,t,\ell}^{(d)}
-&=\mathbf 1_{\{d=0\}}a_{u,t,\ell}
-+\mathbf 1_{\{d\ge1\}}r_{u,t-1,\ell}^{(d-1)}
-+\sum_{(v,h,k)\in\mathcal M_{u,t,d,\ell}}y_{v\to u,h,\ell}^{(k)},\\
-r_{u,t,\ell}^{(d)}
-&=q_{u,t,\ell}^{(d)}-p_{u,t,\ell}^{(d)}
--\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t,\ell}^{(d)}\ge0,\\
-p_{u,t,\ell}^{(d)}&\ge0,\qquad y_{u\to v,t,\ell}^{(d)}\ge0,
+q_{u,t,e}^{(d)}
+&=\mathbf 1_{\{d=0\}}a_{u,t,e}
++\mathbf 1_{\{d\ge1\}}r_{u,t-1,e}^{(d-1)}
++\sum_{(v,h,k)\in\mathcal M_{u,t,d,e}}y_{v\to u,h,e}^{(k)},\\
+r_{u,t,e}^{(d)}
+&=q_{u,t,e}^{(d)}-p_{u,t,e}^{(d)}
+-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t,e}^{(d)}\ge0,\\
+p_{u,t,e}^{(d)}&\ge0,\qquad y_{u\to v,t,e}^{(d)}\ge0,
 \qquad d=0,\ldots,D.
 \end{aligned}\right.\qquad (3d)
 $$
 
-Here $q_{u,t,\ell}^{(d)}$ is the available queue quantity, $p_{u,t,\ell}^{(d)}$ the actual completed-task rate, $y_{u\to v,t,\ell}^{(d)}$ the outgoing transfer rate, and $r_{u,t,\ell}^{(d)}$ the residual queue quantity after slot $t$. All are expressed in tasks/h; multiplication by $\Delta t$ gives task counts. In particular, $r_{u,t_D,\ell}^{(d)}\Delta t$ is the terminal residual count of layer $d$. Initial residuals and transfers before $t_0$ are zero, and layer zero has no predecessor (define $r_{u,t,\ell}^{(-1)}=0$). Its own residual $r_{u,t,\ell}^{(0)}$ can nevertheless be positive and advances to layer one in the next slot. The indicator $\mathbf 1_{\{A\}}$ equals one when condition $A$ holds and zero otherwise. The aggregate migration rate is $y_{u\to v,t,\ell}=\sum_{d=0}^{D}y_{u\to v,t,\ell}^{(d)}$. Tasks cannot be processed before arrival or processed twice. A task migrated once is excluded from further outgoing transfers, consistently with the one-migration assumption. A transfer arriving after $t_D$ remains unfinished in transit and is not discarded from task conservation.
+Here, $q_{u,t,e}^{(d)}$ is the available queue quantity, $p_{u,t,e}^{(d)}$ is the actual task completion rate, $y_{u\to v,t,e}^{(d)}$ is the outgoing migration rate, and $r_{u,t,e}^{(d)}$ is the queue remaining at the end of the period. These quantities are expressed in tasks/h and become task counts when multiplied by $\Delta t$. Thus, $r_{u,t_D,e}^{(d)}\Delta t$ is the number of unfinished tasks in layer $d$ at the deadline. Queue remainders and migration quantities before $t_0$ are zero. Layer zero has no preceding layer, so its preceding-layer remainder is set to zero by defining $r_{u,t,e}^{(-1)}=0$. However, its own remainder after processing, $r_{u,t,e}^{(0)}$, may be positive and moves to layer one in the next period. The indicator $\mathbf 1_{\{A\}}$ equals 1 when condition $A$ holds and 0 otherwise. The total migration rate is $y_{u\to v,t,e}=\sum_{d=0}^{D}y_{u\to v,t,e}^{(d)}$. Tasks cannot be processed before arrival or processed more than once. A task that has already been migrated cannot be included again in outgoing migration, consistent with the single-migration assumption. Tasks arriving after the deadline remain unfinished tasks in transit and cannot be removed from task conservation.
 
-The nominal schedule uses predicted arrivals ($\xi=0$) and must complete the batch by its deadline:
-
-$$
-H(x,0)=0.\qquad (3e)
-$$
-
-The function $H$, defined in Equation (22a), includes both residual queues and unfinished transfers. Nominal deadline feasibility therefore concerns the whole batch, rather than clearing only one queue layer. In uncertain samples terminal residuals are retained; no constraint sets them or $H_\ell$ to zero.
-
-Processing-capacity limits are deterministic given parameters:
+The nominal sample is denoted by $e=0$ and $\xi_0=0$. The nominal plan is scheduled using forecast task arrivals and must satisfy the deadline specified by the task submitter or service agreement:
 
 $$
-0\le p_{u,t,\ell}=\sum_{d=0}^{D}p_{u,t,\ell}^{(d)}\le\overline p_{u,t},\quad u\in U,\ t\in T,\ \ell=1,\ldots,L.\qquad (4)
+H_0(x)=H(x,\xi_0)=H(x,0)=0,\qquad \xi_0=0.\qquad (3e)
 $$
 
-No processing-capacity, failure, or bandwidth uncertainty is introduced. Sample-dependent bandwidth allocations are scheduling decisions bounded by the same deterministic link capacity in Equation (1); Equation (1) applies to each sample. Unsubscripted scheduling variables denote the nominal quantities elsewhere in the manuscript.
+The loss $H$, defined in (22a), includes both tasks remaining within IDCs and unfinished tasks in transit. The nominal deadline requirement therefore applies to all tasks rather than only one queue layer. Uncertain samples retain their unfinished tasks at the deadline; neither their queue remainders nor $H_e$ are forced to zero.
 
-For a migration batch, transmission and propagation times are
+The processing capacity upper bound of each IDC in each period is a given deterministic parameter:
 
 $$
-S_{uv,t,\ell}=s\,y_{u\to v,t,\ell}\Delta t,\qquad
-\tau_{uv,t,\ell}^{\mathrm{tx}}=\frac{S_{uv,t,\ell}}{B_{uv,t,\ell}},\qquad
-\tau_{uv}^{\mathrm{prop}}=\frac{d_{uv}}{3600\,c_f}.\qquad (5)
+0\le p_{u,t,e}=\sum_{d=0}^{D}p_{u,t,e}^{(d)}\le\overline p_{u,t},\quad u\in U,\ t\in T,\ e=0,\ldots,L.\qquad (4)
 $$
 
-Here $s$ is in GB/task, $B$ in GB/h, $\Delta t$ in h, $d_{uv}$ is the route distance in km, and $c_f$ is the effective propagation speed in optical fiber, taken as $c_f\approx2\times10^5$ km/s (approximately $0.67c$, where $c$ is the vacuum speed of light). The ratio $d_{uv}/c_f$ is in seconds and is divided by 3600 to obtain hours. Thus propagation time, transmission time, and the scheduling interval in (5) use hours consistently. The discrete transmission occupation and total arrival offset are
+Processing capacity, failures, and bandwidth are not modeled as uncertain. Migration routes, total migration quantities, and bandwidth are determined before reserve bids are submitted, and the same migration plan is used for all task arrival samples. Only continuous task processing rates are adjusted after actual arrivals are observed. The deterministic link capacity bounds in (1) apply to this common plan. Outgoing migration rates assigned to individual queue layers may vary with observed queue states, but their sum must equal the precommitted migration rate. A migration plan is infeasible if a sample has insufficient available tasks. Below, migration and bandwidth variables without a sample index denote the common plan, whereas other processing and power variables without a sample index denote the nominal plan.
+
+The data volume, transmission time, and propagation delay of a migration batch are given by
+
+$$
+S_{uv,t,e}=s\,y_{u\to v,t,e}\Delta t,\qquad
+\tau_{\mathrm{tx},uv,t,e}=\frac{S_{uv,t,e}}{B_{uv,t,e}},\qquad
+\tau_{\mathrm{prop},uv}=\frac{d_{uv}}{3600\,c_f}.\qquad (5)
+$$
+
+Here, $s$ is measured in GB/task, $B$ in GB/h, and $\Delta t$ in hours; $d_{uv}$ is the route distance in km; and $c_f$ is the effective propagation speed in optical fiber, approximately $c_f\approx2\times10^5$ km/s (about $0.67c$, where $c$ is the speed of light in vacuum). The ratio $d_{uv}/c_f$ gives seconds, which are converted to hours by division by 3600. Thus, propagation delay, transmission time, and scheduling-period duration in (5) are all expressed in hours. The number of periods occupied by transmission alone and the arrival offset including propagation delay are
 
 $$
 \left\{\begin{aligned}
-n_{uv,t,\ell}^{\mathrm{tx}}
-&=\left\lceil\frac{\tau_{uv,t,\ell}^{\mathrm{tx}}}{\Delta t}\right\rceil,\\
-n_{uv,t,\ell}
-&=\left\lceil\frac{\tau_{uv,t,\ell}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}}{\Delta t}\right\rceil.
+n_{\mathrm{tx},uv,t,e}
+&=\left\lceil\frac{\tau_{\mathrm{tx},uv,t,e}}{\Delta t}\right\rceil,\\
+n_{uv,t,e}
+&=\left\lceil\frac{\tau_{\mathrm{tx},uv,t,e}+\tau_{\mathrm{prop},uv}}{\Delta t}\right\rceil.
 \end{aligned}\right.\qquad (5a)
 $$
 
-The ceiling $\lceil z\rceil$ is the smallest integer not less than $z$; thus 1.2 slots occupy 2 slots. Data arrive in slot $t+n_{uv,t,\ell}$ and cannot be processed earlier. Positive transfers require positive allocated bandwidth. For zero transfer volume the transmission time and slot offset are set to zero without evaluating $0/0$. Nominal reserve transfers must meet the response-window and deadline conditions in Equation (7a), together with the queue and processing constraints. Arrival before the deadline alone does not guarantee completion.
+The operator $\lceil z\rceil$ returns the smallest integer not less than $z$; for example, 1.2 periods are rounded up to 2 periods. Data arrive in period $t+n_{uv,t,e}$ and cannot be processed earlier. A positive migration quantity requires positive allocated bandwidth. With no migration, transmission time and the period offset are zero, avoiding evaluation of $0/0$. Nominal reserve-related migration must satisfy the response-window and deadline conditions in (7a), together with queue and processing constraints. Arrival before the deadline alone does not ensure completion by the deadline.
 
-Bandwidth conversion is
+Link bandwidth is converted as follows:
 
 $$
 B[\mathrm{GB/h}]=450\,B[\mathrm{Gbps}].\qquad (5b)
 $$
 
-The unit task power consumption coefficient $\alpha_{u,t}$ is in MW/(task/h), equivalently MWh/task, and $\beta_{i,t}$ is in MW. Migration changes processing location and availability time, while committed reserve quantities restrict executable load; both affect actual completion. A bid price alone does not change processing. The explicit discrete queue models this interruptible batch, while the CVaR calculation follows Han et al. (2026); their short-timescale queueing-delay formula (9) is not imposed as a second waiting-time model for the same batch. Future renewable-generation box uncertainty is outside this data-center formulation and requires explicit coupling when the grid model is added.
+The fixed migration plan uses the same transmitted data volume, bandwidth, and arrival offset across all forecast error samples:
 
-Based on these constraints, the cross-regional migration capability of
-data centers is defined. Consider regions $i$ and $j$, where the data
-center sets are ${U_i}$ and ${V_j}$, respectively. The migration
-capability between two data centers and the total interregional
-migration capability are:
+$$
+y_{u\to v,t,e}=y_{u\to v,t},\qquad
+B_{uv,t,e}=B_{uv,t},\qquad
+S_{uv,t,e}=S_{uv,t},\qquad
+n_{uv,t,e}=n_{uv,t},\quad e=0,\ldots,L.\qquad (5c)
+$$
+
+Equation (5c) prevents migration routes or discrete arrival periods from changing after actual task arrivals are observed. Equation (3d) must still be checked in each sample to ensure that tasks are available at departure. The common nominal plan corresponds to $e=0$ and satisfies the unfinished-task requirement in (3e).
+
+The unit task power coefficient $\alpha_{u,t}$ is measured in MW/(tasks/h), equivalently MWh/task, and $\beta_{i,t}$ is fixed power in MW. Because the coefficients differ among IDCs, the same migration rate reduces source computing power by $\alpha_{u,t}y_{u\to v,t}$ MW and increases destination computing power by $\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW; these changes are generally unequal. Net reserve provision must also account for the migration power in (2). Destination reserve constraints use the destination IDC's own coefficient. Migration changes the processing location and the time at which tasks can be processed, while committed reserve quantities restrict the executable load; both affect task completion. Bid prices alone do not directly change processing rates. A discrete queue represents the interruptible task batch considered here. The CVaR calculation follows Han et al. (2026), without additionally applying their short-timescale queueing-delay approximation in (9) to the same batch. The renewable energy box uncertainty set is linked to this model when the joint power system model is formulated; power system uncertainty is not introduced in this subsection.
+
+Cross-regional IDC migration capability is defined under the preceding constraints. Consider regions $i$ and $j$, with IDC sets ${U_i}$ and ${V_j}$, respectively. The migration capability between two IDCs and the total capability between the regions are
 
 $$
 M_{u \to v}^{i \to j}\left( t \right) = {y_{u \to v,t}} \cdot {\alpha _u},u \in {U_i},v \in {V_j}\qquad (6)
 $$
 
 $$
-M_{\mathrm{total}}^{i \to j}(t)
-= \sum_{(u,v) \in B_{\mathrm{IDC}}^{ij}} \alpha_u y_{u \to v,t}
-\qquad (7)
+M_{{\mathrm{total}}}^{i \to j}\left( t \right) = \sum_{\left( {u,v} \right) \in B_{{\mathrm{IDC}}}^{ij}} {y_{u \to v,t}} \cdot {\alpha _u}\qquad (7)
 $$
 
-where $M_{u \to v}^{i \to j}\left( t \right)$ is the migratable load
-capacity from data center $u$ in region $i$ to data center $v$ in region
-$j$ at time $t$; ${\alpha _u}$ is the unit task power consumption coefficient
-of data center $u$; and $M_{{\mathrm{total}}}^{i \to j}\left( t \right)$ is the
-total migratable load capacity from region $i$ to region $j$ at time
-$t$.
+Here, $M_{u \to v}^{i \to j}\left( t \right)$ is the transferable load capacity from IDC $u$ in region $i$ to IDC $v$ in region $j$ at time $t$; ${\alpha _u}$ is the power conversion coefficient of IDC $u$; and $M_{{\mathrm{total}}}^{i \to j}\left( t \right)$ is the total transferable load capacity from region $i$ to region $j$ at time $t$.
 
-## 2.2 Cross-Regional Generator--Data Center Joint Reserve Capacity Modeling
+## 2.2 Cross-Regional Generator--IDC Joint Reserve Capacity Modeling
 
-The service migrates interruptible computing jobs from region $i$ to region
-$j$, thereby reducing power in region $i$. Generators in region $j$ support
-the additional destination load. Let $T_t^{\mathrm{res}}$ be the reserve response
-window. Only paths whose data arrive within that window and leave enough time
-to finish before the common deadline are eligible:
+The proposed service reduces electricity demand in region $i$ by migrating interruptible AI computing tasks to region $j$, where reserve generating units support the resulting load increase. Let $T_{\mathrm{res},t}$ denote the reserve response window. Only migration paths whose data can arrive within this window and whose tasks can be completed by the common deadline are considered for deliverable reserve provision:
 
 $$
-\mathcal E_t^{\mathrm{res}}=\{(u,v)\in\mathcal E:\
-\tau_{uv,t}^{\mathrm{tx}}+\tau_{uv}^{\mathrm{prop}}\le T_t^{\mathrm{res}},\ 
-t+n_{uv,t}\le t_D\}.\qquad (7a)
+\mathcal E_{\mathrm{res},t}=\{(u,v)\in\mathcal E:\tau_{\mathrm{tx},uv,t}+\tau_{\mathrm{prop},uv}\le T_{\mathrm{res},t},\ t+n_{uv,t}\le t_D\}.\qquad (7a)
 $$
 
-The resulting released and additional loads are
+Source load reductions are therefore counted as reserve capacity only after migration completion. Different source and destination coefficients can produce unequal load reductions and increases. Generation reserve must cover the destination load increase rather than simply match the source reduction.
 
-Transfers arriving at destination $v$ in slot $t\prime$ are indexed by $\mathcal A_{v,t\prime}=\{(u,h):(u,v)\in\mathcal E_h^{\mathrm{res}},\ h+n_{uv,h}=t\prime\}$.
+To aggregate migrated tasks by their actual destination arrival periods, define the arrival set $\mathcal A_{v,t'}=\{(u,t):(u,v)\in\mathcal E_{\mathrm{res},t},\ t+n_{uv,t}=t'\}$.
 
-Reserve is measured as the net power change relative to the no-migration operating plan. The source-side computation reduction is reduced by any additional migration power remaining in the response slot. Destination support covers both additional computation power and migration power actually consumed in that slot. Receiving and restoration energy is assigned to its actual slot even when no new computational workload arrives in that slot.
+Reserve capacity is measured as the net power change relative to the no-migration operating plan. Source computing load reductions are reduced by additional migration power still present during the response period. Destination support requirements include the computing load increase and the additional migration power actually incurred in that period. Receiving and restoration power are assigned to the periods in which they occur, even if no new computing tasks arrive during those periods.
 
 $$
-R_{\mathrm{release}}^{i,u}(t)=\alpha_{u,t}\sum_{v:(u,v)\in\mathcal E_t^{\mathrm{res}}}y_{u\to v,t}-P_{u,t}^{\mathrm{mig}}\ge0\qquad (8)
+R_{\mathrm{release}}^{i,u}(t)=\alpha_{u,t}\sum_{v:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}-P_{\mathrm{mig},u,t}\ge0\qquad (8)
 $$
 
 $$
@@ -286,681 +190,639 @@ R_{\mathrm{release}}^i(t)=\sum_{u\in U_i}R_{\mathrm{release}}^{i,u}(t)\qquad (9)
 $$
 
 $$
-R_{\mathrm{consume}}^{j,v}(t\prime)=\alpha_{v,t\prime}\sum_{(u,t)\in\mathcal A_{v,t\prime}}y_{u\to v,t}+P_{v,t\prime}^{\mathrm{mig}}\qquad (10)
+R_{\mathrm{consume}}^{j,v}(t\prime)=\alpha_{v,t\prime}\sum_{(u,t)\in\mathcal A_{v,t\prime}}y_{u\to v,t}+P_{\mathrm{mig},v,t\prime}\qquad (10)
 $$
 
 $$
 R_{\mathrm{consume}}^j(t\prime)=\sum_{v\in V_j}R_{\mathrm{consume}}^{j,v}(t\prime)\qquad (11)
 $$
 
+Equations (10)--(11) give the nominal load increase when migrated tasks start processing in their arrival periods. If queueing delays processing, the joint power system model must verify destination generation support capacity using the IDC power difference in the actual processing periods.
 
 $$
-R_{\mathrm{consume}}^j(t\prime)\le\sum_{g\in G_j}R_{g,t\prime}^{\mathrm{gen}}\qquad (12)
+R_{\mathrm{consume}}^j(t\prime)\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime}\qquad (12)
 $$
 
 $$
-s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad
-(u,v)\in\mathcal E_t^{\mathrm{res}}\qquad (13)
+s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad (u,v)\in\mathcal E_{\mathrm{res},t}\qquad (13)
 $$
 
-Here $R_{\mathrm{release}}^{i,u}(t)$ and $R_{\mathrm{release}}^i(t)$ are the releasable power of source data center $u$ and all data centers in region $i$ in slot $t$, respectively; $R_{\mathrm{consume}}^{j,v}(t)$ and $R_{\mathrm{consume}}^j(t)$ are the additional power consumption caused by migrated tasks at destination data center $v$ and all data centers in region $j$, respectively, charged to their actual arrival slots. The unit task power consumption coefficient $\alpha_{v,t}$ is in MW/(task/h); $G_j$ is the set of reserve generators in region $j$, and $R_{g,t}^{\mathrm{gen}}$ is the available reserve capacity of unit $g$ in MW; $\overline B_{uv}$ is the bandwidth limit between centers $u$ and $v$ in GB/h. The source-side reduction is available to the reserve product only after the migration completion condition in $\mathcal E_t^{\mathrm{res}}$ has been met. The response window and deadline exclude transfers that cannot deliver reserve in time.
+Here, $R_{\mathrm{release}}^{i,u}(t)$ and $R_{\mathrm{release}}^i(t)$ are the power released by source IDC $u$ and all source IDCs in region $i$, respectively, in period $t$. The quantities $R_{\mathrm{consume}}^{j,v}(t)$ and $R_{\mathrm{consume}}^j(t)$ are the power increases at destination IDC $v$ and all destination IDCs in region $j$, respectively, due to migrated tasks, assigned to their actual arrival periods. The unit task power coefficient $\alpha_{v,t}$ of IDC $v$ is measured in MW/(tasks/h). The set $G_j$ contains existing reserve generating units in region $j$, and $R_{\mathrm{gen},g,t}$ is the support capacity purchased by the consortium from unit $g$, in MW; it does not denote a dedicated generating unit. The bandwidth upper bound $\overline B_{uv}$ between IDCs $u$ and $v$ is measured in GB/h. Directly sold reserve and consortium-purchased support capacity share the same unit's physical headroom, while their costs are included once in the direct reserve bid and consortium bid, respectively. Source load reductions are deliverable as reserve only when the migration completion conditions in $\mathcal E_{\mathrm{res},t}$ are satisfied. The response window and task deadline jointly exclude migrations that cannot be delivered in time.
 
-Considering these constraints, the maximum reserve capacity optimization
-model for cross-regional virtual reserve services is:
+The maximum cross-regional virtual reserve capacity is determined by the following optimization model:
 
 $$
 \max_x R_{\mathrm{virtual}}^{i\leftarrow j}(t)=R_{\mathrm{release}}^i(t)\qquad (14)
 $$
 
-subject to:
+subject to
 
 $$
-s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad
-0\le B_{uv,t}\le\overline B_{uv}\qquad (15)
-$$
-
-$$
-\sum_{u:(u,v)\in\mathcal E_t^{\mathrm{res}}}y_{u\to v,t}
-\le\overline p_v-p_{v,t}^{\mathrm{base}},\quad v\in V_j\qquad (16)
+s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv}\qquad (15)
 $$
 
 $$
-\sum_{v\in V_j}\left[\alpha_{v,t\prime}\sum_{(u,h)\in\mathcal A_{v,t\prime}}y_{u\to v,h}+P_{v,t\prime}^{\mathrm{mig}}\right]\le\sum_{g\in G_j}R_{g,t\prime}^{\mathrm{gen}},\quad\forall t\prime\qquad (17)
+\sum_{u:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}
+\le \overline{p}_v-p_{\mathrm{base},v,t},\quad \forall v\in V_j
+\qquad (16)
 $$
 
 $$
-\sum_{v:(u,v)\in\mathcal E_t^{\mathrm{res}}}y_{u\to v,t}
-\le\sum_{d=0}^{D}q_{u,t}^{(d)},\quad u\in U_i\qquad (18)
+\sum_{v\in V_j}\left[\alpha_{v,t\prime}\sum_{(u,h)\in\mathcal A_{v,t\prime}}y_{u\to v,h}+P_{\mathrm{mig},v,t\prime}\right]\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime},\quad\forall t\prime\qquad (17)
 $$
 
 $$
-y_{u\to v,t}\ge0,\quad (u,v)\in\mathcal E_t^{\mathrm{res}},
-\qquad y_{u\to v,t}=0,\quad (u,v)\notin\mathcal E_t^{\mathrm{res}}\qquad (19)
+\sum_{v:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}
+\le\sum_{d=0}^{D}q_{u,t}^{(d)},\quad \forall u\in U_i
+\qquad (18)
 $$
 
-Here $p_{v,t}^{\mathrm{base}}$ is the destination's pre-migration processing rate.
-Equations (3a)--(5b) and the common deadline also apply to this optimization.
-Consequently, adding queue, completion, and deadline constraints can only
-shrink or preserve the feasible set: the calculated virtual reserve capacity
-cannot increase when all other inputs are fixed. If the response window is
-long relative to migration time, the optimum may be unchanged; if it is too
-short, some paths cannot provide immediate reserve at all.
+$$
+y_{u\to v,t}\ge0,\quad (u,v)\in\mathcal E_{\mathrm{res},t},\qquad
+y_{u\to v,t}=0,\quad (u,v)\notin\mathcal E_{\mathrm{res},t}\qquad (19)
+$$
 
-# 3 Virtual Reserve Service Design Based on Spatially Transferable Data Center Loads
+Here, $R_{\mathrm{virtual}}^{i\leftarrow j}(t)$ is the virtual reserve capacity provided to region $i$ by region $j$, and $p_{\mathrm{base},v,t}$ is the destination IDC's baseline processing rate before migration.
+
+Equations (3a)--(5b) and the common deadline constraints also apply to this optimization. With other inputs fixed, adding queue, migration completion, and deadline constraints can only reduce or preserve the feasible region, so the resulting virtual reserve capacity cannot increase. If the response window is sufficiently long relative to migration time, the optimal capacity may remain unchanged. An excessively short window prevents some links from providing immediate reserve.
+
+# 3 Virtual Reserve Service Design Based on Spatially Transferable IDC Loads
 
 ## 3.1 Product Design
 
-This paper proposes a cross-regional virtual reserve consortium (CRVRC)
-business model that participates in the reserve market through a joint
-quantity--price bidding mechanism.
+This paper proposes a cross-regional virtual reserve consortium (CRVRC) business model that participates in the reserve market through joint quantity--price bidding.
 
 ### 3.1.1 Organizational Structure of the CRVRC
 
-The CRVRC consists of a data center operator (DCO) and a reserve
-generation operator in region $j$ (GO--$j$). The DCO owns data center
-facilities in both regions $i$ and $j$. Contracts within the consortium
-define the rights and responsibilities of each participant.
+The CRVRC comprises a data center operator (DCO) and a generation operator in region $j$ (GO--$j$). The DCO owns IDC facilities in both regions $i$ and $j$. Contracts specify the participants' responsibilities and rights:
 
-The DCO provides the transferable task rate
-$\sum_{u \in U_i}\sum_{v \in V_j} y_{u \to v,t}$
-from the data center set ${U_i}$ in region $i$ to the data center set
-${V_j}$ in region $j$. It receives migrated tasks in region $j$,
-provides bandwidth resources ${\overline{B}_{uv}}$, implements data
-migration, guarantees service quality, shares reserve service revenue,
-and bears migration and operating costs.
+1. DCO
 
-GO--$j$ provides generation reserve capacity
-$\sum_{g \in G_j} R_{g,t}^{\mathrm{gen}}$ to support the
-increased power load in region $j$. It helps ensure secure grid
-operation, shares reserve service revenue, and receives reserve capacity
-payments.
+The DCO provides the transferable task rate $\sum_{u \in {U_i}} \sum_{v \in {V_j}} {y_{u \to v,t}}$ between IDC sets ${U_i}$ in region $i$ and ${V_j}$ in region $j$. It receives migrated tasks in region $j$, provides bandwidth resources ${\overline{B}_{uv}}$, implements data migration, ensures service quality, shares reserve service revenue, and bears migration and operating costs.
+
+2. GO--$j$
+
+GO--$j$ provides generation reserve capacity $\sum_{g \in {G_j}} R_{\mathrm{gen},g,t}$ to support the increased electricity demand in region $j$. It ensures secure grid operation, shares reserve service revenue, and receives reserve capacity payments.
 
 ### 3.1.2 Joint Quantity--Price Bidding Mechanism
 
-The CRVRC participates in the reserve market of region $i$ as a unified
-entity. Its quantity and price bids follow the principles below.
+The CRVRC participates in the reserve market of region $i$ as a single entity under the following bidding principles.
 
-First, for the joint quantity constraint, the declared reserve capacity
-$R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right)$ of the consortium must
-satisfy the solution of
-Equation (14):
+**Joint quantity bidding constraint.**
+
+The consortium's declared reserve capacity $R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right)$ must satisfy the solution obtained from (14):
 
 $$
 R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)\qquad (20)
 $$
 
-where $R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$ is
-the optimal solution of
-Equation (14), subject to Equations (15)--(19).
+Here, $R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$ is the optimal solution of (14) subject to (15)--(20).
 
-Second, for tiered quantity--price bidding, the consortium submits a
-reserve capacity--price curve for period $t$ to the dispatcher for
-market clearing:
+**Tiered quantity--price bidding constraints.**
+
+When participating in the reserve market, the consortium submits a reserve capacity--price curve for period $t$ to the dispatch authority for market clearing:
 
 $$
 {\mathrm{Curv}}{{\mathrm{e}}_m}\left( t \right) = \{ \left( {R_m^k\left( t \right),\lambda _m^k\left( t \right)} \right)\mid k = 1,2, \ldots ,{K_m}\}\qquad (21)
 $$
 
-where $R_m^k\left( t \right)$ is the cumulative reserve capacity of tier
-$k$ of consortium $m$, and $\lambda _m^k\left( t \right)$ is the
-corresponding bid price.
-
-# 4 Pricing Method for Virtual Reserve Services
-
-## 4.1 Comprehensive Cost Analysis of Virtual Reserve Services
-
-The total cost of cross-regional virtual reserve services consists of data center migration cost, opportunity cost, risk cost, and reserve generation cost. For scheduling decisions $x$ comprising migration arrangements, committed reserve quantities, and their associated processing arrangements, the total cost over the batch scheduling horizon is:
-
-$$
-C_{\mathrm{total}}(x)
-=\sum_{\tau=t_0}^{t_D}\left[C_{\mathrm{mig}}(\tau,x)+C_{\mathrm{gen}}(\tau,x)\right]
-+C_{\mathrm{opp}}^{\mathcal T}+C_{\mathrm{risk}}(x).
-\qquad (22)
-$$
-
-Here $C_{\mathrm{mig}}(\tau,x)$ is the additional electricity cost of migration operations at the source and destination data centers; $C_{\mathrm{opp}}^{\mathcal T}$ is the best conventional demand-response revenue forgone by choosing virtual reserve, charged once over the scheduling horizon; $C_{\mathrm{risk}}(x)$ is the risk cost of failing to complete tasks by their deadline, obtained by mapping the CVaR of the number of unfinished tasks to a monetary cost and charged once per batch; and $C_{\mathrm{gen}}(\tau,x)$ is the reserve generation cost paid by the CRVRC to generation operators for purchasing reserve services. All cost terms are in CNY. The opportunity-cost and risk-cost calculations are detailed below.
-
-This paper evaluates a single data-center resource pool already committed to virtual reserve. Conventional demand-response revenue is calculated separately as the opportunity-cost reference. The model does not combine the two services or combine opposite-direction regulation actions. A reserve participant therefore forgoes the best revenue it could have earned by participating in conventional demand response without cross-regional migration. Let $\boldsymbol{\gamma}$ denote the conventional demand-response scheduling decisions. Its revenue over the scheduling horizon is
-
-$$
-\Pi_{\mathrm{DR}}(\boldsymbol{\gamma})
-=\sum_{\tau\in\mathcal T}\sum_{w\in U_i\cup V_j}
-\left[\lambda_{w,\tau}^{\downarrow}R_{w,\tau}^{\downarrow}(\boldsymbol{\gamma})
-+\lambda_{w,\tau}^{\uparrow}R_{w,\tau}^{\uparrow}(\boldsymbol{\gamma})\right]\Delta t.\qquad (22f)
-$$
-
-Here $R^{\downarrow}$ and $R^{\uparrow}$ are the eligible downward and upward demand-response power, respectively, in MW; $\lambda^{\downarrow}$ and $\lambda^{\uparrow}$ are the corresponding energy-based compensation prices in CNY/MWh. The demand-response revenue is in CNY. The response quantities must satisfy the applicable program baseline, task, and capacity constraints. The feasible set enforces one response direction for the pool in each interval:
-
-$$
-\sum_{w\in U_i\cup V_j}R_{w,\tau}^{\downarrow}
-\le \overline R_{\tau}^{\downarrow}b_{\tau},\qquad
-\sum_{w\in U_i\cup V_j}R_{w,\tau}^{\uparrow}
-\le \overline R_{\tau}^{\uparrow}(1-b_{\tau}),\qquad
-b_{\tau}\in\{0,1\}.\qquad (22g)
-$$
-
-Here $b_{\tau}=1$ selects downward response and $b_{\tau}=0$ selects upward response; $\overline R_{\tau}^{\downarrow}$ and $\overline R_{\tau}^{\uparrow}$ are the pool's feasible response-power limits. The conventional demand-response reference does not combine opposite-direction actions in the same interval.
-
-The best conventional demand-response revenue without cross-regional migration is the revenue forgone by choosing virtual reserve:
-
-$$
-C_{\mathrm{opp}}^{\mathcal T}=V_{\mathrm{DR}}^{0}=\max_{\boldsymbol{\gamma}\in\mathcal Z_0}\Pi_{\mathrm{DR}}(\boldsymbol{\gamma}).\qquad (22h)
-$$
-
-Here $\mathcal Z_0$ is the feasible set for the same centers and workload participating only in conventional demand response without cross-regional migration. It retains task-arrival, processing-capacity, queue, and deadline constraints and permits nonparticipation.
-
-The resource pool is already committed to virtual reserve. Thus $C_{\mathrm{opp}}^{\mathcal T}$ is a horizon-level cost in CNY, charged once for the pool. It is not multiplied by migrated task volume, transmission path, or scheduling period. The conventional demand-response revenue used to calculate this forgone value is not also credited to the virtual-reserve schedule.
-
-The reference decisions $\boldsymbol{\gamma}$ are optimized separately to obtain $V_{\mathrm{DR}}^{0}$; they are not executed alongside the virtual-reserve decisions $x$.
-
-
-The deadline-risk term is charged once per batch. For $x$ comprising migration arrangements, committed reserve quantities, and their associated processing arrangements, define the deadline-violation loss as
-$$
-H(x,\xi)=\Delta t\sum_{u\in U}\sum_{\tau=t_0}^{t_D}
-\left[a_{u,\tau}(\xi)-p_{u,\tau}(x,\xi)\right]\ge0,
-\qquad H_\ell(x)=H(x,\xi_\ell).\qquad (22a)
-$$
-
-Here $\xi$ denotes random external-arrival prediction errors, and $\xi_\ell$ is sample $\ell$. The corresponding realized processing rates must follow the same task-conserving scheduling constraints and information available to the schedule; they are not independent unconstrained rates selected to reduce the loss. Under simultaneous arrivals within a batch, its task volume is observed at arrival; this does not assume advance knowledge of unrelated future uncertainties. Processing limits are deterministic.
-
-$H(x,\xi)$ measures the number of unfinished tasks across all modeled centers at the end of deadline slot $t_D$, in tasks. It is cumulative external arrivals minus cumulative actual completions, not a single-center, single-slot response-time margin. When $H>0$ the batch deadline is violated; when $H=0$ all tasks have completed on time. The batch has no pre-release backlog. Both sums cover the same batch; internal transfers are never counted as new submissions, and a completed task is never counted twice. Tasks still queued, executing without completion, or in transit at the deadline are unfinished and included in the cumulative difference. No new in-transit decision variable is required. Queue and in-transit inventories provide a conservation check for this definition.
-
-The nominal schedule satisfies Equation (3e). Uncertain samples need not satisfy terminal clearing: they retain nonnegative unfinished quantities and are controlled by risk tolerance and monetary penalties. Following the sample CVaR reformulation in Han et al. (2026), with equal-weight samples and confidence level $\theta\in(0,1)$,
-
-$$
-\operatorname{CVaR}_{\theta}(H)=\min_{\eta,\boldsymbol z}
-\left\{\eta+\frac{1}{(1-\theta)L}\sum_{\ell=1}^{L}z_\ell
-\;\middle|\;
-\begin{aligned}
-z_\ell&\ge H_\ell(x)-\eta,\\
-z_\ell&\ge0,\quad \ell=1,\ldots,L
-\end{aligned}\right\}.\qquad (22b)
-$$
-
-The risk tolerance is an explicit constraint:
-
-$$
-\operatorname{CVaR}_{\theta}(H)\le\psi.
-$$
-
-Its equivalent sample feasibility formulation is
-
-$$
-\left\{\begin{aligned}
-\eta+\frac{1}{(1-\theta)L}\sum_{\ell=1}^{L}z_\ell&\le\psi,\\
-z_\ell&\ge H_\ell(x)-\eta,\quad \ell=1,\ldots,L,\\
-z_\ell&\ge0,\quad \ell=1,\ldots,L.
-\end{aligned}\right.\qquad (22c)
-$$
-
-Here $\eta$ is a quantile-threshold decision variable for deadline-unfinished-task loss; at a minimum of Equation (22b), it can be chosen as the VaR at confidence level $\theta$, namely a $\theta$-quantile of the loss distribution. The variable $z_\ell$ is the nonnegative excess loss in sample $\ell$, and $\psi\ge0$ is the maximum acceptable tail-average unfinished-task count. All three are in tasks. This constraint limits loss at the already specified deadline; it neither changes the deadline nor bounds each individual sample by $\psi$, and it does not bound lateness duration. For example, at $\theta=0.95$, it limits the mean loss in the worst 5% tail, with the usual fractional weighting at empirical quantile boundaries.
-
-The monetary mapping is
-
-$$
-C_{\mathrm{risk}}(x)=\kappa\,\operatorname{CVaR}_{\theta}(H(x)),\qquad \kappa\ [\mathrm{CNY/task}].\qquad (22d)
-$$
-
-Here $H(x)$ denotes the loss distribution represented by the fixed samples $\{H_\ell(x)\}_{\ell=1}^{L}$. CVaR aggregates these sample losses, so $C_{\mathrm{risk}}$ is written as a function of the scheduling decisions $x$ only and is in CNY. The positive penalty $\kappa$ represents contractual compensation or business loss per overdue task. With this positive risk term in a cost-minimization objective, the auxiliary CVaR expression is minimized to the sample CVaR value. Deadline loss is evaluated once per batch. Larger penalties increase the cost assigned to a given loss; the direction and magnitude of changes in optimized capacity or prices require recalculation.
-
-## 4.2 Joint Pricing Model for Data Centers and Reserve Generators
-
-Migration cost comprises only the additional electricity consumed by migration operations at the source and destination data centers. Intermediate-network charges are included in a fixed communication package, with no additional package charge assumed for the modeled transfers. No separate intermediate-network energy charge or migration-action fee is included.
-
-$$
-C_{\mathrm{mig}}(\tau,x)
-=\sum_{(u,v)\in\mathcal E}\left[
-\pi_{u,\tau}E_{uv,\tau}^{\mathrm{send}}(x)
-+\pi_{v,\tau}E_{uv,\tau}^{\mathrm{recv}}(x)\right].
-\qquad (22i)
-$$
-
-Here $\pi_{u,\tau}$ and $\pi_{v,\tau}$ are the endpoint electricity prices in CNY/kWh. Energy uses the facility-level convention in Equation (2), and cost is in CNY. Normal task-computation energy is not charged again in this term; deadline losses are represented by the risk cost.
-
-Following the endpoint migration-energy modeling approach of [De Maio et al. (2016)](#ref-demaio2016), this paper adopts a simplified energy-per-data-volume relation:
-
-$$
-\left\{\begin{aligned}
-\sum_{\tau\in\mathcal T}E_{uv,\tau}^{\mathrm{send}}(x)
-&=\varepsilon_{uv}^{\mathrm{send}}\sum_{t\in\mathcal T}S_{uv,t}(x),\\
-\sum_{\tau\in\mathcal T}E_{uv,\tau}^{\mathrm{recv}}(x)
-&=\varepsilon_{uv}^{\mathrm{recv}}\sum_{t\in\mathcal T}S_{uv,t}(x).
-\end{aligned}\right.\qquad (22j)
-$$
-
-Here $\mathcal T=\{t_0,\ldots,t_D\}$ is the batch scheduling horizon; $S_{uv,t}$ is the actual transferred data volume in GB defined in Equation (5). The coefficients $\varepsilon_{uv}^{\mathrm{send}}$ and $\varepsilon_{uv}^{\mathrm{recv}}$ are additional facility-level energy per transferred GB, in kWh/GB, including facility overhead. This linear relation is a modeling simplification; its coefficients require calibration for the equipment and migration procedure. Energy is nonnegative and assigned only to slots in which checkpoint saving, sending, receiving, or restoration actually occurs. The temporal allocation follows the migration procedure rather than being a free decision that can shift energy arbitrarily to low-price slots. Zero migration entails zero additional energy, and each transfer is charged once across its occupied slots. Neither coefficient includes normal task-computation energy.
-
-Because the reliability of virtual reserve services decreases as capacity
-increases, operators adopt tiered pricing. The consortium-level opportunity cost is charged once in its first accepted DCO tier; it is not repeated for each data center, path, or tier. For each tier $k$, the marginal bid includes migration cost, the one-time opportunity-cost allocation, and incremental CVaR risk cost:
-
-$$
-\left\{\begin{aligned}
-\lambda_{\mathrm{DCO}}^{k}(t)
-&=\frac{\Delta C_{\mathrm{mig}}^{k}(t)+\Delta C_{\mathrm{opp}}^{k}+\Delta C_{\mathrm{risk}}^{k}(t)}
-{\Delta R_{\mathrm{DCO}}^{k}(t)\Delta t},\\
-\Delta C_{\mathrm{opp}}^{k}&=\mathbf 1_{\{k=k_0\}}V_{\mathrm{DR}}^{0},\\
-\Delta C_{\mathrm{risk}}^{k}(t)
-&=\kappa\left[\operatorname{CVaR}_{\theta}(H(x^{k}))
--\operatorname{CVaR}_{\theta}(H(x^{k-1}))\right].
-\end{aligned}\right.\qquad (22e)
-$$
-
-$$
-\Delta C_{\mathrm{mig}}^k(t)
-=\sum_{\tau\in\mathcal T}\left[C_{\mathrm{mig}}(\tau,x^k)-C_{\mathrm{mig}}(\tau,x^{k-1})\right],\qquad
-\Delta R_{\mathrm{DCO}}^k(t)
-=R_{\mathrm{release}}^i(t;x^k)-R_{\mathrm{release}}^i(t;x^{k-1}).
-$$
-
-The migration-cost increment covers all changes in sending and receiving energy over the scheduling horizon caused by tier $k$. Its reserve increment is the net power reduction in Equations (8)–(9). Only tiers with $\Delta R_{\mathrm{DCO}}^k(t)>0$ form valid bids.
-
-Here $k_0$ is the first accepted tier across the consortium, so the entire opportunity cost is included once and $\Delta C_{\mathrm{opp}}^{k}=0$ for all other tiers. This bid allocation represents the same opportunity cost already included in Equation (22), not an additional cost to be counted again in the total-cost objective. For a tier comparison, $x^{k-1}$ and $x^k$ denote complete horizon schedules before and after adding tier $k$ in period $t$, with other periods' reserve quantities fixed and the same uncertainty samples used. Reevaluate the horizon risk once; do not add the full batch risk to every tier. Prices are in CNY/MWh, hence the denominator is $\Delta R\Delta t$. A marginal risk increment is not assumed to be positive. The given one-hour baseline results are retained without being used to validate the new model.
-
-For DCO tiered pricing, the same data center $u$ may appear in multiple
-transmission paths. The construction of tiers must therefore consider
-the cumulative occupation of each data center.
-
-<figure id="fig:1" data-latex-placement="H">
-<img src="Figures/figure-1.png" style="width:9.2cm" />
-<figcaption>Flowchart of the tiered pricing mechanism for DCO
-services.<span id="fig:1" data-label="fig:1"></span></figcaption>
-</figure>
-
-As shown in Figure [1](#fig:1), $N$ is the number of transmission paths. Nominal available queue quantity and receiving headroom are used to construct preliminary tiers:
-
-$$
-\overline y_{u_k}^{\mathrm{out},k}(t)
-=\sum_{d=0}^{D}q_{u_k,t}^{(d)}
--\sum_{n=1}^{k-1}y_{u_n\to v_n,t}^{n}\mathbf 1_{\{u_n=u_k\}}.
-$$
-
-$$
-\overline y_{v_k}^{\mathrm{in},k}(t)
-=\overline p_{v_k,t}-p_{v_k,t}^{\mathrm{base}}
--\sum_{n=1}^{k-1}y_{u_n\to v_n,t}^{n}\mathbf 1_{\{v_n=v_k\}}.
-$$
-
-Here $\overline y_{u_k}^{\mathrm{out},k}(t)$ and $\overline y_{v_k}^{\mathrm{in},k}(t)$ are the remaining outbound capability of center $u_k$ and receiving capability of center $v_k$ in tier $k$, respectively, both in tasks/h. The nominal processing rate before adding these tiers is $p_{v_k,t}^{\mathrm{base}}$. The path-rate limit $\overline y_{u_k\to v_k}$ follows from task size and physical bandwidth. Preliminary headroom is not sufficient for delayed arrivals: the complete schedules for all tiers must also satisfy destination capacity in their actual arrival slots, queue conservation, the response window, and the nominal deadline. The indicator equals one when its condition holds and zero otherwise.
-
-For GO--$j$ tiered pricing, each unit $g \in {G_j}$ divides its reserve
-capacity into several tiers according to operating cost and capacity
-constraints, forming a unit-level tiered bidding curve:
-
-$$
-{\mathrm{Curv}}{{\mathrm{e}}_g}\left( t \right) = \left\{ {\left( {\Delta R_g^n\left( t \right),\lambda _g^n\left( t \right)} \right)|n = 1,2, \ldots ,{N_g}} \right\}\qquad (23)
-$$
-
-where $\Delta R_g^n\left( t \right)$ is the incremental reserve capacity
-of unit $g$ in tier $n$;
-$\lambda _g^n\left( t \right) = {C_{{\mathrm{gen}}}}\left( t \right)$ is the
-unit reserve cost of tier $n$; and
-$\lambda _g^1\left( t \right) \le \lambda _g^2\left( t \right) \le  \cdots  \le \lambda _g^{{N_g}}\left( t \right)$,
-meaning that tier prices are nondecreasing.
-
-<figure id="fig:2" data-latex-placement="H">
-<img src="Figures/figure-2.png" style="width:11cm" />
-<figcaption>Flowchart of the tiered pricing mechanism for GO–$j$ services.</figcaption>
-</figure>
-
-As shown in Figure [2](#fig:2){reference-type="ref" reference="fig:2"},
-$K_{\mathrm{GO}-j} = \sum_{g \in G_j} N_g$ is the total number of tiers, and
-$\tau_k = (g_k, n_k, \Delta R_k, \lambda_k)$
-denotes the unit, internal tier index, incremental capacity, and unit
-cost corresponding to tier $k$.
-
-For the CRVRC tiered pricing, the capacity tiers in the DCO and GO--$j$
-quantity--price curves are not in one-to-one correspondence. A curve
-aggregation algorithm is therefore required to build a unified
-quantity--price curve for the consortium.
-
-<figure id="fig:3" data-latex-placement="H">
-<img src="Figures/figure-3.png" style="width:11cm" />
-<figcaption>Flowchart of the tiered pricing mechanism for the
-consortium.<span id="fig:3" data-label="fig:3"></span></figcaption>
-</figure>
-
-As shown in Figure [3](#fig:3){reference-type="ref" reference="fig:3"},
-${K_m} \le {K_{{\mathrm{DCO}}}} + {K_{{\mathrm{GO - j}}}} + 1$ is the number of
-distinct breakpoints after deduplication.
-$\lambda _{{\mathrm{DCO}}}\left( {{b_k},t} \right) = \lambda _{{\mathrm{DCO}}}^i\left( t \right)$
-and
-$\lambda _{{\mathrm{GO - j}}}\left( {{b_k},t} \right) = \lambda _{{\mathrm{GO - j}}}^j\left( t \right)$
-are the marginal costs of the DCO and GO--$j$ at capacity ${b_k}$,
-respectively. They satisfy
-$R_{{\mathrm{DCO}}}^{i - 1}\left( t \right) < {b_k} \le R_{{\mathrm{DCO}}}^i\left( t \right)$
-and
-$R_{{\mathrm{GO - j}}}^{j - 1}\left( t \right) < {b_k} \le R_{{\mathrm{GO - j}}}^j\left( t \right)$,
-respectively. $\lambda _{{\mathrm{profit}}}^k\left( t \right)$ is the profit
-margin of the consortium in tier $k$; $R_m^k\left( t \right) = {b_k}$ is
-the cumulative reserve capacity in tier $k$; and ${K_m}{\mathrm{'}}$ is the
-number of valid tiers satisfying the capacity constraint. The tiered
-bids satisfy
-$\lambda _m^1\left( t \right) \le \lambda _m^2\left( t \right) \le  \cdots  \le \lambda _m^{{K_m}{\mathrm{'}}}\left( t \right)$.
-
-If consortium $m$ clears capacity $r_m^k\left( t \right)$ in tier $k$,
-the revenue of that tier is:
-
-$$
-R_{\mathrm{revenue}}^{m,k}(t)
-= \lambda_{\mathrm{clear}}(t)\, r_m^k(t)\Delta t
-\qquad (24)
-$$
-
-where ${\lambda _{{\mathrm{clear}}}}\left( t \right)$ is the uniform market
-clearing price in CNY/MWh; cleared MW multiplied by $\Delta t$ h gives the paid reserve quantity in MWh.
-
-Assuming a perfectly competitive market, all parties bid based on cost.
-The tier-$k$ revenue of the DCO and GO--$j$ is allocated according to
-their cost contribution ratios:
+Here, $R_m^k\left( t \right)$ is the cumulative reserve capacity at tier $k$ of consortium $m$, and $\lambda _m^k\left( t \right)$ is its corresponding bid price. Capacity breakpoints satisfy $0=R_m^0(t)<R_m^1(t)<\cdots<R_m^{K_m}(t)$, and bid prices satisfy $\lambda_m^1(t)\le\lambda_m^2(t)\le\cdots\le\lambda_m^{K_m}(t)$.
 
 $$
 \begin{aligned}
-R_{\mathrm{revenue}}^{\mathrm{DCO},m,k}(t)
-  &= \phi_1^{m,k} R_{\mathrm{revenue}}^{m,k}(t), \\
-R_{\mathrm{revenue}}^{\mathrm{GO}-j,m,k}(t)
-  &= \phi_2^{m,k} R_{\mathrm{revenue}}^{m,k}(t).
-\end{aligned}
-\qquad (25)
-$$
-
-where $\phi _1^{m,k} + \phi _2^{m,k} = 1$.
-
-The allocation coefficients of tier $k$ are:
-
-$$
-\begin{aligned}
-\phi_1^{m,k}
-  &= \frac{\lambda_{\mathrm{DCO}}(b_k,t)}
-          {\lambda_{\mathrm{DCO}}(b_k,t)+\lambda_{\mathrm{GO}-j}(b_k,t)}, \\
-\phi_2^{m,k}
-  &= \frac{\lambda_{\mathrm{GO}-j}(b_k,t)}
-          {\lambda_{\mathrm{DCO}}(b_k,t)+\lambda_{\mathrm{GO}-j}(b_k,t)}.
-\end{aligned}
-\qquad (26)
-$$
-
-The total revenue of each party in the consortium is:
-
-$$
-\begin{aligned}
-R_{\mathrm{revenue}}^{\mathrm{DCO},m}(t)
-  &= \sum_{k=1}^{K'_m} R_{\mathrm{revenue}}^{\mathrm{DCO},m,k}(t), \\
-R_{\mathrm{revenue}}^{\mathrm{GO}-j,m}(t)
-  &= \sum_{k=1}^{K'_m} R_{\mathrm{revenue}}^{\mathrm{GO}-j,m,k}(t).
+R_{\mathrm{revenue,DCO}}^{m}(t)
+  &= \sum_{k=1}^{K'_m}R_{\mathrm{revenue,DCO}}^{m,k}(t),\\
+R_{\mathrm{revenue,GO}-j}^{m}(t)
+  &= \sum_{k=1}^{K'_m}R_{\mathrm{revenue,GO}-j}^{m,k}(t).
 \end{aligned}
 \qquad (27)
 $$
 
-# 5 Simulation Analysis
+# 4 Joint Energy and Reserve Optimization Model
 
-## 5.1 Simulation Model Design
+Cross-regional IDC task migration changes electricity demand at both source and destination buses, thereby affecting line flows and reserve activation. Building on the IDC load model in Section 2 and the consortium bidding mechanism in Section 3, the joint energy and reserve optimization method of [Cai et al. (2023b)](#ref-cai2023) is used to incorporate IDC virtual reserve into network-constrained market clearing.
 
-To verify the economics of cross-regional virtual reserve services, a
-two-region virtual reserve simulation model is constructed ([Gao et
-al.]{.nocase} 2025; [Zou et al.]{.nocase} 2024).
+## 4.1 Basic Joint Energy and Reserve Optimization Model
 
-Assume that $M$ cross-regional virtual reserve consortia
-$\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$ and $N$ traditional
-reserve generating units in region $i$,
-$G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N} \right\}$, participate in
-market bidding. Only virtual reserve services from region $j$ to region
-$i$ are considered. After all participants submit tiered bidding curves,
-market clearing is optimized by minimizing the total cost in region $i$
-(Zhang 2021).
-
-The objective function of the simulation model is:
+Let $\mathcal N$, $\mathcal G$, $\mathcal L$, and $\mathcal A$ denote the sets of buses, conventional generating units, monitored lines, and regions, respectively. The sets $\mathcal G_n$ and $\mathcal U_n$ contain the generating units and IDCs connected to bus $n$, respectively. According to (2) in Section 2, IDC power comprises task processing power, additional migration power, and baseline power. The total load at bus $n$ is expressed as
 
 $$
-\min \left[
-  \sum_{m \in \mathcal{M}} \sum_{k=1}^{K_m}
-  \lambda_m^k(t) r_m^k(t)
-  + \sum_{g \in G_{\mathrm{trad}}^i} \sum_{n=1}^{N_g}
-  \lambda_g^n(t) r_g^n(t)
-\right]
-\qquad (28)
+D_{n,t}(x)=D_{\mathrm{other},n,t}
++\sum_{u\in\mathcal U_n}\left[\alpha_{u,t}p_{u,t}(x)+P_{\mathrm{mig},u,t}(x)\right]
++\beta_{n,t},\qquad n\in\mathcal N.\tag{4-1}
 $$
 
-where $\mathcal{M}$ is the set of all CRVRCs; $r_m^k\left( t \right)$
-and $\lambda _m^k\left( t \right)$ are the cleared reserve capacity and
-bid price of tier $k$ of consortium $m$, respectively;
-$G_{{\mathrm{trad}}}^i$ is the set of traditional reserve generating units
-in region $i$; and $\lambda _g^n\left( t \right)$ and
-$r_g^n\left( t \right)$ are the unit reserve cost and reserve capacity
-of tier $n$ of traditional reserve unit $g$, respectively.
+Here, $D_{\mathrm{other},n,t}$ is the non-IDC load; $p_{u,t}$ is the task processing rate; $P_{\mathrm{mig},u,t}$ is the additional power associated with cross-center migration; and $\beta_{n,t}$ is the baseline IDC power at bus $n$, which is zero for a bus without IDCs. Baseline power aggregated at bus level is not counted again for individual centers. All power quantities are measured in MW.
 
-The constraints are:
+Let $x^0$ denote the operating plan without cross-center migration activation and $x^c$ the precommitted migration activation plan following acceptance of the consortium bid. Base-state energy clearing uses $x^0$, while virtual reserve capacity is determined by the power difference between $x^0$ and $x^c$. The joint optimization minimizes generation energy costs, startup costs, and reserve procurement costs:
 
 $$
-\sum_{m \in \mathcal{M}} \sum_{k=1}^{K_m} r_m^k(t)
-+ \sum_{g \in G_{\mathrm{trad}}^i} \sum_{n=1}^{N_g} r_g^n(t)
-\ge D_i^{\mathrm{res}}(t)
-\qquad (29)
+\min\ C_{\mathrm{market}}=\sum_{t\in\mathcal T}\left\{
+\sum_{g\in\mathcal G}\left[F_g(P_{g,t})+SU_{g,t}
++\left(\lambda_{g,t}^{+}r_{g,t}^{+}+\lambda_{g,t}^{-}r_{g,t}^{-}\right)\Delta t\right]
++\sum_{m\in\mathcal M}\sum_{k=1}^{K_m}\lambda_{m,t}^{k}r_{m,t}^{k}\Delta t\right\}.\tag{4-2}
+$$
+
+Here, $F_g(P_{g,t})$ and $SU_{g,t}$ are the generation energy cost and startup cost, respectively, in CNY. The variables $r_{g,t}^{+}$ and $r_{g,t}^{-}$ are the upward and downward reserve capacities sold directly to the market by generating unit $g$, respectively, and $r_{m,t}^{k}$ is the accepted capacity of consortium tier $k$, all in MW. The corresponding reserve bid price $\lambda$ is measured in CNY/MWh. Destination generation support costs are included in the consortium bid, so $R_{\mathrm{gen},g,t}$ is not charged again as directly sold generation reserve.
+
+Under forecast renewable generation $\widehat W_{n,t}$, the system power balance and generating unit capacity constraints are given below.
+
+$$
+\sum_{g\in\mathcal G}P_{g,t}+\sum_{n\in\mathcal N}\widehat W_{n,t}
+=\sum_{n\in\mathcal N}D_{n,t}(x^0),\tag{4-3}
+$$
+
+Generating unit operating constraints and base-state network constraints are
+
+$$
+v_{g,t}P_g^{\min}\le P_{g,t}\le v_{g,t}P_g^{\max}.\tag{4-4}
 $$
 
 $$
-r_m^k\left( t \right) \ge 0\qquad r_g^n\left( t \right) \ge 0\qquad (30)
+P_{g,t}+r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le v_{g,t}P_g^{\max}.\tag{4-5}
 $$
 
 $$
-r_m^k\left( t \right) \le R_m^k\left( t \right) - R_m^{k - 1}\left( t \right),\forall m,k,(R_m^0 = 0)\qquad (31)
+P_{g,t}-r_{g,t}^{-}\ge v_{g,t}P_g^{\min}.\tag{4-6}
 $$
 
 $$
-\sum\limits_k {r_m^k\left( t \right) \le R_m^{{\mathrm{max}}}\left( t \right)} ,\forall m \in \mathcal{M}\qquad (32)
+0\le r_{g,t}^{+}\le\overline R_{g,t}^{+}.\tag{4-7}
 $$
 
 $$
-r_g^n\left( t \right) \le \Delta R_g^n\left( t \right),\forall g \in G_{{\mathrm{trad}}}^i,\forall n = 1,..,N_g^{}\qquad (33)
+0\le r_{g,t}^{-}\le\overline R_{g,t}^{-}.\tag{4-8}
 $$
 
-where $D_i^{{\mathrm{res}}}\left( t \right)$ is the reserve demand of region
-$i$ at time $t$; $R_m^k\left( t \right)$ is the cumulative reserve
-capacity of tier $k$ of consortium $m$;
-$R_m^{{\mathrm{max}}}\left( t \right) = {\mathrm{min}}\left\{ {R_{{\mathrm{DCO,m}}}^{{K_{{\mathrm{DCO,m}}}}}\left( t \right),R_{{\mathrm{GO - j}}}^{{K_{{\mathrm{GO - j}}}}}\left( t \right)} \right\}$
-is the maximum available reserve capacity of the consortium; and
-$\Delta R_g^n\left( t \right)$ is the maximum available reserve capacity
-of tier $n$ of traditional reserve unit $g$ at time $t$.
-
-The clearing price is:
-
 $$
-{\lambda _{{\mathrm{clear}}}}\left( t \right) = \max \{ \mathop {{\mathrm{max}}}\limits_{m,k:r_m^k > 0} \lambda _m^k\left( t \right),\mathop {{\mathrm{max}}}\limits_{g,n{\mathrm{: }}r_g^n > 0} \lambda _g^n\left( t \right)\}\qquad (34)
+R_{\mathrm{gen},g,t}\ge0.\tag{4-9}
 $$
 
-The revenue obtained by winning consortium $m$ in tier $k$ is:
-
 $$
-R_{{\mathrm{revenue}}}^{m,k}\left( t \right) = {\lambda _{{\mathrm{clear}}}}\left( t \right) \cdot r_m^k\left( t \right)\qquad (35)
+r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le RU_g\tau_{\mathrm{resp}}.\tag{4-10}
 $$
 
-## 5.2 Simulation Scenario Settings
+$$
+r_{g,t}^{-}\le RD_g\tau_{\mathrm{resp}}.\tag{4-11}
+$$
 
-The following scenarios, figures, tables, and numerical conclusions are
-retained as baseline results from the original deterministic model. The
-simulation code has not been changed and these values do not validate the new
-queue, migration-completion, deadline, or CVaR equations. Those additions can
-reduce feasible reserve capacity and increase bid prices, but their numerical
-magnitude must be established by a future recalculation with task-size,
-distance, bandwidth, deadline, uncertainty-sample, $\theta$, and $\kappa$
-inputs.
+$$
+v_{g,t}-v_{g,t-1}=s_{g,t}^{\mathrm{on}}-s_{g,t}^{\mathrm{off}}.\tag{4-12}
+$$
 
-The scenario settings are shown in
-Table [1](#tab:scenario-settings){reference-type="ref"
-reference="tab:scenario-settings"}, and the ranges of key parameters are
-shown in Table [2](#tab:parameter-ranges){reference-type="ref"
-reference="tab:parameter-ranges"}. Detailed parameter settings are
-provided in Appendix [7](#app:parameters){reference-type="ref"
-reference="app:parameters"}. The reserve demand is uniformly set to 100
-MW, and $\lambda _{{\mathrm{profit}}}^k\left( t \right)$ is uniformly set to
-0.5.
+$$
+s_{g,t}^{\mathrm{on}}+s_{g,t}^{\mathrm{off}}\le1.\tag{4-13}
+$$
 
-::: {#tab:scenario-settings}
-  **Scenario**            **Setting**
+$$
+v_{g,t},\ s_{g,t}^{\mathrm{on}},\ s_{g,t}^{\mathrm{off}}\in\{0,1\}.\tag{4-14}
+$$
 
----
+$$
+\begin{aligned}P_{g,t}-P_{g,t-1}\le{}&v_{g,t-1}RU_g\Delta t\\&+(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t})P_g^{\max}.\end{aligned}\tag{4-15}
+$$
 
-  Scenario 1 (baseline)   Traditional suppliers S1 and S2 participate.
-  Scenario 2              CRVRC--1 and traditional supplier S1 participate.
-  Scenario 3              CRVRC--1, CRVRC--2, CRVRC--3, and traditional supplier S1 participate; CRVRC--1 is the same as in Scenario 2.
+$$
+\begin{aligned}P_{g,t-1}-P_{g,t}\le{}&v_{g,t}RD_g\Delta t\\&-(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t-1})P_g^{\max}.\end{aligned}\tag{4-16}
+$$
 
-  : Scenario settings.
-:::
+$$
+\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{on}}+1\}}^{t}s_{g,\tau}^{\mathrm{on}}\le v_{g,t}.\tag{4-17}
+$$
 
-::: {#tab:parameter-ranges}
-  **Parameter**                                            **Range**
+$$
+\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{off}}+1\}}^{t}s_{g,\tau}^{\mathrm{off}}\le1-v_{g,t}.\tag{4-18}
+$$
 
----
+$$
+SU_{g,t}=c_g^{\mathrm{on}}s_{g,t}^{\mathrm{on}}.\tag{4-19}
+$$
 
-  $\Delta R_g^n$ of traditional supplier units (MW)        15--22
-  $\lambda _g^n$ of traditional supplier units (CNY/MWh)   24--80
-  ${\overline{p}_u}$ of data centers (tasks/h)             60,000--200,000
-  ${\alpha _u}$ of data centers (MW/(task/h))              0.00040--0.00050
-  ${p_{u,t}^{\mathrm{base}}}$ of data centers (tasks/h)         40,000--60,000
-  ${\overline{y}_{u \to v}}$ of data centers (tasks/h)     50,000--80,000
-  $C_{{\mathrm{mig}}}^{u,v}$ of data centers (CNY/task)        0.0015--0.0022
-  Legacy $C_{{\mathrm{opp}}}^{u,v}$ of data centers (CNY/task)        0.0047--0.0050
-  Legacy $C_{{\mathrm{risk}}}^{u,v}$ (CNY/task)                0.00005
+$$
+d_g^{\mathrm{init}}=\max\!\left\{v_{g,t_0-1}T_g^{\mathrm{on}}+(1-v_{g,t_0-1})T_g^{\mathrm{off}}-L_g^{\mathrm{init}},\ 0\right\}.\tag{4-20}
+$$
 
-  : Ranges of key parameters.
-:::
+$$
+v_{g,t}=v_{g,t_0-1},\qquad t\in\mathcal T,\quad t_0\le t<t_0+d_g^{\mathrm{init}}.\tag{4-21}
+$$
 
-The legacy risk coefficient in Table 2 is reported solely to reproduce the
-baseline curves. In the extended formulation it is replaced by the CVaR
-mapping in Equation (22d), and the path-rate limits $\overline y_{u\to v}$
-must be obtained from task size and physical link bandwidth through Equation
-(1).
+$$
+I_{n,t}^{0}=\sum_{g\in\mathcal G_n}P_{g,t}
++\widehat W_{n,t}-D_{n,t}(x^0).\tag{4-22}
+$$
 
-## 5.3 Simulation Results
+$$
+\underline F_l\le\sum_{n\in\mathcal N}G_{l,n}I_{n,t}^{0}
+\le\overline F_l,\qquad l\in\mathcal L.\tag{4-23}
+$$
 
-### 5.3.1 Scenario 1: Market Clearing Results in the Baseline Scenario
+$$
+F_{\mathrm{sch},j,t}
+=\sum_{n\in\mathcal N}G_{\mathrm{tie},j,n}I_{n,t}^{0},
+\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{4-24}
+$$
 
-<figure id="fig:4" data-latex-placement="H">
-<img src="Figures/figure-4.png" style="width:11.5cm" />
-<figcaption>Traditional reserve supply curve.<span id="fig:4"
-data-label="fig:4"></span></figcaption>
-</figure>
+$$
+\underline F_{\mathrm{tie},j}\le F_{\mathrm{sch},j,t}
+\le\overline F_{\mathrm{tie},j},
+\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{4-25}
+$$
 
-<figure id="fig:5" data-latex-placement="H">
-<img src="Figures/figure-5.png" style="width:11.5cm" />
-<figcaption>Market clearing results in Scenario 1.<span id="fig:5"
-data-label="fig:5"></span></figcaption>
-</figure>
+Equation (4-4) specifies the base-state generation output range. Equation (4-5) constrains the upward headroom jointly occupied by upward reserve and destination support. Equation (4-6) constrains the downward headroom available for downward reserve. Equations (4-7) and (4-8) bound the offered upward and downward reserve capacities, respectively. Equation (4-9) requires nonnegative destination support capacity. Equations (4-10) and (4-11) constrain the upward and downward power changes achievable within the reserve response time, respectively. Equation (4-12) describes unit status transitions during startup and shutdown. Equation (4-13) prohibits simultaneous startup and shutdown within a period, and (4-14) specifies binary status variables. Equations (4-15) and (4-16) are the base-state upward and downward ramping constraints, respectively. Equations (4-17) and (4-18) impose minimum up and down times, respectively. Equation (4-19) calculates startup costs. Equation (4-20) calculates the remaining number of periods for which the initial status must be maintained, and (4-21) fixes the unit status during those periods. For example, a unit with a minimum up time of four periods that has already been online for two periods must remain online for another two periods. Equation (4-22) defines bus net injection; (4-23) is the line security constraint; (4-24) defines tie-line flow; and (4-25) is the tie-line security constraint.
 
-<figure id="fig:6" data-latex-placement="H">
-<img src="Figures/figure-6.png" style="width:11.5cm" />
-<figcaption>Cost and revenue analysis in Scenario 1.<span id="fig:6"
-data-label="fig:6"></span></figcaption>
-</figure>
+Here, $P_{g,t}$ is base-state generation output, and $P_g^{\min}$ and $P_g^{\max}$ are its minimum and maximum values. The quantities $r_{g,t}^{+}$ and $r_{g,t}^{-}$ are directly sold upward and downward reserves, with offer upper bounds $\overline R_{g,t}^{+}$ and $\overline R_{g,t}^{-}$, respectively; $R_{\mathrm{gen},g,t}$ is the destination support capacity purchased by the consortium from an existing generating unit. The parameters $RU_g$ and $RD_g$ are upward and downward ramp rates in MW/h; $\tau_{\mathrm{resp}}$ is reserve response time in hours; and $\Delta t$ is scheduling-period duration in hours. The variable $v_{g,t}$ is the online status, and $s_{g,t}^{\mathrm{on}}$ and $s_{g,t}^{\mathrm{off}}$ are startup and shutdown indicators, respectively. The parameters $T_g^{\mathrm{on}}$ and $T_g^{\mathrm{off}}$ are the minimum numbers of online and offline periods; $c_g^{\mathrm{on}}$ is the cost per startup; and $SU_{g,t}$ is the startup cost in the corresponding period. The parameter $L_g^{\mathrm{init}}$ is the number of consecutive periods for which the unit has maintained its initial status before scheduling begins. Initial status $v_{g,t_0-1}$ and output $P_{g,t_0-1}$ are known. Minimum up and down times given in hours are divided by $\Delta t$ and rounded up to period counts. The quantity $I_{n,t}^{0}$ is the base-state net injection at bus $n$; $\mathcal G_n$ contains units connected to that bus; $\widehat W_{n,t}$ is forecast renewable generation; and $D_{n,t}(x^0)$ is the no-migration bus load. The parameters $G_{l,n}$ and $G_{\mathrm{tie},j,n}$ are the power transfer distribution factors from bus $n$ to line $l$ and tie-line $j$, respectively. The quantities $\underline F_l$ and $\overline F_l$ are line flow limits, and $F_{\mathrm{sch},j,t}$ is the scheduled tie-line flow calculated from base-state injections. The quantities $\underline F_{\mathrm{tie},j}$ and $\overline F_{\mathrm{tie},j}$ are tie-line flow limits, all in MW. Equation (4-3) ensures that the sum of bus net injections is zero.
 
-As shown in Figures [4](#fig:4){reference-type="ref"
-reference="fig:4"}--[6](#fig:6){reference-type="ref" reference="fig:6"},
-the clearing price is 68 CNY/MWh. Units G1--1 and G1--2 of S1 clear 40
-MW and 35 MW, respectively, accounting for 75% in total. Unit G2--1 of
-S2 clears 25 MW, accounting for 25%. The total supplier revenue is CNY
-6800, including CNY 5100 for S1 and CNY 1700 for S2. The total supplier
-cost, here and below referring to cost bids, is CNY 5640, including CNY
-4060 for S1 (72.8%) and CNY 1580 for S2 (27.2%). This scenario serves as
-the baseline for comparing the effects of introducing virtual reserve
-services.
+## 4.2 Regional Load-Following Reserve Constraints
 
-### 5.3.2 Scenario 2: Market Clearing Results with a Single CRVRC
+Let $D_{a,t}^{+}$ and $D_{a,t}^{-}$ denote the upward and downward load-following reserve requirements in region $a$, respectively. An IDC load reduction provides upward reserve; the unidirectional task migration considered here does not provide downward reserve. Regional reserve requirements are imposed as follows:
 
-<figure id="fig:7" data-latex-placement="H">
-<img src="Figures/figure-7.png" style="width:11.5cm" />
-<figcaption>Total market supply curve in Scenario 2.<span id="fig:7"
-data-label="fig:7"></span></figcaption>
-</figure>
+$$
+\sum_{g\in\mathcal G_a}r_{g,t}^{+}
++\sum_{m\in\mathcal M_a}\sum_{k=1}^{K_m}r_{m,t}^{k}
+\ge D_{a,t}^{+},\qquad
+\sum_{g\in\mathcal G_a}r_{g,t}^{-}\ge D_{a,t}^{-}.\tag{4-26}
+$$
 
-<figure id="fig:8" data-latex-placement="H">
-<img src="Figures/figure-8.png" style="width:11.5cm" />
-<figcaption>Market clearing results in Scenario 2.<span id="fig:8"
-data-label="fig:8"></span></figcaption>
-</figure>
+Here, $\mathcal M_a$ is the set of consortia providing virtual reserve to region $a$. Each consortium comprises a DCO and the operators of participating thermal generating units. A DCO may own multiple source and destination IDCs, and a generation operator may provide one or several units. Accepted consortium capacity is jointly determined by migration completion time, link bandwidth, queues, task deadlines, net source load reduction, and destination generation support. The following acceptance constraints apply to consortium tiered bids:
 
-As shown in Figure [7](#fig:7){reference-type="ref" reference="fig:7"},
-when the reserve demand is 100 MW, the clearing price is 58.00 CNY/MWh.
-CRVRC--1 clears its full capacity of 44.20 MW, and S1 clears 55.80 MW.
-Thus, CRVRC--1 is cleared first, while S1 supplements the remaining
-demand.
+$$
+\left\{\begin{aligned}
+r_{m,t}^{k}&=\chi_{m,t}^{k}\Delta R_{m,t}^{k},
+\quad\chi_{m,t}^{k}\in\{0,1\},\quad k=1,\ldots,K_m,\\
+\chi_{m,t}^{k+1}&\le\chi_{m,t}^{k},\quad
+\lambda_{m,t}^{k+1}\ge\lambda_{m,t}^{k},\quad k=1,\ldots,K_m-1.
+\end{aligned}\right.\tag{4-27}
+$$
 
-As shown in Figure [8](#fig:8){reference-type="ref" reference="fig:8"},
-the total service cost is CNY 4661.60. CRVRC--1 and S1 bear costs of CNY
-1745.2 and CNY 2916.4, respectively. The revenue of CRVRC--1 is CNY
-2563.6, while the revenue of S1 is CNY 3236.4.
+Here, $\Delta R_{m,t}^{k}=R_m^k(t)-R_m^{k-1}(t)$ is the capacity of tier $k$ of consortium $m$, with $R_m^0(t)=0$; $\chi_{m,t}^{k}$ is a binary indicator of full acceptance of that tier. Tiers are accepted in capacity order, and each tier is either accepted in full or rejected. Bid prices $\lambda_{m,t}^{k}$ are nondecreasing across tiers, consistent with the cumulative capacity breakpoints in (21). Total accepted tier capacity cannot exceed the deliverable capacity of the migration plan. To avoid a reserve shortfall due to task arrival errors, the following constraint holds for each task sample $e=0,\ldots,L$:
 
-### 5.3.3 Scenario 3: Market Clearing Results with Multiple CRVRCs
+$$
+\sum_{m\in\mathcal M_a}\sum_k r_{m,t}^{k}
+\le\sum_{u\in\mathcal U_a}\left[
+P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)
+\right],\quad e=0,\ldots,L.\tag{4-28}
+$$
 
-<figure id="fig:9" data-latex-placement="H">
-<img src="Figures/figure-9.png" style="width:11.5cm" />
-<figcaption>Total market supply curve in Scenario 3.<span id="fig:9"
-data-label="fig:9"></span></figcaption>
-</figure>
+Here, $\mathcal U_a$ is the set of IDCs providing virtual reserve in region $a$, with each physical center counted once. The quantities $P_{\mathrm{DC},u,t,e}(x^0)$ and $P_{\mathrm{DC},u,t,e}(x^c)$ are the powers of IDC $u$ under the no-migration and migration activation plans for the same sample, respectively. Equation (4-28) bounds the total accepted capacity of all regional consortia by their total deliverable net load reduction. No-migration power follows the prescribed baseline, and precommitted migration quantities are constrained by task availability in every sample.
 
-<figure id="fig:10" data-latex-placement="H">
-<img src="Figures/figure-10.png" style="width:11.5cm" />
-<figcaption>Market clearing results in Scenario 3.<span id="fig:10"
-data-label="fig:10"></span></figcaption>
-</figure>
+After migrated tasks arrive in the destination region, processing, receiving, and restoration increase local load. Queueing may delay processing beyond the arrival period. Support requirements are therefore determined from the actual power difference in each sample. Denote this difference by $\Delta D_{j,t,e}^{\mathrm{dest}}$:
 
-As shown in Figure [9](#fig:9){reference-type="ref" reference="fig:9"},
-when the reserve demand is 100 MW, the clearing price is 43.01 CNY/MWh.
-CRVRC--1 clears its full capacity of 44.20 MW, CRVRC--2 clears 35.80 MW,
-CRVRC--3 clears 20.00 MW, and S1 does not clear. Compared with the
-clearing price of 58 CNY/MWh in Scenario 2, competition among multiple
-consortia reduces the clearing price by 14.99 CNY/MWh, corresponding to
-a decrease of 25.8%.
+$$
+\left\{\begin{aligned}
+\Delta D_{j,t,e}^{\mathrm{dest}}
+&=\sum_{v\in V_j}\left[P_{\mathrm{DC},v,t,e}(x^c)-P_{\mathrm{DC},v,t,e}(x^0)\right],\\
+R_{\mathrm{consume},e}^{j}(t)&\ge0,\qquad
+R_{\mathrm{consume},e}^{j}(t)\ge\Delta D_{j,t,e}^{\mathrm{dest}},\\
+R_{\mathrm{consume},e}^{j}(t)&\le\sum_{g\in G_j}R_{\mathrm{gen},g,t},\qquad e=0,\ldots,L.
+\end{aligned}\right.\tag{4-29}
+$$
 
-As shown in Figure [10](#fig:10){reference-type="ref"
-reference="fig:10"}, the costs and revenues of CRVRC--1 are CNY 1745.2
-and CNY 1901.07, respectively; those of CRVRC--2 are CNY 1503.51 and CNY
-1539.78, respectively; and those of CRVRC--3 are CNY 845.51 and CNY
-860.21, respectively. The total system cost is CNY 4094.23, which is
-12.2% lower than that in Scenario 2. However, marginal profits decline
-across the three consortia, and CRVRC--2 and CRVRC--3 approach zero
-profit. This indicates that competition among consortia significantly
-compresses profit margins, while the high bid of S1 causes it to be
-fully displaced from the market. Traditional reserves therefore face
-displacement risk when virtual reserve supply is sufficient.
+The nonnegative auxiliary quantity $R_{\mathrm{consume},e}^{j}(t)$ represents the generation support capacity required in the destination region. These linear constraints ensure that consortium-purchased capacity covers at least the positive destination load increment. At its minimum feasible value, $R_{\mathrm{consume},e}^{j}(t)=[\Delta D_{j,t,e}^{\mathrm{dest}}]_+$. The nominal sample $e=0$ corresponds to $R_{\mathrm{consume}}^{j}(t)$ in (11). Generation capacity remains subject to (4-5) and (4-10). The cost of $R_{\mathrm{gen},g,t}$ is included in the consortium bid, while directly sold $r_{g,t}^{+}$ is charged at the generating unit's bid price. Migration that cannot be completed within the response window is excluded from immediate reserve provision.
 
-# 6 Conclusions
+## 4.3 Load-Following Reserve Adjustment under Renewable Generation Fluctuations
 
-This paper proposes a cross-regional virtual reserve service supplied by
-computing centers that primarily execute checkpointable training, batch
-inference, genetic testing, rendering, and related tasks. The extended model
-links task rates and GB-scale data volumes to processing capacity, physical
-bandwidth, scheduling duration, queue state, migration completion, and a
-common deadline. A sample CVaR formulation maps unfinished tasks at the
-deadline into an explicit monetary risk cost for tiered bids.
+Let $\omega_{n,t}$ denote the renewable generation forecast error at bus $n$ and $\Omega_{a,t}$ the aggregate error in region $a$. Following the affine adjustment method of Cai et al. (2023b), generating unit $g$ shares its regional power deviation through participation coefficient $\mu_{g,t}$, subject to
 
-The queue, transmission, and deadline constraints narrow the feasible set of
-spatial migration. They therefore cannot increase virtual reserve capacity
-with all other inputs fixed. They have little or no effect when links and the
-reserve response window are ample, but can remove slow paths entirely when an
-immediate response is required. CVaR pricing can also raise a consortium's
-bid when additional migration exposes more deadline-sensitive tail loss.
+$$
+\Omega_{a,t}=\sum_{n\in\mathcal N_a}\omega_{n,t},\qquad
+\sum_{g\in\mathcal G_a}\mu_{g,t}=1,\qquad
+0\le\mu_{g,t}\le v_{g,t}.\tag{4-30}
+$$
 
-The retained simulations demonstrate only the economics of the original
-deterministic baseline. Quantifying the capacity and price changes caused by
-the extended model requires rerunning the cases with physical communication,
-deadline, and uncertainty parameters. Future work should perform that
-recalculation and add power-flow and transmission-congestion constraints.
+For task arrival sample $e$, let $s=0$ denote the no-migration baseline and $s=c$ the migration activation state, and let $a(g)$ denote the region containing unit $g$. Both states use the same base-state output $P_{g,t}$, renewable error participation coefficient $\mu_{g,t}$, and renewable error $\omega$. The no-migration state can activate only directly purchased upward reserve, whereas the migration activation state can additionally use the destination support capacity purchased by the consortium. Actual generation output, reserve activation limits, and inter-period ramping constraints are
+
+$$
+\left\{\begin{aligned}
+P_{g,t,e}^{s}(\omega)
+&=P_{g,t}+\delta_{g,t,e}^{s,\xi}-\mu_{g,t}\Omega_{a(g),t},\\
+-r_{g,t}^{-}&\le\delta_{g,t,e}^{s,\xi}-\mu_{g,t}\Omega_{a(g),t}
+\le r_{g,t}^{+}+\mathbf 1_{\{s=c\}}R_{\mathrm{gen},g,t},\\
+v_{g,t}P_g^{\min}&\le P_{g,t,e}^{s}(\omega)\le v_{g,t}P_g^{\max},\\
+P_{g,t,e}^{s}(\omega)-P_{g,t-1,e}^{s}(\omega)
+&\le v_{g,t-1}RU_g\Delta t+(v_{g,t}-v_{g,t-1})P_g^{\min}
++(1-v_{g,t})P_g^{\max},\\
+P_{g,t-1,e}^{s}(\omega)-P_{g,t,e}^{s}(\omega)
+&\le v_{g,t}RD_g\Delta t-(v_{g,t}-v_{g,t-1})P_g^{\min}
++(1-v_{g,t-1})P_g^{\max}.
+\end{aligned}\right.\quad s\in\{0,c\},\quad\boldsymbol\omega\in\mathcal W.\tag{4-31}
+$$
+
+Equation (4-31) constrains generation output when renewable fluctuations and migration activation occur together. Startup and shutdown transitions use the status variables in (4-12)--(4-14). Power balance and line security constraints in the two states are
+
+$$
+\sum_{g\in\mathcal G}P_{g,t,e}^{s}(\omega)
++\sum_{n\in\mathcal N}(\widehat W_{n,t}+\omega_{n,t})
+=\sum_{n\in\mathcal N}D_{n,t,e}(x^{s}),\quad s\in\{0,c\}.\tag{4-32}
+$$
+
+$$
+\underline F_l\le
+\sum_{n\in\mathcal N}G_{l,n}\left[
+\sum_{g\in\mathcal G_n}P_{g,t,e}^{s}(\omega)
++\widehat W_{n,t}+\omega_{n,t}-D_{n,t,e}(x^{s})
+\right]\le\overline F_l,
+\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{4-33}
+$$
+
+$$
+F_{\mathrm{tie},j,t,e}^{s}(\omega)
+=\sum_{n\in\mathcal N}G_{\mathrm{tie},j,n}\left[
+\sum_{g\in\mathcal G_n}P_{g,t,e}^{s}(\omega)
++\widehat W_{n,t}+\omega_{n,t}-D_{n,t,e}(x^s)
+\right],\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\}.\tag{4-34}
+$$
+
+$$
+\underline F_{\mathrm{tie},j}
+\le F_{\mathrm{tie},j,t,e}^{s}(\omega)
+\le\overline F_{\mathrm{tie},j},
+\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L,
+\ \boldsymbol\omega\in\mathcal W.\tag{4-35}
+$$
+
+Here, $D_{n,t,e}(x^{s})$ includes task processing power and additional migration power in sample $e$. Equation (4-32) imposes power balance in both states; (4-33) is the post-activation line security constraint; (4-34) defines actual tie-line flow; and (4-35) is the tie-line security constraint. Both security constraints hold for every task sample and admissible renewable forecast error. Generating units adjust output in response to renewable errors. Cross-center task migration must be completed in advance and is not treated as an instantaneous automatic generation control resource.
+
+## 4.4 Load-Following Reserve Adjustment under Transmission Congestion
+
+Transmission congestion does not change network topology, so the base and activation states use the same power transfer distribution factors. For the same task arrival sample, $x^0$ denotes a feasible operating plan without cross-center migration, and $x^c$ denotes the plan that activates prepared task migration and destination support. The changes in bus net injection and generation output between the two states are
+
+$$
+\left\{\begin{aligned}
+\Delta I_{\mathrm{DC},n,t,e}
+&=-\sum_{u\in\mathcal U_n}\left[P_{\mathrm{DC},u,t,e}(x^c)
+-P_{\mathrm{DC},u,t,e}(x^0)\right],\\
+\Delta P_{g,t,e}^{c}
+&=P_{g,t,e}^{c}(\omega)-P_{g,t,e}^{0}(\omega)
+=\delta_{g,t,e}^{c,\xi}-\delta_{g,t,e}^{0,\xi}.
+\end{aligned}\right.\tag{4-36}
+$$
+
+The injection increment at a source bus depends jointly on reduced task processing load and additional sending power. At a destination bus, processing, receiving, and restoration power must also be included. The second equality requires the same $P_{g,t}$, $\mu_{g,t}$, and $\omega$ in both states. Both sets of $\delta$ are determined by (4-31)--(4-33) and the corresponding task constraints. Under a lossless DC power flow model, incremental activation balance and line limits are
+
+$$
+\sum_{n\in\mathcal N}\left[
+\Delta I_{\mathrm{DC},n,t,e}
++\sum_{g\in\mathcal G_n}\Delta P_{g,t,e}^{c}
+\right]=0.\tag{4-37}
+$$
+
+$$
+\underline F_l\le F_{l,t,e}^{0}(\omega)
++\sum_{n\in\mathcal N}G_{l,n}\left[
+\Delta I_{\mathrm{DC},n,t,e}
++\sum_{g\in\mathcal G_n}\Delta P_{g,t,e}^{c}
+\right]\le\overline F_l.\tag{4-38}
+$$
+
+Here, $F_{l,t,e}^{0}(\omega)$ is the no-migration reference flow under the same task sample and renewable error. Equation (4-37) follows by subtracting (4-32) for the two states; it does not require migration and renewable fluctuations to occur at different times. Tie-lines satisfy (4-35) in both states. The no-migration reference must be feasible after preventive dispatch. Migration activation also satisfies the arrival-period and nominal deadline constraints in (5a) and (3e), respectively. If network losses are included, the right-hand side of (4-37) becomes the difference in losses between the states, and the line model must be extended accordingly.
+
+# 5 Robust Reformulation and Solution Procedure
+
+## 5.1 Renewable Energy Uncertainty Set and Task Samples
+
+Renewable generation forecast errors are represented by a box uncertainty set:
+
+$$
+W_{\mathrm{actual},n,t}=\widehat W_{n,t}+\omega_{n,t},\qquad
+\boldsymbol\omega_t\in\mathcal W_t
+=\prod_{n\in\mathcal N_{\mathrm{RE}}}
+[\underline\omega_{n,t},\overline\omega_{n,t}],\qquad
+\mathcal W=\prod_{t\in\mathcal T}\mathcal W_t.\tag{5-1}
+$$
+
+Here, $\mathcal N_{\mathrm{RE}}$ is the set of buses with renewable generation, and $\omega$ and its bounds are measured in MW. Task arrival errors are represented separately by samples $\xi_e$, $e=1,\ldots,L$. Their deadline losses $H_e(x)$ are measured in tasks and evaluated using the CVaR model in (22b)--(22d). For each task sample, power system constraints must hold throughout the renewable energy box uncertainty set, without specifying a joint probability distribution for the two types of error.
+
+## 5.2 Robust Counterparts of Reserve Activation and Network Constraints
+
+The regional renewable error bounds are $\underline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\underline\omega_{n,t}$ and $\overline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\overline\omega_{n,t}$. Since $\mu_{g,t}\ge0$, the reserve activation and inter-period ramping constraints in (4-31) hold for all errors in the box uncertainty set (5-1) if and only if
+
+$$
+\left\{\begin{aligned}
+\delta_{g,t,e}^{s,\xi}-\mu_{g,t}\underline\Omega_{a(g),t}
+&\le r_{g,t}^{+}+\mathbf 1_{\{s=c\}}R_{\mathrm{gen},g,t},\\
+\delta_{g,t,e}^{s,\xi}-\mu_{g,t}\overline\Omega_{a(g),t}
+&\ge-r_{g,t}^{-},\\
+P_{g,t}-P_{g,t-1}+\delta_{g,t,e}^{s,\xi}-\delta_{g,t-1,e}^{s,\xi}
+-\mu_{g,t}\underline\Omega_{a(g),t}
++\mu_{g,t-1}\overline\Omega_{a(g),t-1}
+&\le v_{g,t-1}RU_g\Delta t+(v_{g,t}-v_{g,t-1})P_g^{\min}
++(1-v_{g,t})P_g^{\max},\\
+P_{g,t-1}-P_{g,t}+\delta_{g,t-1,e}^{s,\xi}-\delta_{g,t,e}^{s,\xi}
+-\mu_{g,t-1}\underline\Omega_{a(g),t-1}
++\mu_{g,t}\overline\Omega_{a(g),t}
+&\le v_{g,t}RD_g\Delta t-(v_{g,t}-v_{g,t-1})P_g^{\min}
++(1-v_{g,t-1})P_g^{\max}.
+\end{aligned}\right.\quad s\in\{0,c\}.\tag{5-2}
+$$
+
+The first two rows of (5-2) check reserve activation against the regional error endpoints; the last two rows check ramping under the most adverse combination of errors in adjacent periods. Output before the initial period is known, and the corresponding $\delta$ and $\Omega$ are set to zero. Because regional participation coefficients sum to 1 in (4-30), renewable errors and affine generation adjustments cancel in the power balance (4-32). Its deterministic part can therefore be checked at zero error. Let $n(g)$ denote the bus to which unit $g$ is connected and $a(n)$ the region containing bus $n$. Line sensitivity, reference flow at zero forecast error, and actual flow are expressed as
+
+$$
+\left\{\begin{aligned}
+A_{l,n,t}
+&=G_{l,n}-\sum_{g\in\mathcal G_{a(n)}}G_{l,n(g)}\mu_{g,t},
+\qquad n\in\mathcal N_{\mathrm{RE}},\\
+F_{l,t,e}^{\xi,s}
+&=\sum_{n\in\mathcal N}G_{l,n}\left[
+\sum_{g\in\mathcal G_n}(P_{g,t}+\delta_{g,t,e}^{s,\xi})
++\widehat W_{n,t}-D_{n,t,e}(x^s)\right],\\
+F_{l,t,e}^{s}(\omega)
+&=F_{l,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{l,n,t}\omega_{n,t}.
+\end{aligned}\right.\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{5-3}
+$$
+
+The first term of $A_{l,n,t}$ represents the direct flow effect of a 1 MW increase in renewable injection at bus $n$, while the second represents the effect of generation reductions within the same region according to the participation coefficients. The upper and lower line flow conditions that ensure (4-33) for all $\boldsymbol\omega_t\in\mathcal W_t$ are, respectively,
+
+$$
+F_{l,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}\max\{A_{l,n,t}\underline\omega_{n,t},
+A_{l,n,t}\overline\omega_{n,t}\}
+\le\overline F_l,\quad s\in\{0,c\},\tag{5-4}
+$$
+
+$$
+F_{l,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}\min\{A_{l,n,t}\underline\omega_{n,t},
+A_{l,n,t}\overline\omega_{n,t}\}
+\ge\underline F_l,\quad s\in\{0,c\}.\tag{5-5}
+$$
+
+The net tie-line flow sensitivity, zero-error reference flow, and actual flow are defined as
+
+$$
+\left\{\begin{aligned}
+A_{\mathrm{tie},j,n,t}
+&=G_{\mathrm{tie},j,n}
+-\sum_{g\in\mathcal G_{a(n)}}G_{\mathrm{tie},j,n(g)}\mu_{g,t},
+\quad n\in\mathcal N_{\mathrm{RE}},\\
+F_{\mathrm{tie},j,t,e}^{\xi,s}
+&=\sum_{n\in\mathcal N}G_{\mathrm{tie},j,n}
+\left[\sum_{g\in\mathcal G_n}(P_{g,t}+\delta_{g,t,e}^{s,\xi})
++\widehat W_{n,t}-D_{n,t,e}(x^s)\right],\\
+F_{\mathrm{tie},j,t,e}^{s}(\omega)
+&=F_{\mathrm{tie},j,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{\mathrm{tie},j,n,t}\omega_{n,t}.
+\end{aligned}\right.\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-6}
+$$
+
+Under box uncertainty, the upper and lower tie-line flow constraints are, respectively,
+
+$$
+F_{\mathrm{tie},j,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}
+\max\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
+A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
+\le\overline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-7}
+$$
+
+$$
+F_{\mathrm{tie},j,t,e}^{\xi,s}
++\sum_{n\in\mathcal N_{\mathrm{RE}}}
+\min\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
+A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
+\ge\underline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-8}
+$$
+
+Equation (5-6) defines net tie-line flow sensitivity, reference flow, and actual flow. Equations (5-7)--(5-8) verify tie-line security in both task operating states. Linear auxiliary variables represent the individual maximum and minimum terms in implementation. If $\mu_{g,t}$ is a decision variable, $A_{l,n,t}$ and $A_{\mathrm{tie},j,n,t}$ remain affine in it. The incremental activation flow in (4-38) and the constraints in (5-4)--(5-5) and (5-7)--(5-8) use the same task sample, renewable error, and network parameters.
+
+## 5.3 Joint Solution Using Multi-Cut Benders Decomposition
+
+Migration routes, quantities, bandwidth, and arrival periods are determined before reserve bids are submitted, and the same plan applies to all task samples. Let $h_t(e)$ denote the task arrival history observed up to period $t$ in sample $e$. Current arrivals are observed before processing begins in period $t$, whereas future arrivals remain unknown. The common master decisions $X$ include unit commitment, base-state generation output, accepted reserve capacity, participation coefficients, the migration plan, and processing rates $\bar p_{u,t,h}^{c}$ indexed by observed history $h$. When $h_t(e)=h_t(e')$, samples $e$ and $e'$ share the same $\bar p_{u,t,h}^{c}$. Subsequent processing rates may differ once actual arrivals diverge. Migration quantities cannot exceed available tasks in any sample.
+
+Let $q_e$ be a lower bound on the deadline loss in sample $e$, $\eta$ the VaR quantile threshold, and $z_e$ the nonnegative excess loss. Let $\mathcal C_{\mathrm{opt},e}$ and $\mathcal C_{\mathrm{fea},e}$ denote the sets of generated optimality and feasibility cuts, respectively. The master problem is
+
+$$
+\begin{aligned}
+(\mathrm{MP})\quad\min_{X,\eta,\boldsymbol z,\boldsymbol q}\quad
+&C_{\mathrm{market}}(X)\quad\text{see (4-2)}\\
+\mathrm{s.t.}\quad
+&X\text{ satisfies the common-decision constraints (1), (5a), (5c), (7a), (20), (4-3)--(4-27), and (4-30)},\\
+&z_e\ge q_e-\eta,\quad z_e\ge0,\quad q_e\ge0,\quad e=1,\ldots,L,\\
+&\eta+\frac{1}{(1-\theta)L}\sum_{e=1}^{L}z_e\le\psi,\\
+&q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\quad j\in\mathcal C_{\mathrm{opt},e},\\
+&\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0,\quad j\in\mathcal C_{\mathrm{fea},e}.
+\end{aligned}\tag{5-9}
+$$
+
+The subproblems verify sample-specific deliverable capacity in (4-28). The master problem fixes the migration plan and determines processing rates for each observed history; sample indices alone do not change decisions under an identical history. Iteratively generated cuts make $q_e$ a lower bound on sample loss $H_e$. Once all necessary cuts have been generated, $q_e\ge H_e$, and $q_e=H_e$ can be chosen without changing feasibility. The risk limit $\psi$ is measured in tasks.
+
+For a given $X$, the subproblem for sample $e$ spans the entire scheduling horizon and minimizes the number of unfinished tasks at the deadline:
+
+$$
+\begin{aligned}
+(\mathrm{SP}_e)\quad Q_e(X)=\min_{Y_e}\quad
+&H_e=\Delta t\sum_{u\in U}\sum_{\tau=t_0}^{t_D}
+\left[a_{u,\tau}(\xi_e)-p_{u,\tau,e}^{c}\right]\\
+\mathrm{s.t.}\quad
+&\text{Task conservation and processing limits: (3c)--(3d), (4), and (5c)},\\
+&\text{Migration arrival and deliverability: (5a), (7a)--(13), and (15)--(19)},\\
+&\text{Two-state load, output, balance, and network constraints: (4-28)--(4-29) and (4-31)--(4-38)},\\
+&\text{Renewable uncertainty robust counterparts: (5-2), (5-4)--(5-5), and (5-7)--(5-8)},\\
+&p_{u,t,e}^{0}=\bar p_{u,t,h_t(e)}^{0},\qquad
+p_{u,t,e}^{c}=\bar p_{u,t,h_t(e)}^{c},\\
+&H_0=0\quad\text{only when }e=0\text{ is the nominal sample; see (3e)}.
+\end{aligned}\tag{5-10}
+$$
+
+The vector $Y_e$ contains continuous sample-specific processing rate copies, queue remainders, generation adjustments, and the loss variable $H_e$. No-migration processing rates $\bar p_{u,t,h}^{0}$ follow a prescribed baseline rule using only observed information and are not free decisions for increasing reserve capacity. Migration-state processing rates are selected in the master problem by observed history, and their subproblem copies must equal the corresponding $\bar p_{u,t,h}^{c}$. Migration quantities are zero in the no-migration state, while the activation state uses the fixed migration plan. Both states satisfy task conservation (3d). The nominal sample $e=0$ separately satisfies (3e) and is excluded from the equally weighted CVaR samples $e=1,\ldots,L$. Risk loss and bus loads use the same sample-specific processing schedule.
+
+With $X$ fixed, the subproblem minimizes unfinished tasks at the deadline to verify queue and network feasibility for the common plan in sample $e$. Processing rates have already been selected in the master problem and are not independently reselected in the subproblem. To construct Benders cuts, the linear subproblem (5-10) can be written as
+
+$$
+\begin{aligned}
+Q_e(X)=\min_{Y_e}\quad &c_e^{\mathsf T}Y_e\\
+\mathrm{s.t.}\quad &W_eY_e\ge b_e-T_eX,\\
+&Y_e\ge0.
+\end{aligned}
+$$
+
+Here, $W_e$ and $T_e$ are the constraint coefficient matrices of continuous variables $Y_e$ and common decisions $X$, respectively; $b_e$ is the known right-hand-side vector containing actual task arrivals in the sample. The inequality $W_eY_e\ge b_e-T_eX$ collects all linear constraints in (5-10), with each equality represented by two opposing inequalities.
+
+After solving a subproblem, its optimal dual solution $\pi_{e,j}$ generates a loss lower-bound constraint. If the subproblem is infeasible, a dual extreme ray $\rho_{e,j}$ generates a feasibility constraint:
+
+$$
+q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\qquad
+\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0.\tag{5-11}
+$$
+
+The master problem and all sample subproblems are solved alternately until the gap between the upper and lower bounds on the procurement objective reaches the prescribed tolerance. This multi-cut Benders method follows [Laporte and Louveaux (1993)](#ref-laporte1993) and [Noyan (2012)](#ref-noyan2012), with adjustments for inter-period queues and CVaR constraints.
+
+# 6 Simulation Analysis
+
+## 6.1 Simulation Scenario Settings
+
+The scenarios, figures, tables, and numerical conclusions below are retained as baseline results from the original deterministic model. They have not yet been used to validate the additional queue, migration completion, deadline, and CVaR constraints. These constraints may reduce feasible reserve capacity and increase bid prices. Their quantitative effects require recalculation after specifying task data size, endpoint energy coefficients, electricity prices, distances, bandwidth, deadlines, uncertainty samples, $\theta$, $\psi$, and $\kappa$.
+
+Scenario settings are given in Table 1, principal parameter ranges in Table 2, and detailed parameters in Appendix A. Reserve demand is fixed at 100 MW, and $\lambda_{\mathrm{profit}}^k(t)$ is set to 0.5 in all scenarios.
+
+**Table 1. Scenario settings.**
+
+| Scenario              | Settings                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Scenario 1 (baseline) | Traditional suppliers S1 and S2 participate                                                                        |
+| Scenario 2            | CRVRC--1 and traditional supplier S1 participate                                                                   |
+| Scenario 3            | CRVRC--1, CRVRC--2, CRVRC--3, and traditional supplier S1 participate; CRVRC--1 is identical to that in Scenario 2 |
+
+**Table 2. Principal parameter ranges.**
+
+| Parameter                                                                                                 |            Range |
+| --------------------------------------------------------------------------------------------------------- | ---------------: |
+| Traditional reserve unit tier capacity$\Delta R_g^n$(MW)                                                |           15–22 |
+| Traditional reserve unit tier bid price$\lambda_g^n$(CNY/MWh)                                           |           24–80 |
+| Maximum IDC processing rate$\overline p_u$(tasks/h)                                                     |  60,000–200,000 |
+| Unit task power coefficient$\alpha_u$(MW/(tasks/h))                                                     | 0.00040–0.00050 |
+| Baseline IDC processing rate$p_{\mathrm{base},u,t}$(tasks/h)                                            |   40,000–60,000 |
+| Migration rate upper bound$\overline y_{u\to v}$(tasks/h)                                               |   50,000–80,000 |
+| Migration cost$C_{\mathrm{mig}}^{u,v}$(CNY/task，baseline case studies only)                            |   0.0015–0.0022 |
+| Original-model opportunity cost parameter$C_{\mathrm{opp}}^{u,v}$(CNY/task，baseline reproduction only) |   0.0047–0.0050 |
+| Original-model risk cost coefficient(CNY/task)                                                            |          0.00005 |
+
+## 6.2 Simulation Results
+
+### 6.2.1 Scenario 1: Market Clearing Results in the Baseline Scenario
+
+![Figure 4. Traditional reserve supply curve](Figures/figure-4.png)
+
+![Figure 5. Market clearing results in Scenario 1](Figures/figure-5.png)
+
+![Figure 6. Cost and revenue analysis in Scenario 1](Figures/figure-6.png)
+
+As shown in Figures 4--6, the clearing price is 68 CNY/MWh. Supplier S1's units G1--1 and G1--2 are awarded 40 MW and 35 MW, respectively, together accounting for 75% of accepted capacity. Supplier S2's G2--1 is awarded 25 MW, accounting for the remaining 25%. Total supplier revenue is 6800 CNY, comprising 5100 CNY for S1 and 1700 CNY for S2. Total supplier cost is 5640 CNY; costs here and below refer to cost bids. S1's cost is 4060 CNY (72.8%) and S2's cost is 1580 CNY (27.2%). This scenario provides the baseline for evaluating the introduction of virtual reserve services.
+
+### 6.2.2 Scenario 2: Market Clearing Results with a Single CRVRC
+
+![Figure 7. Aggregate market supply curve in Scenario 2](Figures/figure-7.png)
+
+![Figure 8. Market clearing results in Scenario 2](Figures/figure-8.png)
+
+As shown in Figure 7, at a reserve demand of 100 MW, the clearing price is 58.00 CNY/MWh. CRVRC-1 is awarded its full capacity of 44.20 MW, while S1 is awarded 55.80 MW. CRVRC-1 clears first, and S1 supplies the remaining requirement.
+
+As shown in Figure 8, total service cost is 4661.60 CNY, comprising 1745.2 CNY for CRVRC-1 and 2916.4 CNY for S1. Revenues are 2563.6 CNY for CRVRC-1 and 3236.4 CNY for S1.
+
+### 6.2.3 Scenario 3: Market Clearing Results with Multiple CRVRCs
+
+![Figure 9. Aggregate market supply curve in Scenario 3](Figures/figure-9.png)
+
+![Figure 10. Market clearing results in Scenario 3](Figures/figure-10.png)
+
+As shown in Figure 9, at a reserve demand of 100 MW, the clearing price is 43.01 CNY/MWh. CRVRC-1 is awarded its full capacity of 44.20 MW, CRVRC-2 receives 35.80 MW, and CRVRC-3 receives 20.00 MW; S1 receives no award. Compared with the 58 CNY/MWh clearing price in Scenario 2, competition among multiple consortia reduces the price by 14.99 CNY/MWh, or 25.8%.
+
+As shown in Figure 10, CRVRC-1 incurs a cost of 1745.2 CNY and earns revenue of 1901.07 CNY; the corresponding values for CRVRC-2 are 1503.51 CNY and 1539.78 CNY, and those for CRVRC-3 are 845.51 CNY and 860.21 CNY. Total system cost is 4094.23 CNY, 12.2% lower than in Scenario 2. However, marginal profits decrease across the three consortia, with CRVRC-2 and CRVRC-3 approaching zero profit. Competition has therefore substantially reduced consortium profit margins. S1 is entirely displaced because of its high bid prices, indicating that traditional reserve may lose market participation when virtual reserve supply is sufficient.
+
+# 7 Conclusions and Outlook
+
+This paper proposes cross-regional virtual reserve services provided by AI computing centers primarily performing checkpointable training, batch inference, genetic testing, and rendering tasks. The extended model links task rates and data sizes measured in GB to processing capacity, physical bandwidth, scheduling-period duration, queue states, migration completion time, and a common deadline. Sample-based CVaR maps unfinished tasks at the deadline to monetary risk costs.
+
+With other conditions fixed, queue, transmission, and deadline constraints can only reduce the feasible region for spatial migration and cannot increase available reserve capacity. Capacity may remain unchanged when communication links and response windows are sufficient, while short windows prevent some links from providing reserve in time. Adding CVaR risk costs may increase bid prices. The retained simulations demonstrate only the economic performance of the original deterministic baseline and do not quantify the extended model's effects on capacity or prices. These effects require additional communication, deadline, and uncertainty parameters and rerunning the case studies. Future work should also incorporate power flow and transmission congestion constraints.
 
 ## Author Contributions
 
-Conceptualization, J.Z., W.D. and P.Y.; methodology, J.L. and Z.Z.; software,
-J.L., Y.W. and Z.Z.; validation, J.L., H.F., Q.W., Y.W. and Z.Z.; formal
-analysis, J.L. and Z.Z.; investigation, J.L. and Z.Z.; resources, H.F., Q.W.
-and P.Y.; data curation, J.L., H.F., Q.W. and Y.W.; writing---original draft
-preparation, J.L. and Z.Z.; writing---review and editing, J.Z., J.L., H.F.,
-Q.W., Y.W., W.D., Z.Z. and P.Y.; visualization, J.L., Y.W. and Z.Z.;
-supervision, J.Z., W.D. and P.Y.; project administration, J.Z. and P.Y.;
-funding acquisition, J.Z. All authors have read and agreed to the published
-version of the manuscript.
+Conceptualization, J.Z., W.D., and P.Y.; methodology, J.L. and Z.Z.; software, J.L., Y.W., and Z.Z.; validation, J.L., H.F., Q.W., Y.W., and Z.Z.; formal analysis, J.L. and Z.Z.; investigation, J.L. and Z.Z.; resources, H.F., Q.W., and P.Y.; data curation, J.L., H.F., Q.W., and Y.W.; writing--original draft preparation, J.L. and Z.Z.; writing--review and editing, J.Z., J.L., H.F., Q.W., Y.W., W.D., Z.Z., and P.Y.; visualization, J.L., Y.W., and Z.Z.; supervision, J.Z., W.D., and P.Y.; project administration, J.Z. and P.Y.; funding acquisition, J.Z. All authors have read and agreed to the manuscript.
 
 ## Funding
 
-This research was funded by the Science and Technology Project of Guangdong
-Power Grid Co., Ltd. (No. GDKJXM20250212 (038100KC25020001)).
+This research was funded by the Science and Technology Project of Guangdong Power Grid Co., Ltd., grant number GDKJXM20250212 (038100KC25020001).
 
 ## Institutional Review Board Statement
 
@@ -972,8 +834,7 @@ Not applicable.
 
 ## Data Availability Statement
 
-No new data were created or analyzed in this study. Data sharing is not
-applicable to this article.
+No new data were generated or analyzed in this study. Data sharing is therefore not applicable.
 
 ## Acknowledgments
 
@@ -981,26 +842,24 @@ Not applicable.
 
 ## Conflicts of Interest
 
-The authors declare no conflicts of interest. The funders had no role in the
-design of the study; in the collection, analyses, or interpretation of data;
-in the writing of the manuscript; or in the decision to publish the results.
+The authors declare no conflicts of interest. The funder had no role in study design; data collection, analysis, or interpretation; manuscript preparation; or the decision to publish.
 
-## Data-Center Model Symbols
+## IDC Model Symbols
 
-| Symbol | Definition | Unit |
-|---|---|---|
-| $t_0,t_D$ | Arrival and deadline slots of a given batch | slot index |
-| $d$ | Elapsed slots since task release | dimensionless |
-| $\xi,\xi_\ell$ | Arrival prediction error and sample $\ell$ | tasks/h |
-| $\overline p_{u,t}$ | Given deterministic processing limit | tasks/h |
-| $r_{u,t,\ell}^{(d)}$ | End-of-slot residual queue quantity | tasks/h |
-| $H,H_\ell$ | Batch unfinished-task count at the deadline | tasks |
-| $\eta,z_\ell,\psi$ | VaR threshold, tail excess, risk tolerance | tasks |
-| $P_{u,t}^{\mathrm{mig}}$ | Additional facility-level migration power | MW |
-| $E^{\mathrm{send}},E^{\mathrm{recv}}$ | Additional facility-level sending and receiving energy | kWh |
-| $\varepsilon^{\mathrm{send}},\varepsilon^{\mathrm{recv}}$ | Additional facility-level energy per transferred data volume | kWh/GB |
-| $\pi_{u,t}$ | Data-center electricity price | CNY/kWh |
-| $\kappa$ | Penalty per overdue task | CNY/task |
+| Symbol                                                      | Definition                                                    | Unit          |
+| ----------------------------------------------------------- | ------------------------------------------------------------- | ------------- |
+| $t_0,t_D$                                                 | Arrival and deadline periods of a given batch                 | Period index  |
+| $d$                                                       | Cumulative periods elapsed since task release                 | Dimensionless |
+| $\xi,\xi_e$                                               | Arrival rate forecast error and sample$e$                   | tasks/h       |
+| $\overline p_{u,t}$                                       | Given deterministic processing capacity upper bound           | tasks/h       |
+| $r_{u,t,e}^{(d)}$                                         | Queue remainder at the end of a period                        | tasks/h       |
+| $H,H_e$                                                   | Number of unfinished tasks in the batch at its deadline       | tasks         |
+| $\eta,z_e,\psi$                                           | VaR threshold, tail excess, and risk tolerance limit          | tasks         |
+| $P_{\mathrm{mig},u,t}$                                    | Additional facility-level migration power                     | MW            |
+| $E_{\mathrm{send}},E_{\mathrm{recv}}$                     | Additional facility-level sending and receiving energy        | kWh           |
+| $\varepsilon_{\mathrm{send}},\varepsilon_{\mathrm{recv}}$ | Additional facility-level energy per unit of transmitted data | kWh/GB        |
+| $\pi_{u,t}$                                               | IDC electricity price                                         | CNY/kWh       |
+| $\kappa$                                                  | Penalty per overdue task                                      | CNY/task      |
 
 ## Abbreviations
 
@@ -1016,282 +875,161 @@ in the writing of the manuscript; or in the decision to publish the results.
 
 **Table A1. Parameters of Supplier S1 in Scenario 1.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-G1--1 & 1 & 15 & 48
-G1--1 & 2 & 15 & 52
-G1--1 & 3 & 10 & 58
-G1--2 & 1 & 20 & 54
-G1--2 & 2 & 15 & 60
-:::
+| Unit  | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ----- | ---- | ---------------------------------- | -------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                     |
+| G1--1 | 2    | 15                                 | 52                                     |
+| G1--1 | 3    | 10                                 | 58                                     |
+| G1--2 | 1    | 20                                 | 54                                     |
+| G1--2 | 2    | 15                                 | 60                                     |
 
 **Table A2. Parameters of Supplier S2 in Scenario 1.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-G2--1 & 1 & 20 & 62
-G2--1 & 2 & 20 & 68
-G2--1 & 3 & 15 & 75
-G2--2 & 1 & 15 & 72
-G2--2 & 2 & 20 & 80
-:::
+| Unit  | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ----- | ---- | ---------------------------------- | -------------------------------------- |
+| G2--1 | 1    | 20                                 | 62                                     |
+| G2--1 | 2    | 20                                 | 68                                     |
+| G2--1 | 3    | 15                                 | 75                                     |
+| G2--2 | 1    | 15                                 | 72                                     |
+| G2--2 | 2    | 20                                 | 80                                     |
 
-**Table A3. Parameters of Data Center DCO--1 in Scenario 2.**
+**Table A3. Parameters of DCO--1 in Scenario 2.**
 
-::: tabularx
-lCCCC **Data Center** & **Region** & $\boldsymbol{\bar{p}_u}$
-**(tasks/h)** & $\boldsymbol{\alpha_u}$ **(MW/(task/h))** &
-$\boldsymbol{p_{u,t}^{\mathrm{base}}}$ **(tasks/h)**
-$u_1$ & $i$ & 200000 & 0.00050 & 50000
-$u_2$ & $i$ & 150000 & 0.00048 & 40000
-$v_1$ & $j$ & 180000 & 0.00040 & 60000
-$v_2$ & $j$ & 200000 & 0.00045 & 50000
-:::
+| IDC     | Region | $\boldsymbol{\bar{p}_u}$(tasks/h) | $\boldsymbol{\alpha_u}$(MW/(tasks/h)) | $\boldsymbol{p_{\mathrm{base},u,t}}$(tasks/h) |
+| ------- | ------ | ----------------------------------- | --------------------------------------- | ----------------------------------------------- |
+| $u_1$ | $i$  | 200000                              | 0.00050                                 | 50000                                           |
+| $u_2$ | $i$  | 150000                              | 0.00048                                 | 40000                                           |
+| $v_1$ | $j$  | 180000                              | 0.00040                                 | 60000                                           |
+| $v_2$ | $j$  | 200000                              | 0.00045                                 | 50000                                           |
 
-**Table A4. Transmission path parameters of DCO--1 in Scenario 2.**
+**Table A4. Migration route parameters of DCO--1 in Scenario 2.**
 
-::: tabularx
-lCCCC **Path** & $\boldsymbol{\bar{y}_{u\to v}}$ **(tasks/h)** &
-$\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ **(CNY/task)**
-$(u_1,v_1)$ & 80000 & 0.0015 & 0.0050 & 0.00005
-$(u_1,v_2)$ & 60000 & 0.0018 & 0.0050 & 0.00005
-$(u_2,v_1)$ & 70000 & 0.0016 & 0.0048 & 0.00005
-$(u_2,v_2)$ & 50000 & 0.0020 & 0.0048 & 0.00005
-:::
+| Route         | $\boldsymbol{\bar{y}_{u\to v}}$ (tasks/h) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (CNY/task) |
+| ------------- | ------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| $(u_1,v_1)$ | 80000                                       | 0.0015                                             | 0.0050                                                    | 0.00005                                                    |
+| $(u_1,v_2)$ | 60000                                       | 0.0018                                             | 0.0050                                                    | 0.00005                                                    |
+| $(u_2,v_1)$ | 70000                                       | 0.0016                                             | 0.0048                                                    | 0.00005                                                    |
+| $(u_2,v_2)$ | 50000                                       | 0.0020                                             | 0.0048                                                    | 0.00005                                                    |
 
 **Table A5. Parameters of GO--j--1 in Scenario 2.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-$g_1$ & 1 & 15 & 24
-$g_1$ & 2 & 15 & 28
-$g_1$ & 3 & 10 & 32
-$g_2$ & 1 & 20 & 26
-$g_2$ & 2 & 15 & 30
-:::
+| Unit    | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ------- | ---- | ---------------------------------- | -------------------------------------- |
+| $g_1$ | 1    | 15                                 | 24                                     |
+| $g_1$ | 2    | 15                                 | 28                                     |
+| $g_1$ | 3    | 10                                 | 32                                     |
+| $g_2$ | 1    | 20                                 | 26                                     |
+| $g_2$ | 2    | 15                                 | 30                                     |
 
 **Table A6. Parameters of Supplier S1 in Scenario 2.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-G1--1 & 1 & 15 & 48
-G1--1 & 2 & 15 & 52
-G1--1 & 3 & 10 & 58
-G1--2 & 1 & 20 & 54
-G1--2 & 2 & 15 & 60
-:::
+| Unit  | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ----- | ---- | ---------------------------------- | -------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                     |
+| G1--1 | 2    | 15                                 | 52                                     |
+| G1--1 | 3    | 10                                 | 58                                     |
+| G1--2 | 1    | 20                                 | 54                                     |
+| G1--2 | 2    | 15                                 | 60                                     |
 
-**Table A7. Parameters of Data Center DCO--2 in Scenario 3.**
+**Table A7. Parameters of DCO--2 in Scenario 3.**
 
-::: tabularx
-lCCCC **Data Center** & **Region** & $\boldsymbol{\bar{p}_u}$
-**(tasks/h)** & $\boldsymbol{\alpha_u}$ **(MW/(task/h))** &
-$\boldsymbol{p_{u,t}^{\mathrm{base}}}$ **(tasks/h)**
-$u_3$ & $i$ & 180000 & 0.00047 & 45000
-$u_4$ & $i$ & 160000 & 0.00050 & 50000
-$v_3$ & $j$ & 200000 & 0.00042 & 55000
-$v_4$ & $j$ & 190000 & 0.00048 & 60000
-:::
+| IDC     | Region | $\boldsymbol{\bar{p}_u}$ (tasks/h) | $\boldsymbol{\alpha_u}$ (MW/(tasks/h)) | $\boldsymbol{p_{\mathrm{base},u,t}}$ (tasks/h) |
+| ------- | ------ | ------------------------------------ | ---------------------------------------- | ------------------------------------------------ |
+| $u_3$ | $i$  | 180000                               | 0.00047                                  | 45000                                            |
+| $u_4$ | $i$  | 160000                               | 0.00050                                  | 50000                                            |
+| $v_3$ | $j$  | 200000                               | 0.00042                                  | 55000                                            |
+| $v_4$ | $j$  | 190000                               | 0.00048                                  | 60000                                            |
 
-**Table A8. Transmission path parameters of DCO--2 in Scenario 3.**
+**Table A8. Migration route parameters of DCO--2 in Scenario 3.**
 
-::: tabularx
-lCCCC **Path** & $\boldsymbol{\bar{y}_{u\to v}}$ **(tasks/h)** &
-$\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ **(CNY/task)**
-$(u_3,v_3)$ & 75000 & 0.0016 & 0.0047 & 0.00005
-$(u_3,v_4)$ & 65000 & 0.0019 & 0.0047 & 0.00005
-$(u_4,v_3)$ & 70000 & 0.0017 & 0.0050 & 0.00005
-$(u_4,v_4)$ & 60000 & 0.0021 & 0.0050 & 0.00005
-:::
+| Route         | $\boldsymbol{\bar{y}_{u\to v}}$ (tasks/h) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (CNY/task) |
+| ------------- | ------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| $(u_3,v_3)$ | 75000                                       | 0.0016                                             | 0.0047                                                    | 0.00005                                                    |
+| $(u_3,v_4)$ | 65000                                       | 0.0019                                             | 0.0047                                                    | 0.00005                                                    |
+| $(u_4,v_3)$ | 70000                                       | 0.0017                                             | 0.0050                                                    | 0.00005                                                    |
+| $(u_4,v_4)$ | 60000                                       | 0.0021                                             | 0.0050                                                    | 0.00005                                                    |
 
 **Table A9. Parameters of GO--j--2 in Scenario 3.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-$g_3$ & 1 & 18 & 27
-$g_3$ & 2 & 18 & 31
-$g_3$ & 3 & 14 & 36
-$g_4$ & 1 & 22 & 29
-$g_4$ & 2 & 18 & 34
-:::
+| Unit    | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ------- | ---- | ---------------------------------- | -------------------------------------- |
+| $g_3$ | 1    | 18                                 | 27                                     |
+| $g_3$ | 2    | 18                                 | 31                                     |
+| $g_3$ | 3    | 14                                 | 36                                     |
+| $g_4$ | 1    | 22                                 | 29                                     |
+| $g_4$ | 2    | 18                                 | 34                                     |
 
-**Table A10. Parameters of Data Center DCO--3 in Scenario 3.**
+**Table A10. Parameters of DCO--3 in Scenario 3.**
 
-::: tabularx
-lCCCC **Data Center** & **Region** & $\boldsymbol{\bar{p}_u}$
-**(tasks/h)** & $\boldsymbol{\alpha_u}$ **(MW/(task/h))** &
-$\boldsymbol{p_{u,t}^{\mathrm{base}}}$ **(tasks/h)**
-$u_5$ & $i$ & 190000 & 0.00046 & 48000
-$u_6$ & $i$ & 170000 & 0.00049 & 42000
-$v_5$ & $j$ & 185000 & 0.00046 & 58000
-$v_6$ & $j$ & 195000 & 0.00044 & 52000
-:::
+| IDC     | Region | $\boldsymbol{\bar{p}_u}$ (tasks/h) | $\boldsymbol{\alpha_u}$ (MW/(tasks/h)) | $\boldsymbol{p_{\mathrm{base},u,t}}$ (tasks/h) |
+| ------- | ------ | ------------------------------------ | ---------------------------------------- | ------------------------------------------------ |
+| $u_5$ | $i$  | 190000                               | 0.00046                                  | 48000                                            |
+| $u_6$ | $i$  | 170000                               | 0.00049                                  | 42000                                            |
+| $v_5$ | $j$  | 185000                               | 0.00046                                  | 58000                                            |
+| $v_6$ | $j$  | 195000                               | 0.00044                                  | 52000                                            |
 
-**Table A11. Transmission path parameters of DCO--3 in Scenario 3.**
+**Table A11. Migration route parameters of DCO--3 in Scenario 3.**
 
-::: tabularx
-lCCCC **Path** & $\boldsymbol{\bar{y}_{u\to v}}$ **(tasks/h)** &
-$\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ **(CNY/task)** &
-$\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ **(CNY/task)**
-$(u_5,v_5)$ & 78000 & 0.0017 & 0.0046 & 0.00005
-$(u_5,v_6)$ & 68000 & 0.0020 & 0.0046 & 0.00005
-$(u_6,v_5)$ & 72000 & 0.0018 & 0.0049 & 0.00005
-$(u_6,v_6)$ & 62000 & 0.0022 & 0.0049 & 0.00005
-:::
+| Route         | $\boldsymbol{\bar{y}_{u\to v}}$ (tasks/h) | $\boldsymbol{C_{\mathrm{mig}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{opp,legacy}}^{u,v}}$ (CNY/task) | $\boldsymbol{C_{\mathrm{risk},legacy}^{u,v}}$ (CNY/task) |
+| ------------- | ------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| $(u_5,v_5)$ | 78000                                       | 0.0017                                             | 0.0046                                                    | 0.00005                                                    |
+| $(u_5,v_6)$ | 68000                                       | 0.0020                                             | 0.0046                                                    | 0.00005                                                    |
+| $(u_6,v_5)$ | 72000                                       | 0.0018                                             | 0.0049                                                    | 0.00005                                                    |
+| $(u_6,v_6)$ | 62000                                       | 0.0022                                             | 0.0049                                                    | 0.00005                                                    |
 
 **Table A12. Parameters of GO--j--3 in Scenario 3.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-$g_5$ & 1 & 20 & 28
-$g_5$ & 2 & 18 & 33
-$g_6$ & 1 & 16 & 30
-$g_6$ & 2 & 16 & 35
-$g_6$ & 3 & 12 & 40
-$g_7$ & 1 & 22 & 32
-$g_7$ & 2 & 20 & 38
-:::
+| Unit    | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ------- | ---- | ---------------------------------- | -------------------------------------- |
+| $g_5$ | 1    | 20                                 | 28                                     |
+| $g_5$ | 2    | 18                                 | 33                                     |
+| $g_6$ | 1    | 16                                 | 30                                     |
+| $g_6$ | 2    | 16                                 | 35                                     |
+| $g_6$ | 3    | 12                                 | 40                                     |
+| $g_7$ | 1    | 22                                 | 32                                     |
+| $g_7$ | 2    | 20                                 | 38                                     |
 
-**Table A13. Parameters of traditional reserve Supplier S1 in Scenario 3.**
+**Table A13. Parameters of Traditional Reserve Supplier S1 in Scenario 3.**
 
-::: tabularx
-lCCC **Unit** & **Tier** & $\boldsymbol{\Delta R_g^n}$ **(MW)** &
-$\boldsymbol{\lambda_g^n}$ **(CNY/MWh)**
-G1--1 & 1 & 15 & 48
-G1--1 & 2 & 15 & 52
-G1--1 & 3 & 10 & 58
-G1--2 & 1 & 20 & 54
-G1--2 & 2 & 15 & 60
-G1--3 & 1 & 18 & 62
-G1--3 & 2 & 17 & 68
-G1--3 & 3 & 15 & 75
-:::
+| Unit  | Tier | $\boldsymbol{\Delta R_g^n}$ (MW) | $\boldsymbol{\lambda_g^n}$ (CNY/MWh) |
+| ----- | ---- | ---------------------------------- | -------------------------------------- |
+| G1--1 | 1    | 15                                 | 48                                     |
+| G1--1 | 2    | 15                                 | 52                                     |
+| G1--1 | 3    | 10                                 | 58                                     |
+| G1--2 | 1    | 20                                 | 54                                     |
+| G1--2 | 2    | 15                                 | 60                                     |
+| G1--3 | 1    | 18                                 | 62                                     |
+| G1--3 | 2    | 17                                 | 68                                     |
+| G1--3 | 3    | 15                                 | 75                                     |
 
 # References
 
-::: adjustwidth
--0cm
-:::
-
-::::::::::::::::: {#refs .references .csl-bib-body .hanging-indent}
+- Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
+  <a id="ref-cai2023"></a>
+- Cai, Zhi, Qiang Ding, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (II): Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
+- Dong, Zhenbin, Yirong Li, and Haisi Li. 2017. "Reserve Capacity Allocation Considering Uncertainties of Wind Power Output and Demand Response." *Power Demand Side Management* 19 (1): 29--34, 44.
+- Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
+- Holttinen, Hannele et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--23.
+- Li, Qunshan, Yang Wang, Mutao Huang, et al. 2025. "Research on Multi-Energy Joint Optimal Peak-Shaving Dispatching of Large Power Grid Considering Reserve Optimization." *Water Resources and Power* 43 (10): 222--26.
+- Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid*. https://doi.org/10.1109/TSG.2025.3623107.
+- Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586.
+- Wan, Tong et al. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305.
+- Wu, Zhaoyuan et al. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--78.
+- Yang, Ping, Shiyang Yu, and Feng Ren. 2024. "Collaborative Innovation Framework of Computing Power and Electric Power." *Control Theory & Applications* 41 (7): 1181--86.
+- Yang, Ting et al. 2021. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--90.
+- Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+- Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
+- Zhang, Wenhan, Hailang Zhou, Peipei You, et al. 2024. "Research on Optimal Load Allocation Model of Data Center Workflow Considering Bandwidth and Electricity Cost." *Power Demand Side Management* 26 (3): 48--54.
+- Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--501.
 
 <a id="ref-demaio2016"></a>
 
-::: {#ref-demaio2016 .csl-entry}
-De Maio, Vincenzo, Radu Prodan, Shajulin Benedict, and Gabor Kecskemeti. 2016.
-"Modelling Energy Consumption of Network Transfers and Virtual Machine Migration."
-*Future Generation Computer Systems* 56: 388–406.
-https://doi.org/10.1016/j.future.2015.07.007.
-:::
+- De Maio, Vincenzo, Radu Prodan, Shajulin Benedict, and Gabor Kecskemeti. 2016. "Modelling Energy Consumption of Network Transfers and Virtual Machine Migration." *Future Generation Computer Systems* 56: 388–406. https://doi.org/10.1016/j.future.2015.07.007.
 
-::: {#ref-ref4 .csl-entry}
-[Cai, Zhi, Sai Dai, Hui Cui, et al.]{.nocase} 2023. "Provincial Reserve
-Capacity Retention Scheme for Regional Power Grid (I): Mechanism
-Design." *Proceedings of the CSEE* 43 (1): 61--69.
-:::
+<a id="ref-laporte1993"></a>
 
-::: {#ref-ref5 .csl-entry}
-[Cai, Zhi, Qiang Ding, Hui Cui, et al.]{.nocase} 2023. "Provincial
-Reserve Capacity Retention Scheme for Regional Power Grid (II):
-Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
-:::
+- Laporte, Gilbert, and François V. Louveaux. 1993. “The Integer L-Shaped Method for Stochastic Integer Programs with Complete Recourse.” *Operations Research Letters* 13(3): 133–142. [DOI: 10.1016/0167-6377(93)90002-X](https://doi.org/10.1016/0167-6377(93)90002-X).
 
-::: {#ref-ref1 .csl-entry}
-Dong, Zhenbin, Yirong Li, and Haisi Li. 2017. "Reserve Capacity
-Allocation Considering Uncertainties of Wind Power Output and Demand
-Response." *Power Demand Side Management* 19 (1): 29--34, 44.
-:::
+<a id="ref-noyan2012"></a>
 
-::: {#ref-ref12 .csl-entry}
-[Gao, Delin, Song Yang, Xin Tian, et al.]{.nocase} 2025. "Collaborative
-Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve
-Services in Electricity Market." *Port Operation*.
-:::
-
-::: {#ref-ref2 .csl-entry}
-[Holttinen, Hannele et al.]{.nocase} 2012. "Methodologies to Determine
-Operating Reserves Due to Increased Wind Power." *IEEE Transactions on
-Sustainable Energy* 3 (4): 713--23.
-:::
-
-::: {#ref-ref3 .csl-entry}
-[Li, Qunshan, Yang Wang, Mutao Huang, et al.]{.nocase} 2025. "Research
-on Multi-Energy Joint Optimal Peak-Shaving Dispatching of Large Power
-Grid Considering Reserve Optimization." *Water Resources and Power* 43
-(10): 222--26.
-:::
-
-::: {#ref-han2026 .csl-entry}
-Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang,
-and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of
-Cross-Regional Data Center Clusters Toward Power System Operation."
-*IEEE Transactions on Smart Grid*. https://doi.org/10.1109/TSG.2025.3623107.
-:::
-
-::: {#ref-ref8 .csl-entry}
-Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using
-Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power
-Systems Research* 212: 108586.
-:::
-
-::: {#ref-ref11 .csl-entry}
-[Wan, Tong et al.]{.nocase} 2023. "Internet Data Centers Participating
-in Electricity Network Transition Considering Carbon-Oriented Demand
-Response." *Applied Energy* 329: 120305.
-:::
-
-::: {#ref-ref9 .csl-entry}
-[Wu, Zhaoyuan et al.]{.nocase} 2023. "Incentivizing the Spatiotemporal
-Flexibility of Data Centers Toward Power System Coordination." *IEEE
-Transactions on Network Science and Engineering* 10 (3): 1766--78.
-:::
-
-::: {#ref-ref10 .csl-entry}
-Yang, Ping, Shiyang Yu, and Feng Ren. 2024. "Collaborative Innovation
-Framework of Computing Power and Electric Power." *Control Theory &
-Applications* 41 (7): 1181--86.
-:::
-
-::: {#ref-ref7 .csl-entry}
-[Yang, Ting et al.]{.nocase} 2021. "Carbon Management of
-Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE
-Transactions on Cloud Computing* 11 (1): 1078--90.
-:::
-
-::: {#ref-ref14 .csl-entry}
-Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center
-Clusters Considering Demand Response." PhD thesis, North China Electric
-Power University.
-:::
-
-::: {#ref-zhu2023 .csl-entry}
-Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023.
-"Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and
-Application." *Frontiers in Energy Research* 11: 1289275.
-https://doi.org/10.3389/fenrg.2023.1289275.
-:::
-
-::: {#ref-ref6 .csl-entry}
-[Zhang, Wenhan, Hailang Zhou, Peipei You, et al.]{.nocase} 2024.
-"Research on Optimal Load Allocation Model of Data Center Workflow
-Considering Bandwidth and Electricity Cost." *Power Demand Side
-Management* 26 (3): 48--54.
-:::
-
-::: {#ref-ref13 .csl-entry}
-[Zou, Peng, Xiaorui Cui, Xiran He, et al.]{.nocase} 2024. "Design and
-Practice of Ancillary Service Market Mechanism for Power Reserve in
-Shanxi Province." *Power System Technology* 48 (6): 2490--501.
-:::
-:::::::::::::::::
+- Noyan, Nilay. 2012. “Risk-Averse Two-Stage Stochastic Programming with an Application to Disaster Management.” *Computers & Operations Research* 39(3): 541–559. [DOI: 10.1016/j.cor.2011.03.017](https://doi.org/10.1016/j.cor.2011.03.017).

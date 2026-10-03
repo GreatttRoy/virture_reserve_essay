@@ -652,7 +652,7 @@ A_{l,n,t}\overline\omega_{n,t}\}
 \ge\underline F_l,\quad s\in\{0,c\}.\tag{5-5}
 $$
 
-联络线的净潮流灵敏度、零误差参考潮流和箱式误差下的上下限条件为
+联络线的净潮流灵敏度、零误差参考潮流和实际潮流定义为
 
 $$
 \left\{\begin{aligned}
@@ -666,21 +666,29 @@ F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\widehat W_{n,t}-D_{n,t,e}(x^s)\right],\\
 F_{\mathrm{tie},j,t,e}^{s}(\omega)
 &=F_{\mathrm{tie},j,t,e}^{\xi,s}
-+\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{\mathrm{tie},j,n,t}\omega_{n,t},\\
++\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{\mathrm{tie},j,n,t}\omega_{n,t}.
+\end{aligned}\right.\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-6}
+$$
+
+箱式误差下，联络线潮流的上限与下限约束分别为
+
+$$
 F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}
 \max\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
 A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
-&\le\overline F_{\mathrm{tie},j},\\
+\le\overline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-7}
+$$
+
+$$
 F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}
 \min\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
 A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
-&\ge\underline F_{\mathrm{tie},j}.
-\end{aligned}\right.\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-6}
+\ge\underline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{5-8}
 $$
 
-式（5-6）对两个任务运行状态分别检验联络线安全约束。实施时对各项最大值、最小值引入线性辅助变量；若 $\mu_{g,t}$ 为决策变量，$A_{l,n,t}$ 与 $A_{\mathrm{tie},j,n,t}$ 对它保持仿射关系。式（4-38）的调用态增量潮流与式（5-4）—（5-6）使用同一个任务样本、同一个新能源误差及相同的网络参数。
+式（5-6）定义联络线的净潮流灵敏度、参考潮流和实际潮流，式（5-7）—（5-8）对两个任务运行状态分别检验联络线安全约束。实施时对各项最大值、最小值引入线性辅助变量；若 $\mu_{g,t}$ 为决策变量，$A_{l,n,t}$ 与 $A_{\mathrm{tie},j,n,t}$ 对它保持仿射关系。式（4-38）的调用态增量潮流与式（5-4）—（5-5）、（5-7）—（5-8）使用同一个任务样本、同一个新能源误差及相同的网络参数。
 
 ## 5.3 多割 Benders 联合求解
 
@@ -698,7 +706,7 @@ $$
 &\eta+\frac{1}{(1-\theta)L}\sum_{e=1}^{L}z_e\le\psi,\\
 &q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\quad j\in\mathcal C_{\mathrm{opt},e},\\
 &\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0,\quad j\in\mathcal C_{\mathrm{fea},e}.
-\end{aligned}\tag{5-7}
+\end{aligned}\tag{5-9}
 $$
 
 式（4-28）中的逐样本可兑现容量由子问题校验。主问题固定迁移方案，并为每一种已观察到的历史确定相应处理量；同一历史下不因样本编号不同而改变处理量。$q_e$ 经迭代生成的割形成样本损失 $H_e$ 的下界。全部必要的割生成后，$q_e\ge H_e$，且不改变可行性时可取 $q_e=H_e$。$\psi$ 的单位为任务。
@@ -714,16 +722,16 @@ $$
 &\text{式（3c）—（3d）、（4）、（5c）的任务守恒与处理上限约束},\\
 &\text{式（5a）、（7a）—（13）、（15）—（19）的迁移到达与可兑现约束},\\
 &\text{式（4-28）—（4-29）、（4-31）—（4-38）的两状态负荷、出力、平衡及网络约束},\\
-&\text{式（5-2）、（5-4）—（5-6）的新能源鲁棒对应式},\\
+&\text{式（5-2）、（5-4）—（5-5）、（5-7）—（5-8）的新能源鲁棒对应式},\\
 &p_{u,t,e}^{0}=\bar p_{u,t,h_t(e)}^{0},\qquad
 p_{u,t,e}^{c}=\bar p_{u,t,h_t(e)}^{c},\\
 &H_0=0\quad\text{仅当 }e=0\text{ 为名义样本时，见式（3e）}.
-\end{aligned}\tag{5-8}
+\end{aligned}\tag{5-10}
 $$
 
 $Y_e$ 包含各样本的连续处理量副本、队列余量、机组调整量及损失变量 $H_e$。无迁移处理量 $\bar p_{u,t,h}^{0}$ 由既定、仅使用已观察信息的基线规则确定，不作为提高备用容量的自由决策。迁移调用处理量在主问题中按历史索引选定，子问题中的处理量副本须等于对应的 $\bar p_{u,t,h}^{c}$。无迁移状态的迁移量为零，调用状态使用固定迁移方案；两状态都执行式（3d）的任务守恒。名义样本 $e=0$ 单独满足式（3e），不计入 $e=1,\ldots,L$ 的 CVaR 等权样本。风险损失与网络节点负荷由同一样本的处理安排计算。
 
-固定 $X$ 后，子问题最小化截止未完成任务量，用以检验该共同计划在样本 $e$ 下的队列与网络可行性；由于处理量已由主问题确定，子问题不独立重选处理量。为构造 Benders 割，可将式（5-8）的线性子问题写为
+固定 $X$ 后，子问题最小化截止未完成任务量，用以检验该共同计划在样本 $e$ 下的队列与网络可行性；由于处理量已由主问题确定，子问题不独立重选处理量。为构造 Benders 割，可将式（5-10）的线性子问题写为
 
 $$
 \begin{aligned}
@@ -733,13 +741,13 @@ Q_e(X)=\min_{Y_e}\quad &c_e^{\mathsf T}Y_e\\
 \end{aligned}
 $$
 
-其中，$W_e$ 和 $T_e$ 分别为连续变量 $Y_e$ 和共同决策 $X$ 的约束系数矩阵，$b_e$ 为包含样本实际任务到达量的已知右端数据向量，$W_eY_e\ge b_e-T_eX$ 是式（5-8）全部线性约束的合写形式，其中等式用两个方向相反的不等式表示。
+其中，$W_e$ 和 $T_e$ 分别为连续变量 $Y_e$ 和共同决策 $X$ 的约束系数矩阵，$b_e$ 为包含样本实际任务到达量的已知右端数据向量，$W_eY_e\ge b_e-T_eX$ 是式（5-10）全部线性约束的合写形式，其中等式用两个方向相反的不等式表示。
 
 求解子问题后，利用其对偶最优解 $\pi_{e,j}$ 生成损失下界约束；若子问题不可行，则利用对偶极射线 $\rho_{e,j}$ 生成可行性约束：
 
 $$
 q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\qquad
-\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0.\tag{5-9}
+\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0.\tag{5-11}
 $$
 
 交替求解主问题与各样本子问题，直至采购目标的上下界之差达到设定容差。该多割 Benders 方法参考 [Laporte 与 Louveaux（1993）](#ref-laporte1993) 及 [Noyan（2012）](#ref-noyan2012)，并结合跨时段队列和 CVaR 约束进行调整。
