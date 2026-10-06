@@ -12,19 +12,54 @@
 
 **中图分类号：**TM73；F123.9　**文献标志码：**A
 
-# 1 引言
+# 1. 引言
 
-随着可再生能源大规模并网，电力系统备用容量需求显著增加，跨区域备用资源优化配置成为保障系统安全经济运行的重要问题。现有研究主要围绕备用需求评估、区域备用共享及多能协同调度展开。相关研究（Dong 等，2017；Holttinen 等，2012；Li 等，2025；Cai 等，2023a；Cai 等，2023b）分别从动态备用配置和区域联合优化等角度提升了备用资源配置效率，但研究对象主要集中于供给侧灵活资源，尚未充分挖掘需求侧可调节负荷的跨区域备用潜力。
+## 1.1. 研究背景与动机（Background and Motivation）
 
-相比传统可调节负荷，数据中心负荷具有高功率密度、时空可转移性强等特点，可通过算力任务迁移改变区域间电力需求分布，形成跨区域虚拟备用资源，为缓解输电阻塞、提高备用资源利用效率提供了新的途径。因此，数据中心被认为是新型电力系统的重要需求侧灵活资源，其参与备用优化与市场出清亟需建立能够反映时空迁移特性的负荷模型及协同调度机制。
+在全球能源低碳转型和新型电力系统建设背景下，风电、光伏等可再生能源的大规模接入增加了电力系统净负荷的波动性与不确定性，对运行备用和多时间尺度调节能力提出更高要求（Holttinen 等，2012；Lechl 等，2023）。随着辅助服务市场逐步向分布式资源开放，挖掘需求侧灵活性已成为拓展系统备用资源的重要途径（Gulotta 等，2023）。
 
-本文考虑的参与者是以智算任务为主营业务的计算中心，主要执行模型训练、可中断批量推理、基因检测、动画渲染等可暂停、可检查点保存并可恢复的任务。任务输入或检查点数据可用 GB、TB 等数据量描述。虚拟备用的主要物理基础是任务的空间迁移灵活性，受任务可迁移性、源端与目的端处理能力以及中心间链路带宽共同制约。截止时间、排队、传播时延和迁移完成时间用于保证备用能力估计完整，不改变备用产品以空间迁移为核心的定义。
+数据中心具有用电规模大、计算任务可调度等特点，可通过任务延迟处理或跨中心迁移参与电力系统调节。其中，跨区域任务迁移能够降低源区域计算负荷，为区域间备用资源协调提供新的实现方式。然而，任务可迁移性并不等同于备用容量可用性，实际调用还需满足迁移时延、任务截止时间、目的端处理能力及备用响应要求，同时考虑迁入任务产生的新增用电及其支撑能力。因此，有必要研究数据中心与发电侧资源协同提供虚拟备用服务的实现机制。
 
-针对数据中心负荷建模问题，相关研究（Zhang 等，2024；Yang 等，2021；Lindberg 等，2022）分别从负载分配优化、跨区域迁移、碳导向调节等方面开展研究，验证了数据中心参与电网优化运行的可行性。Han 等（2026）将任务数据量、分配带宽、传输时间和离散调度时段联系起来；Zhu 等（2023）以 Gbps 表示光链路带宽，并指出带宽和目的端处理能力可能成为空间迁移能力的限制因素。
+## 1.2. 文献综述（Literature Review）
 
-在调度优化与市场机制方面，相关研究（Wu 等，2023；Yang 等，2024；Wan 等，2023）进一步研究了数据中心参与电网运行的激励分配、算电协同及碳导向需求响应等机制。然而，现有研究主要聚焦需求响应、能耗优化及碳减排，对数据中心空间可转移负荷参与跨区域备用服务的联合建模、联合报量报价及市场出清机制研究仍显不足，尤其缺乏数据中心与备用机组联合形成虚拟备用资源的申报与交易框架。
+### 1.2.1. 数据中心灵活性与任务迁移（Data Center Flexibility and Task Migration）
 
-本文针对上述问题，提出基于智算任务空间迁移的虚拟负荷备用服务设计。主要贡献包括：1）建立统一任务数据量、处理能力、带宽、传播与传输时间、队列、迁移完成时间和共同截止时间的迁移模型；2）建立样本 CVaR 模型，将截止违约映射为货币风险成本；3）设计多个智算中心与火电机组联合参与的虚拟负荷备用产品、准入条件、报量报价、边际出清结算及内部收益分摊机制。
+数据中心参与电力系统调节已受到广泛关注。Aikema 等（2013）研究了数据中心提供辅助服务的可行性，Wang 等（2019）和 Fu 等（2020）进一步分析了计算负荷灵活性及设备协调控制在频率调节中的应用。Coskun 等（2024）讨论了数据中心需求响应的实际部署条件，Senga 等（2026）则分析了负荷灵活性对系统运行成本与碳排放的影响。
+
+任务时空调度是实现数据中心负荷调节的重要途径。Yang 等（2023）、Lindberg 等（2022）和 Zhu 等（2023）分别从碳排放管理、地理负荷转移及迁移潜力等方面开展研究。Wan 等（2023）进一步将数据中心时空需求响应纳入电力网络转型与输电扩展规划，分析其长期规划价值。
+
+针对任务迁移的实现条件，Hogade 等（2022）研究了兼顾能源与网络条件的工作负荷管理，Wang 等（2023）和 Ruiz Duarte 和 Fan（2023）分别分析了计算负荷转移下的综合能源调度及数据中心运行优化，Li 等（2023）将灵活任务调度纳入日内最优潮流。Han 等（2026）进一步考虑数据传输约束、工作负荷不确定性及集群时空灵活性，评估跨区域数据中心的可调度容量。
+
+### 1.2.2. 虚拟备用容量与资源协同（Virtual Reserve Capacity and Resource Coordination）
+
+数据中心灵活性研究已逐步拓展至多主体协调运行。Dvorkin（2025）提出数据中心灵活性协调方法，Tsiligkaridis 等（2025）研究了考虑数据中心灵活性的分布式经济调度。Zeng 等（2024）和 Ruan 等（2024）分别从电—碳市场协同规划及隐私保护角度研究数据中心需求响应，Zhang 等（2024）则提出数据中心与负荷聚合商的协调机制。
+
+在多资源协同方面，Acun 等（2024）研究了多数据中心协同需求响应框架，Liu 等（2023）将数据中心与电网协调运行应用于关键负荷恢复。Wu 等（2023）综合考虑数据中心时空及综合能源灵活性，建立电—热协调运行与双层交互模型，并通过激励及利润分享促进系统调节。
+
+对于跨区域虚拟备用服务，任务迁移在释放源区域计算负荷的同时，也会增加目的区域用电。因此，可用备用容量不仅取决于源端负荷释放能力，还受到目的端任务处理能力和当地发电备用资源的共同约束。
+
+### 1.2.3. 市场参与与竞价策略（Market Participation and Bidding Strategies）
+
+在市场参与方面，Wang 等（2024）研究了数据中心需求响应中的负荷不确定性与风险规避问题，Wu 等（2026）通过博弈模型分析地理分布式数据中心与电力系统参与者的策略互动。Sun 等（2020）进一步将云服务商视为价格制定者，研究任务转移对节点边际电价和市场出清的影响。
+
+针对多类型资源联合参与市场，Yang 等（2023）研究了可再生能源虚拟电厂日前竞价策略，Mei 等（2023）考虑动态需求响应价格和用户满意度，建立电能量与辅助服务联合竞价模型。Wang 等（2023）研究了多能源虚拟电厂的电能量—备用协同自调度，Li 等（2023）则提出考虑不确定性的鲁棒报价策略。这些成果为灵活资源的联合竞价、风险管理及市场参与提供了方法基础。
+
+## 1.3. 研究缺口与主要贡献（Research Gap and Contributions）
+
+综上，现有研究已从任务时空迁移、电力系统协调运行及市场参与等方面分析数据中心灵活性，但面向跨区域虚拟备用服务，仍存在以下需要进一步研究的问题。
+
+首先，任务可迁移规模与实际可兑现备用容量之间的关系仍需完善。Wan 等（2023）侧重数据中心时空需求响应的长期规划价值，Han 等（2026）进一步评估了考虑传输约束与不确定性的集群可调度能力。对于实际备用调用，还需统一考虑任务数据量、带宽、传输与传播时延、任务排队和截止时间，明确任务在规定响应窗口内的可交付条件。
+
+其次，跨区域任务迁移与发电备用资源之间的容量耦合关系有待进一步刻画。Wu 等（2023）主要研究数据中心时空灵活性参与电—热协调运行的激励机制，而跨区域虚拟备用还需同时考虑源端负荷释放、目的端新增用电及发电备用支撑，不能仅根据源区域负荷削减量确定联合主体的可申报容量。
+
+最后，现有市场参与方法尚需进一步适配数据中心与目的区域备用机组的联合服务关系。除迁移成本和机会成本外，联合报价还需反映任务截止违约风险及机组备用成本，并协调不同主体的容量分档、边际报价与收益分配。
+
+针对上述问题，本文提出基于数据中心空间可转移负荷的虚拟备用服务设计，主要贡献如下：
+
+1. 建立统一任务数据量、处理能力、带宽、传输与传播时间、队列、迁移完成时间和共同截止时间的迁移模型；
+2. 设计火电-数据中心联合虚拟备用服务，构建考虑机会成本、风险成本、迁移成本和博弈因素的数据中心报量报价报价策略；
+3. 构建了考虑可再生能源不确定性和和功率缺失等方面整体考虑分省别用的调用场景，提出电能量和备用鲁棒联合优化模型；
+4. 通过改进IEEE14 算例形成的多区域算例，验证了所提方法的有效性。
 
 # 2 适配虚拟备用服务的数据中心负荷建模
 
@@ -260,19 +295,20 @@ $$
 
 **表：虚拟负荷备用产品的准入与交付条件（本文研究设计）**
 
-| 条件     | DCO 源端与迁移路径                                       | GO 目的端机组                                     | 本文采用的门槛                                   |
-| -------- | -------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
-| 激活时间 | 指令到源端净负荷下降；迁移另满足式（16）的到达与截止条件 | 机组在同一窗口达到配套正备用容量                  | 不超过 30 min                                    |
-| 响应速度 | 按可兑现净备用量核验平均 MW/min                          | 以上爬坡率$RU_g$、式（36）和式（41）核验        | DCO 不低于 0.50 MW/min；其他上下限由市场事前公布 |
-| 持续时间 | 受剩余截止时间及可中断任务存量约束                       | 保持机组状态、燃料和可用裕度                      | 均不少于 1 h                                     |
-| 恢复过程 | 已迁任务留在目的端完成；源端以真实任务逐步恢复负荷及可用容量 | 按调度基点及下爬坡率 $RD_g$ 降低出力；恢复前不重复占用裕度 | 暂设不超过 90 min；须经运营测试确认，不作为优化约束 |
-| 基线验证 | 登记历史处理速率及功率基线，按关口计量核定交付           | 登记基态出力并计量实际出力增量                    | 源端交付统一允许偏差 10%，只用于调用后考核       |
+| 条件     | DCO 源端与迁移路径                                           | GO 目的端机组                                               | 本文采用的门槛                                      |
+| -------- | ------------------------------------------------------------ | ----------------------------------------------------------- | --------------------------------------------------- |
+| 激活时间 | 指令到源端净负荷下降；迁移另满足式（16）的到达与截止条件     | 机组在同一窗口达到配套正备用容量                            | 不超过 30 min                                       |
+| 响应速度 | 按可兑现净备用量核验平均 MW/min                              | 以上爬坡率$RU_g$、式（36）和式（41）核验                  | DCO 不低于 0.50 MW/min；其他上下限由市场事前公布    |
+| 持续时间 | 受剩余截止时间及可中断任务存量约束                           | 保持机组状态、燃料和可用裕度                                | 均不少于 1 h                                        |
+| 恢复过程 | 已迁任务留在目的端完成；源端以真实任务逐步恢复负荷及可用容量 | 按调度基点及下爬坡率$RD_g$ 降低出力；恢复前不重复占用裕度 | 暂设不超过 90 min；须经运营测试确认，不作为优化约束 |
+| 基线验证 | 登记历史处理速率及功率基线，按关口计量核定交付               | 登记基态出力并计量实际出力增量                              | 源端交付统一允许偏差 10%，只用于调用后考核          |
 
 五项准入条件分别针对 DCO 的可执行迁移路径与 GO 的目的端机组进行事前核验，而非作为独立的市场出清档位。激活方面，源端净负荷下降须在 30 min 内形成，完整任务迁移还须满足式（16）的到达与截止约束；机组在相同响应窗口内满足式（36）、（41）的上调裕度和爬坡要求。DCO 路径按经式（17）扣除迁移附加功率后的可兑现净备用量核验响应速度，研究门槛为 0.50 MW/min（原算例最小 15 MW 档位除以 30 min），不得根据中标量事后反推。双方须具备至少 1 h、即四个交易时段的持续交付能力，受第 2 章任务存量、队列与截止时间以及机组燃料、状态和容量限制。上述 30 min、1 h 与响应速度数值均为研究设定，实际应用须以具体市场规则和运营测试校准。
 
 调用解除后，已迁任务留在目的端完成，不要求回传。源端利用后续真实任务逐步恢复正常处理负荷，核验负荷回补速度及下一次申报时的可用任务存量和净负荷下调能力；目的端机组按调度指令及下爬坡能力 $RD_g$ 回归新的正常出力基点。二者只有在物理能力恢复并重新核验后才能再次申报，不能重复出售同一裕度。表中暂列的 90 min 是待运营测试确认的研究门槛，不含任务回传时间，也未纳入第 4、5 章优化约束。源端不以空载运行固定程序代替真实任务恢复，因为表计负荷升高本身不能证明再次提供备用的能力。恢复时还须控制集中负荷回补，避免反弹峰值；常规机组和需求响应解除调用后回归正常调度或运营的做法参见 [PJM 调度手册](https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf)，数据中心负荷回补风险参见 [LBNL 报告](https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf)。
 
 入市前，DCO 登记可比历史时段的处理速率及源端功率基线，GO 登记机组基态出力 $P_{g,t}$、可用上调裕度和爬坡能力；调用后按关口计量核验源端净负荷下降与目的端机组出力增量。研究设计暂取源端交付偏差容许值 10%，仅用于第 3.3 节拟议的事后结算考核，不作为第 4、5 章优化约束。式（59）在每个建模任务样本下限制中标容量，新能源误差的鲁棒约束检验网络与机组可行性；二者均不能代替样本外事件或实际计量的交付考核。现有第 6 章算例没有相应实测数据，不能证明上述准入、恢复或考核规则已被验证。
+
 ## 3.2 联合体组织与交易申报
 
 本文提出一种跨区域虚拟备用联合体（Cross---Regional Virtual Reserve
@@ -379,6 +415,16 @@ R_{\mathrm{revenue,DCO}}^{m}(t)+R_{\mathrm{revenue,GO}-j}^{m}(t)&=R_{\mathrm{rev
 $$
 
 式（31a）—（31d）分别对应原 LaTeX 文稿式（24）—（27）的边际价格结算、双方收入、成本占比及总收入，但不依赖预先合并的联合体报价档位。结算所用的 GO 配套正备用成本已在式（31b）计算一次；机组另行出售的常规正备用按其独立中标量结算，不与联合体采购的物理裕度或费用重复。
+
+DCO 与 GO 按式（31c）确定的成本贡献比例 $\phi_{\mathrm{DCO},m,t}$ 与 $\phi_{\mathrm{GO},m,t}$ 分摊联合体收入，即按双方中选资源的申报成本贡献比例分配。该规则并非任意约定，其比例可由合作博弈中的 Aumann---Shapley（A---S）成本分摊理论加以解释。
+
+首先，需要说明适用边界。Aumann---Shapley（A---S）分摊值原本定义在合作博弈的成本函数上，而本文直接分配的是市场收益；同时，联合体的最大可用容量由源端与目的端可用能力共同限制，收益函数并不天然满足全局可分离性。因此，本文并不声称收益分配严格等于 A---S 值，而是论证：在双方等量配套、申报成本在所考察容量范围内线性可分离的条件下，式（31b）—（31c）的分配比例与 A---S 成本分摊比例一致，据此说明该规则体现了 A---S 分摊思想。
+
+其次，说明该比例的一致性。设任一可行容量段内 DCO 路径与 GO 机组配套正备用按相同容量 $r$ 等量交付，其单位申报成本分别为 $\lambda_{\mathrm{DCO}}$ 与 $\lambda_{\mathrm{GO}}$，则该段联合申报成本为 $C(r)=(\lambda_{\mathrm{DCO}}+\lambda_{\mathrm{GO}})r\Delta t$，关于容量呈线性可分离形式。对线性可分离成本函数，A---S 价格等于边际成本，相应分摊额分别为 $\lambda_{\mathrm{DCO}}r\Delta t$ 与 $\lambda_{\mathrm{GO}}r\Delta t$，故其分摊比例恰为 $\lambda_{\mathrm{DCO}}/(\lambda_{\mathrm{DCO}}+\lambda_{\mathrm{GO}})$ 与 $\lambda_{\mathrm{GO}}/(\lambda_{\mathrm{DCO}}+\lambda_{\mathrm{GO}})$。对市场分别选中的多条 DCO 路径与多个 GO 档位，先按式（31b）汇总各自申报成本，再按式（31c）计算比例；这不要求事前将双方报价排序并合并为统一阶梯曲线。在上述线性条件下，边际出清收入超过双方申报成本的合作剩余也按同一权重分摊。Moulin（1987）讨论了合作剩余的比例分配方法；此处援引的是比例分摊的解释，并非宣称当前带容量耦合约束的整个市场满足其全部公理。
+
+再次，从博弈稳定性看，由于 $\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}\in[0,1]$ 且 $\phi_{\mathrm{DCO},m,t}+\phi_{\mathrm{GO},m,t}=1$，式（31d）的分配满足预算平衡。若联合体实际结算收入不低于双方申报成本之和，且申报成本能够代表各自真实成本，则各成员分得的收入不低于自身成本贡献，满足个体理性；但在交付扣减或成本申报偏离真实成本时，不能据此直接断言分配结果落入合作博弈的核心。
+
+最后，从电力市场定价实践看，按成本贡献比例分摊体现了成本归因（cost-causation）的思路；Ju 和 Zhang（2006）研究了备用市场中的 Aumann---Shapley 定价方法。与平均分配或按容量均分相比，该比例将各方收入与其中选资源的申报成本相联系。综上，在线性可分离成本、双方等量配套且申报成本能反映边际成本的假设下，式（31b）—（31c）的分配比例与 Aumann---Shapley 成本分摊比例一致，可视为 A---S 分摊思想在联合体局部线性成本结构下的应用；该解释不构成对联合体稳定性或第 6 章算例结算效果的额外验证。
 
 # 4 电能量和备用联合优化模型
 
@@ -1123,7 +1169,7 @@ $$
 | $\lambda_{g,t}^{+},\lambda_{g,t}^{-}$                                                          | 机组直接出售的正、负备用报价                                       | CNY/MWh                               |
 | $C_{m,t}^{\mathrm{bid}}$                                                                       | 联合体调用费用，包含双方中选资源报价和利润                         | CNY                                   |
 | $p_{\mathrm{base},u,t},P^{\mathrm{base}}_{m,t},R^{\mathrm{meas}}_{m,t}$                        | 基线处理速率、联合体源端基线功率及实测交付量                       | tasks/h; MW; MW                       |
-| $P^{\mathrm{meas}}_{m,t}$                                                                       | 联合体源端调用后的关口实测功率                                     | MW                                    |
+| $P^{\mathrm{meas}}_{m,t}$                                                                      | 联合体源端调用后的关口实测功率                                     | MW                                    |
 | $\delta_{m,t},\epsilon_{\mathrm{market}},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | 交付偏差率、市场允许偏差、结算系数及结算容量                       | —; —; —; MW                        |
 | $\lambda_{\mathrm{clear}}(t),R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$                  | 边际出清价、联合体结算收入及交付考核扣减额                         | CNY/MWh; CNY; CNY                     |
 | $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$      | 双方中选报价成本贡献及收入分摊比例                                 | CNY; CNY; —; —                      |
@@ -1154,29 +1200,100 @@ $$
 
 # 参考文献
 
-- 张乔榆、张兰、肖云鹏、戴晓娟、赖晓文. 2020. “南方（以广东起步）电力备用市场设计.” *中国电力* 53 (9): 27–36.
-- Independent Electricity System Operator (IESO). 2024. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets.
-- PJM Interconnection. 2024. *Manual 12: Balancing Operations*, Revision 52, Section 4. https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf.
-- Lawrence Berkeley National Laboratory. 2010. *Demand Response and Open Automated Demand Response Opportunities for Data Centers*, LBNL-3047E. https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf.
-- 国家发展改革委、国家能源局. 2025. 《电力辅助服务市场基本规则》. https://www.nea.gov.cn/20250429/df8e465e859245039b24fbbe21f04c5f/1590532f26ed4320ab7f6c86757f5c42.pdf.
-- 国家能源局华东监管局. 2023. 《华东电网备用辅助服务市场运营规则（试行）》. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf.
-- Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
-- Cai, Zhi, Qiang Ding, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (II): Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
-- Dong, Zhenbin, Yirong Li, and Haisi Li. 2017. "Reserve Capacity Allocation Considering Uncertainties of Wind Power Output and Demand Response." *Power Demand Side Management* 19 (1): 29--34, 44.
-- Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
-- Holttinen, Hannele et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--23.
-- Li, Qunshan, Yang Wang, Mutao Huang, et al. 2025. "Research on Multi-Energy Joint Optimal Peak-Shaving Dispatching of Large Power Grid Considering Reserve Optimization." *Water Resources and Power* 43 (10): 222--26.
-- Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid*. https://doi.org/10.1109/TSG.2025.3623107.
-- Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586.
-- Wan, Tong et al. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305.
-- Wu, Zhaoyuan et al. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--78.
-- Yang, Ping, Shiyang Yu, and Feng Ren. 2024. "Collaborative Innovation Framework of Computing Power and Electric Power." *Control Theory & Applications* 41 (15): 1181--86.
-- Yang, Ting et al. 2021. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--90.
-- Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
-- Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
-- Zhang, Wenhan, Hailang Zhou, Peipei You, et al. 2024. "Research on Optimal Load Allocation Model of Data Center Workflow Considering Bandwidth and Electricity Cost." *Power Demand Side Management* 26 (3): 48--54.
-- Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (14): 2490--501.
+[1] Holttinen, Hannele, Michael Milligan, Erik Ela, et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--723. https://doi.org/10.1109/TSTE.2012.2208207.
 
-<a id="ref-demaio2016"></a>
+[2] Lechl, Michael, Tim Fürmann, Hermann de Meer, and Anke Weidlich. 2023. "A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy." *Renewable and Sustainable Energy Reviews* 184: 113570. https://doi.org/10.1016/j.rser.2023.113570.
 
-- De Maio, Vincenzo, Radu Prodan, Shajulin Benedict, and Gabor Kecskemeti. 2016. "Modelling Energy Consumption of Network Transfers and Virtual Machine Migration." *Future Generation Computer Systems* 56: 388–406. https://doi.org/10.1016/j.future.2015.07.007.
+[3] Gulotta, Francesco, Edoardo Daccò, Alessandro Bosisio, and Davide Falabretti. 2023. "Opening of Ancillary Service Markets to Distributed Energy Resources: A Review." *Energies* 16 (6): 2814. https://doi.org/10.3390/en16062814.
+
+[4] Aikema, David, Rob Simmonds, and Hamidreza Zareipour. 2013. "Delivering Ancillary Services with Data Centres." *Sustainable Computing: Informatics and Systems* 3 (3): 172--182. https://doi.org/10.1016/j.suscom.2013.01.012.
+
+[5] Wang, Wei, Amirali Abdolrashidi, Nanpeng Yu, and Daniel Wong. 2019. "Frequency Regulation Service Provision in Data Center with Computational Flexibility." *Applied Energy* 251: 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
+
+[6] Fu, Yangyang, Xu Han, Kyri Baker, and Wangda Zuo. 2020. "Assessments of Data Centers for Provision of Frequency Regulation." *Applied Energy* 277: 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
+
+[7] Coskun, Ayse K., Fatih Acun, Quentin Clark, Can Hankendi, and Daniel C. Wilson. 2024. "Data Center Demand Response for Sustainable Computing: Myth or Opportunity?" In *2024 Design, Automation & Test in Europe Conference & Exhibition (DATE)*, 1--2. https://doi.org/10.23919/DATE58400.2024.10546839.
+
+[8] Senga, Juan Ramon L., Shen Wang, and Christopher R. Knittel. 2026. "Flexible Data Centers Reduce Power System Costs but Can Increase Emissions." *iScience* 29 (7): 116497. https://doi.org/10.1016/j.isci.2026.116497.
+
+[9] Yang, Ting, Han Jiang, Yucheng Hou, and Yinan Geng. 2023. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--1090. https://doi.org/10.1109/TCC.2021.3130644.
+
+[10] Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586. https://doi.org/10.1016/j.epsr.2022.108586.
+
+[11] Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
+
+[12] Hogade, Ninad, Sudeep Pasricha, and Howard Jay Siegel. 2022. "Energy and Network Aware Workload Management for Geographically Distributed Data Centers." *IEEE Transactions on Sustainable Computing* 7 (2): 400--413. https://doi.org/10.1109/TSUSC.2021.3086087.
+
+[13] Wang, Jiangjiang, Hongda Deng, Yi Liu, Zeqing Guo, and Yongzhen Wang. 2023. "Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting." *Energy* 267: 126585. https://doi.org/10.1016/j.energy.2022.126585.
+
+[14] Ruiz Duarte, José Luis, and Neng Fan. 2023. "Operations of Data Centers with Onsite Renewables Considering Greenhouse Gas Emissions." *Sustainable Computing: Informatics and Systems* 40: 100903. https://doi.org/10.1016/j.suscom.2023.100903.
+
+[15] Li, Chuyi, Kedi Zheng, Hongye Guo, Yuanji Cai, and Qixin Chen. 2023. "Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs." *Energy Reports* 9: 1149--1159. https://doi.org/10.1016/j.egyr.2023.04.139.
+
+[16] Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid* 17 (2): 1180--1193. https://doi.org/10.1109/TSG.2025.3623107.
+
+[17] Wan, Tong, Yuechuan Tao, Jing Qiu, and Shuying Lai. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305. https://doi.org/10.1016/j.apenergy.2022.120305.
+
+[18] Dvorkin, Vladimir. 2025. "Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility." *IEEE Transactions on Power Systems* 40 (2): 1832--1842. https://doi.org/10.1109/TPWRS.2024.3442954.
+
+[19] Tsiligkaridis, Athanasios, Panagiotis Andrianesis, Ayse K. Coskun, Michael C. Caramanis, and Ioannis Ch. Paschalidis. 2025. "Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility." *IEEE Transactions on Sustainable Computing* 10 (4): 768--783. https://doi.org/10.1109/TSUSC.2025.3538817.
+
+[20] Zeng, Bo, Yinyu Zhou, Xinzhu Xu, and Danting Cai. 2024. "Bi-Level Planning Approach for Incorporating the Demand-Side Flexibility of Cloud Data Centers under Electricity-Carbon Markets." *Applied Energy* 357: 122406. https://doi.org/10.1016/j.apenergy.2023.122406.
+
+[21] Ruan, Jiaqi, Yifan Zhu, Yuji Cao, et al. 2024. "Privacy-Preserving Bi-Level Optimization of Internet Data Centers for Electricity-Carbon Collaborative Demand Response." *IEEE Internet of Things Journal* 11 (14): 24948--24959. https://doi.org/10.1109/JIOT.2024.3391762.
+
+[22] Zhang, Yijia, Athanasios Tsiligkaridis, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Data Center and Load Aggregator Coordination towards Electricity Demand Response." *Sustainable Computing: Informatics and Systems* 42: 100957. https://doi.org/10.1016/j.suscom.2024.100957.
+
+[23] Acun, Fatih, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Conductor: A Collaboration Framework for Multi-Data-Center Demand Response." In *2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC)*, 22--28. https://doi.org/10.1109/IGSC64514.2024.00013.
+
+[24] Liu, Yang, Yu Weng, Rufan Yang, Quoc-Tuan Tran, and Hung D. Nguyen. 2023. "Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme." *Sustainable Energy, Grids and Networks* 34: 101007. https://doi.org/10.1016/j.segan.2023.101007.
+
+[25] Wang, Zhuo, Jun Zhang, Jiantao Liu, et al. 2024. "Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response." *Energy Reports* 11: 483--497. https://doi.org/10.1016/j.egyr.2023.12.012.
+
+[26] Wu, Jia-Kai, Zhi-Wei Liu, Yong Zhao, Wenqu Li, and Yuanzheng Li. 2026. "Game-Based Optimization Method for Geo-Distributed Data Centers Under Customer Directrix Load Demand Response Mechanism." *IEEE Transactions on Smart Grid* 17 (1): 283--296. https://doi.org/10.1109/TSG.2025.3612048.
+
+[27] Sun, Jun, Minghua Chen, Haoyang Liu, Qinmin Yang, and Zaiyue Yang. 2020. "Workload Transfer Strategy of Urban Neighboring Data Centers With Market Power in Local Electricity Market." *IEEE Transactions on Smart Grid* 11 (4): 3083--3094. https://doi.org/10.1109/TSG.2020.2967803.
+
+[28] Yang, Chen, Xiao Du, Dan Xu, et al. 2023. "Optimal Bidding Strategy of Renewable-Based Virtual Power Plant in the Day-Ahead Market." *International Journal of Electrical Power & Energy Systems* 144: 108557. https://doi.org/10.1016/j.ijepes.2022.108557.
+
+[29] Mei, Shufan, Qinliang Tan, Yuan Liu, Anupam Trivedi, and Dipti Srinivasan. 2023. "Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction." *Energy* 284: 128592. https://doi.org/10.1016/j.energy.2023.128592.
+
+[30] Wang, Jian, Valentin Ilea, Cristian Bovo, Ning Xie, and Yong Wang. 2023. "Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework." *Energy* 278: 127903. https://doi.org/10.1016/j.energy.2023.127903.
+
+[31] Li, Yong, Youyue Deng, Yahui Wang, Lin Jiang, and Mohammad Shahidehpour. 2023. "Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties." *International Journal of Electrical Power & Energy Systems* 151: 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
+
+[32] Wu, Zhaoyuan, Lin Chen, Jianxiao Wang, Ming Zhou, Gengyin Li, and Qing Xia. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--1778. https://doi.org/10.1109/TNSE.2023.3234445.
+
+[33] 张乔榆、张兰、肖云鹏、戴晓娟、赖晓文. 2020. “南方（以广东起步）电力备用市场设计.” *中国电力* 53 (9): 27–36.
+
+[34] Independent Electricity System Operator (IESO). 2024. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets.
+
+[35] 国家发展改革委、国家能源局. 2025. 《电力辅助服务市场基本规则》. https://www.nea.gov.cn/20250429/df8e465e859245039b24fbbe21f04c5f/1590532f26ed4320ab7f6c86757f5c42.pdf.
+
+[36] 国家能源局华东监管局. 2023. 《华东电网备用辅助服务市场运营规则（试行）》. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf.
+
+[37] PJM Interconnection. 2024. *Manual 12: Balancing Operations*, Revision 52, Section 4. https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf.
+
+[38] Lawrence Berkeley National Laboratory. 2010. *Demand Response and Open Automated Demand Response Opportunities for Data Centers*, LBNL-3047E. https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf.
+
+[39] Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
+
+[40] Aumann, Robert J., and Lloyd S. Shapley. 1974. *Values of Non-Atomic Games*. Princeton, NJ: Princeton University Press.
+
+[41] Moulin, Hervé. 1987. "Equal or Proportional Division of a Surplus, and Other Methods." *International Journal of Game Theory* 16 (3): 161--86.
+
+[42] Ju, Ge, and Lizi Zhang. 2006. "A Study of Reserve Aumann-Shapley Pricing Mechanism in a Competitive Electricity Market." In *2006 International Conference on Power System Technology*, 1--4. IEEE.
+
+[43] Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
+
+<a id="ref-cai2023"></a>
+
+[44] Cai, Zhi, Qiang Ding, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (II): Optimization Model." *Proceedings of the CSEE* 43 (3): 1037--47.
+
+<a id="ref-laporte1993"></a>
+
+[45] Laporte, Gilbert, and François V. Louveaux. 1993. "The Integer L-Shaped Method for Stochastic Integer Programs." *Operations Research Letters* 13 (3): 133--142. https://doi.org/10.1016/0167-6377(93)90002-X.
+
+<a id="ref-noyan2012"></a>
+
+[46] Noyan, Nilay. 2012. "Risk-Averse Two-Stage Stochastic Programming with an Application to Disaster Management." *Computers & Operations Research* 39 (3): 541--559. https://doi.org/10.1016/j.cor.2011.03.017.

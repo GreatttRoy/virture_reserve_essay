@@ -1,0 +1,3829 @@
+[
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Strategic Data Center Load Shifting: Implications for Market Efficiency and Transmission Value"
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                98,
+                63,
+                898,
+                128
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Aron Brenner<sup>∗</sup>, Line Roald<sup>†</sup>, and Saurabh Amin<sup>∗</sup>"
+                    }
+                ]
+            },
+            "bbox": [
+                312,
+                151,
+                683,
+                167
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "<sup>∗</sup>Laboratory for Information & Decision Systems, MIT, Cambridge, MA, U.S.A."
+                    }
+                ]
+            },
+            "bbox": [
+                197,
+                167,
+                800,
+                184
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "<sup>†</sup>Department of Electrical & Computer Engineering, UW-Madison, Madison, WI, U.S.A."
+                    }
+                ]
+            },
+            "bbox": [
+                163,
+                184,
+                825,
+                202
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Abstract—Data center electricity use may reach 12% of U.S. demand by 2030, alongside growing ability to shift workloads geographically in response to prices or carbon signals. We examine the system-level implications of such strategic flexibility using a bilevel two-zone model that couples economic dispatch with consumer cost minimization. Two market failures emerge. First, discontinuous price changes at generator capacity limits can induce flexible consumers to shift load in socially inefficient directions—for example, toward a higher-cost region to trigger a price drop elsewhere. Second, by positioning near capacity boundaries, consumers can counteract the marginal benefit of transmission expansion: although shadow prices suggest additional capacity is valuable, strategic consumers reoptimize to offset resulting flow changes, leaving dispatch and costs unchanged. We derive conditions under which these effects arise and show that conventional price signals can misrepresent system value in the presence of large spatially flexible loads."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                229,
+                493,
+                444
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Index Terms—Flexible demand, Data centers, Electricity markets, Locational marginal pricing, Transmission planning, Bilevel optimization"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                443,
+                491,
+                483
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "I. INTRODUCTION"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                217,
+                498,
+                349,
+                512
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Data center growth is rapidly reshaping electricity demand. In the U.S., data center consumption may more than triple from 2023 to 2030, reaching ∼12% of total demand [1]. Because large operators can migrate workloads, these facilities act not only as major loads but also as sources of spatial and temporal flexibility—capabilities already used to reduce costs or emissions of hyperscale computing [2]–[5]."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                518,
+                491,
+                625
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "A common assumption is that such flexibility should improve system efficiency: by shifting load toward locations with lower locational marginal prices (LMPs), flexible consumers provide benefits similar to transmission—reducing congestion and better utilizing low-cost generation [6]. This view, however, relies on consumers behaving as price-takers. In contrast, empirical studies of electricity markets document that some large participants strategically exert market power, often at a net cost to social welfare [7], [8]. As data center loads grow large enough to influence prices, incentives emerge for strategic load shifting that undermines system efficiency."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                625,
+                493,
+                791
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "These observations motivate two central questions:"
+                    }
+                ]
+            },
+            "bbox": [
+                91,
+                791,
+                439,
+                806
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1) When can strategic load shifting reduce system efficiency?"
+                    }
+                ]
+            },
+            "bbox": [
+                101,
+                809,
+                460,
+                839
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2) How do such shifting incentives reshape the effective value of transmission?"
+                    }
+                ]
+            },
+            "bbox": [
+                101,
+                840,
+                459,
+                869
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The second question follows from the first: if flexible load can change dispatch outcomes, the benefits of transmission expansion may depend on consumers’ strategic responses."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                228,
+                923,
+                273
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Prior work exploring the benefits of flexibility often assumes centralized coordination [6], [9] or treats consumers as priceor emissions-takers [5], [10], and therefore does not capture strategic interactions by large flexible loads. While recent work has begun to identify counterintuitive outcomes from decentralized load shifting with respect to emissions [11], the mechanisms by which flexible consumers influence prices and congestion—and the resulting implications for transmission value—remain underexplored."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                273,
+                923,
+                409
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We address this gap using a bilevel model in which a flexible consumer chooses spatial load allocation while the system operator clears the resulting market. In a two-zone system, we derive closed-form conditions under which a flexible consumer’s incentives align with or diverge from system objectives. Our contributions are:"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                409,
+                923,
+                500
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1. Strategic misalignment. We show that decentralized shifting can raise system costs even as flexible consumers lower their own. Because consumers pay marginal-cost-based prices for load while the system incurs marginal costs only for incremental dispatch, consumers can benefit from positioning near generator capacity limits to depress prices (Theorem 1)."
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                500,
+                923,
+                590
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2. Zero bilevel marginal value of transmission. At these strategic equilibria, incremental transmission expansion has zero marginal value: flexible consumers shift load one-forone with new line capacity, offsetting its effect and leaving dispatch unchanged, even as shadow prices remain positive."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                590,
+                923,
+                666
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "3. Implications for planning and design. Because marginal pricing can induce strategic behavior that departs from socially optimal outcomes and biases transmission investment signals, our findings point to a potential need to refine planning and market models to better account for strategic flexible demand."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                666,
+                923,
+                742
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "II. TWO-ZONE BILEVEL MODEL"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                594,
+                752,
+                830,
+                766
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We model the interaction between a spatially flexible electricity consumer and a system operator as a bilevel optimization problem. The consumer (upper level) chooses how to allocate load across two zones to minimize procurement costs, while the system operator (lower level) clears the market given a baseline system load and the consumer’s allocation decision."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                771,
+                924,
+                861
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Generation and network structure. Consider a power system with two zones, A and B, each containing a meritorder supply stack of generation resources. Each generator "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g \\in \\mathcal { G } _ { A } \\cup \\mathcal { G } _ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "has capacity "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "0 \\leq p _ { g } \\leq P _ { g }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(MW) and constant marginal cost "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "C _ { g } \\geq 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "($/MWh). Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F ~ \\geq ~ 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the transmission capacity between the zones, and let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "f \\in [ - F , F ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote power flow from A to "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B ."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                863,
+                924,
+                909
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "2026 IEEE Power & Energy Society General Meeting (PESGM) | 979-8-3315-8138-1/26/$31.00 ©2026 IEEE | DOI: 10.1109/PESGM58988.2026.11693176"
+                    }
+                ]
+            },
+            "bbox": [
+                13,
+                179,
+                32,
+                816
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "content": {
+                "page_footnote_content": [
+                    {
+                        "type": "text",
+                        "content": "Proofs of all theoretical results can be found in the supplementary material available at https://doi.org/10.5281/zenodo.17636654."
+                    }
+                ]
+            },
+            "bbox": [
+                75,
+                882,
+                491,
+                907
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "979-8-3315-8138-1/26/$31.00 ©2026 IEEE Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on October 02,2026 at 11:04:00 UTC from IEEE Xplore. Restrictions apply."
+                    }
+                ]
+            },
+            "bbox": [
+                50,
+                954,
+                941,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                73,
+                61,
+                491,
+                122
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Generators in each zone are ordered by strictly increasing marginal cost. For a given dispatch, let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { i }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the marginal generator at zone "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "i ~ \\in ~ \\{ A , B \\}"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", with "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { i } \\pm 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denoting the adjacent generators in the merit order when they exist. This strict ordering is without loss of generality, as generators with identical marginal costs can be aggregated into a single unit."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                123,
+                493,
+                212
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Load allocation. Each zone has two types of loads: (i) Inflexible base load: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "b _ { A } , b _ { B } \\geq 0 \\mathrm { ( M W h ) }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", which cannot be shifted; (ii) Flexible consumer load: Initially allocated as "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "x _ { A } , x _ { B } \\ge 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(MWh). Importantly, the flexible consumer can shift load between zones. Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\in [ \\underline { { \\delta } } , \\overline { { \\delta } } ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the net load shift from zone A to zone B, where "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta > 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(resp. "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\ < \\ 0 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "means net shift from A to B (resp. from B to A). The bounds "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\underline { { \\delta } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\overline { { \\delta } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "capture operational constraints imposed by the flexible consumer (e.g., service constraints). After shifting, the realized flexible loads are "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "x _ { A } - \\delta"
+                    },
+                    {
+                        "type": "text",
+                        "content": "at zone A and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "x _ { B } + \\delta"
+                    },
+                    {
+                        "type": "text",
+                        "content": "at zone "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B ."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                213,
+                493,
+                364
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "A. Lower Level: Economic Dispatch"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                73,
+                371,
+                328,
+                386
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Given a load shift δ, the system operator solves an economic dispatch to minimize total generation cost:"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                390,
+                491,
+                420
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Definition 1 (Market Clearing Problem)."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                426,
+                354,
+                441
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "G (\\delta , F) := \\min _ {p, f} \\sum_ {g \\in \\mathcal {G} _ {A} \\cup \\mathcal {G} _ {B}} C _ {g} p _ {g}\\tag{1a}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/1b3ba121ebcd70de26c70bba08510dc0a6d66d4b0fbf80f39e3346d03c7f755f.jpg"
+                }
+            },
+            "bbox": [
+                84,
+                448,
+                316,
+                481
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\text { s.t. } \\quad \\sum_ {g \\in \\mathcal {G} _ {A}} p _ {g} = b _ {A} + x _ {A} - \\delta + f \\quad (\\lambda_ {A})\\tag{1b}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/b802aa33830243d8cab15fe78de00859ad82da2c4bdfcee749f79c9a42797535.jpg"
+                }
+            },
+            "bbox": [
+                168,
+                484,
+                452,
+                515
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\sum_ {g \\in \\mathcal {G} _ {B}} p _ {g} = b _ {B} + x _ {B} + \\delta - f (\\lambda_ {B})\\tag{1c}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/483329864506d5f01aa85129c232e72deb8dafb0481331642d33b1a738330ed8.jpg"
+                }
+            },
+            "bbox": [
+                210,
+                518,
+                454,
+                551
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "- F \\leq f \\leq F \\quad (\\mu^ {-}, \\mu^ {+})\\tag{1d}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/4cbbe63d69440f8c76fb0b1d1b8ab978c06e794a75b99f50cc421aa7258999c0.jpg"
+                }
+            },
+            "bbox": [
+                209,
+                551,
+                455,
+                569
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "0 \\leq p _ {g} \\leq P _ {g}, \\quad \\forall g \\in \\mathcal {G} _ {A} \\cup \\mathcal {G} _ {B}\\tag{1e}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/858023bc0da2dcc37bdc2c6301815d241abecf9ae0423dfe3b6ee64b5e4098d9.jpg"
+                }
+            },
+            "bbox": [
+                207,
+                571,
+                454,
+                589
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The dual variables have standard economic interpretations: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\lambda _ { A } , \\lambda _ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the LMPs at zones A and B; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mu ^ { + } , \\mu ^ { - }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "the shadow price of upper/lower transmission limits. Importantly, LMPs equal the marginal cost of the marginal generator serving each zone."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                595,
+                491,
+                669
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We assume that all demand is inelastic and must be fully served (i.e., no load shedding) with willingness-to-pay exceeding the highest marginal generation cost. Under this standard assumption, minimizing the system objective "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "G ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is equivalent to maximizing social welfare [12]."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                669,
+                493,
+                746
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "B. Upper Level: Flexible Consumer Problem"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                73,
+                753,
+                385,
+                767
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The flexible consumer chooses a load shift δ to minimize their own procurement cost; we assume the consumer has perfect information about parameters of the market clearing problem (1)."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                771,
+                493,
+                833
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Definition 2 (Consumer Cost Minimization). Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\lambda _ { A } ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\lambda _ { B } ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the LMPs resulting from dispatch problem (1). The consumer’s cost is:"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                839,
+                491,
+                883
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "P (\\delta , F) := \\lambda_ {A} (\\delta , F) (x _ {A} - \\delta) + \\lambda_ {B} (\\delta , F) (x _ {B} + \\delta)\\tag{2}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/5495c2cebcd349d6a8156e1ec054a3e9c7927d709d136bc084e448ff4ad233a5.jpg"
+                }
+            },
+            "bbox": [
+                99,
+                891,
+                446,
+                907
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The consumer solves:"
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                61,
+                655,
+                77
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\min _ {\\underline {{\\delta}} \\leq \\delta \\leq \\overline {{\\delta}}} P (\\delta , F)\\tag{3}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/99d1655bf6a85a691a39e5bf2f9101c684b94d44636d837677200a4f9b95799c.jpg"
+                }
+            },
+            "bbox": [
+                653,
+                85,
+                771,
+                109
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Unlike the system objective "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "G ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", which is convex and continuous in "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", the consumer objective "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "P ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "exhibits two key properties:"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                117,
+                923,
+                162
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1) Nonconvexity: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "P ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is generally nonconvex due to the dependence on endogenous prices "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\lambda _ { i } ( \\delta , F )"
+                    }
+                ]
+            },
+            "bbox": [
+                514,
+                165,
+                921,
+                195
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2) Discontinuities: When δ crosses a threshold where the marginal generator changes, the LMPs jump discontinuously. This causes "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "P ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "to have upward (resp. downward) jumps at these thresholds where more (resp. less) expensive generators become marginal."
+                    }
+                ]
+            },
+            "bbox": [
+                514,
+                195,
+                921,
+                271
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "These discontinuities are the fundamental source of misalignment between private and social incentives, which we analyze in Sec. III."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                273,
+                921,
+                319
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "C. Objective Alignment"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                504,
+                327,
+                671,
+                342
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Definition 3 (Objective Alignment). Fix a reference point "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta _ { 0 }"
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( e . g . , \\ \\delta _ { 0 } = 0 f o r"
+                    },
+                    {
+                        "type": "text",
+                        "content": "no shifting). Define the incremental changes:"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                345,
+                921,
+                377
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta P (\\delta) := P (\\delta , F) - P (\\delta_ {0}, F)\\tag{4}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/674a2df48f7331638758a6dac2599b845c3434035466d8100ccb5e3f1213fbb5.jpg"
+                }
+            },
+            "bbox": [
+                607,
+                383,
+                818,
+                400
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta G (\\delta) := G (\\delta , F) - G \\left(\\delta_ {0}, F\\right)\\tag{5}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/c909d62d6f67845afe788cba9958860e92fd18b675eb7e93f16532acfb112caa.jpg"
+                }
+            },
+            "bbox": [
+                607,
+                404,
+                818,
+                419
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We say the system and consumer objectives are misaligned with respect to shift δ if:"
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                426,
+                921,
+                458
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta P (\\delta) <   0 \\quad a n d \\quad \\Delta G (\\delta) > 0,\\tag{6}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/b4d91bc36eacd3127dd82029d060976f7253690d70e4ca9ef35d940d1143585b.jpg"
+                }
+            },
+            "bbox": [
+                584,
+                465,
+                839,
+                482
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "equation_inline",
+                        "content": "i . e ."
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "i f"
+                    },
+                    {
+                        "type": "text",
+                        "content": "the flexible consumer prefers a shift that increases system cost, and aligned otherwise."
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                489,
+                921,
+                520
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "While deliberately stylized, our two-zone framework captures key mechanisms of price formation and congestion while remaining analytically tractable. Setting "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "models disconnected markets, isolating how differences in local supply stacks can create misalignment between system and consumer objectives, while "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F > 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "represents interconnected regions, highlighting how spatially flexible demand interacts with congestion and marginal pricing to distort transmission value and investment signals."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                527,
+                923,
+                664
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "III. DISCONNECTED ELECTRICITY MARKETS"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                550,
+                672,
+                875,
+                686
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In the following section, we study the case of two disconnected electricity markets (i.e., assuming "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 0 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and identify conditions under which system generation cost and flexible consumer cost objectives are aligned or misaligned. For now, we adopt the notation "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "G ( \\delta ) : = G ( \\delta , 0 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "P ( \\delta ) : = P ( \\delta , 0 )"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                691,
+                923,
+                767
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "A. Basis Changes and Discontinuities"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                503,
+                775,
+                767,
+                790
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "When load shifts are large enough to change marginal generators, the flexible consumer cost function develops discontinuities that can lead to misalignment. Proposition 1 characterizes how system and flexible consumer objectives change at basis changes of (1), denoted by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 2 }"
+                    }
+                ]
+            },
+            "bbox": [
+                501,
+                794,
+                923,
+                871
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Proposition 1. Without loss of generality, consider a positive load shift "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta > 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "from A to B. Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { A } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { B } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the pre-shift dispatch levels ofthe marginal generators "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "respectively. We assume "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { A } } \\neq P _ { g _ { B } } - p _ { g _ { B } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "so that exactly one marginal generator changes first as δ increases. Two cases then arise, depending on which zone’s marginal generator changes first."
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                877,
+                923,
+                909
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "979-8-3315-8138-1/26/$31.00 ©2026 IEEE Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on October 02,2026 at 11:04:00 UTC from IEEE Xplore. Restrictions apply."
+                    }
+                ]
+            },
+            "bbox": [
+                50,
+                954,
+                941,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                73,
+                61,
+                493,
+                138
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Case 1. (Marginal generator at B changes first). Suppose"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                141,
+                470,
+                157
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "P _ {g _ {B}} - p _ {g _ {B}} <   p _ {g _ {A}}.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/a8da2bb7b711ba3a4f9bc85555276952d541e2c866c41a62634a1b30a10c4279.jpg"
+                }
+            },
+            "bbox": [
+                218,
+                165,
+                348,
+                181
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 1 } : = P _ { g _ { B } } - p _ { g _ { B } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "be the threshold where generator g reaches capacity. Then, for "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\leq \\tau _ { 1 } ."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                188,
+                490,
+                219
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta G (\\delta) = \\left\\{ \\begin{array}{l l} \\Delta P (\\delta), & \\delta \\in [ 0, \\tau_ {1}), \\\\ \\Delta P (\\delta) - \\kappa_ {1}, & \\delta = \\tau_ {1}, \\end{array} \\right.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/8ef71ff2f22464f3ea58dfb29ccb9b80a854094f7b2c02162c7fd9ebbbeba5ad.jpg"
+                }
+            },
+            "bbox": [
+                148,
+                224,
+                415,
+                263
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "where the discontinuity "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\kappa _ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is given by"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                270,
+                338,
+                286
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\kappa_ {1} := (C _ {g _ {B + 1}} - C _ {g _ {B}}) (x _ {B} + \\tau_ {1}) > 0.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/a79f78d36dbcaee8b40b03a96f1f698474249cb184e8d855f1c3672159480b6f.jpg"
+                }
+            },
+            "bbox": [
+                155,
+                292,
+                410,
+                310
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Case 2. (Marginal generator at A changes first). Suppose"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                316,
+                468,
+                334
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "p _ {g _ {A}} <   P _ {g _ {B}} - p _ {g _ {B}}.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/0cd57e79c1db5f2fd47d7e254cdf1b368b9812b6cf8e3d7dc9a1e065d95ffb23.jpg"
+                }
+            },
+            "bbox": [
+                215,
+                340,
+                349,
+                358
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 2 } : = p _ { g _ { A } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "be the threshold where generator "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is fully de-committed. Then, for "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\leq \\tau _ { 2 } ."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                364,
+                491,
+                395
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta G (\\delta) = \\left\\{ \\begin{array}{l l} \\Delta P (\\delta), & \\delta \\in [ 0, \\tau_ {2}), \\\\ \\Delta P (\\delta) + \\kappa_ {2}, & \\delta = \\tau_ {2}, \\end{array} \\right.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/962809f76bf51c7990c96670ed1570e9f0deef7edee8ffcfc53ea2c009654df3.jpg"
+                }
+            },
+            "bbox": [
+                148,
+                401,
+                415,
+                441
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "where the discontinuity "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\kappa _ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is given by"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                446,
+                338,
+                462
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\kappa_ {2} := (C _ {g _ {A}} - C _ {g _ {A - 1}}) (x _ {A} - \\tau_ {2}) > 0.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/4aa61a8d8a7c6a560c5dd9adc4b2b28a491f09f5f2cc8c7e349bae01ff795046.jpg"
+                }
+            },
+            "bbox": [
+                155,
+                469,
+                410,
+                486
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Interpreting Proposition 1, we first note that, for "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta"
+                    },
+                    {
+                        "type": "text",
+                        "content": "smaller than the first basis-change threshold (i.e., before either "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "or "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\tau _ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is reached):"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                493,
+                493,
+                539
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Delta G (\\delta) = \\Delta P (\\delta) = (C _ {g _ {B}} - C _ {g _ {A}}) \\delta .",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/1e2bf0c7424fb4215173443213d4ed4815c74dabf47de8a93d9aedb6550baf07.jpg"
+                }
+            },
+            "bbox": [
+                160,
+                546,
+                406,
+                564
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In other words, when load shifts are small enough that the optimal basis of the dispatch problem does not change, system and consumer objectives are perfectly aligned: both benefit linearly from shifting toward the lower-cost region."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                570,
+                493,
+                631
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Once a basis change occurs, however, the consumer pays the new marginal price on all load at affected locations while the system only pays incrementally. This yields discontinuities in the consumer objective at "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta = \\tau _ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "or "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta = \\tau _ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", creating incentives for flexible consumers to depress prices by strategically shifting load to alter which generators are marginal in zones A and B, even when such shifts increase total system cost."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                631,
+                493,
+                737
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "B. Strategic Positioning and Misalignment"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                73,
+                744,
+                367,
+                760
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Theorem 1 formalizes the conditions under which these discontinuities induce load shifting outcomes that raise system costs."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                763,
+                493,
+                809
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Theorem 1 (Externalities at basis changes). Without loss of generality, consider a positive load shift "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta = \\tau > 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "from A to B that is exactly the minimal shift required to change the optimal basis of (1) (i.e., to induce a change in the marginal generator at either A or B). Let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { A } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { B } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "denote the preshift dispatch levels of the marginal generators at A and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B ."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                816,
+                493,
+                909
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The system and consumer objectives are misaligned with respect to δ if and only if all of the following conditions hold:"
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                61,
+                923,
+                94
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(i) The minimal basis-changing shift causes de-commitment of the marginal generator at A:"
+                    }
+                ]
+            },
+            "bbox": [
+                511,
+                95,
+                923,
+                128
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\tau = p _ {g _ {A}} <   P _ {g _ {B}} - p _ {g _ {B}}.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/588782971ebada7419df280c973412f20cbbc1cce0b2a68fa7a36481cc855221.jpg"
+                }
+            },
+            "bbox": [
+                648,
+                138,
+                810,
+                155
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(ii) Before the shift, the marginal generator at "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is strictly more expensive:"
+                    }
+                ]
+            },
+            "bbox": [
+                508,
+                165,
+                923,
+                196
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "C _ {g _ {B}} > C _ {g _ {A}}.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/6f3c3315ffcb0b9f4a1c7a00b5c55ad1e3b7aaea9f71ee6f2155be34fb130d05.jpg"
+                }
+            },
+            "bbox": [
+                683,
+                205,
+                774,
+                224
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(iii) The downward jump in the price at A (from switching "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "to "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A - 1 } )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "offsets the increase in price exposure at "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B \\colon"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                233,
+                921,
+                265
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "(C _ {g _ {A}} - C _ {g _ {A - 1}}) (x _ {A} - \\tau) > (C _ {g _ {B}} - C _ {g _ {A}}) \\tau .",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/9690fcd2def9d22220703024ce46d7c29decabd1b9f712415ee0697fe8b0a247.jpg"
+                }
+            },
+            "bbox": [
+                580,
+                275,
+                877,
+                292
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In other words, a flexible consumer is incentivized to shift load against LMP differences, and consequently raise generation costs, when the immediate cost drop from decommitting a marginal generator dominates the incremental cost of shifting load toward a higher-priced region."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                301,
+                924,
+                378
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "C. Illustrative Numerical Example"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                504,
+                391,
+                743,
+                407
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We illustrate this phenomenon in Fig. 1 using a simple twozone example in which flexible load accounts for 20% of total demand. The system parameters are:"
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                412,
+                923,
+                458
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Base loads: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "b _ { A } = b _ { B } = 8 0 0 ~ \\mathrm { M W h }"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                459,
+                763,
+                474
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Flexible loads: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "x _ { A } = 4 0 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "MWh and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "x _ { B } = 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                474,
+                875,
+                489
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Zone A generators:"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                489,
+                669,
+                505
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": 1,000 MW at $0/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                508,
+                728,
+                523
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": 200 MW at $25/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                523,
+                725,
+                540
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Zone B generators:"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                542,
+                671,
+                558
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "1) g _ {B} ^ {1}: 1, 2 0 0 \\mathrm{MW} \\text {   at   } 4 0 / \\mathrm{MWh}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/8050fe307c8ab035acc7538410b53b79c25727f79d9a0f7ca2bfb5caa5991809.jpg"
+                }
+            },
+            "bbox": [
+                519,
+                561,
+                736,
+                578
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In this configuration, a flexible consumer minimizes procurement cost by shifting half of their load from A to B so that generator "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is no longer marginal. This reduces the LMP at A from $25/MWh to $0/MWh. However, the resulting load shift forces a larger share of energy to be supplied by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { B } ^ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "at $40/MWh, increasing total system generation costs. This occurs because the cost gap between "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 1 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is large relative to the gap between "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\overset { \\cdot } { g } _ { A } ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { B } ^ { 1 } ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", creating an incentive for strategic shifting even though it raises system costs."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                580,
+                923,
+                719
+            ]
+        },
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/256bbb8867757a90eb57d89f3c7284199e9faccd7e836c59d425d0eae31994b1.jpg"
+                },
+                "content": "",
+                "chart_caption": [],
+                "chart_footnote": []
+            },
+            "bbox": [
+                506,
+                734,
+                715,
+                869
+            ]
+        },
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/df6078bf1401d7497224f2eba716e52c05668d1afa8ea63513e649eddcd9abba.jpg"
+                },
+                "content": "",
+                "chart_caption": [
+                    {
+                        "type": "text",
+                        "content": "Fig. 1: Comparison of system generation costs (left) and flexible consumer costs (right) for a range of shifts "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\in [ 0 , 2 5 0 ]"
+                    }
+                ],
+                "chart_footnote": []
+            },
+            "bbox": [
+                722,
+                734,
+                918,
+                869
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "979-8-3315-8138-1/26/$31.00 ©2026 IEEE Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on October 02,2026 at 11:04:00 UTC from IEEE Xplore. Restrictions apply."
+                    }
+                ]
+            },
+            "bbox": [
+                50,
+                954,
+                941,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "IV. TRANSMISSION-COUPLED MARKETS"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                137,
+                61,
+                429,
+                77
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We now introduce transmission coupling "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( F > 0 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", which creates additional strategic interactions beyond those in Section III. When load is inflexible, the short-run marginal value of transmission—defined by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "- { \\frac { d } { d F } } G"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", or the reduction in cost per unit of added capacity—is conventionally understood to be the shadow price of the binding transmission constraint [13]. With flexible load, however, locational prices influence the spatial allocation of demand, meaning that transmission and load shifting are endogenously coupled. This raises the question of how strategic load shifting affects the marginal value of increasing transmission capacity."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                82,
+                493,
+                250
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "A. Marginal Value of Transmission Under Flexible Load"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                73,
+                258,
+                464,
+                273
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Theorem 2 addresses this question in a regime where flexible load optimally positions at a basis change by decommitting the otherwise-marginal generator at A (see Theorem 1). Under these conditions, transmission upgrades no longer yield the cost reductions suggested by the shadow price."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                277,
+                493,
+                354
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Theorem 2 (Zero bilevel marginal value of transmission). Fix initial transmission capacity "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F _ { 0 } \\geq 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and let "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta _ { 0 } : = \\delta ^ { * } ( F _ { 0 } )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "be the consumer-optimal load shift. Suppose the following conditions hold:"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                361,
+                491,
+                421
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(A1) Marginal generation costs satisfy "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "C _ { g _ { A } } < C _ { g _ { A + 1 } } < C _ { g _ { B } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and the transmission line is congested from A to "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "B ;"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                424,
+                490,
+                455
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\lambda_ {A} = C _ {g _ {A}} <   C _ {g _ {B}} = \\lambda_ {B}, \\quad f = F _ {0}.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/7d7dbb3c7edf4b2ce22d40561b62c17a04c4c5b7fc4d6b2eae72b5575bd79248.jpg"
+                }
+            },
+            "bbox": [
+                169,
+                463,
+                431,
+                479
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(A2) Strategic positioning is profitable:"
+                    }
+                ]
+            },
+            "bbox": [
+                71,
+                488,
+                343,
+                503
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\left(C _ {g _ {A + 1}} - C _ {g _ {A}}\\right) \\left(x _ {A} - \\delta_ {0}\\right) > \\left(C _ {g _ {B}} - C _ {g _ {A + 1}}\\right) \\delta_ {0},",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/123c121768dea5c7c6d5a2b12eb2a7b2bc43dda881c18fd8364e9aefca9518c3.jpg"
+                }
+            },
+            "bbox": [
+                138,
+                512,
+                462,
+                529
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "so that "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is being dispatched at level "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { A } } = P _ { g _ { A } }"
+                    }
+                ]
+            },
+            "bbox": [
+                109,
+                537,
+                457,
+                553
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(A3) The marginal generator g<sub>B</sub> has downward headroom: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p _ { g _ { B } } > 0 ."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                553,
+                490,
+                583
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Define the threshold transmission capacity:"
+                    }
+                ]
+            },
+            "bbox": [
+                75,
+                585,
+                370,
+                599
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\Gamma := \\left(\\frac {C _ {g _ {A + 1}} - C _ {g _ {A}}}{C _ {g _ {B}} - C _ {g _ {A}}}\\right) x _ {A} - \\delta_ {0}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/a5e47c55f0958a5903ef702079bc4900848c3aef118731c56095f664c2607160.jpg"
+                }
+            },
+            "bbox": [
+                174,
+                606,
+                392,
+                641
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "and the upper limit:"
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                645,
+                215,
+                660
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "F _ {1} := F _ {0} + \\min \\left\\{\\Gamma , \\bar {\\delta} - \\delta_ {0} \\right\\}",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/f5fa3a95fb0be2f52402cef96427788b2ca517404aae4ac0521fb1d77be603f4.jpg"
+                }
+            },
+            "bbox": [
+                184,
+                667,
+                380,
+                686
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Then for all "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F \\in [ F _ { 0 } , F _ { 1 } )"
+                    }
+                ]
+            },
+            "bbox": [
+                75,
+                693,
+                256,
+                709
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(i) The transmission constraint remains binding with positive shadow price:"
+                    }
+                ]
+            },
+            "bbox": [
+                84,
+                712,
+                490,
+                742
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\mu^ {+} = C _ {g _ {B}} - C _ {g _ {A}} > 0.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/93174f2f7e490e2bebcad59773250e8cd623a7a8156c72e4b0434406bb61a32a.jpg"
+                }
+            },
+            "bbox": [
+                220,
+                751,
+                380,
+                768
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(ii) The marginal value of transmission w.r.t. the system objective is zero under load shifting:"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                776,
+                491,
+                806
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "- \\frac {d}{d F} G (\\delta^ {*} (F), F) = 0.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/2d3e28a73d6c30b934f0ff01215a3a6c92fca9becbcf1da4f099a5f136b1fd31.jpg"
+                }
+            },
+            "bbox": [
+                218,
+                811,
+                383,
+                842
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(iii) The marginal value of transmission w.r.t. the flexible consumer objective is negative under load shifting:"
+                    }
+                ]
+            },
+            "bbox": [
+                76,
+                847,
+                491,
+                878
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "- \\frac {d}{d F} P (\\delta^ {*} (F), F) = C _ {g _ {A}} - C _ {g _ {B}} <   0.",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/8f30284f87f5c47669203e93a1e4e9eec65e741fe1dbc4161fdc9714e2fb98e6.jpg"
+                }
+            },
+            "bbox": [
+                169,
+                883,
+                433,
+                914
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In this regime, the shadow price "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mu ^ { + }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "no longer reflects the marginal value of transmission capacity. If all load were held fixed, increasing "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F"
+                    },
+                    {
+                        "type": "text",
+                        "content": "would allow zone B to replace higher-cost local generation with lower-cost supply from zone A, yielding a reduction in system cost. However, at the equilibrium described in Theorem 2, the flexible load best response adjusts to keep generator "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "marginal in zone A. As F increases, the optimal load shift "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta ^ { * } ( F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "increases one-for-one, leaving the effective net transfer between zones unchanged."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                61,
+                923,
+                198
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "As a consequence, the dispatch and total system cost remain constant even as transmission capacity expands: the systemlevel marginal value of transmission is zero. Meanwhile, flexible consumer costs increase, since maintaining "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "as the marginal generator in zone A requires allocating more load to the higher-cost zone B. Thus, although transmission expansion appears beneficial when evaluated through its shadow price, this apparent benefit is fully offset by strategic load shifting."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                199,
+                923,
+                320
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "B. Illustrative Numerical Example"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                504,
+                329,
+                743,
+                345
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "To illustrate the interaction between load shifting and transmission capacity, we consider a system with initial base and flexible loads identical to those in Sec. III-C and with the following generation resources."
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                349,
+                923,
+                410
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Zone A generation resources:"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                411,
+                741,
+                426
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 1 } ^ { A } \\colon"
+                    },
+                    {
+                        "type": "text",
+                        "content": "400 MW capacity at $0/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                428,
+                777,
+                444
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 2 } ^ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": 600 MW capacity at $25/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                444,
+                785,
+                459
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "3) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 3 } ^ { A }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": Unlimited capacity at $60/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                459,
+                787,
+                474
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Zone B generation resources:"
+                    }
+                ]
+            },
+            "bbox": [
+                519,
+                478,
+                741,
+                492
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 1 } ^ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": 200 MW capacity at $0/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                517,
+                494,
+                777,
+                511
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 2 } ^ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": 400 MW capacity at $40/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                510,
+                785,
+                525
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "3) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { 3 } ^ { B }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ": Unlimited capacity at $70/MWh"
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                525,
+                790,
+                542
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We solve the market-clearing problem (1) over "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta \\in [ 0 , 4 0 0 ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F ~ \\in ~ [ 0 , 2 0 0 ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", and plot the resulting objective values "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "G ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "P ( \\delta , F )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "as heatmaps (Fig. 2). System operating conditions and cost metrics appear in Table I."
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                544,
+                921,
+                604
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "For all F, the system-optimal load shift is "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\delta = 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", which allows full use of cheaper generation at A and avoids dispatching the high-cost unit "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { B } ^ { 3 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ". However, when "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F < \\Gamma \\left( 1 0 7 \\ \\mathrm { M W } \\right)"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", flexible consumers reduce their own costs by shifting load to B to avoid dispatching "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 3 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", thereby raising the price at A from $25/MWh to $60/MWh. This blocks the system operator from serving B with cheaper power from "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 3 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", increasing total system cost (see "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 1 0 0"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in Table I)."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                604,
+                923,
+                724
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "This illustrates the misalignment in objectives described in Theorem 2: the cost gap between marginal units within zone A (between "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 3 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "g _ { A } ^ { 2 } )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is large relative to cross-zone differences, giving flexible load an incentive to shift even though it raises system cost. For "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F ~ \\geq ~ \\Gamma"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", this incentive disappears because serving load in zone B becomes more expensive than depressing prices in zone A, restoring alignment between system and consumer objectives (see "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 2 0 0 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                726,
+                923,
+                847
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The implications of Theorem 2 are further illustrated in Fig. 3, which compares system and flexible consumer costs with respect to "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F"
+                    },
+                    {
+                        "type": "text",
+                        "content": "both with and without load shifting. For "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F < \\Gamma"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", strategic load shifting exactly offsets the benefits of transmission expansion, yielding no change in system cost while raising costs for the flexible consumer. For "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F \\geq \\Gamma ."
+                    },
+                    {
+                        "type": "text",
+                        "content": "this offset vanishes and transmission capacity again provides system value."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                847,
+                923,
+                907
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "979-8-3315-8138-1/26/$31.00 ©2026 IEEE Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on October 02,2026 at 11:04:00 UTC from IEEE Xplore. Restrictions apply."
+                    }
+                ]
+            },
+            "bbox": [
+                50,
+                953,
+                941,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/3aac509eb357501c667e77183de3eed8245e9f77417477bf7e5bcb5cb9ed575b.jpg"
+                },
+                "content": "",
+                "chart_caption": [],
+                "chart_footnote": []
+            },
+            "bbox": [
+                78,
+                63,
+                284,
+                195
+            ]
+        },
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/8faca1a15ef8e1db39193a4c873933aa89369c0194b4c5ef5cb5b0a33cd20558.jpg"
+                },
+                "content": "",
+                "chart_caption": [],
+                "chart_footnote": []
+            },
+            "bbox": [
+                289,
+                61,
+                486,
+                195
+            ]
+        },
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/2d74cdfb8ab4498eb42eaf4f37cfd0a81871fce80f7df5381331ead34cd618a6.jpg"
+                },
+                "content": "",
+                "chart_caption": [
+                    {
+                        "type": "text",
+                        "content": "Fig. 2: System costs (left) and flexible consumer costs (right) evaluated over a range of load shifts δ and transmission capacities F."
+                    }
+                ],
+                "chart_footnote": []
+            },
+            "bbox": [
+                78,
+                234,
+                285,
+                369
+            ]
+        },
+        {
+            "type": "chart",
+            "content": {
+                "image_source": {
+                    "path": "images/cee0f3a382c8e440859bab286852115f9b9c04a047a99e22e56f4a9bb8626236.jpg"
+                },
+                "content": "",
+                "chart_caption": [
+                    {
+                        "type": "text",
+                        "content": "Fig. 3: Comparison of system (left) and flexible consumer costs (right) without load shifting (blue) and with strategic load shifting (orange) for a range of transmission capacities."
+                    }
+                ],
+                "chart_footnote": []
+            },
+            "bbox": [
+                290,
+                234,
+                488,
+                368
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                73,
+                431,
+                493,
+                492
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "V. CONCLUSION"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                220,
+                503,
+                344,
+                517
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We develop an analytical framework showing how pricemaking behavior by flexible consumers can reduce market efficiency and distort standard investment signals. By deriving closed-form expressions for private and social objectives, we characterize when strategic load shifting aligns with, or diverges from, system-optimal dispatch, and show that conventional measures of transmission value—such as shadow prices—may fail when demand adjusts endogenously. These results underscore the need to account for strategic load response in capacity expansion models and market design."
+                    }
+                ]
+            },
+            "bbox": [
+                73,
+                523,
+                493,
+                647
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/724df7fd19ec541092975252aaf9a02c9f0d7279b104385c02e29191c0f18134.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "TABLE I: Dispatch decisions and cost metrics for "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "F = 0 , 1 0 0 , 2 0 0"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td rowspan=\"2\">Metric</td><td colspan=\"3\">Transmission Cap. (MW)</td></tr><tr><td> $F = 0$ </td><td> $F = 100$ </td><td> $F = 200$ </td></tr><tr><td colspan=\"4\">No Load Shifting ( $\\delta = 0$ )</td></tr><tr><td>System Cost ($)</td><td>57,000</td><td>56,000</td><td>55,000</td></tr><tr><td>Flexible Consumer Cost ($)</td><td>24,000</td><td>24,000</td><td>24,000</td></tr><tr><td>LMPs ( $\\lambda_{A}, \\lambda_{B}$ ) ($/MWh)</td><td>(60,70)</td><td>(60,70)</td><td>(60,70)</td></tr><tr><td>Marginal Units</td><td> $g_{A}^{3}, g_{B}^{3}$ </td><td> $g_{A}^{3}, g_{B}^{3}$ </td><td> $g_{A}^{3}, g_{B}^{3}$ </td></tr><tr><td colspan=\"4\">Optimal Load Shifting</td></tr><tr><td>Optimal  $\\delta^{*}$  (MW)</td><td>200</td><td>300</td><td>0</td></tr><tr><td>System Cost ($)</td><td>59,000</td><td>59,000</td><td>55,000</td></tr><tr><td>Flexible Consumer Cost ($)</td><td>19,000</td><td>23,500</td><td>24,000</td></tr><tr><td>LMPs ( $\\lambda_{A}, \\lambda_{B}$ ) ($/MWh)</td><td>(25,70)</td><td>(25,70)</td><td>(60,70)</td></tr><tr><td>Marginal Units</td><td> $g_{A}^{2}, g_{B}^{3}$ </td><td> $g_{A}^{2}, g_{B}^{3}$ </td><td> $g_{A}^{3}, g_{B}^{3}$ </td></tr><tr><td colspan=\"4\">Impact of Load Shifting</td></tr><tr><td> $\\Delta$  System Cost ($)</td><td>+2,000</td><td>+3,000</td><td>0</td></tr><tr><td> $\\Delta$  Flexible Cost ($)</td><td>-5,000</td><td>-500</td><td>0</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                94,
+                667,
+                468,
+                895
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                503,
+                63,
+                921,
+                93
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "While our analysis focuses on a two-zone system with perfectly informed consumers for analytical tractability, the underlying mechanism—price discontinuities induced by basis changes in dispatch—extends naturally to general networked systems. In larger networks, flexible loads may similarly position near generator or transmission capacity limits to induce discrete price changes. In practice, such strategic positioning depends on consumers’ ability to anticipate price responses, and imperfect information or forecasting error may therefore limit how frequently such behavior arises. Characterizing the resulting misalignment in meshed networks and under imperfect information is an important direction for future work."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                93,
+                923,
+                273
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "ACKNOWLEDGMENTS"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                635,
+                282,
+                792,
+                295
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The authors would like to thank Nathan Engelman Lado, Rahman Khorramfar, and Daniel Shen for their insights as well as the MIT Energy Initiative and MIT Climate Grand Challenges, which contributed to the development of this work. The authors also acknowledge the use of ChatGPT for assistance with editing this manuscript."
+                    }
+                ]
+            },
+            "bbox": [
+                503,
+                301,
+                923,
+                392
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "REFERENCES"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                665,
+                400,
+                763,
+                414
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[1] A. Green, H. Tai, J. Noffsinger, P. Sachdeva, A. Bhan, and R. Sharma. (2024) How data centers and the energy sector can sate ai’s hunger for power. https: //www.mckinsey.com/industries/private-capital/our-insights/ how-data-centers-and-the-energy-sector-can-sate-ais-hunger-for-power. how-data-centers-and-the-energy-sector-can-sate-ais-hunger-for-power"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                513,
+                420,
+                921,
+                476
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[2] Google LLC, “Google’s 2024 Environmental Report,” Report, 2024."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                513,
+                470,
+                919,
+                489
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[3] Meta Platforms, Inc., “Meta’s 2024 Sustainability Report,” Report, 2024."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                514,
+                489,
+                919,
+                501
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[4] J. Zheng, A. A. Chien, and S. Suh, “Mitigating curtailment and carbon emissions through load migration between data centers,” Joule, vol. 4, no. 10, pp. 2208–2222, 2020."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                514,
+                500,
+                921,
+                534
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[5] A. Radovanovic, R. Koningstein, I. Schneider, B. Chen, A. Duarte,´ B. Roy, D. Xiao, M. Haridasan, P. Hung, N. Care et al., “Carbonaware computing for datacenters,” IEEE Transactions on Power Systems, vol. 38, no. 2, pp. 1270–1280, 2022."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                513,
+                534,
+                921,
+                579
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[6] W. Zhang, L. A. Roald, A. A. Chien, J. R. Birge, and V. M. Zavala, “Flexibility from networks of data centers: A market clearing formulation with virtual links,” Electric Power Systems Research, vol. 189, p. 106723, 2020."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                514,
+                579,
+                921,
+                625
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[7] S. Borenstein, J. Bushnell, and F. Wolak, “Diagnosing market power in california’s restructured wholesale electricity market,” National Bureau of Economic Research, Inc, NBER Working Papers 7868, Sep 2000. [Online]. Available: https://ideas.repec.org/p/nbr/nberwo/7868.html"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                513,
+                625,
+                921,
+                670
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[8] A. Hortacsu and S. L. Puller, “Understanding strategic bidding in restructured electricity markets: a case study of ercot,” 2005."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                513,
+                670,
+                919,
+                693
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[9] C. R. Knittel, J. R. L. Senga, and S. Wang, “Flexible data centers and the grid: Lower costs, higher emissions?” National Bureau of Economic Research, Working Paper 34065, July 2025. [Online]. Available: http://www.nber.org/papers/w34065"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                511,
+                693,
+                921,
+                738
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[10] A. Souza, S. Jasoria, B. Chakrabarty, A. Bridgwater, A. Lundberg, F. Skogh, A. Ali-Eldin, D. Irwin, and P. Shenoy, “Casper: Carbonaware scheduling and provisioning for distributed web services,” in Proceedings of the 14th International Green and Sustainable Computing Conference, 2023, pp. 67–73."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                506,
+                738,
+                921,
+                794
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[11] J. Gorka, N. Rhodes, and L. Roald, “Electricityemissions. jl: A framework for the comparison of carbon intensity signals,” arXiv preprint arXiv:2411.06560, 2024."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                506,
+                794,
+                921,
+                828
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[12] F. C. Schweppe, R. D. Tabors, M. C. Caraminis, and R. E. Bohn, Spot pricing of electricity. Kluwer Academic Publishers,Norwell, MA, 01 1988. [Online]. Available: https://www.osti.gov/biblio/5838573"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                506,
+                829,
+                921,
+                862
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "[13] W. W. Hogan, “Contract networks for electric power transmission,” Journal of regulatory economics, vol. 4, no. 3, pp. 211–242, 1992."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                506,
+                863,
+                919,
+                886
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "979-8-3315-8138-1/26/$31.00 ©2026 IEEE"
+                    }
+                ]
+            },
+            "bbox": [
+                114,
+                952,
+                367,
+                964
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on October 02,2026 at 11:04:00 UTC from IEEE Xplore. Restrictions apply."
+                    }
+                ]
+            },
+            "bbox": [
+                50,
+                962,
+                941,
+                974
+            ]
+        }
+    ]
+]
