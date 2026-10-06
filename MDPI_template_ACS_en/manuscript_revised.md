@@ -32,7 +32,7 @@ To address these issues, this paper proposes virtual load-following reserve serv
 
 The spatiotemporal flexibility of IDC loads is the basis of virtual reserve provision. According to their sensitivity to delay, workloads can be classified as online and offline workloads. Online workloads have limited temporal flexibility and thus limited potential for virtual reserve provision. Offline workloads are more flexible in time; compute-intensive tasks, with relatively low migration costs and substantial spatiotemporal flexibility, are the principal resources considered for virtual reserve provision.
 
-This paper considers spatially migratable compute-intensive tasks, treats task migration volume as a decision variable, and characterizes processing capacity using per-server processing capability. Let the scheduling-period duration be $\Delta t$ hours. Task arrival, processing, and migration rates are measured in tasks/h; $s$ is the average data size per task, in GB/task; and $B_{uv,t}$ is link bandwidth, in GB/h. The migrated data volume and available link capacity within a scheduling period are therefore both measured in GB:
+This paper considers spatially migratable compute-intensive tasks, treats task migration volume as a decision variable, and characterizes processing capacity using per-server processing capability. Let the scheduling-period duration be $\Delta t$ hours; this study uses the same 15-minute interval as energy trading, so $\Delta t=0.25$ h. Task arrival, processing, and migration rates are measured in tasks/h; $s$ is the average data size per task, in GB/task; and $B_{uv,t}$ is link bandwidth, in GB/h. The migrated data volume and available link capacity within a scheduling period are therefore both measured in GB:
 
 $$
 s y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
@@ -252,7 +252,7 @@ Building on the migration and deliverable-capacity models in Section 2, this sec
 
 ## 3.1 Virtual Load-Following Reserve Product and Market Admission
 
-The proposed upward virtual load-following reserve is provided when a data center operator (DCO), following a dispatch instruction, interrupts and migrates eligible computing tasks from the source side (region $i$) to the destination side (region $j$). A verifiable net source-load reduction is delivered within the product response window, while destination thermal generating units reserve complementary upward capacity for the additional destination load. An awarded resource must activate on time, deliver at the required rate and duration, restore its baseline after activation, and pass baseline verification. The offerable quantity is determined by the net power reduction and feasible migration set in (17)--(23), not by nominal server capacity. This product meets the same load-following requirement as conventional upward reserve in (57): Section 4.3 considers renewable-output fluctuations, and Section 4.4 considers load-following adjustment during transmission congestion and its potential cost advantage.
+The proposed upward virtual load-following reserve is provided when a data center operator (DCO), following a dispatch instruction, interrupts and migrates eligible computing tasks from the source side (region $i$) to the destination side (region $j$). A verifiable net source-load reduction is delivered within the product response window, while destination thermal generating units reserve complementary upward capacity for the additional destination load. Virtual reserve uses the same trading granularity as energy, tentatively 15 minutes in this study, with $\Delta t=0.25$ h per interval. This trading interval differs from the maximum 30-minute activation time and minimum one-hour delivery duration (four trading intervals). An awarded resource must activate and deliver as required, recover its ability to offer again after activation, and pass baseline verification. The offerable quantity is determined by the net power reduction and feasible migration set in (17)--(23), not by nominal server capacity. This product meets the same load-following requirement as conventional upward reserve in (57): Section 4.3 considers renewable-output fluctuations, and Section 4.4 considers load-following adjustment during transmission congestion and its potential cost advantage.
 
 Admission is checked for both DCO migration paths and destination generators against five criteria: activation time, response rate, duration, recovery, and baseline verification. The numerical thresholds below are study design parameters, not universal mandatory market values. Reserve markets distinguish products by response and sustained delivery: Zhang et al. (2020) discuss 10-minute and 30-minute products in the Southern China reserve market; IESO (2024) requires its 10-minute and 30-minute reserves to provide energy within the corresponding interval and sustain it for up to one hour. China's *Basic Rules for the Electricity Ancillary Services Market* (2025) and the East China reserve rules (2023) provide for market-specific qualification, capability checks, and settlement. We therefore use a 30-minute activation window and one-hour minimum delivery and add task-specific response, recovery, and deviation criteria. In application, the relevant market's published parameters replace these study values.
 
@@ -263,93 +263,14 @@ Admission is checked for both DCO migration paths and destination generators aga
 | Activation time | Instruction to net source-load reduction; migration also meets arrival and deadline in (16) | Unit reaches complementary upward capacity in the same window | At most 30 min |
 | Response rate | Average MW/min from deliverable net reserve | Verified by $RU_g$, (36), and (41) | DCO at least 0.50 MW/min; other bounds published ex ante |
 | Duration | Limited by remaining deadline and interruptible task stock | Maintains commitment, fuel, and headroom | At least 1 h for both |
-| Recovery | Return transfer, restart, and baseline restoration; no repeated path offer before recovery | Returns to base output under $RD_g$; no repeated use of headroom | At most 90 min |
+| Recovery | Migrated tasks finish at the destination; the source gradually restores load and reserve capability with real subsequent tasks | Follows dispatch basepoint and downward ramp $RD_g$; no repeated use of headroom | Tentatively at most 90 min; requires operational testing and is not an optimization constraint |
 | Baseline verification | Historical processing and power baselines; metered delivery | Registered base output and measured output increment | Uniform 10% source-delivery tolerance for post-activation assessment only |
 
-**Activation time.** This is the interval from dispatch instruction to the beginning of the net source-load decrease, including instruction communication, checkpointing, and migration startup. Destination arrival also includes the transmission and propagation delays in (5). With instruction execution time $t^{\mathrm{exec}}$ and communication delay $u^{\mathrm{cmd}}_{uv}$,
+The five criteria qualify executable DCO migration paths and destination GO units before clearing; they do not create separate market offer blocks. Net source-load reduction must begin within 30 minutes, while completed migration must also satisfy the arrival and deadline conditions in (16). The generator must meet the headroom and upward-ramp constraints in (36) and (41) over the same response window. A DCO path's response rate is assessed using its deliverable net reserve after the additional migration power in (17). The study threshold of 0.50 MW/min comes from the smallest 15 MW block in the original case divided by 30 minutes; it must not be inferred ex post from the awarded quantity. Both parties must sustain delivery for at least one hour, or four trading intervals, subject to the Section 2 task stock, queue, and deadline constraints and generator commitment, fuel, and capacity. The stated 30-minute, one-hour, and response-rate values are study settings to be calibrated against applicable market rules and operational tests.
 
-$$
-n^{\mathrm{act}}_{uv,t}=\left\lceil\frac{t^{\mathrm{exec}}+u^{\mathrm{cmd}}_{uv}}{\Delta t}\right\rceil,\qquad
-T^{\mathrm{act}}_{uv,t}=n^{\mathrm{act}}_{uv,t}\Delta t\le T^{\mathrm{act},\max}=0.5\ \mathrm h.\tag{28a}
-$$
+Once activation ends, migrated tasks remain at the destination and finish there; return transfer is not required. The source center restores normal processing load gradually using subsequent real tasks, while its load-rebound rate, available task stock, and deliverable net reduction are checked before another offer. The destination generator follows dispatch instructions and its downward-ramp capability $RD_g$ to return to a new normal output basepoint. Neither party may resell the same physical reserve headroom until capability has recovered and been reverified. The tentative 90-minute threshold in the table requires operational validation, excludes task return transfer, and is not a constraint in the optimization of Sections 4--5. Running a fixed idle program is not accepted as source-load recovery: higher metered consumption alone does not demonstrate genuine work or renewed reserve capability. Load rebound must also be managed to avoid a concentrated post-event peak. Conventional generation and demand response returning to normal dispatch or operations after reserve cancellation are described in the [PJM balancing manual](https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf); data-center rebound concerns are described in the [LBNL report](https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf).
 
-An eligible path must also belong to the deliverable set $\mathcal E_{\mathrm{res},t}$ in (16): migration must finish within the reserve response window and before the common task deadline. A GO unit must reach its complementary upward reserve capacity within the same 30-minute product window; for this product, (41) is checked with $\tau_{\mathrm{resp}}=T^{\mathrm{act},\max}$, and attainable capacity is also limited by generator headroom. Paths or units that cannot meet these conditions cannot offer the product.
-
-**Response rate.** For path $(u,v)$, its average rate equals its offered deliverable net reserve $\overline d_{m,(u,v),t}$, after the extra migration power in (17), divided by activation time:
-
-$$
-\rho_{uv,t}=\frac{\overline d_{m,(u,v),t}}{60\max\{T^{\mathrm{act}}_{uv,t},\Delta t\}}\quad[\mathrm{MW/min}],\qquad
-\rho^{\min}\le\rho_{uv,t}\le\rho^{\max},\qquad
-\sum_{(u,v)\in\mathcal E_{\mathrm{res},t}}\rho_{uv,t}\le\rho^{\max}_{\mathrm{agg}}.\tag{28b}
-$$
-
-The ex ante research threshold is $\rho^{\min}=0.50\,\mathrm{MW/min}$, obtained from the smallest 15 MW increment in the original case study over a 30-minute window ($15/30=0.50$). It is not recalculated after an award. The total offer must also satisfy $R_{\mathrm{virtual}}(t)\le60\rho^{\max}T^{\mathrm{act},\max}$. Generator ramp capability is checked using $RU_g$ and $R_{\mathrm{gen},g,t}\le RU_g\tau_{\mathrm{resp}}$; offered capacity is further limited by headroom in (36). The ex ante response qualification is distinct from a rate inferred from the eventual awarded capacity.
-
-**Duration.** Let $Q_{u,t}=\Delta t\sum_{d=0}^{D}q_{u,t}^{(d)}$ be the stock of interruptible tasks in the source batch (tasks), $y_{u\to v,t}$ the migration rate (tasks/h), and $T_j^{\mathrm{gen}}$ the duration for which destination generators can maintain complementary upward reserve. Deliverable duration is bounded by the remaining task deadline, generator availability, and the task stock:
-
-$$
-T^{\mathrm{dur}}_{uv,t}=\min\left\{(t_D-t-n_{uv,t})\Delta t,\ T_j^{\mathrm{gen}},\ \frac{Q_{u,t}}{y_{u\to v,t}}\right\},\quad y_{u\to v,t}>0;\qquad
-T^{\mathrm{dur}}_{uv,t}\ge T^{\mathrm{dur},\min}=1\ \mathrm h.\tag{28c}
-$$
-
-Minimum delivered energy is $E_{\mathrm{virtual}}(t)=R_{\mathrm{virtual}}(t)T^{\mathrm{dur},\min}$ (MWh). A GO unit must also have sufficient fuel, operating headroom, and commitment status for at least one hour, while satisfying (36) and (41). Capacity and duration are jointly limited by interruptible source task stock and cannot be offered independently of it.
-
-**Recovery.** After activation, migrated tasks return, resume processing, and restore the registered baseline. Let $t^{\mathrm{restore}}$ be restoration startup time, $u^{\mathrm{cmd}}_{vu}$ the return instruction delay, and $\tau^{\mathrm{tx,back}}_{uv,t}$ the return transmission time. Then
-
-$$
-n^{\mathrm{rec}}_{uv,t}=\left\lceil\frac{t^{\mathrm{restore}}+u^{\mathrm{cmd}}_{vu}+\tau^{\mathrm{prop}}_{uv}+\tau^{\mathrm{tx,back}}_{uv,t}}{\Delta t}\right\rceil,\qquad
-T^{\mathrm{rec}}_{uv,t}=n^{\mathrm{rec}}_{uv,t}\Delta t\le T^{\mathrm{rec},\max}=1.5\ \mathrm h.\tag{28d}
-$$
-
-During recovery, $|\mathrm dR/\mathrm dt|\le\rho^{\mathrm{rec}}$. Let binary $w_{uv,t}$ indicate a path scheduled for an activation--delivery--recovery cycle starting in period $t$, and let $\mathcal I_{uv,t}$ contain all periods occupied by that cycle. The same path cannot be offered again before recovery:
-
-$$
-y_{u\to v,t}\le\overline y_{uv}w_{uv,t},\qquad
-w_{uv,t}+w_{uv,t'}\le1,\quad t'\ne t,\quad
-\mathcal I_{uv,t}\cap\mathcal I_{uv,t'}\ne\varnothing.\tag{28e}
-$$
-
-The 90-minute limit combines the one-hour delivery window with 30 minutes for return transmission, restart, and baseline restoration. It is a conservative study parameter for migration. A GO unit with downward ramp capability $RD_g>0$ returns to base output and satisfies $R_{\mathrm{gen},g,t}/RD_g\le T^{\mathrm{rec},\max}$; it cannot reoffer the same physical headroom until complementary upward capacity has recovered. A recovery rate inferred from an awarded quantity and assumed trajectory is not an ex ante admission threshold.
-
-**Baseline verification.** Before entry, the DCO registers a processing-rate baseline from the same periods of $N_{\mathrm{ref}}$ comparable days and converts it into source power using the coefficients in (2):
-
-$$
-p_{\mathrm{base},u,t}=\frac{1}{N_{\mathrm{ref}}}\sum_{d=1}^{N_{\mathrm{ref}}}p_{u,t-d\Delta_{\mathrm{day}}},\qquad
-P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0).\tag{28f}
-$$
-
-The center power in (28f) uses the normal-processing and fixed-power convention in (2) and aggregates the center-level base-state powers in (59), counting fixed power once per center. After activation, consortium source delivery and relative deviation are measured at the meter; deviation is evaluated only for positive awarded quantity $r_{m,t}$:
-
-$$
-R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
-\delta_{m,t}=\frac{|R^{\mathrm{meas}}_{m,t}-r_{m,t}|}{r_{m,t}}.\tag{28g}
-$$
-
-The GO unit similarly registers base output $P_{g,t}$, metering, available headroom, $RU_g$, and $RD_g$ before entry; its measured output increment above $P_{g,t}$ verifies delivery of destination complementary upward reserve. Baseline registration and capability screening occur before clearing. Actual baseline deviations are used for post-activation settlement, not to retroactively exclude a participant from the market.
-
-To prevent offers above the day's interruptible load, let $\eta_m\in[0,1]$ be the consortium source interruptible fraction, $\gamma_{m,t}$ the execution factor, $P^{\mathrm{true}}_{m,t}$ the true unactivated power baseline, and $e^{\mathrm{meter}}_{m,t}$ meter error. Planned and delivered quantities, shortfall, and measured power satisfy
-
-$$
-\begin{aligned}
-0&\le R^{\mathrm{plan}}_{m,t}\le\eta_mP^{\mathrm{base}}_{m,t},\\
-R^{\mathrm{del}}_{m,t}&=\min\{R^{\mathrm{plan}}_{m,t}\gamma_{m,t},\eta_mP^{\mathrm{true}}_{m,t}\},\\
-R^{\mathrm{short}}_{m,t}&=\max\{0,R^{\mathrm{plan}}_{m,t}\gamma_{m,t}-R^{\mathrm{del}}_{m,t}\},\\
-P^{\mathrm{post}}_{m,t}&=P^{\mathrm{true}}_{m,t}-R^{\mathrm{del}}_{m,t}\ge0,\\
-P^{\mathrm{meas}}_{m,t}&=\max\{0,P^{\mathrm{post}}_{m,t}+e^{\mathrm{meter}}_{m,t}\}.
-\end{aligned}\tag{28h}
-$$
-
-$R^{\mathrm{short}}_{m,t}$ enters the delivery shortfall assessment; negative actual power cannot be used to inflate delivery. The market publishes a uniform permissible deviation $\epsilon_{\mathrm{market}}=\epsilon^{\mathrm{rule}}\in[0,1]$ before clearing and activation. The study uses 10%, consistent with the scale of baseline and execution-factor errors envisaged for the original case but not verified by its retained simulations; a real application uses the market operator's value. If several consortia share one center, registered baselines and actual delivery must be allocated and reconciled with the regional total in (59), without double counting. For deviation $\delta_{m,t}$, the settlement factor, settled capacity, and deduction at the marginal clearing price are
-
-$$
-\phi^{\mathrm{perf}}_{m,t}=\begin{cases}1,&\delta_{m,t}\le\epsilon_{\mathrm{market}},\\[2pt]
-\epsilon_{\mathrm{market}}/\delta_{m,t},&\delta_{m,t}>\epsilon_{\mathrm{market}},\end{cases}\qquad
-r^{\mathrm{settle}}_{m,t}=\phi^{\mathrm{perf}}_{m,t}r_{m,t},\qquad
-C^{\mathrm{pen}}_{m,t}=\lambda_{\mathrm{clear}}(t)(r_{m,t}-r^{\mathrm{settle}}_{m,t})\Delta t.\tag{28i}
-$$
-
-For zero deviation, $\phi^{\mathrm{perf}}_{m,t}=1$. Delivery within tolerance receives full capacity settlement; excess deviation reduces it proportionally. This deduction is applied only after activation and cannot be used to infer the current period's admission threshold. The retained deterministic cases have no activation, duration, recovery, or metering observations and therefore do not demonstrate compliance with these new criteria.
-
+Before market entry, the DCO registers comparable historical processing-rate and source-power baselines, while the GO registers base output $P_{g,t}$, available headroom, and ramp capability. After activation, source net-load reduction and destination generator output increment are verified by meter readings. The study tentatively adopts a 10% source-delivery tolerance only for the proposed ex post settlement assessment in Section 3.3, not as a constraint in the optimization of Sections 4--5. Equation (59) limits awards in each modeled task sample, and renewable-error robust constraints test network and generator feasibility; neither substitutes for testing out-of-sample events or actual metered delivery. The retained Section 6 cases have no such metering data and cannot establish that the admission, recovery, or performance rules have been validated.
 ## 3.2 Consortium Organization and Market Offers
 
 This paper proposes a cross-regional virtual reserve consortium (CRVRC) business model that participates in the reserve market through joint quantity--price bidding.
@@ -405,13 +326,29 @@ The three terms in (31) represent the DCO offer, complementary upward GO reserve
 
 ## 3.3 Marginal-Price Settlement and Consortium Revenue Allocation
 
-Upward load-following reserve in region $i$ has a uniform marginal clearing price $\lambda_{\mathrm{clear}}(t)$ (CNY/MWh). Consortium $m$ receives an award $r_{m,t}$; its post-activation performance factor and settled capacity are $\phi^{\mathrm{perf}}_{m,t}$ and $r^{\mathrm{settle}}_{m,t}$ from (28i). When there is no activation or delivery deviation, $r^{\mathrm{settle}}_{m,t}=r_{m,t}$. Following the marginal-price settlement principle in (24) of the original LaTeX manuscript, its actual reserve income is
+Upward load-following reserve in region $i$ has a uniform marginal clearing price $\lambda_{\mathrm{clear}}(t)$ (CNY/MWh). Consortium $m$ receives an award $r_{m,t}$. To define a proposed ex post delivery assessment, the DCO registers a source-power baseline $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0)$ before entry. After activation, source net-load reduction is verified from the meter reading $P^{\mathrm{meas}}_{m,t}$. Deviation is evaluated only when $r_{m,t}>0$ and the reserve has been activated:
+
+$$
+R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
+\delta_{m,t}=\frac{|R^{\mathrm{meas}}_{m,t}-r_{m,t}|}{r_{m,t}}.
+$$
+
+This study tentatively sets the uniform tolerance $\epsilon_{\mathrm{market}}=0.10$. Under this proposed settlement rule, the performance factor, settled capacity, and deduction relative to full payment are
+
+$$
+\phi^{\mathrm{perf}}_{m,t}=\begin{cases}1,&\delta_{m,t}\le\epsilon_{\mathrm{market}},\\[2pt]
+\epsilon_{\mathrm{market}}/\delta_{m,t},&\delta_{m,t}>\epsilon_{\mathrm{market}},\end{cases}\qquad
+r^{\mathrm{settle}}_{m,t}=\phi^{\mathrm{perf}}_{m,t}r_{m,t},\qquad
+C^{\mathrm{pen}}_{m,t}=\lambda_{\mathrm{clear}}(t)(r_{m,t}-r^{\mathrm{settle}}_{m,t})\Delta t.
+$$
+
+With no activation or deviation beyond the tolerance, $r^{\mathrm{settle}}_{m,t}=r_{m,t}$. The GO's measured output increment over registered base output $P_{g,t}$ verifies its delivery; shared-center baselines and metered deliveries must not be counted twice across consortia. Equation (59) ensures that net source-load reduction covers the award in every modeled task sample, while Section 5 robust constraints check generator and network feasibility under renewable error. These ex ante constraints do not generate actual meter deviations. Out-of-sample task variation, equipment failure, or metering error may still cause real delivery deviations, but the 10% tolerance and deduction function are not included in the optimization of Sections 4--5 and have not been validated by the Section 6 cases. Following the marginal-price settlement principle in (24) of the original LaTeX manuscript, actual reserve income is
 
 $$
 R_{\mathrm{revenue},m,t}=\lambda_{\mathrm{clear}}(t)r^{\mathrm{settle}}_{m,t}\Delta t.\tag{31a}
 $$
 
-Equation (31a) is a settlement receipt, distinct from the offer procurement costs in (31) and (33). The deduction $C^{\mathrm{pen}}_{m,t}$ in (28i) is already reflected in reduced settled capacity and must not be subtracted again. The accepted DCO and GO offer-cost contributions are
+Equation (31a) is a settlement receipt, distinct from the offer procurement costs in (31) and (33). The deduction $C^{\mathrm{pen}}_{m,t}$ is already reflected in reduced settled capacity and must not be subtracted again. The accepted DCO and GO offer-cost contributions are
 
 $$
 \begin{aligned}
@@ -897,7 +834,7 @@ The master problem and all sample subproblems are solved alternately until the g
 
 ## 6.1 Simulation Scenario Settings
 
-The following scenarios, figures, tables, and numerical results remain baseline results of the original deterministic model and its original participant-sorting, breakpoint-merging bidding algorithm. They do not validate the product admission, separate-offer, joint-clearing, marginal-price settlement, and allocation mechanisms revised in Section 3, nor the newly introduced queue, migration completion time, deadline, or CVaR constraints. These constraints may reduce feasible reserve capacity and increase bid prices. Quantifying these effects requires recalculation with task data sizes, distances, bandwidth, deadlines, metering data, uncertainty samples, $\theta$, and $\kappa_t$.
+The following scenarios, figures, tables, and numerical results remain baseline results of the original deterministic model and its original participant-sorting, breakpoint-merging bidding algorithm. They do not validate the product admission, separate-offer, joint-clearing, marginal-price settlement, and allocation mechanisms revised in Section 3, nor the newly introduced queue, migration completion time, deadline, or CVaR constraints. The original case-study costs and receipts retain their original calculation basis; specifying a 15-minute trading interval here does not justify simply multiplying those values by $\Delta t=0.25$ h or presenting them as new-mechanism settlement results. Equation (59) and Section 5 robust constraints establish feasibility only within modeled task samples and renewable-error bounds; these cases do not simulate out-of-sample delivery deviations, actual metering, load recovery, or the proposed ex post deduction in Section 3.3. The new constraints may reduce feasible reserve capacity and increase bid prices. Quantifying these effects requires recalculation with task data sizes, distances, bandwidth, deadlines, metering data, uncertainty samples, $\theta$, and $\kappa_t$.
 
 Table 1 compares the three market participation structures. Scenario 1 includes conventional reserve resources only. Scenario 2 introduces one cross-regional virtual reserve consortium, CRVRC-1. Scenario 3 retains CRVRC-1 and adds CRVRC-2 and CRVRC-3, while expanding the bid capacity of conventional reserve supplier S1. Reserve demand is 100 MW in all three scenarios. For scenarios involving virtual reserve, the profit coefficient $\lambda_{\mathrm{profit}}^k(t)$ is 0.5. Tables 2–14 give the scenario parameters.
 
@@ -1182,12 +1119,8 @@ Symbols are grouped by model component. In combined entries, units follow the or
 | $\lambda_{\mathrm{DCO},m,p,t},\lambda_{\mathrm{GO},g,n,t},\lambda_{\mathrm{profit},m,t}$ | DCO and GO unit offers and margin per unit of source reserve | CNY/MWh |
 | $\lambda_{g,t}^{+},\lambda_{g,t}^{-}$ | Direct generator positive and negative reserve offers | CNY/MWh |
 | $C_{m,t}^{\mathrm{bid}}$ | Consortium activation cost including both participants' offers and margin | CNY |
-| $T^{\mathrm{act}}_{uv,t},T^{\mathrm{dur}}_{uv,t},T^{\mathrm{rec}}_{uv,t}$ | Path activation, sustained-delivery, and recovery times | h |
-| $T_j^{\mathrm{gen}},T^{\mathrm{act},\max},T^{\mathrm{dur},\min},T^{\mathrm{rec},\max}$ | Destination generator duration and product activation, delivery, and recovery limits | h |
-| $\rho_{uv,t},\rho^{\min},Q_{u,t}$ | Average path response rate, admission minimum, and interruptible task stock | MW/min; MW/min; tasks |
-| $N_{\mathrm{ref}},\eta_m,\gamma_{m,t},e^{\mathrm{meter}}_{m,t}$ | Number of comparable baseline days, interruptible fraction, execution factor, and meter error | —; —; —; MW |
-| $w_{uv,t},\mathcal I_{uv,t}$ | Path-cycle indicator and periods occupied by activation, delivery, and recovery | — |
 | $p_{\mathrm{base},u,t},P^{\mathrm{base}}_{m,t},R^{\mathrm{meas}}_{m,t}$ | Baseline processing rate, consortium source baseline power, and metered delivery | tasks/h; MW; MW |
+| $P^{\mathrm{meas}}_{m,t}$ | Consortium source-side metered power after activation | MW |
 | $\delta_{m,t},\epsilon_{\mathrm{market}},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | Delivery deviation, market tolerance, settlement factor, and settled capacity | —; —; —; MW |
 | $\lambda_{\mathrm{clear}}(t),R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$ | Marginal clearing price, consortium settlement receipt, and delivery deduction | CNY/MWh; CNY; CNY |
 | $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$ | Accepted offer-cost contributions and revenue allocation shares | CNY; CNY; —; — |
@@ -1220,6 +1153,8 @@ Symbols are grouped by model component. In combined entries, units follow the or
 
 - Zhang, Qiaoyu, Lan Zhang, Yunpeng Xiao, Xiaojuan Dai, and Xiaowen Lai. 2020. “Design of the Southern (Starting with Guangdong) Power Reserve Market.” *Electric Power* 53 (9): 27–36.
 - Independent Electricity System Operator (IESO). 2024. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets.
+- PJM Interconnection. 2024. *Manual 12: Balancing Operations*, Revision 52, Section 4. https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf.
+- Lawrence Berkeley National Laboratory. 2010. *Demand Response and Open Automated Demand Response Opportunities for Data Centers*, LBNL-3047E. https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf.
 - National Development and Reform Commission and National Energy Administration. 2025. *Basic Rules for the Electricity Ancillary Services Market*. https://www.nea.gov.cn/20250429/df8e465e859245039b24fbbe21f04c5f/1590532f26ed4320ab7f6c86757f5c42.pdf.
 - East China Regional Office of the National Energy Administration. 2023. *Operating Rules for the East China Grid Reserve Ancillary Services Market (Trial)*. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf.
 - Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.

@@ -32,7 +32,7 @@
 
 数据中心负荷的时空转移特性是虚拟备用服务的基础,根据时间延迟敏感性，可将负荷划分为在线负载与离线负载两类。在线负载时间弹性低，参与虚拟备用的潜力有限；离线负载具有较强时间灵活性，其中计算密集型任务迁移成本较低、时空弹性较高，是虚拟备用的主要资源。
 
-本文以可空间迁移的计算密集型任务为研究对象，将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力。设调度周期为 $\Delta t$ 小时，任务到达、处理和迁移速率的单位均为任务/小时；$s$ 为单个任务的平均数据量，单位为 GB/任务；$B_{uv,t}$ 为链路带宽，单位为 GB/小时。因此，在一个调度周期内，迁移数据量和可用链路容量均以 GB 计：
+本文以可空间迁移的计算密集型任务为研究对象，将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力。设调度周期为 $\Delta t$ 小时，本文与电能量交易统一取 15 min，即 $\Delta t=0.25$ h。任务到达、处理和迁移速率的单位均为任务/小时；$s$ 为单个任务的平均数据量，单位为 GB/任务；$B_{uv,t}$ 为链路带宽，单位为 GB/小时。因此，在一个调度周期内，迁移数据量和可用链路容量均以 GB 计：
 
 $$
 s y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
@@ -254,7 +254,7 @@ $$
 
 ## 3.1 虚拟负荷备用产品定义与市场准入
 
-本文定义的正向虚拟负荷备用，是数据中心运营商按照调度指令暂停并将可中断智算任务从源端（任务迁出侧，区域 $i$）迁往目的端（任务迁入侧，区域 $j$），使源端在规定时间内形成可核验的净负荷下降，并由目的端火电机组预留配套正备用容量覆盖迁入后的新增负荷。中标资源必须在规定激活时间内开始响应，按约定速率和持续时间交付，调用后完成恢复并接受基线核验。可申报容量由第2章式（17）—（23）的净功率差和迁移可行域给出，而非服务器的名义额定功率。该产品与常规正备用共同满足第4章式（57）的负荷备用需求：第4.3节检验其在可再生能源波动下的调用，第4.4节检验输电阻塞时的负荷备用调整及潜在成本优势。
+本文定义的正向虚拟负荷备用，是数据中心运营商按照调度指令暂停并将可中断智算任务从源端（任务迁出侧，区域 $i$）迁往目的端（任务迁入侧，区域 $j$），使源端在规定时间内形成可核验的净负荷下降，并由目的端火电机组预留配套正备用容量覆盖迁入后的新增负荷。虚拟备用与电能量交易采用相同的交易颗粒度，本文暂设为 15 min，每个交易时段对应 $\Delta t=0.25$ h；这不同于不超过 30 min 的激活时间和不少于 1 h 的持续交付时间（四个交易时段）。中标资源须按要求响应、交付，调用后恢复可再次申报的能力并接受基线核验。可申报容量由第2章式（17）—（23）的净功率差和迁移可行域给出，而非服务器的名义额定功率。该产品与常规正备用共同满足第4章式（57）的负荷备用需求：第4.3节检验其在可再生能源波动下的调用，第4.4节检验输电阻塞时的负荷备用调整及潜在成本优势。
 
 准入审查分别针对 DCO 的迁移路径和 GO 的目的端机组，统一覆盖激活时间、响应速度、持续时间、恢复过程和基线验证五项。以下数值是本文的研究设计参数，并非所有地区市场的统一强制标准。区域备用市场以响应时间和持续交付能力区分产品：张乔榆等（2020）的南方备用市场研究讨论了 10 min 与 30 min 产品，IESO（2024）对 10 min、30 min 备用要求在相应时间内提供能量并可持续至 1 h；《电力辅助服务市场基本规则》（2025）和《华东电网备用辅助服务市场运营规则（试行）》（2023）要求由具体市场规则开展主体资格、能力校验和结算管理。本文据此选择 30 min 激活窗口与 1 h 最小交付时间，并为任务迁移补充响应、恢复和偏差阈值；实际应用时应以所在市场发布的参数替换。
 
@@ -265,93 +265,14 @@ $$
 | 激活时间 | 指令到源端净负荷下降；迁移另满足式（16）的到达与截止条件 | 机组在同一窗口达到配套正备用容量                  | 不超过 30 min                                    |
 | 响应速度 | 按可兑现净备用量核验平均 MW/min                          | 以上爬坡率$RU_g$、式（36）和式（41）核验        | DCO 不低于 0.50 MW/min；其他上下限由市场事前公布 |
 | 持续时间 | 受剩余截止时间及可中断任务存量约束                       | 保持机组状态、燃料和可用裕度                      | 均不少于 1 h                                     |
-| 恢复过程 | 回传、重启、基线复位；恢复前路径不得重复申报             | 按下爬坡率$RD_g$ 返回基态，恢复前不重复占用裕度 | 不超过 90 min                                    |
+| 恢复过程 | 已迁任务留在目的端完成；源端以真实任务逐步恢复负荷及可用容量 | 按调度基点及下爬坡率 $RD_g$ 降低出力；恢复前不重复占用裕度 | 暂设不超过 90 min；须经运营测试确认，不作为优化约束 |
 | 基线验证 | 登记历史处理速率及功率基线，按关口计量核定交付           | 登记基态出力并计量实际出力增量                    | 源端交付统一允许偏差 10%，只用于调用后考核       |
 
-**激活时间。** 激活时间是调度指令下达到源端净负荷开始下降的时间，包含指令传达、检查点保存和迁移启动；目的端到达时间还须计入式（5）的传输与传播时延。令 $t^{\mathrm{exec}}$ 为指令执行时间，$u^{\mathrm{cmd}}_{uv}$ 为通信时延，则
+五项准入条件分别针对 DCO 的可执行迁移路径与 GO 的目的端机组进行事前核验，而非作为独立的市场出清档位。激活方面，源端净负荷下降须在 30 min 内形成，完整任务迁移还须满足式（16）的到达与截止约束；机组在相同响应窗口内满足式（36）、（41）的上调裕度和爬坡要求。DCO 路径按经式（17）扣除迁移附加功率后的可兑现净备用量核验响应速度，研究门槛为 0.50 MW/min（原算例最小 15 MW 档位除以 30 min），不得根据中标量事后反推。双方须具备至少 1 h、即四个交易时段的持续交付能力，受第 2 章任务存量、队列与截止时间以及机组燃料、状态和容量限制。上述 30 min、1 h 与响应速度数值均为研究设定，实际应用须以具体市场规则和运营测试校准。
 
-$$
-n^{\mathrm{act}}_{uv,t}=\left\lceil\frac{t^{\mathrm{exec}}+u^{\mathrm{cmd}}_{uv}}{\Delta t}\right\rceil,\qquad
-T^{\mathrm{act}}_{uv,t}=n^{\mathrm{act}}_{uv,t}\Delta t\le T^{\mathrm{act},\max}=0.5\ \mathrm h.\tag{28a}
-$$
+调用解除后，已迁任务留在目的端完成，不要求回传。源端利用后续真实任务逐步恢复正常处理负荷，核验负荷回补速度及下一次申报时的可用任务存量和净负荷下调能力；目的端机组按调度指令及下爬坡能力 $RD_g$ 回归新的正常出力基点。二者只有在物理能力恢复并重新核验后才能再次申报，不能重复出售同一裕度。表中暂列的 90 min 是待运营测试确认的研究门槛，不含任务回传时间，也未纳入第 4、5 章优化约束。源端不以空载运行固定程序代替真实任务恢复，因为表计负荷升高本身不能证明再次提供备用的能力。恢复时还须控制集中负荷回补，避免反弹峰值；常规机组和需求响应解除调用后回归正常调度或运营的做法参见 [PJM 调度手册](https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf)，数据中心负荷回补风险参见 [LBNL 报告](https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf)。
 
-合格路径还须属于第2章式（16）的 $\mathcal E_{\mathrm{res},t}$，即完整迁移能够赶上备用响应窗口及共同截止时间。GO 的机组须在同一 30 min 产品窗口内达到配套正备用容量；本产品核验式（41）时取 $\tau_{\mathrm{resp}}=T^{\mathrm{act},\max}$，其可兑现量同时受机组上调裕度约束。激活时间超限或迁移无法及时完成的路径及机组不得申报该产品。
-
-**响应速度。** 对路径 $(u,v)$，以其经式（17）扣除额外迁移功率后的可兑现净备用申报量 $\overline d_{m,(u,v),t}$ 除以激活时间，定义平均响应速度：
-
-$$
-\rho_{uv,t}=\frac{\overline d_{m,(u,v),t}}{60\max\{T^{\mathrm{act}}_{uv,t},\Delta t\}}\quad[\mathrm{MW/min}],\qquad
-\rho^{\min}\le\rho_{uv,t}\le\rho^{\max},\qquad
-\sum_{(u,v)\in\mathcal E_{\mathrm{res},t}}\rho_{uv,t}\le\rho^{\max}_{\mathrm{agg}}.\tag{28b}
-$$
-
-市场事前设置 $\rho^{\min}=0.50\,\mathrm{MW/min}$；该研究门槛来自原算例最小 15 MW 备用增量除以 30 min 窗口（$15/30=0.50$），不随某次中标量事后改变。申报总量还须满足 $R_{\mathrm{virtual}}(t)\le60\rho^{\max}T^{\mathrm{act},\max}$。GO 机组以 $RU_g$ 核验上调速度，并满足 $R_{\mathrm{gen},g,t}\le RU_g\tau_{\mathrm{resp}}$；其报价容量不得超过式（36）的可用上调裕度。上述准入速度是事前能力约束，不能由事后中标量反推。
-
-**持续时间。** 令 $Q_{u,t}=\Delta t\sum_{d=0}^{D}q_{u,t}^{(d)}$ 为源端该批可中断任务存量（任务），$y_{u\to v,t}$ 为迁移速率（任务/h），$T_j^{\mathrm{gen}}$ 为目的端机组可保持配套正备用的时间。路径可持续交付时间取任务剩余期限、机组可持续时间与任务存量可支撑时间的最小值：
-
-$$
-T^{\mathrm{dur}}_{uv,t}=\min\left\{(t_D-t-n_{uv,t})\Delta t,\ T_j^{\mathrm{gen}},\ \frac{Q_{u,t}}{y_{u\to v,t}}\right\},\quad y_{u\to v,t}>0;\qquad
-T^{\mathrm{dur}}_{uv,t}\ge T^{\mathrm{dur},\min}=1\ \mathrm h.\tag{28c}
-$$
-
-相应最小交付能量为 $E_{\mathrm{virtual}}(t)=R_{\mathrm{virtual}}(t)T^{\mathrm{dur},\min}$（MWh）。GO 机组也须有不少于 1 h 的可用燃料、运行裕度和机组状态，并保持式（36）、（41）的容量及爬坡可行性。容量与持续时间均受源端可中断任务存量限制，不能脱离任务存量单独申报。
-
-**恢复过程。** 调用结束后，迁移任务需回传、恢复运行并回到登记的基线状态。令 $t^{\mathrm{restore}}$ 为恢复启动时间，$u^{\mathrm{cmd}}_{vu}$ 为回传指令时延，$\tau^{\mathrm{tx,back}}_{uv,t}$ 为回传时间，则
-
-$$
-n^{\mathrm{rec}}_{uv,t}=\left\lceil\frac{t^{\mathrm{restore}}+u^{\mathrm{cmd}}_{vu}+\tau^{\mathrm{prop}}_{uv}+\tau^{\mathrm{tx,back}}_{uv,t}}{\Delta t}\right\rceil,\qquad
-T^{\mathrm{rec}}_{uv,t}=n^{\mathrm{rec}}_{uv,t}\Delta t\le T^{\mathrm{rec},\max}=1.5\ \mathrm h.\tag{28d}
-$$
-
-恢复期间的净备用变化率满足 $|\mathrm dR/\mathrm dt|\le\rho^{\mathrm{rec}}$。若二元量 $w_{uv,t}$ 表示路径在时段 $t$ 被安排一次激活—交付—恢复周期，$\mathcal I_{uv,t}$ 为该周期占用的全部时段，则恢复前不得重复申报：
-
-$$
-y_{u\to v,t}\le\overline y_{uv}w_{uv,t},\qquad
-w_{uv,t}+w_{uv,t'}\le1,\quad t'\ne t,\quad
-\mathcal I_{uv,t}\cap\mathcal I_{uv,t'}\ne\varnothing.\tag{28e}
-$$
-
-90 min 上限由 1 h 交付窗口和 30 min 回传、重启及基线复位裕度组成，是本文针对任务迁移的保守工程参数。GO 机组须具备 $RD_g>0$ 的下爬坡能力，在调用结束后恢复基态，并满足 $R_{\mathrm{gen},g,t}/RD_g\le T^{\mathrm{rec},\max}$；在配套正备用容量恢复前不能重复申报同一物理裕度。由中标容量和假设恢复轨迹折算的平均恢复速率不作为事前准入门槛。
-
-**基线验证。** DCO 入市前登记最近 $N_{\mathrm{ref}}$ 个相似日的同一时段处理速率基线，并用第2章式（2）的功率系数换算源端功率基线：
-
-$$
-p_{\mathrm{base},u,t}=\frac{1}{N_{\mathrm{ref}}}\sum_{d=1}^{N_{\mathrm{ref}}}p_{u,t-d\Delta_{\mathrm{day}}},\qquad
-P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0).\tag{28f}
-$$
-
-式（28f）的单中心功率采用第2章式（2）的正常处理功率和固定功率口径，并按式（59）的单中心基态功率汇总，每个中心的固定功率只计入一次。调用后由关口实测功率核定联合体源端交付量和相对偏差；仅对中标容量 $r_{m,t}>0$ 计算偏差率：
-
-$$
-R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
-\delta_{m,t}=\frac{|R^{\mathrm{meas}}_{m,t}-r_{m,t}|}{r_{m,t}}.\tag{28g}
-$$
-
-GO 机组同样在入市前登记基态出力 $P_{g,t}$、关口计量、可用上调裕度、$RU_g$ 与 $RD_g$，调用后以实测出力相对 $P_{g,t}$ 的增量核验其目的端机组配套正备用交付。基线登记与资格审查在出清前完成；基线偏差核验用于调用后结算，不按未来的偏差样本事后淘汰入市主体。
-
-为避免申报量超过当日可中断负荷，设 $\eta_m\in[0,1]$ 为联合体源端可中断负荷比例、$\gamma_{m,t}$ 为执行因子，$P^{\mathrm{true}}_{m,t}$ 为未调用时的真实功率基线，$e^{\mathrm{meter}}_{m,t}$ 为关口表计误差。计划量、实际交付量、交付不足及计量功率满足
-
-$$
-\begin{aligned}
-0&\le R^{\mathrm{plan}}_{m,t}\le\eta_mP^{\mathrm{base}}_{m,t},\\
-R^{\mathrm{del}}_{m,t}&=\min\{R^{\mathrm{plan}}_{m,t}\gamma_{m,t},\eta_mP^{\mathrm{true}}_{m,t}\},\\
-R^{\mathrm{short}}_{m,t}&=\max\{0,R^{\mathrm{plan}}_{m,t}\gamma_{m,t}-R^{\mathrm{del}}_{m,t}\},\\
-P^{\mathrm{post}}_{m,t}&=P^{\mathrm{true}}_{m,t}-R^{\mathrm{del}}_{m,t}\ge0,\\
-P^{\mathrm{meas}}_{m,t}&=\max\{0,P^{\mathrm{post}}_{m,t}+e^{\mathrm{meter}}_{m,t}\}.
-\end{aligned}\tag{28h}
-$$
-
-$R^{\mathrm{short}}_{m,t}$ 进入交付不足考核，不允许用负的实际功率虚增交付量。市场在出清与调用前统一公布允许偏差比例 $\epsilon_{\mathrm{market}}=\epsilon^{\mathrm{rule}}\in[0,1]$；本文研究设计取 10%，与原算例设想的基线和执行因子误差量级相匹配，但尚未经现有仿真验证，实际应用时应替换为运营机构公布的值。若多个联合体共用同一数据中心，登记基线和实际交付量须按式（59）分配并核对全区域总量，不能重复计量。对交付偏差 $\delta_{m,t}$，结算系数、结算容量及按边际出清价格计算的扣减额为
-
-$$
-\phi^{\mathrm{perf}}_{m,t}=\begin{cases}1,&\delta_{m,t}\le\epsilon_{\mathrm{market}},\\[2pt]
-\epsilon_{\mathrm{market}}/\delta_{m,t},&\delta_{m,t}>\epsilon_{\mathrm{market}},\end{cases}\qquad
-r^{\mathrm{settle}}_{m,t}=\phi^{\mathrm{perf}}_{m,t}r_{m,t},\qquad
-C^{\mathrm{pen}}_{m,t}=\lambda_{\mathrm{clear}}(t)(r_{m,t}-r^{\mathrm{settle}}_{m,t})\Delta t.\tag{28i}
-$$
-
-当偏差为零时 $\phi^{\mathrm{perf}}_{m,t}=1$。未超门槛者获得全额容量结算，超门槛者按比例扣减；扣减仅用于事后结算，不能用于反推本周期的准入门槛。原确定性算例并未记录上述激活、持续、恢复和计量数据，因此其数值不能证明已通过本节新增准入及交付考核。
-
+入市前，DCO 登记可比历史时段的处理速率及源端功率基线，GO 登记机组基态出力 $P_{g,t}$、可用上调裕度和爬坡能力；调用后按关口计量核验源端净负荷下降与目的端机组出力增量。研究设计暂取源端交付偏差容许值 10%，仅用于第 3.3 节拟议的事后结算考核，不作为第 4、5 章优化约束。式（59）在每个建模任务样本下限制中标容量，新能源误差的鲁棒约束检验网络与机组可行性；二者均不能代替样本外事件或实际计量的交付考核。现有第 6 章算例没有相应实测数据，不能证明上述准入、恢复或考核规则已被验证。
 ## 3.2 联合体组织与交易申报
 
 本文提出一种跨区域虚拟备用联合体（Cross---Regional Virtual Reserve
@@ -408,13 +329,29 @@ $$
 
 ## 3.3 边际出清结算与联合体收益分摊
 
-区域 $i$ 的正向负荷备用按中标资源的边际报价形成统一出清价格 $\lambda_{\mathrm{clear}}(t)$（元/MWh）。联合体 $m$ 的中标容量为 $r_{m,t}$，调用后的考核系数和结算容量分别由式（28i）的 $\phi^{\mathrm{perf}}_{m,t}$ 与 $r^{\mathrm{settle}}_{m,t}$ 给出；未发生调用或无交付偏差时取 $r^{\mathrm{settle}}_{m,t}=r_{m,t}$。沿用原文式（24）的边际出清价结算口径，联合体的实际备用收入为
+区域 $i$ 的正向负荷备用按中标资源的边际报价形成统一出清价格 $\lambda_{\mathrm{clear}}(t)$（元/MWh）。联合体 $m$ 的中标容量为 $r_{m,t}$。为描述拟议的事后交付考核，DCO 入市前登记源端功率基线 $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0)$；调用后由关口实测功率 $P^{\mathrm{meas}}_{m,t}$ 核定源端净负荷下降。仅在 $r_{m,t}>0$ 且发生调用时计算偏差：
+
+$$
+R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
+\delta_{m,t}=\frac{|R^{\mathrm{meas}}_{m,t}-r_{m,t}|}{r_{m,t}}.
+$$
+
+本文暂取统一容许偏差 $\epsilon_{\mathrm{market}}=0.10$。在该拟议结算规则下，考核系数、结算容量和相对于全额结算的扣减额为
+
+$$
+\phi^{\mathrm{perf}}_{m,t}=\begin{cases}1,&\delta_{m,t}\le\epsilon_{\mathrm{market}},\\[2pt]
+\epsilon_{\mathrm{market}}/\delta_{m,t},&\delta_{m,t}>\epsilon_{\mathrm{market}},\end{cases}\qquad
+r^{\mathrm{settle}}_{m,t}=\phi^{\mathrm{perf}}_{m,t}r_{m,t},\qquad
+C^{\mathrm{pen}}_{m,t}=\lambda_{\mathrm{clear}}(t)(r_{m,t}-r^{\mathrm{settle}}_{m,t})\Delta t.
+$$
+
+未发生调用或交付偏差未超容许值时，$r^{\mathrm{settle}}_{m,t}=r_{m,t}$。GO 机组以实测出力相对于登记基点 $P_{g,t}$ 的增量核验交付；共享中心的基线和实测交付量不得在联合体间重复计量。式（59）使每个建模任务样本的源端净负荷削减足以覆盖中标容量，第 5 章的新能源鲁棒约束则核验机组和网络可行性；这些事前约束不产生实际表计偏差。样本外任务变化、设备故障或计量误差仍可能造成真实交付偏差，但上述 10% 门槛和扣减函数未纳入第 4、5 章优化，也未经第 6 章算例验证。沿用原文式（24）的边际出清价结算口径，联合体的实际备用收入为
 
 $$
 R_{\mathrm{revenue},m,t}=\lambda_{\mathrm{clear}}(t)r^{\mathrm{settle}}_{m,t}\Delta t.\tag{31a}
 $$
 
-式（31a）是收入结算，不是式（31）、（33）的市场备用采购费用；式（28i）的 $C^{\mathrm{pen}}_{m,t}$ 已通过结算容量减少体现，不得再次从 $R_{\mathrm{revenue},m,t}$ 扣减。设 DCO 和 GO 中标资源各自对应的申报成本贡献为
+式（31a）是收入结算，不是式（31）、（33）的市场备用采购费用；$C^{\mathrm{pen}}_{m,t}$ 已通过结算容量减少体现，不得再次从 $R_{\mathrm{revenue},m,t}$ 扣减。设 DCO 和 GO 中标资源各自对应的申报成本贡献为
 
 $$
 \begin{aligned}
@@ -900,7 +837,7 @@ $$
 
 ## 6.1 仿真场景设置
 
-以下场景、图表和数值结论均保留为原确定性模型及原“主体排序—断点合并—联合体曲线”报价算法的基线结果。它们尚未用于验证第3章修订后的产品准入、独立申报、联合出清及边际价结算与分摊机制，也未验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、计量数据、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
+以下场景、图表和数值结论均保留为原确定性模型及原“主体排序—断点合并—联合体曲线”报价算法的基线结果。它们尚未用于验证第3章修订后的产品准入、独立申报、联合出清及边际价结算与分摊机制，也未验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。原算例的成本、收益数值按原计算口径保留，不因本文明确采用 15 min 交易时段而直接乘以 $\Delta t=0.25$ h 或重解释为新机制下的结算结果。式（59）及第5章鲁棒约束只检验建模样本和新能源误差范围内的可行性；本节未模拟样本外交付偏差、实际计量、负荷恢复或第3.3节拟议的事后扣减。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、计量数据、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
 
 为便于比较不同市场参与结构对出清结果的影响，三个仿真场景的配置差异汇总于表1。其中，场景1仅考虑传统备用资源；场景2引入一个跨区域虚拟备用联合体CRVRC-1；场景3在保持CRVRC-1配置不变的基础上，进一步引入CRVRC-2和CRVRC-3，并扩展传统备用供应商S1的报价容量。三个场景的备用需求均设为100 MW，涉及虚拟备用联合体的场景中，利润系数$\lambda_{\mathrm{profit}}^k(t)$均取0.5。各场景的逐项参数见表2—表14。
 
@@ -1185,12 +1122,8 @@ $$
 | $\lambda_{\mathrm{DCO},m,p,t},\lambda_{\mathrm{GO},g,n,t},\lambda_{\mathrm{profit},m,t}$       | DCO、GO 单位报价及单位源端备用利润加成                             | CNY/MWh                               |
 | $\lambda_{g,t}^{+},\lambda_{g,t}^{-}$                                                          | 机组直接出售的正、负备用报价                                       | CNY/MWh                               |
 | $C_{m,t}^{\mathrm{bid}}$                                                                       | 联合体调用费用，包含双方中选资源报价和利润                         | CNY                                   |
-| $T^{\mathrm{act}}_{uv,t},T^{\mathrm{dur}}_{uv,t},T^{\mathrm{rec}}_{uv,t}$                      | 路径激活、持续交付及恢复时间                                       | h                                     |
-| $T_j^{\mathrm{gen}},T^{\mathrm{act},\max},T^{\mathrm{dur},\min},T^{\mathrm{rec},\max}$         | 目的端机组可持续时间及产品激活、交付、恢复时限                     | h                                     |
-| $\rho_{uv,t},\rho^{\min},Q_{u,t}$                                                              | 路径平均响应速度、最低准入速度及可中断任务存量                     | MW/min; MW/min; tasks                 |
-| $N_{\mathrm{ref}},\eta_m,\gamma_{m,t},e^{\mathrm{meter}}_{m,t}$                                | 基线相似日数、可中断比例、执行因子及表计误差                       | —; —; —; MW                        |
-| $w_{uv,t},\mathcal I_{uv,t}$                                                                   | 路径占用指示及一次激活—交付—恢复周期占用时段集合                 | —                                    |
 | $p_{\mathrm{base},u,t},P^{\mathrm{base}}_{m,t},R^{\mathrm{meas}}_{m,t}$                        | 基线处理速率、联合体源端基线功率及实测交付量                       | tasks/h; MW; MW                       |
+| $P^{\mathrm{meas}}_{m,t}$                                                                       | 联合体源端调用后的关口实测功率                                     | MW                                    |
 | $\delta_{m,t},\epsilon_{\mathrm{market}},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | 交付偏差率、市场允许偏差、结算系数及结算容量                       | —; —; —; MW                        |
 | $\lambda_{\mathrm{clear}}(t),R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$                  | 边际出清价、联合体结算收入及交付考核扣减额                         | CNY/MWh; CNY; CNY                     |
 | $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$      | 双方中选报价成本贡献及收入分摊比例                                 | CNY; CNY; —; —                      |
@@ -1223,6 +1156,8 @@ $$
 
 - 张乔榆、张兰、肖云鹏、戴晓娟、赖晓文. 2020. “南方（以广东起步）电力备用市场设计.” *中国电力* 53 (9): 27–36.
 - Independent Electricity System Operator (IESO). 2024. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets.
+- PJM Interconnection. 2024. *Manual 12: Balancing Operations*, Revision 52, Section 4. https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf.
+- Lawrence Berkeley National Laboratory. 2010. *Demand Response and Open Automated Demand Response Opportunities for Data Centers*, LBNL-3047E. https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf.
 - 国家发展改革委、国家能源局. 2025. 《电力辅助服务市场基本规则》. https://www.nea.gov.cn/20250429/df8e465e859245039b24fbbe21f04c5f/1590532f26ed4320ab7f6c86757f5c42.pdf.
 - 国家能源局华东监管局. 2023. 《华东电网备用辅助服务市场运营规则（试行）》. https://hdj.nea.gov.cn/CMSSITES/hddjwucm/news/newsFile/2023/12/1.0/QAJF0MFRKNZOU4P508XGV96IBNG4JTMZ.pdf.
 - Cai, Zhi, Sai Dai, Hui Cui, et al. 2023. "Provincial Reserve Capacity Retention Scheme for Regional Power Grid (I): Mechanism Design." *Proceedings of the CSEE* 43 (1): 61--69.
