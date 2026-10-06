@@ -250,56 +250,45 @@ Equations (4)--(12) and the common deadline constraints also apply to this optim
 
 # 3 Virtual Reserve Service Design Based on Spatially Transferable IDC Loads
 
-Building on the migration and deliverable-capacity models in Section 2, this section defines the virtual load-following reserve product and its admission criteria, describes market offers and joint clearing, and specifies settlement at the marginal clearing price and allocation of consortium revenue. The product provides upward load-following reserve only; it does not cover contingency reserve, for which the immediacy and certainty of conventional generating units are more appropriate.
+Building on the migration and deliverable-capacity models in Section 2, this section presents the upward virtual load-following reserve product, market admission, offers, settlement, and revenue allocation, followed by an analysis of strategic-offer incentives. The product is designed for load-following reserve; contingency reserve is outside its scope.
 
 ## 3.1 Virtual Load-Following Reserve Product and Market Admission
 
-The proposed upward virtual load-following reserve is provided when a data center operator (DCO), following a dispatch instruction, interrupts and migrates eligible computing tasks from the source side (region $i$) to the destination side (region $j$). A verifiable net source-load reduction is delivered within the product response window, while destination thermal generating units reserve complementary upward capacity for the additional destination load. Virtual reserve uses the same trading granularity as energy, tentatively 15 minutes in this study, with $\Delta t=0.25$ h per interval. This trading interval differs from the maximum 30-minute activation time and minimum one-hour delivery duration (four trading intervals). An awarded resource must activate and deliver as required, recover its ability to offer again after activation, and pass baseline verification. The offerable quantity is determined by the net power reduction and feasible migration set in (17)--(23), not by nominal server capacity. This product meets the same load-following requirement as conventional upward reserve in (57): Section 4.3 considers renewable-output fluctuations, and Section 4.4 considers load-following adjustment during transmission congestion and its potential cost advantage.
+Upward virtual load-following reserve is provided when a data center operator (DCO) interrupts and migrates eligible computing tasks following a dispatch instruction. This produces a verifiable net-load reduction at the source side (the task-exporting side, region $i$), while thermal generating units at the destination side (the task-importing side, region $j$) reserve complementary upward capacity for the additional load. Offerable capacity follows the net-load reduction capability and feasible migration set established in Section 2. The trading granularity matches that of energy and is tentatively set to 15 minutes, or $\Delta t=0.25$ h. Together with conventional upward reserve, the product meets upward load-following requirements arising from load fluctuations and renewable forecast deviations and supports reserve adjustment under transmission congestion. Joint clearing and activation are formulated in Section 4.
 
-Admission is checked for both DCO migration paths and destination generators against five criteria: activation time, response rate, duration, recovery, and baseline verification. The numerical thresholds below are study design parameters, not universal mandatory market values. Reserve markets distinguish products by response and sustained delivery: Zhang et al. (2020) discuss 10-minute and 30-minute products in the Southern China reserve market; IESO (2024) requires its 10-minute and 30-minute reserves to provide energy within the corresponding interval and sustain it for up to one hour. China's *Basic Rules for the Electricity Ancillary Services Market* (2025) and the East China reserve rules (2023) provide for market-specific qualification, capability checks, and settlement. We therefore use a 30-minute activation window and one-hour minimum delivery and add task-specific response, recovery, and deviation criteria. In application, the relevant market's published parameters replace these study values.
+The table below specifies admission criteria for DCO migration paths and destination units operated by the generation operator (GO). These thresholds are study settings to be calibrated against applicable market rules and operational tests.
 
 **Table: Admission and delivery criteria for the proposed virtual load-following reserve product (study design).**
 
 | Criterion | DCO source side and migration path | GO destination generator | Study threshold |
 | --- | --- | --- | --- |
-| Activation time | Instruction to net source-load reduction; migration also meets arrival and deadline in (16) | Unit reaches complementary upward capacity in the same window | At most 30 min |
-| Response rate | Average MW/min from deliverable net reserve | Verified by $RU_g$, (36), and (41) | DCO at least 0.50 MW/min; other bounds published ex ante |
+| Activation time | Instruction to net source-load reduction; migration satisfies arrival and task-deadline conditions | Unit reaches complementary upward capacity in the same window | At most 30 min |
+| Response rate | Average MW/min from deliverable net reserve | Verified against upward-ramp capability and available headroom | DCO at least 0.50 MW/min; other bounds published ex ante |
 | Duration | Limited by remaining deadline and interruptible task stock | Maintains commitment, fuel, and headroom | At least 1 h for both |
-| Recovery | Migrated tasks finish at the destination; the source gradually restores load and reserve capability with real subsequent tasks | Follows dispatch basepoint and downward ramp $RD_g$; no repeated use of headroom | Tentatively at most 90 min; requires operational testing and is not an optimization constraint |
+| Recovery | Migrated tasks finish at the destination; the source restores load and reserve capability with real tasks | Restores output according to the dispatch basepoint and downward-ramp capability | Tentatively at most 90 min; requires operational testing and is not an optimization constraint |
 | Baseline verification | Historical processing and power baselines; metered delivery | Registered base output and measured output increment | Uniform 10% source-delivery tolerance for post-activation assessment only |
 
-The five criteria qualify executable DCO migration paths and destination GO units before clearing; they do not create separate market offer blocks. Net source-load reduction must begin within 30 minutes, while completed migration must also satisfy the arrival and deadline conditions in (16). The generator must meet the headroom and upward-ramp constraints in (36) and (41) over the same response window. A DCO path's response rate is assessed using its deliverable net reserve after the additional migration power in (17). The study threshold of 0.50 MW/min comes from the smallest 15 MW block in the original case divided by 30 minutes; it must not be inferred ex post from the awarded quantity. Both parties must sustain delivery for at least one hour, or four trading intervals, subject to the Section 2 task stock, queue, and deadline constraints and generator commitment, fuel, and capacity. The stated 30-minute, one-hour, and response-rate values are study settings to be calibrated against applicable market rules and operational tests.
+Activation time is measured from the dispatch instruction to a net source-load reduction; migration must also satisfy the arrival and task-deadline conditions in Section 2, and the destination unit must reach its complementary capacity within the same window. The window draws on the reserve response-time classifications of Zhang et al. (2020) and IESO (2024), with generator capability checked against capacity and ramp limits.
 
-Once activation ends, migrated tasks remain at the destination and finish there; return transfer is not required. The source center restores normal processing load gradually using subsequent real tasks, while its load-rebound rate, available task stock, and deliverable net reduction are checked before another offer. The destination generator follows dispatch instructions and its downward-ramp capability $RD_g$ to return to a new normal output basepoint. Neither party may resell the same physical reserve headroom until capability has recovered and been reverified. The tentative 90-minute threshold in the table requires operational validation, excludes task return transfer, and is not a constraint in the optimization of Sections 4--5. Running a fixed idle program is not accepted as source-load recovery: higher metered consumption alone does not demonstrate genuine work or renewed reserve capability. Load rebound must also be managed to avoid a concentrated post-event peak. Conventional generation and demand response returning to normal dispatch or operations after reserve cancellation are described in the [PJM balancing manual](https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf); data-center rebound concerns are described in the [LBNL report](https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf).
+Response rate is assessed from net source reserve after subtracting additional migration power, while the destination unit must satisfy upward-ramp and headroom limits. The DCO threshold is set as the smallest capacity block of the baseline case divided by the activation window and is verified before offers are submitted.
 
-Before market entry, the DCO registers comparable historical processing-rate and source-power baselines, while the GO registers base output $P_{g,t}$, available headroom, and ramp capability. After activation, source net-load reduction and destination generator output increment are verified by meter readings. The study tentatively adopts a 10% source-delivery tolerance only for the proposed ex post settlement assessment in Section 3.3, not as a constraint in the optimization of Sections 4--5. Equation (59) limits awards in each modeled task sample, and renewable-error robust constraints test network and generator feasibility; neither substitutes for testing out-of-sample events or actual metered delivery. The retained Section 6 cases have no such metering data and cannot establish that the admission, recovery, or performance rules have been validated.
+Sustained delivery is limited by source interruptible task stock, queues, and deadlines and by destination generator commitment, fuel, and capacity. The duration setting draws on IESO (2024) and spans four trading intervals; trading granularity, activation time, and duration respectively specify the settlement interval, response deadline, and delivery length.
+
+After reserve release, migrated tasks finish at the destination, the source gradually restores processing load using subsequent real tasks while controlling rebound peaks, and the destination unit restores output according to its dispatch basepoint and downward-ramp capability. Both participants may offer again after capability is reverified, without reselling the same physical capability; the recovery-time threshold requires operational testing. The recovery design draws on normal-dispatch restoration in PJM (2024) and data-center load-rebound analysis in LBNL (2010).
+
+Baseline verification comprises registration of comparable historical processing rates, source power, and generator base output before entry, followed by metering of net source-load reduction and destination output increments after activation. Qualification and settlement management draw on China's *Basic Rules for the Electricity Ancillary Services Market* (2025) and the East China reserve rules (2023); the delivery tolerance in the table applies only to the proposed ex post settlement assessment in Section 3.3.
+
 ## 3.2 Consortium Organization and Market Offers
 
-This paper proposes a cross-regional virtual reserve consortium (CRVRC) business model that participates in the reserve market through joint quantity--price bidding.
+The cross-regional virtual reserve consortium (CRVRC) comprises a DCO and the generation operator in destination region $j$, GO--$j$, and participates in source region $i$'s load-following reserve market as a single entity. The DCO owns facilities on both sides, provides the transferable task rate $\sum_{u\in U_i}\sum_{v\in V_j}y_{u\to v,t}$ from $U_i$ to $V_j$ and bandwidth $\overline B_{uv}$, implements migration, ensures service quality, and bears migration and operating costs. GO--$j$ reserves complementary upward capacity $\sum_{g\in G_j}R_{\mathrm{gen},g,t}$ for the additional destination load. Contracts specify responsibilities and revenue allocation.
 
-The CRVRC comprises a data center operator (DCO) and a generation operator in region $j$ (GO--$j$). The DCO owns IDC facilities in both regions $i$ and $j$. Contracts specify the participants' responsibilities and rights:
-
-1. DCO
-
-The DCO provides the transferable task rate $\sum_{u \in {U_i}} \sum_{v \in {V_j}} {y_{u \to v,t}}$ between IDC sets ${U_i}$ in region $i$ and ${V_j}$ in region $j$. It receives migrated tasks in region $j$, provides bandwidth resources ${\overline{B}_{uv}}$, implements data migration, ensures service quality, shares reserve service revenue, and bears migration and operating costs.
-
-2. GO--$j$
-
-GO--$j$ reserves destination complementary upward generation capacity $\sum_{g\in G_j}R_{\mathrm{gen},g,t}$ to cover the additional destination load from migrated tasks. It supports secure grid operation and receives reserve-service income under the consortium allocation rule.
-
-The CRVRC participates in region $i$'s load-following reserve market as a single entity. The DCO and GO--$j$ submit separate resource quantities and prices; clearing jointly selects task migration and complementary upward destination-generation reserve. Neither all migration paths nor all generator blocks are ranked in advance, and their capacity breakpoints are not merged in advance.
-
-**Joint quantity bidding constraint.**
-
-The consortium's declared reserve capacity $R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right)$ must satisfy the solution obtained from (23):
+The DCO and GO submit separate quantity--price offers, and market clearing jointly selects migration paths and complementary generation reserve. Consortium offer capacity cannot exceed the deliverable capacity calculated in Section 2:
 
 $$
 R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)\qquad (29)
 $$
 
 Here, $R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$ is the optimal value of (23) subject to (24)--(28) and the delay, queue, and deadline constraints of Section 2.
-
-**Separate quantity--price offers and joint activation.**
 
 For each feasible migration path $p\in\mathcal P_m$, the DCO offers a deliverable source-side net reserve limit $\overline d_{m,p,t}$ (MW) and a unit reserve price $\lambda_{\mathrm{DCO},m,p,t}$ (CNY/MWh), including migration, opportunity, and risk costs. For each existing block $n\in\mathcal N_g$ of generator $g$, GO--$j$ offers a complementary upward destination-generation reserve limit $\overline z_{g,n,t}$ (MW) and unit reserve price $\lambda_{\mathrm{GO},g,n,t}$ (CNY/MWh). Each participant submits only its own quantity--price information:
 
@@ -324,18 +313,18 @@ C_{m,t}^{\mathrm{bid}}
 \tag{31}
 $$
 
-The three terms in (31) represent the DCO offer, complementary upward GO reserve offer, and consortium margin. If expressed as a unit price per MW of source reserve, the GO price must be weighted by the actual complementary-reserve-to-source-reserve ratio; equal quantities on the two sides cannot be assumed.
+Equation (31) accounts for each participant's offer at its own accepted capacity. When expressed as a unit source-reserve price, the GO offer must be weighted by the actual complementary-capacity-to-source-reserve ratio.
 
 ## 3.3 Marginal-Price Settlement and Consortium Revenue Allocation
 
-Upward load-following reserve in region $i$ has a uniform marginal clearing price $\lambda_{\mathrm{clear}}(t)$ (CNY/MWh). Consortium $m$ receives an award $r_{m,t}$. To define a proposed ex post delivery assessment, the DCO registers a source-power baseline $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0)$ before entry. After activation, source net-load reduction is verified from the meter reading $P^{\mathrm{meas}}_{m,t}$. Deviation is evaluated only when $r_{m,t}>0$ and the reserve has been activated:
+Upward load-following reserve in region $i$ is settled at the uniform marginal clearing price $\lambda_{\mathrm{clear}}(t)$ (CNY/MWh), with consortium award $r_{m,t}$. The DCO registers a source-power baseline $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{DC},u,t,0}(x^0)$, where $\mathcal U_m^{\mathrm{src}}$ is the consortium's source-center set and $x^0$ is the no-migration baseline plan. Delivery is verified from metered power $P^{\mathrm{meas}}_{m,t}$, with deviation evaluated only when $r_{m,t}>0$ and reserve is activated:
 
 $$
 R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
 \delta_{m,t}=\frac{|R^{\mathrm{meas}}_{m,t}-r_{m,t}|}{r_{m,t}}.
 $$
 
-This study tentatively sets the uniform tolerance $\epsilon_{\mathrm{market}}=0.10$. Under this proposed settlement rule, the performance factor, settled capacity, and deduction relative to full payment are
+The proposed ex post assessment tentatively sets the tolerance $\epsilon_{\mathrm{market}}=0.10$ and defines the performance factor, settled capacity, and deduction from full payment as
 
 $$
 \phi^{\mathrm{perf}}_{m,t}=\begin{cases}1,&\delta_{m,t}\le\epsilon_{\mathrm{market}},\\[2pt]
@@ -344,13 +333,19 @@ r^{\mathrm{settle}}_{m,t}=\phi^{\mathrm{perf}}_{m,t}r_{m,t},\qquad
 C^{\mathrm{pen}}_{m,t}=\lambda_{\mathrm{clear}}(t)(r_{m,t}-r^{\mathrm{settle}}_{m,t})\Delta t.
 $$
 
-With no activation or deviation beyond the tolerance, $r^{\mathrm{settle}}_{m,t}=r_{m,t}$. The GO's measured output increment over registered base output $P_{g,t}$ verifies its delivery; shared-center baselines and metered deliveries must not be counted twice across consortia. Equation (59) ensures that net source-load reduction covers the award in every modeled task sample, while Section 5 robust constraints check generator and network feasibility under renewable error. These ex ante constraints do not generate actual meter deviations. Out-of-sample task variation, equipment failure, or metering error may still cause real delivery deviations, but the 10% tolerance and deduction function are not included in the optimization of Sections 4--5 and have not been validated by the Section 6 cases. Following the marginal-price settlement principle in (24) of the original LaTeX manuscript, actual reserve income is
+With no activation or a deviation within tolerance, $r^{\mathrm{settle}}_{m,t}=r_{m,t}$. GO delivery is verified from the measured output increment over registered base output $P_{g,t}$; shared-center baselines and deliveries must not be counted twice. This assessment addresses actual deviations caused by out-of-sample task variation, equipment failure, or metering error. It is separate from the ex ante capacity constraints in Section 4 and robust feasibility checks in Section 5 and is not included in those optimization models. Consortium settlement revenue is
 
 $$
 R_{\mathrm{revenue},m,t}=\lambda_{\mathrm{clear}}(t)r^{\mathrm{settle}}_{m,t}\Delta t.\tag{31a}
 $$
 
-Equation (31a) is a settlement receipt, distinct from the offer procurement costs in (31) and (33). The deduction $C^{\mathrm{pen}}_{m,t}$ is already reflected in reduced settled capacity and must not be subtracted again. The accepted DCO and GO offer-cost contributions are
+The delivery deduction is incorporated in settled capacity, so $C^{\mathrm{pen}}_{m,t}$ is not subtracted again. Marginal-price receipts and offer procurement costs are accounted for separately.
+
+The settlement receipt results from resources jointly provided by the DCO and GO and must be allocated between them. The Aumann--Shapley (A--S) rule is an established approach to joint cost allocation. It integrates marginal costs along a path that scales all resource quantities proportionally from zero to their specified levels and applies to continuously differentiable nonlinear cost functions (Aumann and Shapley, 1974).
+
+Ju and Zhang (2006) use A--S to attribute joint energy and reserve costs and benefits and thereby form reserve prices, providing an example of its use for reserve products. Their allocation concerns two products, energy and reserve, whereas this paper allocates receipts between two participants, the DCO and GO. Both use cost-contribution attribution, but their allocation objects and settlement purposes differ. Here, offers are submitted for discrete paths and generator blocks. Once the accepted combination and prices are fixed, their linearly separable cost extension in the respective accepted capacities is a simplified A--S case.
+
+Accordingly, the accepted offer-cost contributions are first calculated as
 
 $$
 \begin{aligned}
@@ -359,7 +354,7 @@ C_{\mathrm{GO},m,t}&=\Delta t\sum_{g\in G_j}\sum_{n\in\mathcal N_g}\lambda_{\mat
 \end{aligned}\tag{31b}
 $$
 
-As in (25)--(26) of the original manuscript, the marginal-price receipt is allocated in proportion to these contributions:
+Consortium revenue is allocated in proportion to these contributions:
 
 $$
 \phi_{\mathrm{DCO},m,t}=\frac{C_{\mathrm{DCO},m,t}}{C_{\mathrm{DCO},m,t}+C_{\mathrm{GO},m,t}},\qquad
@@ -367,7 +362,7 @@ $$
 \phi_{\mathrm{DCO},m,t}+\phi_{\mathrm{GO},m,t}=1.\tag{31c}
 $$
 
-If both cost contributions are zero, set $\phi_{\mathrm{DCO},m,t}=\phi_{\mathrm{GO},m,t}=1/2$. The consortium margin remains in the offer cost (31). Under the original allocation rule, the entire clearing receipt is split by the two parties' underlying cost contributions; the margin is not paid a second time. Their revenues and the conservation identity are
+If both costs are zero, each participant is assigned a share of $1/2$. The consortium margin remains in its offer cost, and the entire settlement receipt is allocated using these weights. Participant revenues are
 
 $$
 \begin{aligned}
@@ -377,17 +372,32 @@ R_{\mathrm{revenue,DCO}}^{m}(t)+R_{\mathrm{revenue,GO}-j}^{m}(t)&=R_{\mathrm{rev
 \end{aligned}\tag{31d}
 $$
 
-Equations (31a)--(31d) retain the settlement price, participant receipts, cost shares, and total income of (24)--(27) in the original LaTeX manuscript without requiring a premerged consortium bid curve. The GO complementary upward reserve cost appears once in (31b). Independently sold conventional upward generator reserve is settled by its own accepted quantity and does not reuse the same physical headroom or charge.
+Allocation is budget-balanced; if reported costs represent actual costs and settlement revenue covers their sum, both participants satisfy individual rationality. Complementary GO capacity is included once in the cost contributions. Conventional reserve sold directly by a generator is settled by its independent award without reusing physical headroom or charges.
+
+For this cost structure, the A--S allocations equal the two cost contributions in (31b). Denoting them by $C^{\mathrm{AS}}_{\mathrm{DCO},m,t}$ and $C^{\mathrm{AS}}_{\mathrm{GO},m,t}$ (CNY), their normalized shares satisfy
+
+$$
+C^{\mathrm{AS}}_{\mathrm{DCO},m,t}=C_{\mathrm{DCO},m,t},\qquad
+C^{\mathrm{AS}}_{\mathrm{GO},m,t}=C_{\mathrm{GO},m,t},\qquad
+\frac{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}}{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}+C^{\mathrm{AS}}_{\mathrm{GO},m,t}}=\phi_{\mathrm{DCO},m,t}.
+$$
+
+This relation applies when total participant cost is positive and permits different source-reserve and destination complementary capacities. Applying these weights to the entire settlement receipt is the allocation rule adopted here. Thus, under the stated cost model, the revenue weights coincide with normalized A--S cost allocations and reflect its guiding principle; A--S does not uniquely determine the allocation of total revenue.
 
 ## 3.4 Strategic Offers and Market-Power Boundaries
 
-The preceding clearing and allocation rules take participant offers as inputs. The objective in (33) does not model how a DCO or GO anticipates the price response to its own offer. When a large DCO controls substantial migratable workload, a small set of feasible paths, or capacity with few substitutes in the source region, it may raise the path offer prices in (30), offer only part of its available capacity, or selectively offer feasible paths. Joint clearing then changes the selected DCO paths and complementary GO upward reserve. These choices may alter the marginal reserve clearing price, but they can also cause the consortium to lose an award. Withholding means offering less than physically available; it does not change the feasible migration capability established in Section 2.
+Joint clearing treats participant quantity--price offers as exogenous inputs. When a large DCO controls substantial migratable workload or critical paths and source-region reserve has few substitutes, its price and capacity offers may alter awards and reserve clearing prices. If GO reported cost is positive and awards and total consortium revenue are fixed, a higher reported DCO cost also raises its allocation share. Actual net income depends on settlement receipts after reclearing and actual costs.
 
-Equation (31a) determines consortium settlement revenue from the clearing price and settled capacity; (31b)--(31d) allocate that revenue according to the accepted parties' reported cost shares. If the GO's reported cost is positive, holding the award and total consortium revenue fixed, a higher reported DCO cost raises its allocation share. In actual clearing, however, the same offer change can alter awards, the marginal price, and GO complementary capacity. Its effect on DCO net income must therefore be evaluated against the resulting clearing outcome and actual costs. Budget-balanced revenue allocation does not establish truthful cost revelation or incentive compatibility. The baseline checks in Section 3.1 limit fictitious source-side load reduction, while joint clearing and capacity matching in Section 4 limit physically infeasible awards; neither alone rules out strategic offers by a price-making participant.
+**Table: Channels of strategic DCO offers and proposed safeguards.**
 
-Such offers directly affect virtual-reserve procurement and reserve prices. If the awarded migration is activated, it also changes energy demand at source and destination buses and may affect locational energy prices. The DCO's resulting electricity-bill effect depends on activation timing, its supply contract, and energy settlement rules. This paper does not specify a price-responsive DCO electricity-bill model and does not transfer the energy-market cost or transmission-value result of Brenner et al. (2025) to its reserve market as a demonstrated outcome.
+| Offer behavior | Channel | Possible effect | Safeguard |
+| --- | --- | --- | --- |
+| Higher path prices | Increase the offered path cost in joint clearing | Alter awards and marginal prices, or lose an award | Review offers from participants with market power against verifiable costs |
+| Capacity withholding | Offer less than verified physical capability, reducing supply | Raise prices when substitutes are scarce while reducing own awards | Register available workload and capacity, disclose affiliates, and examine withholding |
+| Selective path offers | Change available migration combinations and destination resources | Reduce substitutes and alter generator selection and procurement costs | Disclose feasible paths and capacities and review operational reasons for omitted paths |
+| Higher reported cost share | Raise the internal allocation weight through higher accepted DCO prices | Increase the DCO share at fixed total revenue and awards | Consider verified costs or pre-agreed contract weights, with separate participation-incentive and revenue-conservation checks |
 
-Possible market-design safeguards include registering and independently verifying the pre-offer load baseline, disclosing affiliated participants and available workload and path capacity, and reviewing offers against verifiable costs when substitute supply is limited. Using verified costs or contractually fixed weights instead of reported-cost weights in (31c) could also reduce the incentive to inflate a reported cost merely to increase one's internal revenue share. That alternative would change the present allocation rule and would require separate checks of participation incentives and revenue conservation. These are proposed safeguards; their effectiveness has not been established by the current model or simulations.
+Fixing and independently verifying the baseline limits fictitious delivery, while joint clearing and capacity matching establish physical feasibility under the modeled conditions; neither guarantees truthful offers. Activated migration may also affect energy prices through load changes on both sides. Electricity-bill effects depend on activation timing, supply contracts, and energy settlement rules and cannot be inferred from reserve revenue alone. The safeguards are market-design proposals whose effects remain to be examined in the planned Section 6 study.
 
 # 4 Joint Energy and Reserve Optimization Model
 
@@ -1144,6 +1154,7 @@ Symbols are grouped by model component. In combined entries, units follow the or
 | $\delta_{m,t},\epsilon_{\mathrm{market}},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | Delivery deviation, market tolerance, settlement factor, and settled capacity | —; —; —; MW |
 | $\lambda_{\mathrm{clear}}(t),R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$ | Marginal clearing price, consortium settlement receipt, and delivery deduction | CNY/MWh; CNY; CNY |
 | $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$ | Accepted offer-cost contributions and revenue allocation shares | CNY; CNY; —; — |
+| $C^{\mathrm{AS}}_{\mathrm{DCO},m,t},C^{\mathrm{AS}}_{\mathrm{GO},m,t}$ | Participant A--S cost allocations for the linear cost extension at fixed accepted combinations and prices | CNY; CNY |
 | $R_{\mathrm{revenue,DCO}}^{m}(t),R_{\mathrm{revenue,GO}-j}^{m}(t)$ | Settlement income received by the DCO and GO | CNY |
 | $C_{\mathrm{market}},F_g(P_{g,t}),SU_{g,t},c_g^{\mathrm{on}}$ | Market procurement cost, generator energy cost, start-up cost, and cost per start | CNY |
 | $\bar y_{u\to v},C_{\mathrm{mig}}^{u,v},C_{\mathrm{opp}}^{u,v},C_{\mathrm{risk},legacy}^{u,v}$ | Case-study path migration-rate limit and per-task migration, opportunity, and empirical risk costs used in the baseline case | tasks/h; CNY/task; CNY/task; CNY/task |
@@ -1171,6 +1182,8 @@ Symbols are grouped by model component. In combined entries, units follow the or
 
 # References
 
+- Aumann, Robert J., and Lloyd S. Shapley. 1974. *Values of Non-Atomic Games*. Princeton, NJ: Princeton University Press.
+- Ju, Ge, and Lizi Zhang. 2006. "A Study of Reserve Aumann-Shapley Pricing Mechanism in a Competitive Electricity Market." In *2006 International Conference on Power System Technology*, 1--4. IEEE. https://doi.org/10.1109/ICPST.2006.321498.
 - Zhang, Qiaoyu, Lan Zhang, Yunpeng Xiao, Xiaojuan Dai, and Xiaowen Lai. 2020. “Design of the Southern (Starting with Guangdong) Power Reserve Market.” *Electric Power* 53 (9): 27–36.
 - Independent Electricity System Operator (IESO). 2024. “Operating Reserve Markets.” https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets.
 - PJM Interconnection. 2024. *Manual 12: Balancing Operations*, Revision 52, Section 4. https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02---rcstf-manual-12-revisions---clean.pdf.
