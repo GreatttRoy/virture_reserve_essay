@@ -14,52 +14,51 @@
 
 # 1. 引言
 
-## 1.1. 研究背景与动机（Background and Motivation）
+## 1.1. 研究背景与动机
 
-在全球能源低碳转型和新型电力系统建设背景下，风电、光伏等可再生能源的大规模接入增加了电力系统净负荷的波动性与不确定性，对运行备用和多时间尺度调节能力提出更高要求（Holttinen 等，2012；Lechl 等，2023）。随着辅助服务市场逐步向分布式资源开放，挖掘需求侧灵活性已成为拓展系统备用资源的重要途径（Gulotta 等，2023）。
+风电、光伏等可再生能源的大规模接入加剧了电力系统净负荷的波动性与不确定性，提高了运行备用和多时间尺度调节需求 [1,2]。随着辅助服务市场向分布式资源开放，需求侧灵活性正成为拓展系统备用资源的重要途径 [3]。
 
-数据中心具有用电规模大、计算任务可调度等特点，可通过任务延迟处理或跨中心迁移参与电力系统调节。其中，跨区域任务迁移能够降低源区域计算负荷，为区域间备用资源协调提供新的实现方式。然而，任务可迁移性并不等同于备用容量可用性，实际调用还需满足迁移时延、任务截止时间、目的端处理能力及备用响应要求，同时考虑迁入任务产生的新增用电及其支撑能力。因此，有必要研究数据中心与发电侧资源协同提供虚拟备用服务的实现机制。
+数据中心可通过任务延迟处理或跨中心迁移改变负荷的时空分布。跨区域任务迁移虽可降低源区域计算负荷并形成潜在备用能力，但实际调用仍受迁移时延、任务截止时间、目的端处理能力和备用响应要求约束。因此，有必要研究数据中心与发电侧资源协同提供虚拟备用服务的机制。
 
-## 1.2. 文献综述（Literature Review）
+## 1.2. 文献综述
 
-### 1.2.1. 数据中心灵活性与任务迁移（Data Center Flexibility and Task Migration）
+### 1.2.1. 数据中心任务时空调度与负荷调节能力
 
-数据中心参与电力系统调节已受到广泛关注。Aikema 等（2013）研究了数据中心提供辅助服务的可行性，Wang 等（2019）和 Fu 等（2020）进一步分析了计算负荷灵活性及设备协调控制在频率调节中的应用。Coskun 等（2024）讨论了数据中心需求响应的实际部署条件，Senga 等（2026）则分析了负荷灵活性对系统运行成本与碳排放的影响。
+数据中心的计算负荷和用能设备可作为需求侧灵活性资源。Wang 等 [4] 研究了利用计算负荷灵活性提供频率调节服务的方法，Senga 等 [5] 分析了数据中心负荷灵活性对系统运行成本和碳排放的影响。
 
-任务时空调度是实现数据中心负荷调节的重要途径。Yang 等（2023）、Lindberg 等（2022）和 Zhu 等（2023）分别从碳排放管理、地理负荷转移及迁移潜力等方面开展研究。Wan 等（2023）进一步将数据中心时空需求响应纳入电力网络转型与输电扩展规划，分析其长期规划价值。
+相关研究进一步扩展至任务的时空调度。Yang 等 [6]、Lindberg 等 [7] 和 Zhu 等 [8] 分别研究了面向碳排放管理、地理负荷转移和任务迁移的调度方法；Hogade 等 [9]、Wang 等 [10] 和 Li 等 [11] 将能源供应、通信条件及电网约束纳入任务调度，说明跨区域任务迁移可改变数据中心负荷的时空分布并参与系统优化运行。
 
-针对任务迁移的实现条件，Hogade 等（2022）研究了兼顾能源与网络条件的工作负荷管理，Wang 等（2023）和 Ruiz Duarte 和 Fan（2023）分别分析了计算负荷转移下的综合能源调度及数据中心运行优化，Li 等（2023）将灵活任务调度纳入日内最优潮流。Han 等（2026）进一步考虑数据传输约束、工作负荷不确定性及集群时空灵活性，评估跨区域数据中心的可调度容量。
+Aikema 等 [12] 和 Fu 等 [13] 分别研究了数据中心利用可延期工作负荷、功耗调节及服务器—冷却系统协同提供调节备用和调频服务。S. Liu 等 [14] 将跨区域工作负荷迁移与发电机出力、旋转备用及调频备用纳入两阶段调度，并通过节点功率平衡协调迁移引起的负荷变化与发电侧备用安排。
 
-### 1.2.2. 虚拟备用容量与资源协同（Virtual Reserve Capacity and Resource Coordination）
+现有研究已将跨区域工作负荷迁移、链路带宽、服务器处理能力、任务延迟容忍、发电机出力和备用安排纳入联合调度，部分研究还分别建立了任务队列、执行时间、截止时间、网络跳数时延和迁移带宽约束。然而，现有模型仍多以聚合任务流、链路吞吐上限或预设时延表示任务迁移，尚未在备用响应框架下根据任务数据量和实际分配带宽计算传输时间，并同时耦合传播时延、排队等待、处理时间和任务完成状态。
 
-数据中心灵活性研究已逐步拓展至多主体协调运行。Dvorkin（2025）提出数据中心灵活性协调方法，Tsiligkaridis 等（2025）研究了考虑数据中心灵活性的分布式经济调度。Zeng 等（2024）和 Ruan 等（2024）分别从电—碳市场协同规划及隐私保护角度研究数据中心需求响应，Zhang 等（2024）则提出数据中心与负荷聚合商的协调机制。
+### 1.2.2. 数据中心与发电资源的协同调度
 
-在多资源协同方面，Acun 等（2024）研究了多数据中心协同需求响应框架，Liu 等（2023）将数据中心与电网协调运行应用于关键负荷恢复。Wu 等（2023）综合考虑数据中心时空及综合能源灵活性，建立电—热协调运行与双层交互模型，并通过激励及利润分享促进系统调节。
+数据中心与其他市场主体及电力系统资源的协调逐渐受到关注。Zhang 等 [15] 联合优化多数据中心工作负荷分配和聚合商激励价格；Tsiligkaridis 等 [16] 将数据中心作为柔性负荷纳入经济调度，利用其空间灵活性缓解输电阻塞；Y. Liu 等 [17] 采用双层结构协调电力系统与数据中心决策，并利用负荷迁移支持灾后关键负荷恢复。
 
-对于跨区域虚拟备用服务，任务迁移在释放源区域计算负荷的同时，也会增加目的区域用电。因此，可用备用容量不仅取决于源端负荷释放能力，还受到目的端任务处理能力和当地发电备用资源的共同约束。
+Dvorkin [18] 将地理分布式数据中心任务分配嵌入最优潮流，联合优化发电机出力与计算任务转移；Acun 等 [19] 组织多个数据中心联合参与需求响应并提交总体功率和备用报价；Su 等 [20] 考虑多数据中心任务的时空转移及传输时间，建立数据中心可控备用模型，并将数据中心与梯级水电、火电和风电资源纳入统一调度。
 
-### 1.2.3. 市场参与与竞价策略（Market Participation and Bidding Strategies）
+现有研究已将任务时空迁移、发电机出力、多个数据中心及发电备用资源纳入联合调度，并考虑任务传输时间和数据中心可控备用。然而，跨区域任务迁移与发电侧备用之间的容量协调关系仍缺乏系统研究，迁出区域因任务迁出形成的负荷削减、迁入区域因任务迁入产生的新增用电以及该区域发电机组提供的备用容量尚未得到统一协调，数据中心运营商与迁入区域发电机组联合提供跨区域备用服务的机制仍有待研究。
 
-在市场参与方面，Wang 等（2024）研究了数据中心需求响应中的负荷不确定性与风险规避问题，Wu 等（2026）通过博弈模型分析地理分布式数据中心与电力系统参与者的策略互动。Sun 等（2020）进一步将云服务商视为价格制定者，研究任务转移对节点边际电价和市场出清的影响。
+### 1.2.3. 数据中心与多资源联合竞价
 
-针对多类型资源联合参与市场，Yang 等（2023）研究了可再生能源虚拟电厂日前竞价策略，Mei 等（2023）考虑动态需求响应价格和用户满意度，建立电能量与辅助服务联合竞价模型。Wang 等（2023）研究了多能源虚拟电厂的电能量—备用协同自调度，Li 等（2023）则提出考虑不确定性的鲁棒报价策略。这些成果为灵活资源的联合竞价、风险管理及市场参与提供了方法基础。
+数据中心参与电力市场的研究主要涉及负荷不确定性、风险控制和市场行为。Wang 等 [21] 建立了日前报价与两阶段市场出清模型，并采用条件风险价值控制负荷不确定性引起的市场风险；Sun 等 [22] 将云服务商视为价格制定者，分析了任务转移成本和通信带宽约束下的节点边际电价与市场出清结果。
 
-## 1.3. 研究缺口与主要贡献（Research Gap and Contributions）
+Mei 等 [23] 研究了虚拟电厂联合竞价和多市场容量耦合，并考虑动态需求响应价格与用户综合用能满意度；Wang 等 [24] 在电能量—备用联合调度中考虑备用服务质量、价格不确定性、实时不平衡费用和备用未交付惩罚；Li 等 [25] 提出了考虑可再生能源与负荷不确定性、综合需求响应及调峰偏差惩罚的鲁棒报价方法。
 
-综上，现有研究已从任务时空迁移、电力系统协调运行及市场参与等方面分析数据中心灵活性，但面向跨区域虚拟备用服务，仍存在以下需要进一步研究的问题。
+现有研究已考虑数据中心任务转移成本、负荷不确定性和风险厌恶型市场出清，以及虚拟电厂的运行成本、多市场容量耦合、动态需求响应价格、不确定性、履约偏差惩罚和内部补偿机制。然而，现有研究尚未构建面向数据中心运营商与目的区域发电机组联合提供跨区域虚拟备用的联合报价模型，以同时反映任务截止时间违约风险和发电机组备用成本，双方的备用报量、报价及合作收益分配也尚未得到统一建模。
 
-首先，任务可迁移规模与实际可兑现备用容量之间的关系仍需完善。Wan 等（2023）侧重数据中心时空需求响应的长期规划价值，Han 等（2026）进一步评估了考虑传输约束与不确定性的集群可调度能力。对于实际备用调用，还需统一考虑任务数据量、带宽、传输与传播时延、任务排队和截止时间，明确任务在规定响应窗口内的可交付条件。
+## 1.3. 主要贡献
 
-其次，跨区域任务迁移与发电备用资源之间的容量耦合关系有待进一步刻画。Wu 等（2023）主要研究数据中心时空灵活性参与电—热协调运行的激励机制，而跨区域虚拟备用还需同时考虑源端负荷释放、目的端新增用电及发电备用支撑，不能仅根据源区域负荷削减量确定联合主体的可申报容量。
+基于上述研究，本文提出基于数据中心空间可转移负荷的虚拟备用服务设计，主要贡献如下：
 
-最后，现有市场参与方法尚需进一步适配数据中心与目的区域备用机组的联合服务关系。除迁移成本和机会成本外，联合报价还需反映任务截止违约风险及机组备用成本，并协调不同主体的容量分档、边际报价与收益分配。
+1. 建立统一考虑任务数据量、处理能力、带宽、传输与传播时间、任务队列、迁移完成时间和共同截止时间的任务迁移模型。
 
-针对上述问题，本文提出基于数据中心空间可转移负荷的虚拟备用服务设计，主要贡献如下：
+2. 设计数据中心与火电机组联合提供的跨区域虚拟备用服务，建立源区域负荷削减、目的区域新增用电与目的区域发电备用之间的容量关系。
 
-1. 建立统一任务数据量、处理能力、带宽、传输与传播时间、队列、迁移完成时间和共同截止时间的迁移模型；
-2. 设计火电-数据中心联合虚拟备用服务，构建考虑机会成本、风险成本、迁移成本和博弈因素的数据中心报量报价报价策略；
-3. 构建了考虑可再生能源不确定性和和功率缺失等方面整体考虑分省别用的调用场景，提出电能量和备用鲁棒联合优化模型；
-4. 通过改进IEEE14 算例形成的多区域算例，验证了所提方法的有效性。
+3. 构建综合考虑任务迁移成本、机会成本、任务截止时间违约风险和发电机组备用成本的联合报量报价与收益分配方法。
+
+4. 构建考虑可再生能源不确定性和功率缺额的分区域备用调用场景，提出电能量与备用鲁棒联合优化模型，并通过改进的 IEEE 14 节点多区域算例验证所提方法的有效性。
 
 # 适配虚拟备用服务的数据中心负荷建模
 
@@ -275,7 +274,7 @@ H_\ell(x)=\sum_{u\in U}\sum_{d=0}^{D}r_{u,t_D,\ell}^{(d)}\ge0,
 \quad [\mathrm{任务}]\qquad (22a)
 $$
 
-置信水平 $\theta\in(0,1)$ 下，样本条件风险价值（CVaR）按 Han 等（2026）的线性化形式计算：
+置信水平 $\theta\in(0,1)$ 下，样本条件风险价值（CVaR）按 Han 等 [26] 的线性化形式计算：
 
 $$
 \operatorname{CVaR}_{\theta}(H)=\min_{\eta,z_\ell}
@@ -397,9 +396,9 @@ $$
 
 ## 仿真模型设计
 
-为验证跨区域虚拟备用服务的经济性，构建两区域虚拟备用仿真模型（Gao 等，2025；Zou 等，2024）。
+为验证跨区域虚拟备用服务的经济性，构建两区域虚拟备用仿真模型 [27,28]。
 
-假设$M$个跨区域虚拟备用联合体$\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$和$N_{\mathrm{trad}}$个区域$i$传统备用机组$G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N_{\mathrm{trad}}} \right\}$参与市场竞价，仅考虑区域$j$向区域$i$提供虚拟备用服务。各主体提交阶梯报价曲线后，以最小化区域$i$的总成本为目标进行优化（Zhang，2021）。
+假设$M$个跨区域虚拟备用联合体$\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$和$N_{\mathrm{trad}}$个区域$i$传统备用机组$G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N_{\mathrm{trad}}} \right\}$参与市场竞价，仅考虑区域$j$向区域$i$提供虚拟备用服务。各主体提交阶梯报价曲线后，以最小化区域$i$的总成本为目标进行优化 [29]。
 
 仿真模型目标函数为：
 
@@ -826,72 +825,60 @@ $$
 
 # 参考文献
 
-[1] Holttinen, Hannele, Michael Milligan, Erik Ela, et al. 2012. "Methodologies to Determine Operating Reserves Due to Increased Wind Power." *IEEE Transactions on Sustainable Energy* 3 (4): 713--723. https://doi.org/10.1109/TSTE.2012.2208207.
+[1] Holttinen, H.; Milligan, M.; Ela, E.; Menemenlis, N.; Dobschinski, J.; Rawn, B.; Bessa, R.J.; Flynn, D.; Gómez-Lázaro, E.; Detlefsen, N. Methodologies to Determine Operating Reserves Due to Increased Wind Power. *IEEE Trans. Sustain. Energy* **2012**, *3*, 713–723. https://doi.org/10.1109/TSTE.2012.2208207.
 
-[2] Lechl, Michael, Tim Fürmann, Hermann de Meer, and Anke Weidlich. 2023. "A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy." *Renewable and Sustainable Energy Reviews* 184: 113570. https://doi.org/10.1016/j.rser.2023.113570.
+[2] Lechl, M.; Fürmann, T.; de Meer, H.; Weidlich, A. A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy. *Renew. Sustain. Energy Rev.* **2023**, *184*, 113570. https://doi.org/10.1016/j.rser.2023.113570.
 
-[3] Gulotta, Francesco, Edoardo Daccò, Alessandro Bosisio, and Davide Falabretti. 2023. "Opening of Ancillary Service Markets to Distributed Energy Resources: A Review." *Energies* 16 (6): 2814. https://doi.org/10.3390/en16062814.
+[3] Gulotta, F.; Daccò, E.; Bosisio, A.; Falabretti, D. Opening of Ancillary Service Markets to Distributed Energy Resources: A Review. *Energies* **2023**, *16*, 2814. https://doi.org/10.3390/en16062814.
 
-[4] Aikema, David, Rob Simmonds, and Hamidreza Zareipour. 2013. "Delivering Ancillary Services with Data Centres." *Sustainable Computing: Informatics and Systems* 3 (3): 172--182. https://doi.org/10.1016/j.suscom.2013.01.012.
+[4] Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D. Frequency Regulation Service Provision in Data Center with Computational Flexibility. *Appl. Energy* **2019**, *251*, 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
 
-[5] Wang, Wei, Amirali Abdolrashidi, Nanpeng Yu, and Daniel Wong. 2019. "Frequency Regulation Service Provision in Data Center with Computational Flexibility." *Applied Energy* 251: 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
+[5] Senga, J.R.L.; Wang, S.; Knittel, C.R. Flexible Data Centers Reduce Power System Costs but Can Increase Emissions. *iScience* **2026**, *29*, 116497. https://doi.org/10.1016/j.isci.2026.116497.
 
-[6] Fu, Yangyang, Xu Han, Kyri Baker, and Wangda Zuo. 2020. "Assessments of Data Centers for Provision of Frequency Regulation." *Applied Energy* 277: 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
+[6] Yang, T.; Jiang, H.; Hou, Y.; Geng, Y. Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration. *IEEE Trans. Cloud Comput.* **2023**, *11*, 1078–1090. https://doi.org/10.1109/TCC.2021.3130644.
 
-[7] Coskun, Ayse K., Fatih Acun, Quentin Clark, Can Hankendi, and Daniel C. Wilson. 2024. "Data Center Demand Response for Sustainable Computing: Myth or Opportunity?" In *2024 Design, Automation & Test in Europe Conference & Exhibition (DATE)*, 1--2. https://doi.org/10.23919/DATE58400.2024.10546839.
+[7] Lindberg, J.; Lesieutre, B.C.; Roald, L.A. Using Geographic Load Shifting to Reduce Carbon Emissions. *Electr. Power Syst. Res.* **2022**, *212*, 108586. https://doi.org/10.1016/j.epsr.2022.108586.
 
-[8] Senga, Juan Ramon L., Shen Wang, and Christopher R. Knittel. 2026. "Flexible Data Centers Reduce Power System Costs but Can Increase Emissions." *iScience* 29 (7): 116497. https://doi.org/10.1016/j.isci.2026.116497.
+[8] Zhu, L.; Wu, S.; Liu, H.; Wang, Q.; Tang, Y. Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application. *Front. Energy Res.* **2023**, *11*, 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
 
-[9] Yang, Ting, Han Jiang, Yucheng Hou, and Yinan Geng. 2023. "Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration." *IEEE Transactions on Cloud Computing* 11 (1): 1078--1090. https://doi.org/10.1109/TCC.2021.3130644.
+[9] Hogade, N.; Pasricha, S.; Siegel, H.J. Energy and Network Aware Workload Management for Geographically Distributed Data Centers. *IEEE Trans. Sustain. Comput.* **2022**, *7*, 400–413. https://doi.org/10.1109/TSUSC.2021.3086087.
 
-[10] Lindberg, Julia, Bernard C. Lesieutre, and Line A. Roald. 2022. "Using Geographic Load Shifting to Reduce Carbon Emissions." *Electric Power Systems Research* 212: 108586. https://doi.org/10.1016/j.epsr.2022.108586.
+[10] Wang, J.; Deng, H.; Liu, Y.; Guo, Z.; Wang, Y. Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting. *Energy* **2023**, *267*, 126585. https://doi.org/10.1016/j.energy.2022.126585.
 
-[11] Zhu, Lei, Shutan Wu, Haoyu Liu, Qi Wang, and Yi Tang. 2023. "Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application." *Frontiers in Energy Research* 11: 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
+[11] Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q. Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs. *Energy Rep.* **2023**, *9*, 1149–1159. https://doi.org/10.1016/j.egyr.2023.04.139.
 
-[12] Hogade, Ninad, Sudeep Pasricha, and Howard Jay Siegel. 2022. "Energy and Network Aware Workload Management for Geographically Distributed Data Centers." *IEEE Transactions on Sustainable Computing* 7 (2): 400--413. https://doi.org/10.1109/TSUSC.2021.3086087.
+[12] Aikema, D.; Simmonds, R.; Zareipour, H. Delivering Ancillary Services with Data Centres. *Sustain. Comput. Inform. Syst.* **2013**, *3*, 172–182. https://doi.org/10.1016/j.suscom.2013.01.012.
 
-[13] Wang, Jiangjiang, Hongda Deng, Yi Liu, Zeqing Guo, and Yongzhen Wang. 2023. "Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting." *Energy* 267: 126585. https://doi.org/10.1016/j.energy.2022.126585.
+[13] Fu, Y.; Han, X.; Baker, K.; Zuo, W. Assessments of Data Centers for Provision of Frequency Regulation. *Appl. Energy* **2020**, *277*, 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
 
-[14] Ruiz Duarte, José Luis, and Neng Fan. 2023. "Operations of Data Centers with Onsite Renewables Considering Greenhouse Gas Emissions." *Sustainable Computing: Informatics and Systems* 40: 100903. https://doi.org/10.1016/j.suscom.2023.100903.
+[14] Liu, S.; Li, Y.; Liu, X.; Zhao, T.; Wang, P. Resilient Power Systems Operation with Offshore Wind Farms and Cloud Data Centers. *CSEE J. Power Energy Syst.* **2023**, *9*, 1985–1998. https://doi.org/10.17775/CSEEJPES.2022.01470.
 
-[15] Li, Chuyi, Kedi Zheng, Hongye Guo, Yuanji Cai, and Qixin Chen. 2023. "Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs." *Energy Reports* 9: 1149--1159. https://doi.org/10.1016/j.egyr.2023.04.139.
+[15] Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K. Data Center and Load Aggregator Coordination towards Electricity Demand Response. *Sustain. Comput. Inform. Syst.* **2024**, *42*, 100957. https://doi.org/10.1016/j.suscom.2024.100957.
 
-[16] Han, Jianpei, Ershun Du, Bojun Du, Yaowang Li, Jingrong Guo, Ning Zhang, and Chongqing Kang. 2026. "Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation." *IEEE Transactions on Smart Grid* 17 (2): 1180--1193. https://doi.org/10.1109/TSG.2025.3623107.
+[16] Tsiligkaridis, A.; Andrianesis, P.; Coskun, A.K.; Caramanis, M.C.; Paschalidis, I.C. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility. *IEEE Trans. Sustain. Comput.* **2025**, *10*, 768–783. https://doi.org/10.1109/TSUSC.2025.3538817.
 
-[17] Wan, Tong, Yuechuan Tao, Jing Qiu, and Shuying Lai. 2023. "Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response." *Applied Energy* 329: 120305. https://doi.org/10.1016/j.apenergy.2022.120305.
+[17] Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.-T.; Nguyen, H.D. Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme. *Sustain. Energy Grids Netw.* **2023**, *34*, 101007. https://doi.org/10.1016/j.segan.2023.101007.
 
-[18] Dvorkin, Vladimir. 2025. "Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility." *IEEE Transactions on Power Systems* 40 (2): 1832--1842. https://doi.org/10.1109/TPWRS.2024.3442954.
+[18] Dvorkin, V. Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility. *IEEE Trans. Power Syst.* **2025**, *40*, 1832–1842. https://doi.org/10.1109/TPWRS.2024.3442954.
 
-[19] Tsiligkaridis, Athanasios, Panagiotis Andrianesis, Ayse K. Coskun, Michael C. Caramanis, and Ioannis Ch. Paschalidis. 2025. "Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility." *IEEE Transactions on Sustainable Computing* 10 (4): 768--783. https://doi.org/10.1109/TSUSC.2025.3538817.
+[19] Acun, F.; Paschalidis, I.C.; Coskun, A.K. Conductor: A Collaboration Framework for Multi-Data-Center Demand Response. In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA, 2–3 November 2024; pp. 22–28. https://doi.org/10.1109/IGSC64514.2024.00013.
 
-[20] Zeng, Bo, Yinyu Zhou, Xinzhu Xu, and Danting Cai. 2024. "Bi-Level Planning Approach for Incorporating the Demand-Side Flexibility of Cloud Data Centers under Electricity-Carbon Markets." *Applied Energy* 357: 122406. https://doi.org/10.1016/j.apenergy.2023.122406.
+[20] Su, C.; Wang, L.; Sui, Q.; Wu, H. Optimal Scheduling of a Cascade Hydro-Thermal-Wind Power System Integrating Data Centers and Considering the Spatiotemporal Asynchronous Transfer of Energy Resources. *Appl. Energy* **2025**, *377*, 124360. https://doi.org/10.1016/j.apenergy.2024.124360.
 
-[21] Ruan, Jiaqi, Yifan Zhu, Yuji Cao, et al. 2024. "Privacy-Preserving Bi-Level Optimization of Internet Data Centers for Electricity-Carbon Collaborative Demand Response." *IEEE Internet of Things Journal* 11 (14): 24948--24959. https://doi.org/10.1109/JIOT.2024.3391762.
+[21] Wang, Z.; Zhang, J.; Liu, J.; Huang, J.; Zhu, G.; Yu, C.; Zhou, H. Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response. *Energy Rep.* **2024**, *11*, 483–497. https://doi.org/10.1016/j.egyr.2023.12.012.
 
-[22] Zhang, Yijia, Athanasios Tsiligkaridis, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Data Center and Load Aggregator Coordination towards Electricity Demand Response." *Sustainable Computing: Informatics and Systems* 42: 100957. https://doi.org/10.1016/j.suscom.2024.100957.
+[22] Sun, J.; Chen, M.; Liu, H.; Yang, Q.; Yang, Z. Workload Transfer Strategy of Urban Neighboring Data Centers with Market Power in Local Electricity Market. *IEEE Trans. Smart Grid* **2020**, *11*, 3083–3094. https://doi.org/10.1109/TSG.2020.2967803.
 
-[23] Acun, Fatih, Ioannis Ch. Paschalidis, and Ayse K. Coskun. 2024. "Conductor: A Collaboration Framework for Multi-Data-Center Demand Response." In *2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC)*, 22--28. https://doi.org/10.1109/IGSC64514.2024.00013.
+[23] Mei, S.; Tan, Q.; Liu, Y.; Trivedi, A.; Srinivasan, D. Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction. *Energy* **2023**, *284*, 128592. https://doi.org/10.1016/j.energy.2023.128592.
 
-[24] Liu, Yang, Yu Weng, Rufan Yang, Quoc-Tuan Tran, and Hung D. Nguyen. 2023. "Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme." *Sustainable Energy, Grids and Networks* 34: 101007. https://doi.org/10.1016/j.segan.2023.101007.
+[24] Wang, J.; Ilea, V.; Bovo, C.; Xie, N.; Wang, Y. Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework. *Energy* **2023**, *278*, 127903. https://doi.org/10.1016/j.energy.2023.127903.
 
-[25] Wang, Zhuo, Jun Zhang, Jiantao Liu, et al. 2024. "Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response." *Energy Reports* 11: 483--497. https://doi.org/10.1016/j.egyr.2023.12.012.
+[25] Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M. Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties. *Int. J. Electr. Power Energy Syst.* **2023**, *151*, 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
 
-[26] Wu, Jia-Kai, Zhi-Wei Liu, Yong Zhao, Wenqu Li, and Yuanzheng Li. 2026. "Game-Based Optimization Method for Geo-Distributed Data Centers Under Customer Directrix Load Demand Response Mechanism." *IEEE Transactions on Smart Grid* 17 (1): 283--296. https://doi.org/10.1109/TSG.2025.3612048.
+[26] Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C. Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation. *IEEE Trans. Smart Grid* **2026**, *17*, 1180–1193. https://doi.org/10.1109/TSG.2025.3623107.
 
-[27] Sun, Jun, Minghua Chen, Haoyang Liu, Qinmin Yang, and Zaiyue Yang. 2020. "Workload Transfer Strategy of Urban Neighboring Data Centers With Market Power in Local Electricity Market." *IEEE Transactions on Smart Grid* 11 (4): 3083--3094. https://doi.org/10.1109/TSG.2020.2967803.
+[27] Gao, D.; Yang, S.; Tian, X.; Zhang, J.; Wang, X. Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market. *Port Operation* **2025**, No. 3. (In Chinese)
 
-[28] Yang, Chen, Xiao Du, Dan Xu, et al. 2023. "Optimal Bidding Strategy of Renewable-Based Virtual Power Plant in the Day-Ahead Market." *International Journal of Electrical Power & Energy Systems* 144: 108557. https://doi.org/10.1016/j.ijepes.2022.108557.
+[28] Zou, P.; Cui, X.; He, X.; Jing, Z.; Zhang, C.; Cheng, X.; Sun, T.; Ye, W. Design and Practice of Power Reserve Ancillary Service Market Mechanism of Shanxi in China. *Power Syst. Technol.* **2024**, *48*, 2490–2501. https://doi.org/10.13335/j.1000-3673.pst.2023.2284. (In Chinese)
 
-[29] Mei, Shufan, Qinliang Tan, Yuan Liu, Anupam Trivedi, and Dipti Srinivasan. 2023. "Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction." *Energy* 284: 128592. https://doi.org/10.1016/j.energy.2023.128592.
-
-[30] Wang, Jian, Valentin Ilea, Cristian Bovo, Ning Xie, and Yong Wang. 2023. "Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework." *Energy* 278: 127903. https://doi.org/10.1016/j.energy.2023.127903.
-
-[31] Li, Yong, Youyue Deng, Yahui Wang, Lin Jiang, and Mohammad Shahidehpour. 2023. "Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties." *International Journal of Electrical Power & Energy Systems* 151: 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
-
-[32] Wu, Zhaoyuan, Lin Chen, Jianxiao Wang, Ming Zhou, Gengyin Li, and Qing Xia. 2023. "Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination." *IEEE Transactions on Network Science and Engineering* 10 (3): 1766--1778. https://doi.org/10.1109/TNSE.2023.3234445.
-
-[33] Gao, Delin, Song Yang, Xin Tian, et al. 2025. "Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market." *Port Operation*.
-
-[34] Zhang, Peng. 2021. "Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response." PhD thesis, North China Electric Power University.
-
-[35] Zou, Peng, Xiaorui Cui, Xiran He, et al. 2024. "Design and Practice of Ancillary Service Market Mechanism for Power Reserve in Shanxi Province." *Power System Technology* 48 (6): 2490--2501.
+[29] Zhang, P. *Research on Optimal Operation Method of Virtual Data Center Cluster Considering Demand Response*. Master's Thesis, North China Electric Power University, Beijing, China, June 2021. (In Chinese)
