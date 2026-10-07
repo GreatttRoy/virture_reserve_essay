@@ -343,9 +343,19 @@ The delivery deduction is incorporated in settled capacity, so $C^{\mathrm{pen}}
 
 The settlement receipt results from resources jointly provided by the DCO and GO and must be allocated between them. The Aumann--Shapley (A--S) rule is an established approach to joint cost allocation. It integrates marginal costs along a path that scales all resource quantities proportionally from zero to their specified levels and applies to continuously differentiable nonlinear cost functions (Aumann and Shapley, 1974).
 
-Ju and Zhang (2006) use A--S to attribute joint energy and reserve costs and benefits and thereby form reserve prices, providing an example of its use for reserve products. Their allocation concerns two products, energy and reserve, whereas this paper allocates receipts between two participants, the DCO and GO. Both use cost-contribution attribution, but their allocation objects and settlement purposes differ. Here, offers are submitted for discrete paths and generator blocks. Once the accepted combination and prices are fixed, their linearly separable cost extension in the respective accepted capacities is a simplified A--S case.
+Here, offers are submitted for discrete paths and generator blocks. Once the accepted combination and prices are fixed, their linearly separable cost extension in the respective accepted capacities is a simplified A--S case. Let $C_{\mathrm{DCO},m,t}$ and $C_{\mathrm{GO},m,t}$ denote the accepted offer-cost contributions and $\phi_{\mathrm{DCO},m,t}$ the DCO allocation weight. For this cost structure, the A--S allocations equal those contributions. Denoting them by $C^{\mathrm{AS}}_{\mathrm{DCO},m,t}$ and $C^{\mathrm{AS}}_{\mathrm{GO},m,t}$ (CNY), their normalized shares satisfy
 
-Accordingly, the accepted offer-cost contributions are first calculated as
+$$
+C^{\mathrm{AS}}_{\mathrm{DCO},m,t}=C_{\mathrm{DCO},m,t},\qquad
+C^{\mathrm{AS}}_{\mathrm{GO},m,t}=C_{\mathrm{GO},m,t},\qquad
+\frac{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}}{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}+C^{\mathrm{AS}}_{\mathrm{GO},m,t}}=\phi_{\mathrm{DCO},m,t}.
+$$
+
+This relation applies when total participant cost is positive and permits different source-reserve and destination complementary capacities. Applying these weights to the entire settlement receipt is the allocation rule adopted here. Thus, under the stated cost model, the revenue weights coincide with normalized A--S cost allocations and reflect its guiding principle; A--S does not uniquely determine the allocation of total revenue.
+
+Ju and Zhang (2006) use A--S to attribute joint energy and reserve costs and benefits and thereby form reserve prices, providing an example of its use for reserve products. Their allocation concerns two products, energy and reserve, whereas this paper allocates receipts between two participants, the DCO and GO. Both use cost-contribution attribution, but their allocation objects and settlement purposes differ.
+
+Following this cost-attribution principle, consortium settlement revenue is allocated in proportion to the participants' accepted offer-cost contributions. These contributions are calculated first, followed by allocation weights and participant receipts:
 
 $$
 \begin{aligned}
@@ -373,16 +383,6 @@ R_{\mathrm{revenue,DCO}}^{m}(t)+R_{\mathrm{revenue,GO}-j}^{m}(t)&=R_{\mathrm{rev
 $$
 
 Allocation is budget-balanced; if reported costs represent actual costs and settlement revenue covers their sum, both participants satisfy individual rationality. Complementary GO capacity is included once in the cost contributions. Conventional reserve sold directly by a generator is settled by its independent award without reusing physical headroom or charges.
-
-For this cost structure, the A--S allocations equal the two cost contributions in (31b). Denoting them by $C^{\mathrm{AS}}_{\mathrm{DCO},m,t}$ and $C^{\mathrm{AS}}_{\mathrm{GO},m,t}$ (CNY), their normalized shares satisfy
-
-$$
-C^{\mathrm{AS}}_{\mathrm{DCO},m,t}=C_{\mathrm{DCO},m,t},\qquad
-C^{\mathrm{AS}}_{\mathrm{GO},m,t}=C_{\mathrm{GO},m,t},\qquad
-\frac{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}}{C^{\mathrm{AS}}_{\mathrm{DCO},m,t}+C^{\mathrm{AS}}_{\mathrm{GO},m,t}}=\phi_{\mathrm{DCO},m,t}.
-$$
-
-This relation applies when total participant cost is positive and permits different source-reserve and destination complementary capacities. Applying these weights to the entire settlement receipt is the allocation rule adopted here. Thus, under the stated cost model, the revenue weights coincide with normalized A--S cost allocations and reflect its guiding principle; A--S does not uniquely determine the allocation of total revenue.
 
 ## 3.4 Strategic Offers and Market-Power Boundaries
 
