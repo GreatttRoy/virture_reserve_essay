@@ -67,150 +67,150 @@ Brenner 等（2025）在两区域电能量市场模型中指出，大型数据�
 
 ## 2.1 迁移能力与约束建模
 
-数据中心负荷的时空转移特性是虚拟备用服务的基础,根据时间延迟敏感性，可将负荷划分为在线负载与离线负载两类。在线负载时间弹性低，参与虚拟备用的潜力有限；离线负载具有较强时间灵活性，其中计算密集型任务迁移成本较低、时空弹性较高，是虚拟备用的主要资源。
-
-本文以可空间迁移的计算密集型任务为研究对象，将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力。设调度周期为 $\Delta t$ 小时，本文与电能量交易统一取 15 min，即 $\Delta t=0.25$ h。任务到达、处理和迁移速率的单位均为任务/小时；$s$ 为单个任务的平均数据量，单位为 GB/任务；$B_{uv,t}$ 为链路带宽，单位为 GB/小时。因此，在一个调度周期内，迁移数据量和可用链路容量均以 GB 计：
+本文以可暂停、可空间迁移的计算密集型离线任务为研究对象，调度周期与电能量交易一致，取 $\Delta t=0.25$ h。$U$ 为参与调度的数据中心集合，$U_i$ 为节点（区域）$i$ 的中心集合，$IDC$ 为含数据中心的节点集合。$\alpha_{u,t}$ 为任务处理能耗系数，$\beta_{i,t}$ 为固定运行功率，二者均包含相应设施辅助用电。节点功率由任务处理、迁移额外功率和固定功率构成：
 
 $$
-s y_{u\to v,t}\Delta t \le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E\qquad (1)
+P_{\mathrm{IDC},i,t}=\sum_{u\in U_i}\left(\alpha_{u,t}p_{u,t}+P_{\mathrm{mig},u,t}\right)+\beta_{i,t}.\qquad (1)
 $$
 
-$$
-\left\{\begin{aligned}
-P_{IDC,i,t}
-&=\sum_{u\in U_i}\left[\alpha_{u,t}p_{u,t}+P_{\mathrm{mig},u,t}\right]+\beta_{i,t},\\
-P_{\mathrm{mig},u,t}
-&=\frac{\displaystyle\sum_{v:(u,v)\in\mathcal E}E_{\mathrm{send},uv,t}
-+\displaystyle\sum_{v:(v,u)\in\mathcal E}E_{\mathrm{recv},vu,t}}{1000\Delta t}.
-\end{aligned}\right.\qquad (2)
-$$
-
-式（2）采用数据中心设施侧口径：$\alpha_{u,t}p_{u,t}$ 与 $\beta_{i,t}$ 分别表示正常任务执行及基础运行功率，包含日常通信开销；$P_{\mathrm{mig},u,t}$ 仅表示跨中心迁移新增的检查点保存、打包、发送、接收和恢复功率。$E_{\mathrm{send}}$、$E_{\mathrm{recv}}$ 为各时段实际发生的设施侧额外能耗（kWh），不包含正常计算及已计入基础模型的日常通信能耗。$\Delta t$ 为小时，除以 $1000\Delta t$ 后功率单位为 MW。设施辅助用电已包含在能耗系数中，因此不再显式乘 PUE。
+迁移额外能耗仅包括跨中心检查点保存、打包、发送、接收和恢复，不重复计入正常任务执行及日常通信能耗。
 
 $$
-p_{u,t}=\sum_{d=0}^{D}p_{u,t}^{(d)},\qquad y_{u\to v,t}=\sum_{d=0}^{D}y_{u\to v,t}^{(d)}\qquad (3)
-$$
-
-数据中心持续接收不同批次的任务，各批次到达时间不同；同一批次内的任务同时到达，并具有共同截止时间。参照 Zhang（2021）的离散队列结构，以下以一个给定批次为对象描述队列递推及截止风险，其到达时段和截止时段分别记为 $t_0$ 和 $t_D$，以 $t_D$ 时段结束为该批次的完成截止时刻。式（4）中 $t>t_0$ 时到达速率为零仅针对该批次，不表示数据中心停止接收其他批次；不同批次各有对应的到达时段和截止时段。$d$ 表示任务自释放以来的累计经过时段数，迁移不重置该批次的释放时段或截止时间；对给定批次，时段 $t$ 对应 $d=t-t_0$ 的队列层。下述队列量和截止损失均按该批次统计，多个批次并行运行时，处理能力上限须由各批次共同满足。
-
-$$
-d=t-t_0,\qquad D=t_D-t_0,\qquad a_{u,t}(\xi)=0\quad(t>t_0).\qquad (4)
-$$
-
-仅任务外部到达速率存在不确定性。$\widehat a_{u,t}$ 为预测到达速率，$\xi_{u,t}$ 为随机预测误差，单位均为任务/小时。外部到达仅指用户新提交的任务，中心间迁入任务不重复计入。$e$ 是误差样本 $\xi_e$ 的编号，不是另一项不确定性；样本须满足到达速率非负。
-
-$$
-a_{u,t}(\xi)=\widehat a_{u,t}+\xi_{u,t}\ge0,\qquad a_{u,t,e}=a_{u,t}(\xi_e),\quad e=1,\ldots,L.\qquad (5)
-$$
-
-其中，$P_{IDC,i,t}$ 为节点 $i$ 的数据中心在时段 $t$ 的功耗，单位为 MW；$IDC$ 为含数据中心的节点集合，$U_i$ 为节点（区域）$i$ 的数据中心集合，$U$ 为全部参与建模的数据中心集合。$\alpha_{u,t}$ 和 $\beta_{i,t}$ 为功耗模型系数，后者表示节点 $i$ 的固定功率。$\overline p_{u,t}$ 为数据中心 $u$ 在时段 $t$ 的确定性处理速率上限。$y_{v\to u,t}$、$y_{u\to v,t}$ 分别为迁入、迁出任务速率，单位为任务/小时；$\overline B_{uv}$ 为链路带宽上限，$B_{\mathrm{IDC}}^{ij}$ 为区域 $i$ 和 $j$ 之间存在通信连接的数据中心对集合。$q_{u,t}^{(d)}$ 在模型中表示包含等待任务和已到达迁移任务的第 $d$ 层可用队列量；用户新提交任务的外部到达速率单独记为 $a_{u,t}$，以区分到达与队列状态。
-
-队列层按任务自释放以来的累计经过时段数划分，第 $k$ 层任务迁出表示其迁出时已累计经过 $k$ 个时段。对给定批次，$k=h-t_0$。
-
-$\mathcal M_{u,t,d,e}$ 定义为样本 $e$ 下，恰好在时段 $t$ 到达中心 $u$ 并进入第 $d$ 层的所有迁移记录 $(v,h,k)$ 的集合。其中，$v$ 为源中心，$h$ 为迁出时段，$k$ 为迁出时的队列层编号；$\mathcal E$ 为可用迁移链路集合，$n_{vu,h,e}$ 为迁移到达所需的时段偏移，见式 (11)。集合中的两项等式分别限定到达时段和到达时的累计经过时段数。该集合是用于筛选迁入项的索引集合，不是新增决策变量；没有符合条件的迁移时，对应求和为零。
-
-$$
-\mathcal M_{u,t,d,e}=\left\{\begin{aligned}
-(v,h,k):\ &(v,u)\in\mathcal E,\quad t_0\le h\le t,\quad 0\le k\le D,\\
-&h+n_{vu,h,e}=t,\quad k+n_{vu,h,e}=d
-\end{aligned}\right\}.\qquad (6)
-$$
-
-式 (7) 第一条表示：当前层可用任务 = 本时段新释放的任务 + 上一时段未完成且留在本中心的任务 + 本时段恰好迁移到达的任务。指示函数用于把前两种来源放入正确的层：新释放任务仅进入 $d=0$ 层，所以乘以 $\mathbf 1_{\{d=0\}}$；上一时段第 $d-1$ 层的剩余任务经过一个时段后进入第 $d$ 层，所以仅在 $d\ge1$ 时加入。迁入任务按式 (6) 归入到达时的层，迁移期间经过的时段也计入 $d$。指示函数仅用于统一书写各层递推，不表示额外的概率或调度决策。
-
-队列递推及任务守恒关系为：
-
-$$
-\left\{\begin{aligned}
-q_{u,t,e}^{(d)}
-&=\mathbf 1_{\{d=0\}}a_{u,t,e}
-+\mathbf 1_{\{d\ge1\}}r_{u,t-1,e}^{(d-1)}
-+\sum_{(v,h,k)\in\mathcal M_{u,t,d,e}}y_{v\to u,h,e}^{(k)},\\
-r_{u,t,e}^{(d)}
-&=q_{u,t,e}^{(d)}-p_{u,t,e}^{(d)}
--\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t,e}^{(d)}\ge0,\\
-p_{u,t,e}^{(d)}&\ge0,\qquad y_{u\to v,t,e}^{(d)}\ge0,
-\qquad d=0,\ldots,D.
-\end{aligned}\right.\qquad (7)
-$$
-
-其中，$q_{u,t,e}^{(d)}$ 为可用队列量，$p_{u,t,e}^{(d)}$ 为实际完成任务速率，$y_{u\to v,t,e}^{(d)}$ 为迁出速率，$r_{u,t,e}^{(d)}$ 为时段结束后的队列剩余量。以上均采用任务/小时表达，乘以 $\Delta t$ 后得到任务数。因此，$r_{u,t_D,e}^{(d)}\Delta t$ 为截止时第 $d$ 层的未完成任务数。$t_0$ 前的剩余量和迁移量均为零，第零层不存在上一层，故其前一层剩余项取零（定义 $r_{u,t,e}^{(-1)}=0$），但第零层本时段处理后的剩余量 $r_{u,t,e}^{(0)}$ 可以大于零，并在下一时段转入第一层。指示函数 $\mathbf 1_{\{A\}}$ 在条件 $A$ 成立时为 1，否则为 0；总迁移速率为 $y_{u\to v,t,e}=\sum_{d=0}^{D}y_{u\to v,t,e}^{(d)}$。任务到达前不得处理，不得重复处理。已迁移一次的任务不得再次计入迁出量，符合单次迁移假设。截止后才到达的任务保留为在途未完成任务，不能从任务守恒中删除。
-
-名义样本记为 $e=0$、$\xi_0=0$。名义计划是在预测到达量下制定的调度计划，必须满足任务提交者或服务协议规定的截止要求：
-
-$$
-H_0(x)=H(x,\xi_0)=H(x,0)=0,\qquad \xi_0=0.\qquad (8)
-$$
-
-$H$ 为截止时未完成任务数，同时包含中心内剩余任务和在途未完成任务。因此，名义截止要求针对全部任务，而不是只清零某一队列层。不确定样本保留截止剩余量，不再强制剩余量或 $H_e$ 为零。
-
-每个中心、每个时段的处理能力上限为给定的确定参数：
-
-$$
-0\le p_{u,t,e}=\sum_{d=0}^{D}p_{u,t,e}^{(d)}\le\overline p_{u,t},\quad u\in U,\ t\in T,\ e=0,\ldots,L.\qquad (9)
-$$
-
-不引入处理能力、故障或带宽的不确定性。备用报量提交前确定迁移路径、迁移总量和带宽，各任务到达样本采用同一迁移计划；样本实现后只调整连续任务处理量。式（1）的确定链路上限适用于该共同计划。按队列层分配的迁出量可随已观察到的队列状态变化，但其总量必须等于预先承诺的迁移量；若某样本下可用任务量不足，该迁移计划不可行。下文未标样本编号的迁移量和带宽表示共同计划；其他未标样本编号的处理量与功率表示名义计划。
-
-一次迁移批次的数据量、传输时间和传播时延为：
-
-$$
-S_{uv,t,e}=s\,y_{u\to v,t,e}\Delta t,\qquad
-\tau_{\mathrm{tx},uv,t,e}=\frac{S_{uv,t,e}}{B_{uv,t,e}},\qquad
-\tau_{\mathrm{prop},uv}=\frac{d_{uv}}{3600\,c_f}.\qquad (10)
-$$
-
-其中，$s$ 的单位为 GB/任务，$B$ 为 GB/小时，$\Delta t$ 为小时，$d_{uv}$ 为路由距离（km），$c_f$ 为光纤中的有效传播速度，取 $c_f\approx2\times10^5$ km/s（约 $0.67c$，$c$ 为真空光速）。$d_{uv}/c_f$ 得到秒，除以 3600 后转换为小时；因此式 (10) 中的传播时延与传输时间、调度周期均以小时计。纯传输占用时段数和含传播时延的到达偏移为：
-
-$$
-\left\{\begin{aligned}
-n_{\mathrm{tx},uv,t,e}
-&=\left\lceil\frac{\tau_{\mathrm{tx},uv,t,e}}{\Delta t}\right\rceil,\\
-n_{uv,t,e}
-&=\left\lceil\frac{\tau_{\mathrm{tx},uv,t,e}+\tau_{\mathrm{prop},uv}}{\Delta t}\right\rceil.
-\end{aligned}\right.\qquad (11)
-$$
-
-$\lceil z\rceil$ 表示不小于 $z$ 的最小整数，例如 1.2 个周期向上取整为 2 个周期。数据于 $t+n_{uv,t,e}$ 时段到达，到达前不得处理。正迁移量须分配正带宽；无迁移时传输时间和时段偏移取零，不计算 $0/0$。名义备用迁移须满足式（25）的响应窗口与截止条件，并同时满足队列和处理约束；截止前到达本身不保证截止前完成。
-
-链路带宽换算为：
-
-$$
-B[\mathrm{GB/h}]=450\,B[\mathrm{Gbps}].\qquad (12)
-$$
-
-固定迁移计划在各误差样本下采用相同的传输数据量、带宽及到达偏移：
-
-$$
-y_{u\to v,t,e}=y_{u\to v,t},\qquad
-B_{uv,t,e}=B_{uv,t},\qquad
-S_{uv,t,e}=S_{uv,t},\qquad
-n_{uv,t,e}=n_{uv,t},\quad e=0,\ldots,L.\qquad (13)
-$$
-
-式（13）不允许样本实现后改变迁移路径或离散到达时段；式（7）仍须逐样本核查迁出时的可用队列量。共同的名义计划以 $e=0$ 表示，其截止未完成量满足式（8）。
-
-$\alpha_{u,t}$ 为单位任务功耗系数，单位为 MW/(任务/小时)，等价于 MWh/任务；$\beta_{i,t}$ 为固定功率（MW）。不同中心的系数不同，相同迁移速率在源端减少计算功率 $\alpha_{u,t}y_{u\to v,t}$ MW，在目的端增加 $\alpha_{v,t+n_{uv,t}}y_{u\to v,t}$ MW，两者通常不相等，净备用还须计入式（2）的迁移功率。目的端备用约束采用目的中心自身系数。迁移改变处理位置及可处理时刻，需要兑现的备用报量限制可执行负荷，两者影响实际完成量；单纯的报价价格不直接改变处理量。本文用离散队列描述该批可暂停任务，CVaR 计算方法参考 Han 等（2026），不对同一批任务另加其式（9）的短时间尺度排队时延近似。后续可再生能源盒式不确定集须在建立电网联合模型时明确衔接，本节不加入电网不确定性模型。
-
-基于上述约束，定义跨区域数据中心迁移能力。考虑区域$i$和区域$j$，其中区域$i$数据中心集合为${U_i}$，区域$j$数据中心集合为${V_j}$。两个数据中心之间及区域间总迁移能力为：
-
-$$
-M_{u \to v}^{i \to j}\left( t \right) = {y_{u \to v,t}} \cdot {\alpha _u},u \in {U_i},v \in {V_j}\qquad (14)
+E_{\mathrm{mig},u,t}=\sum_{v:(u,v)\in\mathcal E}E_{\mathrm{send},uv,t}+\sum_{v:(v,u)\in\mathcal E}E_{\mathrm{recv},vu,t}.\qquad (2)
 $$
 
 $$
-M_{{\mathrm{total}}}^{i \to j}\left( t \right) = \sum_{\left( {u,v} \right) \in B_{{\mathrm{IDC}}}^{ij}} {y_{u \to v,t}} \cdot {\alpha _u}\qquad (15)
+P_{\mathrm{proc},u,t}=\alpha_{u,t}p_{u,t}.\qquad (3)
 $$
 
-其中，$M_{u \to v}^{i \to j}\left( t \right)$为时刻$t$从区域$i$的数据中心$u$迁移至区域$j$的数据中心$v$的可迁移负荷容量，${\alpha _u}$为数据中心$u$的功率转换系数,
-$M_{{\mathrm{total}}}^{i \to j}\left( t \right)$为时刻$t$从区域$i$迁移至区域$j$的总迁移负荷容量。
+$$
+P_{\mathrm{mig},u,t}=\frac{E_{\mathrm{mig},u,t}}{1000\Delta t}.\qquad (4)
+$$
+
+其中，$p_{u,t}$ 为实际处理速率，$E_{\mathrm{send}}$、$E_{\mathrm{recv}}$ 为各时段实际发生的发送侧和接收侧额外能耗。以下迁移量为各到达误差样本共用的计划，未标样本编号的处理量与功率表示名义状态。
+
+$$
+sy_{u\to v,t}\le\overline B_{uv},\quad (u,v)\in\mathcal E.\qquad (5)
+$$
+
+其中，$\mathcal E$ 为可用迁移链路集合，$s$ 为单任务平均数据量，$y_{u\to v,t}$ 为迁移速率，$\overline B_{uv}$ 为链路可供任务迁移使用的带宽上限。迁移批次的数据量、传输时间和传播时延分别为：
+
+$$
+S_{uv,t}=sy_{u\to v,t}\Delta t.\qquad (6)
+$$
+
+$$
+\tau_{\mathrm{tx},uv,t}=\frac{S_{uv,t}}{\overline B_{uv}}.\qquad (7)
+$$
+
+$$
+\tau_{\mathrm{prop},uv}=\frac{d_{uv}}{3600c_f}.\qquad (8)
+$$
+
+其中，$d_{uv}$ 为路由距离，$c_f$ 为光纤有效传播速度，取 $2\times10^5$ km/s；系数3600将传播时间由秒换算为小时。迁入时段偏移定义为：
+
+$$
+n_{uv,t}=\left\lceil\frac{\tau_{\mathrm{tx},uv,t}+\tau_{\mathrm{prop},uv}}{\Delta t}\right\rceil.\qquad (9)
+$$
+
+任务在 $t+n_{uv,t}$ 时段开始时可供目的中心处理。仅带宽上限为正的链路允许迁移；无迁移时传输时间和到达偏移取零，不计算零带宽链路的传输时间。
+
+参照 Zhang（2021）的离散队列结构，以释放时段为 $t_0$、共同截止时段为 $t_D$ 的一组任务建模，截止时刻为 $t_D$ 时段结束。队列层表示自释放以来累计经过的时段数，迁移期间经过的时段计入队列层编号，截止时间保持不变：
+
+$$
+d=t-t_0.\qquad (10)
+$$
+
+$$
+D=t_D-t_0.\qquad (11)
+$$
+
+该组任务仅在 $t_0$ 释放，其他时段外部到达量为零。外部到达速率由预测值与预测误差组成：
+
+$$
+a_{u,t}(\xi)=\widehat a_{u,t}+\xi_{u,t}\ge0.\qquad (12)
+$$
+
+$$
+a_{u,t,e}=a_{u,t}(\xi_e),\quad e=0,\ldots,L.\qquad (13)
+$$
+
+其中，$\xi_e=(\xi_{u,t,e})_{u,t}$ 为一组任务到达预测误差的联合实现，$e=1,\ldots,L$ 为用于风险评估的样本编号；$e=0$ 为名义样本，$\xi_0=0$。到达量仅计用户提交的任务，不含中心间迁入任务。
+
+$$
+\mathcal M_{u,t,d}=\{(v,h,k):(v,u)\in\mathcal E,\ t_0\le h<t,\ k=h-t_0,\ h+n_{vu,h}=t,\ k+n_{vu,h}=d\}.\qquad (14)
+$$
+
+$\mathcal M_{u,t,d}$ 筛选恰在时段 $t$ 到达中心 $u$ 的第 $d$ 层迁移记录，$h$ 和 $k$ 分别为迁出时段及迁出层。为限制每项任务至多迁移一次，以 $N$、$M$ 分别标记尚未迁移和已迁移的任务；对 $z\in\{q,p,r\}$，总量满足 $z_{u,t,e}^{(d)}=z_{u,t,e}^{N,(d)}+z_{u,t,e}^{M,(d)}$，非当前队列层取零。
+
+$$
+q_{u,t,e}^{N,(d)}=\begin{cases}a_{u,t_0,e},&t=t_0,\\ r_{u,t-1,e}^{N,(d-1)},&t_0<t\le t_D.\end{cases}\qquad (15)
+$$
+
+$$
+q_{u,t,e}^{M,(d)}=\begin{cases}0,&t=t_0,\\ r_{u,t-1,e}^{M,(d-1)}+\displaystyle\sum_{(v,h,k)\in\mathcal M_{u,t,d}}y_{v\to u,h,e}^{(k)},&t_0<t\le t_D.\end{cases}\qquad (16)
+$$
+
+当前可用任务由新释放任务、上时段剩余任务及恰好到达的迁入任务构成。处理和迁出后，两类剩余量分别为：
+
+$$
+r_{u,t,e}^{N,(d)}=q_{u,t,e}^{N,(d)}-p_{u,t,e}^{N,(d)}-\sum_{v:(u,v)\in\mathcal E}y_{u\to v,t,e}^{(d)}\ge0.\qquad (17)
+$$
+
+$$
+r_{u,t,e}^{M,(d)}=q_{u,t,e}^{M,(d)}-p_{u,t,e}^{M,(d)}\ge0.\qquad (18)
+$$
+
+处理量与迁移量均非负，迁出仅从 $N$ 类队列扣除；$p_{u,t,e}=\sum_{d=0}^{D}p_{u,t,e}^{(d)}$，各样本的分层迁出量之和等于共同计划 $y_{u\to v,t}$。处理安排仅依据已观察到的到达信息调整，迁移计划须在每个样本下满足可用队列约束。
+
+任务迁出后，须经过传输与传播时延才能进入目的中心队列。因此，任务守恒还需计入已迁出但尚未到达目的中心的任务，其数量为：
+
+$$
+I_{u,t,e}=\Delta t\sum_{v:(u,v)\in\mathcal E}\ \sum_{\substack{t_0\le h\le t\\ h+n_{uv,h}>t}}\ \sum_{k=0}^{D}y_{u\to v,h,e}^{(k)}.\qquad (19)
+$$
+
+其中，$I_{u,t,e}$ 为时段 $t$ 结束时由中心 $u$ 迁出但尚未到达目的中心的任务数；任务到达后仅计入目的中心队列。该组任务在所有中心的守恒关系为：
+
+$$
+\Delta t\sum_{u\in U}a_{u,t_0,e}=\Delta t\sum_{u\in U}\sum_{h=t_0}^{t}\sum_{d=0}^{D}\left(p_{u,h,e}^{N,(d)}+p_{u,h,e}^{M,(d)}\right)+\Delta t\sum_{u\in U}\sum_{d=0}^{D}\left(r_{u,t,e}^{N,(d)}+r_{u,t,e}^{M,(d)}\right)+\sum_{u\in U}I_{u,t,e}.\qquad (20)
+$$
+
+$$
+H_{u,t_D,e}=\Delta t\sum_{d=0}^{D}\left(r_{u,t_D,e}^{N,(d)}+r_{u,t_D,e}^{M,(d)}\right)+I_{u,t_D,e}.\qquad (21)
+$$
+
+式（21）定义中心 $u$ 在共同截止时刻未按期完成的任务数，QoS要求为任务按期完成。损失包括中心内两类剩余任务及由该中心迁出但尚未到达的任务，仅在截止时刻确认，不跨时段重复累计。目的中心原有任务和迁入任务共享处理能力，其未完成量均计入该中心损失。名义计划须满足：
+
+$$
+H_{u,t_D,0}=0,\quad u\in U.\qquad (22)
+$$
+
+误差样本的截止损失纳入后续风险成本，不另行强制为零。各中心两类任务的总处理速率受确定的处理能力限制：
+
+$$
+0\le\sum_{d=0}^{D}\left(p_{u,t,e}^{N,(d)}+p_{u,t,e}^{M,(d)}\right)\le\overline p_{u,t},\quad u\in U,\ e=0,\ldots,L.\qquad (23)
+$$
+
+处理功率上限由处理速率上限与能耗系数共同确定。
+
+据此，定义迁移任务对应的等效计算负荷及区域间汇总量：
+
+$$
+M_{u\to v}^{i\to j}(t)=\alpha_{u,t}y_{u\to v,t},\quad u\in U_i,\ v\in V_j.\qquad (24)
+$$
+
+$$
+M_{\mathrm{total}}^{i\to j}(t)=\sum_{(u,v)\in B_{\mathrm{IDC}}^{ij}}\alpha_{u,t}y_{u\to v,t}.\qquad (25)
+$$
+
+其中，$V_j$ 为目的区域中心集合，$B_{\mathrm{IDC}}^{ij}$ 为区域间可用中心对集合。上述映射表征迁出任务的等效计算负荷；源端在迁移完成后，须在承诺服务时段内维持相对无迁移基线的处理功率削减，扣除额外迁移功率后才能兑现备用。接收端可在截止前排队处理，新增功率按实际处理时段及目的中心系数计算，因而不必与源端释放功率同步或相等。
 
 ## 2.2 跨区域机组---数据中心联合备用容量建模
 
 本文提出的虚拟备用服务通过将区域 $i$ 中可中断智算任务迁移至区域 $j$，降低区域 $i$ 的用电负荷，并由区域 $j$ 的发电备用机组支持迁入后的新增负荷。令 $T_{\mathrm{res},t}$ 为备用响应窗口，只有数据可在该窗口内到达且能在共同截止时间前完成的迁移路径，才计入可兑现备用：
 
 $$
-\mathcal E_{\mathrm{res},t}=\{(u,v)\in\mathcal E:\tau_{\mathrm{tx},uv,t}+\tau_{\mathrm{prop},uv}\le T_{\mathrm{res},t},\ t+n_{uv,t}\le t_D\}.\qquad (16)
+\mathcal E_{\mathrm{res},t}=\{(u,v)\in\mathcal E:\tau_{\mathrm{tx},uv,t}+\tau_{\mathrm{prop},uv}\le T_{\mathrm{res},t},\ t+n_{uv,t}\le t_D\}.\qquad (26)
 $$
 
 因此，源端释放负荷只在迁移完成后纳入备用容量。源端系数与目的端系数不同会导致释放功率与新增功率不同；发电备用必须覆盖目的端新增功率，而不能直接按源端削减量代替。
@@ -221,69 +221,62 @@ $\mathcal A_{v,t'}=\{(u,t):(u,v)\in\mathcal E_{\mathrm{res},t},\ t+n_{uv,t}=t'\}
 备用容量以相对于无迁移运行计划的净功率变化计量。源端计算负荷削减扣除响应时段仍存在的额外迁移功率；目的端配套正备用需求包含计算负荷增量及该时段实际发生的额外迁移功率。接收和恢复功率按实际发生时段计入，即使该时段没有新的计算任务到达。
 
 $$
-R_{\mathrm{release}}^{i,u}(t)=\alpha_{u,t}\sum_{v:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}-P_{\mathrm{mig},u,t}\ge0\qquad (17)
+R_{\mathrm{release}}^{i,u}(t)=\alpha_{u,t}\left(p_{\mathrm{base},u,t}-p_{u,t}^{c}\right)-P_{\mathrm{mig},u,t}\ge0\qquad (27)
 $$
 
 $$
-R_{\mathrm{release}}^i(t)=\sum_{u\in U_i}R_{\mathrm{release}}^{i,u}(t)\qquad (18)
+R_{\mathrm{release}}^i(t)=\sum_{u\in U_i}R_{\mathrm{release}}^{i,u}(t)\qquad (28)
 $$
 
 $$
-R_{\mathrm{consume}}^{j,v}(t\prime)=\alpha_{v,t\prime}\sum_{(u,t)\in\mathcal A_{v,t\prime}}y_{u\to v,t}+P_{\mathrm{mig},v,t\prime}\qquad (19)
+R_{\mathrm{consume}}^{j,v}(t\prime)=\alpha_{v,t\prime}\left(p_{v,t\prime}^{c}-p_{\mathrm{base},v,t\prime}\right)+P_{\mathrm{mig},v,t\prime}\qquad (29)
 $$
 
 $$
-R_{\mathrm{consume}}^j(t\prime)=\sum_{v\in V_j}R_{\mathrm{consume}}^{j,v}(t\prime)\qquad (20)
+R_{\mathrm{consume}}^j(t\prime)=\sum_{v\in V_j}R_{\mathrm{consume}}^{j,v}(t\prime)\qquad (30)
 $$
 
-式（19）—（20）按迁入任务在到达时段开始处理给出名义新增负荷；若任务因队列而延后处理，联合电网模型应按实际处理时段的数据中心功率差校验目的端机组配套正备用容量。
+其中，$p^c$ 为迁移调用状态的实际处理速率，$p_{\mathrm{base}}$ 为同一到达条件下既定无迁移基线的处理速率。式（27）在迁移完成后的承诺服务时段逐时成立，源端不得以队列补位抵消承诺削减；当处理速率削减等于对应迁移速率时，其计算功率削减与等效迁移负荷相等。式（29）—（31）按接收端实际处理时段配置配套备用，允许任务在截止前延后处理；机组配套正备用非负，覆盖区域净负荷增量的正部。
 
 $$
-R_{\mathrm{consume}}^j(t\prime)\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime}\qquad (21)
+R_{\mathrm{consume}}^j(t\prime)\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime}\qquad (31)
 $$
 
-$$
-s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad (u,v)\in\mathcal E_{\mathrm{res},t}\qquad (22)
-$$
 
 目的端配套正备用容量 $R_{\mathrm{gen},g,t}$ 从区域 $j$ 的现有机组购买，不表示专门设置的机组。同一机组直接出售的备用与联合体购买的配套正备用容量共同占用物理裕度，其费用分别在直接备用报价和联合体报价中计入一次。源端负荷削减须满足 $\mathcal E_{\mathrm{res},t}$ 中的迁移完成条件方可兑现为备用；备用响应窗口和截止时间共同筛除无法及时兑现的迁移。
 
 综合考虑上述约束，构建跨区域虚拟备用服务的最大备用容量优化模型：
 
 $$
-\max_x R_{\mathrm{virtual}}^{i\leftarrow j}(t)=R_{\mathrm{release}}^i(t)\qquad (23)
+\max_x R_{\mathrm{virtual}}^{i\leftarrow j}(t)=R_{\mathrm{release}}^i(t)\qquad (32)
 $$
 
 约束条件：
 
+
 $$
-s y_{u\to v,t}\Delta t\le B_{uv,t}\Delta t,\quad 0\le B_{uv,t}\le\overline B_{uv}\qquad (24)
+0\le p_{v,t\prime}^{c}\le\overline p_{v,t\prime},\quad v\in V_j,\ \forall t\prime
+\qquad (33)
 $$
 
 $$
-\sum_{u:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}
-\le \overline{p}_v-p_{\mathrm{base},v,t},\quad \forall v\in V_j
-\qquad (25)
-$$
-
-$$
-\sum_{v\in V_j}\left[\alpha_{v,t\prime}\sum_{(u,h)\in\mathcal A_{v,t\prime}}y_{u\to v,h}+P_{\mathrm{mig},v,t\prime}\right]\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime},\quad\forall t\prime\qquad (26)
+\sum_{v\in V_j}\left[\alpha_{v,t\prime}(p_{v,t\prime}^{c}-p_{\mathrm{base},v,t\prime})+P_{\mathrm{mig},v,t\prime}\right]\le\sum_{g\in G_j}R_{\mathrm{gen},g,t\prime},\quad\forall t\prime\qquad (34)
 $$
 
 $$
 \sum_{v:(u,v)\in\mathcal E_{\mathrm{res},t}}y_{u\to v,t}
-\le\sum_{d=0}^{D}q_{u,t}^{(d)},\quad \forall u\in U_i
-\qquad (27)
+\le\sum_{d=0}^{D}q_{u,t}^{N,(d)},\quad \forall u\in U_i
+\qquad (35)
 $$
 
 $$
 y_{u\to v,t}\ge0,\quad (u,v)\in\mathcal E_{\mathrm{res},t},\qquad
-y_{u\to v,t}=0,\quad (u,v)\notin\mathcal E_{\mathrm{res},t}\qquad (28)
+y_{u\to v,t}=0,\quad (u,v)\notin\mathcal E_{\mathrm{res},t}\qquad (36)
 $$
 
 其中，$R_{\mathrm{virtual}}^{i\leftarrow j}(t)$ 为区域 $i$ 从区域 $j$ 获得的虚拟备用容量；$p_{\mathrm{base},v,t}$ 为目的数据中心迁移前的基线处理速率。
 
-式（4）—（12）及共同截止时间约束同时作用于上述优化。因而，在其他输入固定时，增加队列、迁移完成时间和截止时间约束只会缩小或保持可行域，计算得到的虚拟备用容量不会增加；若备用响应窗口相对迁移时间足够宽，最优容量可能不变；窗口过短时，部分链路无法提供即时备用。
+式（5）—（23）的通信、队列、任务守恒与截止约束同时作用于上述优化；源端交付按迁移完成后的服务时段计量。因而，在其他输入固定时，增加队列、迁移完成时间和截止时间约束只会缩小或保持可行域，计算得到的虚拟备用容量不会增加；若备用响应窗口相对迁移时间足够宽，最优容量可能不变；窗口过短时，部分链路无法提供即时备用。
 
 # 3 基于数据中心空间可转移负荷的虚拟备用服务设计
 
@@ -322,10 +315,10 @@ DCO 迁移路径与机组运营商（GO）所属目的端机组的准入条件�
 DCO 与 GO 分别提交自身量价信息，市场联合选择迁移路径和机组配套正备用。联合体申报容量不得超过第2章模型计算的可兑现备用容量：
 
 $$
-R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)\qquad (29)
+R_{{\mathrm{bid}}}^{i \leftarrow j}\left( t \right) \le R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)\qquad (37)
 $$
 
-其中，$R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$为式（23）在式（24）—（28）及第2章时延、队列和截止时间约束下的最优值。
+其中，$R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$为式（32）在式（5）—（23）、（26）—（31）及（33）—（36）约束下的最优值。
 
 DCO 按可执行迁移路径 $p\in\mathcal P_m$ 提交源端净备用申报上限 $\overline d_{m,p,t}$（MW）及单位备用报价 $\lambda_{\mathrm{DCO},m,p,t}$（元/MWh），其中报价包含迁移、机会及风险成本。GO--$j$ 按机组 $g$ 的原有报价档位 $n\in\mathcal N_g$ 提交目的端机组配套正备用申报上限 $\overline z_{g,n,t}$（MW）及单位备用报价 $\lambda_{\mathrm{GO},g,n,t}$（元/MWh）。各主体仅给出自身的量价信息：
 
@@ -333,7 +326,7 @@ $$
 \begin{aligned}
 \mathcal B_{\mathrm{DCO},m,t}&=\{(\overline d_{m,p,t},\lambda_{\mathrm{DCO},m,p,t}):p\in\mathcal P_m\},\\
 \mathcal B_{\mathrm{GO},m,t}&=\{(\overline z_{g,n,t},\lambda_{\mathrm{GO},g,n,t}):g\in G_j,\ n\in\mathcal N_g\}.
-\end{aligned}\tag{30}
+\end{aligned}\tag{38}
 $$
 
 ![图 1：DCO 与 GO 分别申报量价、市场联合出清及联合体调用费用的形成](Figures/revised/figure-1.png)
@@ -347,10 +340,10 @@ C_{m,t}^{\mathrm{bid}}
   +\sum_{g\in G_j}\sum_{n\in\mathcal N_g}\lambda_{\mathrm{GO},g,n,t}z_{m,g,n,t}
   +\lambda_{\mathrm{profit},m,t}r_{m,t}\right].
 \end{aligned}
-\tag{31}
+\tag{39}
 $$
 
-式（31）按双方各自中标容量计入备用采购费用；若折算为单位源端备用价格，GO 报价应乘以实际配套容量与源端备用量之比。
+式（39）按双方各自中标容量计入备用采购费用；若折算为单位源端备用价格，GO 报价应乘以实际配套容量与源端备用量之比。
 
 ## 3.3 边际出清结算与联合体收益分摊
 
@@ -373,7 +366,7 @@ $$
 未发生调用或偏差未超容许值时，$r^{\mathrm{settle}}_{m,t}=r_{m,t}$；GO 按实测出力相对于登记基态出力 $P_{g,t}$ 的增量核验交付，共享中心的基线与交付量不得重复计量。该考核处理样本外任务变化、设备故障或计量误差造成的实际偏差，独立于第四章的事前容量约束与第五章的鲁棒可行性检验，不纳入其优化模型。联合体结算收入为
 
 $$
-R_{\mathrm{revenue},m,t}=\lambda_{\mathrm{clear}}(t)r^{\mathrm{settle}}_{m,t}\Delta t.\tag{31a}
+R_{\mathrm{revenue},m,t}=\lambda_{\mathrm{clear}}(t)r^{\mathrm{settle}}_{m,t}\Delta t.\tag{39a}
 $$
 
 交付扣减已由结算容量体现，$C^{\mathrm{pen}}_{m,t}$ 不再另行扣除；边际价结算收入与申报采购费用分别核算。
@@ -398,7 +391,7 @@ $$
 \begin{aligned}
 C_{\mathrm{DCO},m,t}&=\Delta t\sum_{p\in\mathcal P_m}\lambda_{\mathrm{DCO},m,p,t}d_{m,p,t},\\
 C_{\mathrm{GO},m,t}&=\Delta t\sum_{g\in G_j}\sum_{n\in\mathcal N_g}\lambda_{\mathrm{GO},g,n,t}z_{m,g,n,t}.
-\end{aligned}\tag{31b}
+\end{aligned}\tag{39b}
 $$
 
 联合体按双方申报成本贡献占比分配收入：
@@ -406,7 +399,7 @@ $$
 $$
 \phi_{\mathrm{DCO},m,t}=\frac{C_{\mathrm{DCO},m,t}}{C_{\mathrm{DCO},m,t}+C_{\mathrm{GO},m,t}},\qquad
 \phi_{\mathrm{GO},m,t}=\frac{C_{\mathrm{GO},m,t}}{C_{\mathrm{DCO},m,t}+C_{\mathrm{GO},m,t}},\qquad
-\phi_{\mathrm{DCO},m,t}+\phi_{\mathrm{GO},m,t}=1.\tag{31c}
+\phi_{\mathrm{DCO},m,t}+\phi_{\mathrm{GO},m,t}=1.\tag{39c}
 $$
 
 双方成本均为零时约定各分配 $1/2$；联合体利润加成保留在申报费用中，结算收入整体按上述权重分配。各方收入为
@@ -416,7 +409,7 @@ $$
 R_{\mathrm{revenue,DCO}}^{m}(t)&=\phi_{\mathrm{DCO},m,t}R_{\mathrm{revenue},m,t},\\
 R_{\mathrm{revenue,GO}-j}^{m}(t)&=\phi_{\mathrm{GO},m,t}R_{\mathrm{revenue},m,t},\\
 R_{\mathrm{revenue,DCO}}^{m}(t)+R_{\mathrm{revenue,GO}-j}^{m}(t)&=R_{\mathrm{revenue},m,t}.
-\end{aligned}\tag{31d}
+\end{aligned}\tag{39d}
 $$
 
 分配满足预算平衡；若申报成本代表真实成本且结算收入不低于双方成本之和，则双方均满足个体理性。GO 配套容量的成本仅在双方成本贡献中计入一次，机组直接出售的常规备用按独立中标量结算，物理裕度与费用均不得重复使用。
@@ -442,12 +435,12 @@ $$
 
 ## 4.1 电能量和备用联合优化基本模型
 
-设 $\mathcal N$、$\mathcal G$、$\mathcal L$ 和 $\mathcal A$ 分别为节点、常规机组、受监视线路及区域的集合；$\mathcal G_n$ 和 $\mathcal U_n$ 分别为接入节点 $n$ 的机组和数据中心。根据第2章式（2），数据中心功率由任务处理功率、迁移附加功率和基础功率组成。节点 $n$ 的总负荷表示为
+设 $\mathcal N$、$\mathcal G$、$\mathcal L$ 和 $\mathcal A$ 分别为节点、常规机组、受监视线路及区域的集合；$\mathcal G_n$ 和 $\mathcal U_n$ 分别为接入节点 $n$ 的机组和数据中心。根据第2章式（1），数据中心功率由任务处理功率、迁移附加功率和基础功率组成。节点 $n$ 的总负荷表示为
 
 $$
 D_{n,t}(x)=D_{\mathrm{other},n,t}
 +\sum_{u\in\mathcal U_n}\left[\alpha_{u,t}p_{u,t}(x)+P_{\mathrm{mig},u,t}(x)\right]
-+\beta_{n,t},\qquad n\in\mathcal N.\tag{32}
++\beta_{n,t},\qquad n\in\mathcal N.\tag{40}
 $$
 
 节点负荷由其他负荷、任务处理功率、迁移附加功率和数据中心基础功率组成。无数据中心的节点令 $\beta_{n,t}=0$；若基础功率已按节点统计，则不再按中心重复计入。
@@ -458,117 +451,117 @@ $$
 \min\ C_{\mathrm{market}}=\sum_{t\in\mathcal T}\left\{
 \sum_{g\in\mathcal G}\left[F_g(P_{g,t})+SU_{g,t}
 +\left(\lambda_{g,t}^{+}r_{g,t}^{+}+\lambda_{g,t}^{-}r_{g,t}^{-}\right)\Delta t\right]
-+\sum_{m\in\mathcal M}C_{m,t}^{\mathrm{bid}}\right\}.\tag{33}
++\sum_{m\in\mathcal M}C_{m,t}^{\mathrm{bid}}\right\}.\tag{41}
 $$
 
-联合体调用费用 $C_{m,t}^{\mathrm{bid}}$ 由式（31）给出，已计入目的端机组配套正备用成本；$R_{\mathrm{gen},g,t}$ 不再作为直接出售的机组备用重复计费。各容量与报价乘以 $\Delta t$ 后形成以元计的备用采购费用。
+联合体调用费用 $C_{m,t}^{\mathrm{bid}}$ 由式（39）给出，已计入目的端机组配套正备用成本；$R_{\mathrm{gen},g,t}$ 不再作为直接出售的机组备用重复计费。各容量与报价乘以 $\Delta t$ 后形成以元计的备用采购费用。
 
 在新能源预测功率 $\widehat W_{n,t}$ 下，系统功率平衡及机组容量约束分别为
 
 $$
 \sum_{g\in\mathcal G}P_{g,t}+\sum_{n\in\mathcal N}\widehat W_{n,t}
-=\sum_{n\in\mathcal N}D_{n,t}(x^0),\tag{34}
+=\sum_{n\in\mathcal N}D_{n,t}(x^0),\tag{42}
 $$
 
 机组运行与基态网络约束依次为
 
 $$
-v_{g,t}P_g^{\min}\le P_{g,t}\le v_{g,t}P_g^{\max}.\tag{35}
+v_{g,t}P_g^{\min}\le P_{g,t}\le v_{g,t}P_g^{\max}.\tag{43}
 $$
 
 $$
-P_{g,t}+r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le v_{g,t}P_g^{\max}.\tag{36}
+P_{g,t}+r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le v_{g,t}P_g^{\max}.\tag{44}
 $$
 
 $$
-P_{g,t}-r_{g,t}^{-}\ge v_{g,t}P_g^{\min}.\tag{37}
+P_{g,t}-r_{g,t}^{-}\ge v_{g,t}P_g^{\min}.\tag{45}
 $$
 
 $$
-0\le r_{g,t}^{+}\le\overline R_{g,t}^{+}.\tag{38}
+0\le r_{g,t}^{+}\le\overline R_{g,t}^{+}.\tag{46}
 $$
 
 $$
-0\le r_{g,t}^{-}\le\overline R_{g,t}^{-}.\tag{39}
+0\le r_{g,t}^{-}\le\overline R_{g,t}^{-}.\tag{47}
 $$
 
 $$
-R_{\mathrm{gen},g,t}\ge0.\tag{40}
+R_{\mathrm{gen},g,t}\ge0.\tag{48}
 $$
 
 $$
-r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le RU_g\tau_{\mathrm{resp}}.\tag{41}
+r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le RU_g\tau_{\mathrm{resp}}.\tag{49}
 $$
 
 $$
-r_{g,t}^{-}\le RD_g\tau_{\mathrm{resp}}.\tag{42}
+r_{g,t}^{-}\le RD_g\tau_{\mathrm{resp}}.\tag{50}
 $$
 
 $$
-v_{g,t}-v_{g,t-1}=s_{g,t}^{\mathrm{on}}-s_{g,t}^{\mathrm{off}}.\tag{43}
+v_{g,t}-v_{g,t-1}=s_{g,t}^{\mathrm{on}}-s_{g,t}^{\mathrm{off}}.\tag{51}
 $$
 
 $$
-s_{g,t}^{\mathrm{on}}+s_{g,t}^{\mathrm{off}}\le1.\tag{44}
+s_{g,t}^{\mathrm{on}}+s_{g,t}^{\mathrm{off}}\le1.\tag{52}
 $$
 
 $$
-v_{g,t},\ s_{g,t}^{\mathrm{on}},\ s_{g,t}^{\mathrm{off}}\in\{0,1\}.\tag{45}
+v_{g,t},\ s_{g,t}^{\mathrm{on}},\ s_{g,t}^{\mathrm{off}}\in\{0,1\}.\tag{53}
 $$
 
 $$
-\begin{aligned}P_{g,t}-P_{g,t-1}\le{}&v_{g,t-1}RU_g\Delta t\\&+(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t})P_g^{\max}.\end{aligned}\tag{46}
+\begin{aligned}P_{g,t}-P_{g,t-1}\le{}&v_{g,t-1}RU_g\Delta t\\&+(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t})P_g^{\max}.\end{aligned}\tag{54}
 $$
 
 $$
-\begin{aligned}P_{g,t-1}-P_{g,t}\le{}&v_{g,t}RD_g\Delta t\\&-(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t-1})P_g^{\max}.\end{aligned}\tag{47}
+\begin{aligned}P_{g,t-1}-P_{g,t}\le{}&v_{g,t}RD_g\Delta t\\&-(v_{g,t}-v_{g,t-1})P_g^{\min}+(1-v_{g,t-1})P_g^{\max}.\end{aligned}\tag{55}
 $$
 
 $$
-\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{on}}+1\}}^{t}s_{g,\tau}^{\mathrm{on}}\le v_{g,t}.\tag{48}
+\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{on}}+1\}}^{t}s_{g,\tau}^{\mathrm{on}}\le v_{g,t}.\tag{56}
 $$
 
 $$
-\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{off}}+1\}}^{t}s_{g,\tau}^{\mathrm{off}}\le1-v_{g,t}.\tag{49}
+\sum_{\tau=\max\{t_0,t-T_g^{\mathrm{off}}+1\}}^{t}s_{g,\tau}^{\mathrm{off}}\le1-v_{g,t}.\tag{57}
 $$
 
 $$
-SU_{g,t}=c_g^{\mathrm{on}}s_{g,t}^{\mathrm{on}}.\tag{50}
+SU_{g,t}=c_g^{\mathrm{on}}s_{g,t}^{\mathrm{on}}.\tag{58}
 $$
 
 $$
-d_g^{\mathrm{init}}=\max\!\left\{v_{g,t_0-1}T_g^{\mathrm{on}}+(1-v_{g,t_0-1})T_g^{\mathrm{off}}-L_g^{\mathrm{init}},\ 0\right\}.\tag{51}
+d_g^{\mathrm{init}}=\max\!\left\{v_{g,t_0-1}T_g^{\mathrm{on}}+(1-v_{g,t_0-1})T_g^{\mathrm{off}}-L_g^{\mathrm{init}},\ 0\right\}.\tag{59}
 $$
 
 $$
-v_{g,t}=v_{g,t_0-1},\qquad t\in\mathcal T,\quad t_0\le t<t_0+d_g^{\mathrm{init}}.\tag{52}
+v_{g,t}=v_{g,t_0-1},\qquad t\in\mathcal T,\quad t_0\le t<t_0+d_g^{\mathrm{init}}.\tag{60}
 $$
 
 $$
 I_{n,t}^{0}=\sum_{g\in\mathcal G_n}P_{g,t}
-+\widehat W_{n,t}-D_{n,t}(x^0).\tag{53}
++\widehat W_{n,t}-D_{n,t}(x^0).\tag{61}
 $$
 
 $$
 \underline F_l\le\sum_{n\in\mathcal N}G_{l,n}I_{n,t}^{0}
-\le\overline F_l,\qquad l\in\mathcal L.\tag{54}
+\le\overline F_l,\qquad l\in\mathcal L.\tag{62}
 $$
 
 $$
 F_{\mathrm{sch},j,t}
 =\sum_{n\in\mathcal N}G_{\mathrm{tie},j,n}I_{n,t}^{0},
-\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{55}
+\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{63}
 $$
 
 $$
 \underline F_{\mathrm{tie},j}\le F_{\mathrm{sch},j,t}
 \le\overline F_{\mathrm{tie},j},
-\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{56}
+\qquad j\in\mathcal J_{\mathrm{sch}}.\tag{64}
 $$
 
-式（35）给出机组基态出力范围。式（36）限制直接出售的正备用与目的端机组配套正备用共同占用的上调裕度。式（37）限制负备用的下调裕度。式（38）限制正备用的申报容量。式（39）限制负备用的申报容量。式（40）规定目的端配套正备用容量非负。式（41）限制正备用在响应时间内可达到的功率变化。式（42）限制负备用在响应时间内可达到的功率变化。式（43）描述机组启动与停机时的状态转换。式（44）禁止同一时段同时启动和停机。式（45）限定状态变量为二元变量。式（46）约束基态上爬坡。式（47）约束基态下爬坡。式（48）规定最短开机时间。式（49）规定最短停机时间。式（50）计算启动费用。式（51）计算调度开始时尚需保持初始状态的时段数。式（52）固定这些时段的状态。例如最短开机为 4 个时段、已连续开机 2 个时段时，机组还需保持开机 2 个时段。式（53）为节点净注入定义，式（54）为线路安全约束，式（55）为联络线潮流定义，式（56）为联络线安全约束。
+式（43）给出机组基态出力范围。式（44）限制直接出售的正备用与目的端机组配套正备用共同占用的上调裕度。式（45）限制负备用的下调裕度。式（46）限制正备用的申报容量。式（47）限制负备用的申报容量。式（48）规定目的端配套正备用容量非负。式（49）限制正备用在响应时间内可达到的功率变化。式（50）限制负备用在响应时间内可达到的功率变化。式（51）描述机组启动与停机时的状态转换。式（52）禁止同一时段同时启动和停机。式（53）限定状态变量为二元变量。式（54）约束基态上爬坡。式（55）约束基态下爬坡。式（56）规定最短开机时间。式（57）规定最短停机时间。式（58）计算启动费用。式（59）计算调度开始时尚需保持初始状态的时段数。式（60）固定这些时段的状态。例如最短开机为 4 个时段、已连续开机 2 个时段时，机组还需保持开机 2 个时段。式（61）为节点净注入定义，式（62）为线路安全约束，式（63）为联络线潮流定义，式（64）为联络线安全约束。
 
-初始状态 $v_{g,t_0-1}$ 和初始出力 $P_{g,t_0-1}$ 为已知参数；若最短开停机时间以小时给出，则除以 $\Delta t$ 并向上取整。线路与联络线的潮流限额均以 MW 计。式（34）保证节点净注入之和为零。
+初始状态 $v_{g,t_0-1}$ 和初始出力 $P_{g,t_0-1}$ 为已知参数；若最短开停机时间以小时给出，则除以 $\Delta t$ 并向上取整。线路与联络线的潮流限额均以 MW 计。式（42）保证节点净注入之和为零。
 
 ## 4.2 分区负荷备用约束
 
@@ -578,7 +571,7 @@ $$
 \sum_{g\in\mathcal G_a}r_{g,t}^{+}
 +\sum_{m\in\mathcal M_a}r_{m,t}
 \ge D_{a,t}^{+},\qquad
-\sum_{g\in\mathcal G_a}r_{g,t}^{-}\ge D_{a,t}^{-}.\tag{57}
+\sum_{g\in\mathcal G_a}r_{g,t}^{-}\ge D_{a,t}^{-}.\tag{65}
 $$
 
 式中：$\mathcal M_a$ 为向区域 $a$ 提供虚拟备用的联合体集合。一个联合体由数据中心运营商与参与服务的火电机组运营商组成；同一数据中心运营商可拥有多个迁出和迁入中心，机组运营商可提供一台或多台机组。联合体中标容量由迁移完成时间、链路带宽、队列、任务截止时间、源端净负荷削减及目的端机组配套正备用共同决定。市场直接选择各主体申报的资源量，约束为
@@ -590,10 +583,10 @@ r_{m,t}&=\sum_{p\in\mathcal P_m}d_{m,p,t},\qquad
 0&\le\sum_{m:g\in G_j(m)}z_{m,g,n,t}\le\overline z_{g,n,t},\qquad
 R_{\mathrm{gen},g,t}=\sum_{m:g\in G_j(m)}\sum_{n\in\mathcal N_g}z_{m,g,n,t},\\
 r_{m,t}&\le R_{\mathrm{bid},m,t}^{i\leftarrow j}.
-\end{aligned}\right.\tag{58}
+\end{aligned}\right.\tag{66}
 $$
 
-式中：$\mathcal P_m$ 是联合体 $m$ 的可执行迁移路径集合；$G_j(m)$ 是联合体 $m$ 可使用的目的端机组集合；$d_{m,p,t}$ 是路径 $p$ 中选的源端净备用量，$z_{m,g,n,t}$ 是机组 $g$ 原有档位 $n$ 中选的目的端配套正备用量，$R_{\mathrm{bid},m,t}^{i\leftarrow j}$ 是式（29）申报容量对联合体 $m$ 的记法。式（58）限制各自申报容量，并将同一机组服务所有联合体的配套正备用量合计，不规定联合体统一档位或排序；目的端所需配套正备用量由式（60）的实际功率差约束。式（36）保证同一机组直接出售的备用与联合体配套正备用不重复占用物理裕度。为避免任务到达偏差导致备用容量不足，对任一任务样本 $e=0,\ldots,L$，有
+式中：$\mathcal P_m$ 是联合体 $m$ 的可执行迁移路径集合；$G_j(m)$ 是联合体 $m$ 可使用的目的端机组集合；$d_{m,p,t}$ 是路径 $p$ 中选的源端净备用量，$z_{m,g,n,t}$ 是机组 $g$ 原有档位 $n$ 中选的目的端配套正备用量，$R_{\mathrm{bid},m,t}^{i\leftarrow j}$ 是式（37）申报容量对联合体 $m$ 的记法。式（66）限制各自申报容量，并将同一机组服务所有联合体的配套正备用量合计，不规定联合体统一档位或排序；目的端所需配套正备用量由式（68）的实际功率差约束。式（44）保证同一机组直接出售的备用与联合体配套正备用不重复占用物理裕度。为避免任务到达偏差导致备用容量不足，对任一任务样本 $e=0,\ldots,L$，有
 
 $$
 \begin{aligned}
@@ -601,10 +594,10 @@ r_{m,t}&\le\sum_{u\in\mathcal U_m^{\mathrm{src}}}\left[
 P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)\right],\quad m\in\mathcal M_a,\ e=0,\ldots,L,\\
 \sum_{m\in\mathcal M_a}r_{m,t}&\le\sum_{u\in\mathcal U_a}\left[
 P_{\mathrm{DC},u,t,e}(x^0)-P_{\mathrm{DC},u,t,e}(x^c)\right],\quad e=0,\ldots,L.
-\end{aligned}\tag{59}
+\end{aligned}\tag{67}
 $$
 
-式中：$\mathcal U_m^{\mathrm{src}}$ 为联合体 $m$ 的迁出中心集合，$\mathcal U_a$ 为区域 $a$ 提供虚拟备用的数据中心集合，每个物理中心在后者中仅计入一次；$P_{\mathrm{DC},u,t,e}(x^0)$ 和 $P_{\mathrm{DC},u,t,e}(x^c)$ 分别为同一样本下中心 $u$ 在无迁移和迁移调用计划中的功率。式（59）同时限制各联合体及全区域中标量，防止共享数据中心的负荷削减被多个联合体重复计入。无迁移功率采用既定基线，预定迁移量在各样本下均受可用任务量约束。
+式中：$\mathcal U_m^{\mathrm{src}}$ 为联合体 $m$ 的迁出中心集合，$\mathcal U_a$ 为区域 $a$ 提供虚拟备用的数据中心集合，每个物理中心在后者中仅计入一次；$P_{\mathrm{DC},u,t,e}(x^0)$ 和 $P_{\mathrm{DC},u,t,e}(x^c)$ 分别为同一样本下中心 $u$ 在无迁移和迁移调用计划中的功率。式（67）同时限制各联合体及全区域中标量，防止共享数据中心的负荷削减被多个联合体重复计入。无迁移功率采用既定基线，预定迁移量在各样本下均受可用任务量约束。
 
 迁移任务到达目的端区域后，其处理及接收恢复增加当地负荷。队列可能使迁入任务晚于到达时段处理，因此以各样本的实际功率差确定配套正备用需求。记该功率差为 $\Delta D_{j,t,e}^{\mathrm{dest}}$，则
 
@@ -615,10 +608,10 @@ $$
 R_{\mathrm{consume},e}^{j}(t)&\ge0,\qquad
 R_{\mathrm{consume},e}^{j}(t)\ge\Delta D_{j,t,e}^{\mathrm{dest}},\\
 R_{\mathrm{consume},e}^{j}(t)&\le\sum_{g\in G_j}R_{\mathrm{gen},g,t},\qquad e=0,\ldots,L.
-\end{aligned}\right.\tag{60}
+\end{aligned}\right.\tag{68}
 $$
 
-$R_{\mathrm{consume},e}^{j}(t)$ 是目的端区域所需机组配套正备用容量的非负辅助量。该组线性约束使联合体购买的容量至少覆盖目的端的正向负荷增量；当取最小可行值时，$R_{\mathrm{consume},e}^{j}(t)=[\Delta D_{j,t,e}^{\mathrm{dest}}]_+$。名义样本 $e=0$ 对应式（20）的 $R_{\mathrm{consume}}^{j}(t)$。机组容量仍由式（36）及式（41）统一限制，$R_{\mathrm{gen},g,t}$ 的费用已进入式（31）的 GO 调用项，直接出售的 $r_{g,t}^{+}$ 按机组报价计费。不能在响应窗口内完成的迁移不计入即时备用。
+$R_{\mathrm{consume},e}^{j}(t)$ 是目的端区域所需机组配套正备用容量的非负辅助量。该组线性约束使联合体购买的容量至少覆盖目的端的正向负荷增量；当取最小可行值时，$R_{\mathrm{consume},e}^{j}(t)=[\Delta D_{j,t,e}^{\mathrm{dest}}]_+$。名义样本 $e=0$ 按式（30）的区域净负荷增量正部确定配套需求。机组容量仍由式（44）及式（49）统一限制，$R_{\mathrm{gen},g,t}$ 的费用已进入式（39）的 GO 调用项，直接出售的 $r_{g,t}^{+}$ 按机组报价计费。不能在响应窗口内完成的迁移不计入即时备用。
 
 ## 4.3 应对新能源波动的负荷备用调整场景
 
@@ -627,7 +620,7 @@ $R_{\mathrm{consume},e}^{j}(t)$ 是目的端区域所需机组配套正备用容
 $$
 \Omega_{a,t}=\sum_{n\in\mathcal N_a}\omega_{n,t},\qquad
 \sum_{g\in\mathcal G_a}\mu_{g,t}=1,\qquad
-0\le\mu_{g,t}\le v_{g,t}.\tag{61}
+0\le\mu_{g,t}\le v_{g,t}.\tag{69}
 $$
 
 对任务到达样本 $e$，令 $s=0$ 表示无迁移基线，$s=c$ 表示迁移调用状态，$a(g)$ 为机组 $g$ 所属区域。两状态使用相同的基态出力 $P_{g,t}$、新能源分担系数 $\mu_{g,t}$ 和新能源误差 $\omega$。无迁移状态只能调用直接购入的正备用；迁移调用状态还可使用联合体购买的目的端配套正备用容量。机组实际出力、调用限值和跨时段爬坡约束合写为
@@ -645,15 +638,15 @@ P_{g,t,e}^{s}(\omega)-P_{g,t-1,e}^{s}(\omega)
 P_{g,t-1,e}^{s}(\omega)-P_{g,t,e}^{s}(\omega)
 &\le v_{g,t}RD_g\Delta t-(v_{g,t}-v_{g,t-1})P_g^{\min}
 +(1-v_{g,t-1})P_g^{\max}.
-\end{aligned}\right.\quad s\in\{0,c\},\quad\boldsymbol\omega\in\mathcal W.\tag{62}
+\end{aligned}\right.\quad s\in\{0,c\},\quad\boldsymbol\omega\in\mathcal W.\tag{70}
 $$
 
-式（62）同时限制新能源波动和迁移调用下的机组出力；开停机转换沿用式（43）—（45）的状态变量。两状态的功率平衡及线路安全约束为
+式（70）同时限制新能源波动和迁移调用下的机组出力；开停机转换沿用式（51）—（53）的状态变量。两状态的功率平衡及线路安全约束为
 
 $$
 \sum_{g\in\mathcal G}P_{g,t,e}^{s}(\omega)
 +\sum_{n\in\mathcal N}(\widehat W_{n,t}+\omega_{n,t})
-=\sum_{n\in\mathcal N}D_{n,t,e}(x^{s}),\quad s\in\{0,c\}.\tag{63}
+=\sum_{n\in\mathcal N}D_{n,t,e}(x^{s}),\quad s\in\{0,c\}.\tag{71}
 $$
 
 $$
@@ -662,7 +655,7 @@ $$
 \sum_{g\in\mathcal G_n}P_{g,t,e}^{s}(\omega)
 +\widehat W_{n,t}+\omega_{n,t}-D_{n,t,e}(x^{s})
 \right]\le\overline F_l,
-\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{64}
+\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{72}
 $$
 
 $$
@@ -670,7 +663,7 @@ F_{\mathrm{tie},j,t,e}^{s}(\omega)
 =\sum_{n\in\mathcal N}G_{\mathrm{tie},j,n}\left[
 \sum_{g\in\mathcal G_n}P_{g,t,e}^{s}(\omega)
 +\widehat W_{n,t}+\omega_{n,t}-D_{n,t,e}(x^s)
-\right],\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\}.\tag{65}
+\right],\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\}.\tag{73}
 $$
 
 $$
@@ -678,10 +671,10 @@ $$
 \le F_{\mathrm{tie},j,t,e}^{s}(\omega)
 \le\overline F_{\mathrm{tie},j},
 \quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L,
-\ \boldsymbol\omega\in\mathcal W.\tag{66}
+\ \boldsymbol\omega\in\mathcal W.\tag{74}
 $$
 
-式中，$D_{n,t,e}(x^{s})$ 包括样本 $e$ 下的任务处理功率和迁移额外功率。式（63）为两状态功率平衡约束，式（64）为调用后线路安全约束，式（65）为联络线实际潮流定义，式（66）为联络线安全约束；两种安全约束均对每个任务样本及允许的新能源误差成立。机组可根据新能源误差调整出力；跨中心任务迁移须提前完成，不作为即时自动发电控制资源。
+式中，$D_{n,t,e}(x^{s})$ 包括样本 $e$ 下的任务处理功率和迁移额外功率。式（71）为两状态功率平衡约束，式（72）为调用后线路安全约束，式（73）为联络线实际潮流定义，式（74）为联络线安全约束；两种安全约束均对每个任务样本及允许的新能源误差成立。机组可根据新能源误差调整出力；跨中心任务迁移须提前完成，不作为即时自动发电控制资源。
 
 ## 4.4 应对输电阻塞的负荷备用调整场景
 
@@ -695,16 +688,16 @@ $$
 \Delta P_{g,t,e}^{c}
 &=P_{g,t,e}^{c}(\omega)-P_{g,t,e}^{0}(\omega)
 =\delta_{g,t,e}^{c,\xi}-\delta_{g,t,e}^{0,\xi}.
-\end{aligned}\right.\tag{67}
+\end{aligned}\right.\tag{75}
 $$
 
-迁出节点的注入增量由任务处理负荷下降及发送设备附加功率共同决定；迁入节点还需计入处理和接收恢复功率。第二个等号要求两状态采用相同的 $P_{g,t}$、$\mu_{g,t}$ 和 $\omega$。两组 $\delta$ 均由式（62）—（64）及相应任务约束决定。对忽略网损的直流潮流模型，调用增量平衡及线路限额为
+迁出节点的注入增量由任务处理负荷下降及发送设备附加功率共同决定；迁入节点还需计入处理和接收恢复功率。第二个等号要求两状态采用相同的 $P_{g,t}$、$\mu_{g,t}$ 和 $\omega$。两组 $\delta$ 均由式（70）—（72）及相应任务约束决定。对忽略网损的直流潮流模型，调用增量平衡及线路限额为
 
 $$
 \sum_{n\in\mathcal N}\left[
 \Delta I_{\mathrm{DC},n,t,e}
 +\sum_{g\in\mathcal G_n}\Delta P_{g,t,e}^{c}
-\right]=0.\tag{68}
+\right]=0.\tag{76}
 $$
 
 $$
@@ -712,10 +705,10 @@ $$
 +\sum_{n\in\mathcal N}G_{l,n}\left[
 \Delta I_{\mathrm{DC},n,t,e}
 +\sum_{g\in\mathcal G_n}\Delta P_{g,t,e}^{c}
-\right]\le\overline F_l.\tag{69}
+\right]\le\overline F_l.\tag{77}
 $$
 
-式中，$F_{l,t,e}^{0}(\omega)$ 为同一任务样本与新能源误差下的无迁移参考潮流。式（68）由两状态的式（63）相减得到，不表示任务迁移与新能源波动分时发生。联络线在无迁移及迁移调用状态下均满足式（66）。无迁移参考须为预调度后的可行状态；迁移调用还须满足式（11）和式（17）的到达时段及名义截止约束。若计及网损，式（68）的右端应改为两状态网损之差，线路模型也需相应扩展。
+式中，$F_{l,t,e}^{0}(\omega)$ 为同一任务样本与新能源误差下的无迁移参考潮流。式（76）由两状态的式（71）相减得到，不表示任务迁移与新能源波动分时发生。联络线在无迁移及迁移调用状态下均满足式（74）。无迁移参考须为预调度后的可行状态；迁移调用还须满足式（9）和式（22）的到达时段及名义截止约束。若计及网损，式（76）的右端应改为两状态网损之差，线路模型也需相应扩展。
 
 # 5 鲁棒方法转化与求解流程
 
@@ -728,14 +721,16 @@ W_{\mathrm{actual},n,t}=\widehat W_{n,t}+\omega_{n,t},\qquad
 \boldsymbol\omega_t\in\mathcal W_t
 =\prod_{n\in\mathcal N_{\mathrm{RE}}}
 [\underline\omega_{n,t},\overline\omega_{n,t}],\qquad
-\mathcal W=\prod_{t\in\mathcal T}\mathcal W_t.\tag{70}
+\mathcal W=\prod_{t\in\mathcal T}\mathcal W_t.\tag{78}
 $$
 
-式中，$\mathcal N_{\mathrm{RE}}$ 为新能源接入节点集合，$\omega$ 及其上下界的单位均为 MW。任务到达误差另以样本 $\xi_e$ 表示，$e=1,\ldots,L$；其截止未完成量 $H_e(x)$ 以任务为单位，并按截止损失的 CVaR 模型计算。对每个任务样本，电网约束均须在新能源箱式集合内成立，无须设定两类误差的联合概率分布。
+截止损失的 CVaR 建模参考 Han 等（2026），损失量由式（21）确定。
+
+式中，$\mathcal N_{\mathrm{RE}}$ 为新能源接入节点集合，$\omega$ 及其上下界的单位均为 MW。任务到达误差另以样本 $\xi_e$ 表示，$e=1,\ldots,L$；整体截止未完成量记为 $H_e=\sum_{u\in U}H_{u,t_D,e}$，以任务为单位，并按截止损失的 CVaR 模型计算。对每个任务样本，电网约束均须在新能源箱式集合内成立，无须设定两类误差的联合概率分布。
 
 ## 5.2 备用调用与网络约束的鲁棒对应式
 
-记区域新能源误差的上下界为 $\underline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\underline\omega_{n,t}$ 和 $\overline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\overline\omega_{n,t}$。由于 $\mu_{g,t}\ge0$，式（62）的备用调用和跨时段爬坡约束对式（70）的箱式集合内所有误差成立，当且仅当
+记区域新能源误差的上下界为 $\underline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\underline\omega_{n,t}$ 和 $\overline\Omega_{a,t}=\sum_{n\in\mathcal N_a\cap\mathcal N_{\mathrm{RE}}}\overline\omega_{n,t}$。由于 $\mu_{g,t}\ge0$，式（70）的备用调用和跨时段爬坡约束对式（78）的箱式集合内所有误差成立，当且仅当
 
 $$
 \left\{\begin{aligned}
@@ -753,10 +748,10 @@ P_{g,t-1}-P_{g,t}+\delta_{g,t-1,e}^{s,\xi}-\delta_{g,t,e}^{s,\xi}
 +\mu_{g,t}\overline\Omega_{a(g),t}
 &\le v_{g,t}RD_g\Delta t-(v_{g,t}-v_{g,t-1})P_g^{\min}
 +(1-v_{g,t-1})P_g^{\max}.
-\end{aligned}\right.\quad s\in\{0,c\}.\tag{71}
+\end{aligned}\right.\quad s\in\{0,c\}.\tag{79}
 $$
 
-式（71）前两行以区域误差端点检验备用调用量，后两行按相邻时段误差的最不利组合检验机组爬坡。初始时段以前的出力为已知值，并约定相应 $\delta$ 和 $\Omega$ 为零。由于式（61）规定各区域的参与系数之和为 1，式（63）中的新能源误差与机组仿射调整在功率平衡中相互抵消，因而其确定性部分只需在零误差处校验。令 $n(g)$ 为机组 $g$ 的接入节点，$a(n)$ 为节点 $n$ 所属区域。线路灵敏度、无预测误差时的参考潮流及实际潮流合写为
+式（79）前两行以区域误差端点检验备用调用量，后两行按相邻时段误差的最不利组合检验机组爬坡。初始时段以前的出力为已知值，并约定相应 $\delta$ 和 $\Omega$ 为零。由于式（69）规定各区域的参与系数之和为 1，式（71）中的新能源误差与机组仿射调整在功率平衡中相互抵消，因而其确定性部分只需在零误差处校验。令 $n(g)$ 为机组 $g$ 的接入节点，$a(n)$ 为节点 $n$ 所属区域。线路灵敏度、无预测误差时的参考潮流及实际潮流合写为
 
 $$
 \left\{\begin{aligned}
@@ -770,23 +765,23 @@ F_{l,t,e}^{\xi,s}
 F_{l,t,e}^{s}(\omega)
 &=F_{l,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{l,n,t}\omega_{n,t}.
-\end{aligned}\right.\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{72}
+\end{aligned}\right.\quad l\in\mathcal L,\ s\in\{0,c\}.\tag{80}
 $$
 
-式中，$A_{l,n,t}$ 的第一项表示新能源在节点 $n$ 增加 1 MW 注入的直接潮流影响，第二项表示同一区域机组按参与系数降低出力的影响。式（64）对所有 $\boldsymbol\omega_t\in\mathcal W_t$ 成立的线路上、下限条件分别为
+式中，$A_{l,n,t}$ 的第一项表示新能源在节点 $n$ 增加 1 MW 注入的直接潮流影响，第二项表示同一区域机组按参与系数降低出力的影响。式（72）对所有 $\boldsymbol\omega_t\in\mathcal W_t$ 成立的线路上、下限条件分别为
 
 $$
 F_{l,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}\max\{A_{l,n,t}\underline\omega_{n,t},
 A_{l,n,t}\overline\omega_{n,t}\}
-\le\overline F_l,\quad s\in\{0,c\},\tag{73}
+\le\overline F_l,\quad s\in\{0,c\},\tag{81}
 $$
 
 $$
 F_{l,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}\min\{A_{l,n,t}\underline\omega_{n,t},
 A_{l,n,t}\overline\omega_{n,t}\}
-\ge\underline F_l,\quad s\in\{0,c\}.\tag{74}
+\ge\underline F_l,\quad s\in\{0,c\}.\tag{82}
 $$
 
 联络线的净潮流灵敏度、零误差参考潮流和实际潮流定义为
@@ -804,7 +799,7 @@ F_{\mathrm{tie},j,t,e}^{\xi,s}
 F_{\mathrm{tie},j,t,e}^{s}(\omega)
 &=F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}A_{\mathrm{tie},j,n,t}\omega_{n,t}.
-\end{aligned}\right.\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{75}
+\end{aligned}\right.\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{83}
 $$
 
 箱式误差下，联络线潮流的上限与下限约束分别为
@@ -814,7 +809,7 @@ F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}
 \max\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
 A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
-\le\overline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{76}
+\le\overline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{84}
 $$
 
 $$
@@ -822,53 +817,52 @@ F_{\mathrm{tie},j,t,e}^{\xi,s}
 +\sum_{n\in\mathcal N_{\mathrm{RE}}}
 \min\{A_{\mathrm{tie},j,n,t}\underline\omega_{n,t},
 A_{\mathrm{tie},j,n,t}\overline\omega_{n,t}\}
-\ge\underline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{77}
+\ge\underline F_{\mathrm{tie},j},\quad j\in\mathcal J_{\mathrm{sch}},\ s\in\{0,c\},\ e=0,\ldots,L.\tag{85}
 $$
 
-式（75）定义联络线的净潮流灵敏度、参考潮流和实际潮流，式（76）—（77）对两个任务运行状态分别检验联络线安全约束。实施时对各项最大值、最小值引入线性辅助变量；若 $\mu_{g,t}$ 为决策变量，$A_{l,n,t}$ 与 $A_{\mathrm{tie},j,n,t}$ 对它保持仿射关系。式（69）的调用态增量潮流与式（73）—（74）、（76）—（77）使用同一个任务样本、同一个新能源误差及相同的网络参数。
+式（83）定义联络线的净潮流灵敏度、参考潮流和实际潮流，式（84）—（85）对两个任务运行状态分别检验联络线安全约束。实施时对各项最大值、最小值引入线性辅助变量；若 $\mu_{g,t}$ 为决策变量，$A_{l,n,t}$ 与 $A_{\mathrm{tie},j,n,t}$ 对它保持仿射关系。式（77）的调用态增量潮流与式（81）—（82）、（84）—（85）使用同一个任务样本、同一个新能源误差及相同的网络参数。
 
 ## 5.3 多割 Benders 联合求解
 
-在备用报量提交前确定迁移路径、迁移量、带宽和到达时段，并在全部任务样本下使用同一计划。令 $h_t(e)$ 表示样本 $e$ 截至时段 $t$ 已观察到的任务到达历史；时段 $t$ 开始处理前，当前到达量可被观察，未来时段的到达量尚不可知。主问题的共同决策 $X$ 包括机组启停、基态出力、备用中标容量、参与系数、迁移方案，以及按历史 $h$ 索引的处理量 $\bar p_{u,t,h}^{c}$。当 $h_t(e)=h_t(e')$ 时，样本 $e$ 与 $e'$ 共用同一个 $\bar p_{u,t,h}^{c}$；实际到达量不同后，后续处理量可以不同。迁移量在每个样本下均不得超过当时可用的任务量。
+在备用报量提交前确定迁移路径、迁移量和到达时段，并在全部任务样本下使用同一计划。令 $h_t(e)$ 表示样本 $e$ 截至时段 $t$ 已观察到的任务到达历史；时段 $t$ 开始处理前，当前到达量可被观察，未来时段的到达量尚不可知。主问题的共同决策 $X$ 包括机组启停、基态出力、备用中标容量、参与系数、迁移方案，以及按历史 $h$ 索引的处理量 $\bar p_{u,t,h}^{c}$。当 $h_t(e)=h_t(e')$ 时，样本 $e$ 与 $e'$ 共用同一个 $\bar p_{u,t,h}^{c}$；实际到达量不同后，后续处理量可以不同。迁移量在每个样本下均不得超过当时可用的任务量。
 
 设 $q_e$ 为样本 $e$ 的截止损失下界，$\eta$ 为 VaR 分位阈值，$z_e$ 为非负超额损失。令 $\mathcal C_{\mathrm{opt},e}$、$\mathcal C_{\mathrm{fea},e}$ 分别为已生成的最优性割与可行性割集合。主问题写为
 
 $$
 \begin{aligned}
 (\mathrm{MP})\quad\min_{X,\eta,\boldsymbol z,\boldsymbol q}\quad
-&C_{\mathrm{market}}(X)\quad\text{见式（33）}\\
+&C_{\mathrm{market}}(X)\quad\text{见式（41）}\\
 \mathrm{s.t.}\quad
-&X\text{ 满足式（1）、（11）、（13）、（16）、（29）、（34）—（58）、（61）的共同决策约束},\\
+&X\text{ 满足式（5）、（9）、（26）、（37）、（42）—（66）、（69）的共同决策约束},\\
 &z_e\ge q_e-\eta,\quad z_e\ge0,\quad q_e\ge0,\quad e=1,\ldots,L,\\
 &\eta+\frac{1}{(1-\theta)L}\sum_{e=1}^{L}z_e\le\psi,\\
 &q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\quad j\in\mathcal C_{\mathrm{opt},e},\\
 &\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0,\quad j\in\mathcal C_{\mathrm{fea},e}.
-\end{aligned}\tag{78}
+\end{aligned}\tag{86}
 $$
 
-式（59）中的逐样本可兑现容量由子问题校验。主问题固定迁移方案，并为每一种已观察到的历史确定相应处理量；同一历史下不因样本编号不同而改变处理量。$q_e$ 经迭代生成的割形成样本损失 $H_e$ 的下界。全部必要的割生成后，$q_e\ge H_e$，且不改变可行性时可取 $q_e=H_e$。$\psi$ 的单位为任务。
+式（67）中的逐样本可兑现容量由子问题校验。主问题固定迁移方案，并为每一种已观察到的历史确定相应处理量；同一历史下不因样本编号不同而改变处理量。$q_e$ 经迭代生成的割形成样本损失 $H_e$ 的下界。全部必要的割生成后，$q_e\ge H_e$，且不改变可行性时可取 $q_e=H_e$。$\psi$ 的单位为任务。
 
 给定 $X$，样本 $e$ 的子问题覆盖全部调度时段，以截止未完成任务量为目标：
 
 $$
 \begin{aligned}
 (\mathrm{SP}_e)\quad Q_e(X)=\min_{Y_e}\quad
-&H_e=\Delta t\sum_{u\in U}\sum_{\tau=t_0}^{t_D}
-\left[a_{u,\tau}(\xi_e)-p_{u,\tau,e}^{c}\right]\\
+&H_e=\sum_{u\in U}H_{u,t_D,e}\\
 \mathrm{s.t.}\quad
-&\text{式（6）—（7）、（9）的任务守恒与处理上限约束},\\
-&\text{式（11）、（13）、（16）、（23）—（28）的迁移到达与可兑现约束},\\
-&\text{式（59）—（60）、（62）—（69）的两状态负荷、出力、平衡及网络约束},\\
-&\text{式（71）、（73）—（74）、（76）—（77）的新能源鲁棒对应式},\\
+&\text{式（12）—（23）的队列、任务守恒与处理上限约束},\\
+&\text{式（9）、（26）、（32）—（36）的迁移到达与可兑现约束},\\
+&\text{式（67）—（68）、（70）—（77）的两状态负荷、出力、平衡及网络约束},\\
+&\text{式（79）、（81）—（82）、（84）—（85）的新能源鲁棒对应式},\\
 &p_{u,t,e}^{0}=\bar p_{u,t,h_t(e)}^{0},\qquad
 p_{u,t,e}^{c}=\bar p_{u,t,h_t(e)}^{c},\\
-&H_0=0\quad\text{仅当 }e=0\text{ 为名义样本时，见式（8）}.
-\end{aligned}\tag{79}
+&H_{u,t_D,0}=0,\quad u\in U\quad\text{仅对名义样本，见式（22）}.
+\end{aligned}\tag{87}
 $$
 
-$Y_e$ 包含各样本的连续处理量副本、队列余量、机组调整量及损失变量 $H_e$。无迁移处理量 $\bar p_{u,t,h}^{0}$ 由既定、仅使用已观察信息的基线规则确定，不作为提高备用容量的自由决策。迁移调用处理量在主问题中按历史索引选定，子问题中的处理量副本须等于对应的 $\bar p_{u,t,h}^{c}$。无迁移状态的迁移量为零，调用状态使用固定迁移方案；两状态都执行式（7）的任务守恒。名义样本 $e=0$ 单独满足式（8），不计入 $e=1,\ldots,L$ 的 CVaR 等权样本。风险损失与网络节点负荷由同一样本的处理安排计算。
+$Y_e$ 包含各样本的连续处理量副本、队列余量、机组调整量及损失变量 $H_e$。无迁移处理量 $\bar p_{u,t,h}^{0}$ 由既定、仅使用已观察信息的基线规则确定，不作为提高备用容量的自由决策。迁移调用处理量在主问题中按历史索引选定，子问题中的处理量副本须等于对应的 $\bar p_{u,t,h}^{c}$。无迁移状态的迁移量为零，调用状态使用固定迁移方案；两状态都执行式（20）的任务守恒。名义样本 $e=0$ 单独满足式（22），不计入 $e=1,\ldots,L$ 的 CVaR 等权样本。风险损失与网络节点负荷由同一样本的处理安排计算。
 
-固定 $X$ 后，子问题最小化截止未完成任务量，用以检验该共同计划在样本 $e$ 下的队列与网络可行性；由于处理量已由主问题确定，子问题不独立重选处理量。为构造 Benders 割，可将式（79）的线性子问题写为
+固定 $X$ 后，子问题最小化截止未完成任务量，用以检验该共同计划在样本 $e$ 下的队列与网络可行性；由于处理量已由主问题确定，子问题不独立重选处理量。为构造 Benders 割，可将式（87）的线性子问题写为
 
 $$
 \begin{aligned}
@@ -878,13 +872,13 @@ Q_e(X)=\min_{Y_e}\quad &c_e^{\mathsf T}Y_e\\
 \end{aligned}
 $$
 
-其中，$W_e$ 和 $T_e$ 分别为连续变量 $Y_e$ 和共同决策 $X$ 的约束系数矩阵，$b_e$ 为包含样本实际任务到达量的已知右端数据向量，$W_eY_e\ge b_e-T_eX$ 是式（79）全部线性约束的合写形式，其中等式用两个方向相反的不等式表示。
+其中，$W_e$ 和 $T_e$ 分别为连续变量 $Y_e$ 和共同决策 $X$ 的约束系数矩阵，$b_e$ 为包含样本实际任务到达量的已知右端数据向量，$W_eY_e\ge b_e-T_eX$ 是式（87）全部线性约束的合写形式，其中等式用两个方向相反的不等式表示。
 
 求解子问题后，利用其对偶最优解 $\pi_{e,j}$ 生成损失下界约束；若子问题不可行，则利用对偶极射线 $\rho_{e,j}$ 生成可行性约束：
 
 $$
 q_e\ge\pi_{e,j}^{\mathsf T}(b_e-T_eX),\qquad
-\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0.\tag{80}
+\rho_{e,j}^{\mathsf T}(b_e-T_eX)\le0.\tag{88}
 $$
 
 交替求解主问题与各样本子问题，直至采购目标的上下界之差达到设定容差。该多割 Benders 方法参考 [Laporte 与 Louveaux（1993）](#ref-laporte1993) 及 [Noyan（2012）](#ref-noyan2012)，并结合跨时段队列和 CVaR 约束进行调整。
@@ -893,7 +887,7 @@ $$
 
 ## 6.1 仿真场景设置
 
-以下场景、图表和数值结论均保留为原确定性模型及原“主体排序—断点合并—联合体曲线”报价算法的基线结果。它们尚未用于验证第3章修订后的产品准入、独立申报、联合出清及边际价结算与分摊机制，也未验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。原算例的成本、收益数值按原计算口径保留，不因本文明确采用 15 min 交易时段而直接乘以 $\Delta t=0.25$ h 或重解释为新机制下的结算结果。式（59）及第5章鲁棒约束只检验建模样本和新能源误差范围内的可行性；本节未模拟样本外交付偏差、实际计量、负荷恢复或第3.3节拟议的事后扣减。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、计量数据、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
+以下场景、图表和数值结论均保留为原确定性模型及原“主体排序—断点合并—联合体曲线”报价算法的基线结果。它们尚未用于验证第3章修订后的产品准入、独立申报、联合出清及边际价结算与分摊机制，也未验证新增的队列、迁移完成时间、截止时间和 CVaR 约束。原算例的成本、收益数值按原计算口径保留，不因本文明确采用 15 min 交易时段而直接乘以 $\Delta t=0.25$ h 或重解释为新机制下的结算结果。式（67）及第5章鲁棒约束只检验建模样本和新能源误差范围内的可行性；本节未模拟样本外交付偏差、实际计量、负荷恢复或第3.3节拟议的事后扣减。新增约束可能降低可行备用容量并提高报价，但具体变化幅度须在补充任务数据量、距离、带宽、截止时间、计量数据、不确定性样本、$\theta$ 和 $\kappa_t$ 后重新计算。
 
 为便于比较不同市场参与结构对出清结果的影响，三个仿真场景的配置差异汇总于表1。其中，场景1仅考虑传统备用资源；场景2引入一个跨区域虚拟备用联合体CRVRC-1；场景3在保持CRVRC-1配置不变的基础上，进一步引入CRVRC-2和CRVRC-3，并扩展传统备用供应商S1的报价容量。三个场景的备用需求均设为100 MW，涉及虚拟备用联合体的场景中，利润系数$\lambda_{\mathrm{profit}}^k(t)$均取0.5。各场景的逐项参数见表2—表14。
 
@@ -1077,9 +1071,9 @@ $$
 
 为检验第 3.4 节指出的市场力风险，后续拟在第 4、5 章的独立申报和联合出清模型下重算算例，以场景 2 的单联合体结构与场景 3 的多联合体结构分别代表较弱和较强的替代竞争，并在相同资源条件下设置无阻塞与输电阻塞两种网络状态。现有场景 1—3 的图表由旧确定性排序合并算法生成，仅作为原算法基线；其价格、成本和收益不作为本节策略申报或新联合出清机制的计算结果。
 
-每一对照组固定任务需求、物理迁移能力、GO 与其他供应商的申报以及真实资源成本，仅允许目标大型 DCO 在已核验的可行路径集合内选择路径单位报价加成和申报容量比例。比较三类申报：基准申报；在预先限定的报价加成与容量比例组合中，预见市场重新出清并使该 DCO 净收益最大的申报；在相同策略集合中施加基于核验成本的报价审核后，使 DCO 净收益最大的允许申报及其重新出清结果。审核只约束 DCO 可接受的报价，不自动改变式（31c）的分配权重；若要检验合同权重分摊，须另列机制对照。该设计仅寻找限定策略集合内的单方最优响应，不将其称为多主体博弈均衡。
+每一对照组固定任务需求、物理迁移能力、GO 与其他供应商的申报以及真实资源成本，仅允许目标大型 DCO 在已核验的可行路径集合内选择路径单位报价加成和申报容量比例。比较三类申报：基准申报；在预先限定的报价加成与容量比例组合中，预见市场重新出清并使该 DCO 净收益最大的申报；在相同策略集合中施加基于核验成本的报价审核后，使 DCO 净收益最大的允许申报及其重新出清结果。审核只约束 DCO 可接受的报价，不自动改变式（39c）的分配权重；若要检验合同权重分摊，须另列机制对照。该设计仅寻找限定策略集合内的单方最优响应，不将其称为多主体博弈均衡。
 
-拟逐组报告目标 DCO 的中标容量、按式（31d）获得的结算收入及扣除其真实迁移、机会和风险成本后的净收益，并报告 GO 的分配比例、备用边际出清价格、市场实际结算支付及按同一真实资源成本口径计算的系统成本。采购目标中的申报费用、按边际价形成的结算支付和真实资源成本须分别列示；依据结算支付变化判断市场支付影响，依据真实资源成本变化判断效率影响，避免把报价抬升直接等同于系统资源耗费增加。若计入实际调用后的电能量电价与购电收益，还须先补充运营商购电合同、调用时序和电能量结算规则，本节不据此预报节省额。策略主体的价格预测误差敏感性亦留待后续分析；第 2、5 章现有任务样本、CVaR 和新能源鲁棒约束不能代替该行为检验。
+拟逐组报告目标 DCO 的中标容量、按式（39d）获得的结算收入及扣除其真实迁移、机会和风险成本后的净收益，并报告 GO 的分配比例、备用边际出清价格、市场实际结算支付及按同一真实资源成本口径计算的系统成本。采购目标中的申报费用、按边际价形成的结算支付和真实资源成本须分别列示；依据结算支付变化判断市场支付影响，依据真实资源成本变化判断效率影响，避免把报价抬升直接等同于系统资源耗费增加。若计入实际调用后的电能量电价与购电收益，还须先补充运营商购电合同、调用时序和电能量结算规则，本节不据此预报节省额。策略主体的价格预测误差敏感性亦留待后续分析；第 2、5 章现有任务样本、CVaR 和新能源鲁棒约束不能代替该行为检验。
 
 # 7 结论与展望
 
@@ -1143,18 +1137,24 @@ $$
 | $a_{u,t}(\xi),\widehat a_{u,t},\xi_{u,t},a_{u,t,e}$                    | 外部任务到达速率、预测速率、预测误差及样本到达速率 | tasks/h        |
 | $p_{u,t,e}^{(d)},q_{u,t,e}^{(d)},r_{u,t,e}^{(d)},y_{u\to v,t,e}^{(d)}$ | 分层处理、可用队列、期末剩余及迁出速率             | tasks/h        |
 | $p_{u,t,e},y_{u\to v,t,e},\overline p_{u,t}$                           | 总处理速率、总迁移速率及确定的处理能力上限         | tasks/h        |
-| $B_{uv,t},\overline B_{uv},S_{uv,t,e}$                                 | 分配带宽、链路带宽上限和周期迁移数据量             | GB/h; GB/h; GB |
+| $\overline B_{uv},S_{uv,t}$                                 | 迁移可用链路带宽上限及周期迁移数据量             | GB/h; GB |
 | $d_{uv},c_f$                                                           | 路由距离及光纤有效传播速度                         | km; km/s       |
-| $\tau_{\mathrm{tx},uv,t,e},\tau_{\mathrm{prop},uv}$                    | 传输时间及传播时延                                 | h              |
-| $n_{\mathrm{tx},uv,t,e},n_{uv,t,e}$                                    | 传输占用时段数及包含传播时延的到达偏移             | —             |
+| $\tau_{\mathrm{tx},uv,t},\tau_{\mathrm{prop},uv}$                    | 传输时间及传播时延                                 | h              |
+| $n_{uv,t}$                                    | 包含传输与传播时延的到达偏移             | —             |
 | $T_{\mathrm{res},t},p_{\mathrm{base},u,t}$                             | 备用响应窗口及无迁移基线处理速率                   | h; tasks/h     |
 | $\alpha_{u,t},\beta_{i,t}$                                             | 单位任务处理速率对应的设施功率系数及固定功率       | MWh/task; MW   |
 | $E_{\mathrm{send},uv,t},E_{\mathrm{recv},uv,t},P_{\mathrm{mig},u,t}$   | 迁移发送、接收额外能耗及对应设施功率               | kWh; kWh; MW   |
 | $P_{\mathrm{IDC},i,t},P_{\mathrm{DC},u,t,e}(x^s)$                      | 区域数据中心总功率及单中心样本状态功率             | MW             |
-| $M_{u\to v}^{i\to j}(t),M_{\mathrm{total}}^{i\to j}(t)$                | 路径及区域间可迁移负荷容量                         | MW             |
+| $M_{u\to v}^{i\to j}(t),M_{\mathrm{total}}^{i\to j}(t)$                | 路径及区域间等效迁移计算负荷                         | MW             |
 | $R_{\mathrm{release}}^{i,u}(t),R_{\mathrm{release}}^i(t)$              | 单中心及源端区域净释放功率                         | MW             |
 | $R_{\mathrm{consume}}^{j,v}(t),R_{\mathrm{consume},e}^{j}(t)$          | 目的端中心新增功率及样本所需机组配套正备用容量     | MW             |
 | $\Delta D_{j,t,e}^{\mathrm{dest}},\Delta I_{\mathrm{DC},n,t,e}$        | 目的端区域负荷增量及数据中心节点净注入变化         | MW             |
+| $N,M$ | 尚未迁移及已迁移的任务类别标记 | — |
+| $q^{N,(d)},q^{M,(d)},p^{N,(d)},p^{M,(d)},r^{N,(d)},r^{M,(d)}$ | 两类任务的可用、处理及剩余队列量（省略中心、时段与样本下标） | tasks/h |
+| $I_{u,t,e},H_{u,t_D,e}$ | 单中心迁出但尚未到达的任务数及截止未完成任务数 | tasks |
+| $E_{\mathrm{mig},u,t},P_{\mathrm{proc},u,t}$ | 迁移额外总能耗及任务处理功率 | kWh; MW |
+| $p_{u,t}^{c}$ | 名义调用态实际处理速率 | tasks/h |
+| $IDC,B_{\mathrm{IDC}}^{ij}$ | 含数据中心的节点集合及区域间可用中心对集合 | — |
 
 ## 电网与备用
 
@@ -1202,7 +1202,7 @@ $$
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------ |
 | $\xi_e,e,L$                                                                                 | 任务到达误差样本、样本编号及风险样本数                               | tasks/h; —; —                |
 | $\underline\omega_{n,t},\overline\omega_{n,t},\underline\Omega_{a,t},\overline\Omega_{a,t}$ | 节点及区域新能源误差的箱式边界                                       | MW                             |
-| $H_e(x),\eta,z_e,\psi,\theta$                                                               | 样本截止损失、VaR 分位阈值、尾部超额损失、CVaR 上限及置信水平        | tasks; tasks; tasks; tasks; — |
+| $H_e,\eta,z_e,\psi,\theta$                                                               | 各中心损失之和、VaR 分位阈值、尾部超额损失、CVaR 上限及置信水平        | tasks; tasks; tasks; tasks; — |
 | $x^0,x^c,X,h_t(e),\bar p_{u,t,h}^{s}$                                                       | 无迁移与迁移计划、主问题决策、已观察任务到达历史及按历史确定的处理量 | —; —; —; —; tasks/h        |
 | $Y_e,Q_e(X),q_e$                                                                            | 样本子问题连续变量、最小截止损失及其主问题下界                       | 各分量单位；tasks；tasks       |
 | $W_e,T_e,b_e,c_e$                                                                           | 子问题约束系数矩阵、右端向量及目标系数向量                           | 由对应约束确定                 |
