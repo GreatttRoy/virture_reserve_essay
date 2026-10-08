@@ -1,0 +1,3239 @@
+{
+    "pdf_info": [
+        {
+            "preproc_blocks": [
+                {
+                    "bbox": [
+                        104,
+                        74,
+                        224,
+                        91
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                74,
+                                224,
+                                91
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        74,
+                                        224,
+                                        91
+                                    ],
+                                    "type": "text",
+                                    "content": "1）所需的调度计划；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        94,
+                        224,
+                        111
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                94,
+                                224,
+                                111
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        94,
+                                        224,
+                                        111
+                                    ],
+                                    "type": "text",
+                                    "content": "2）节点电能量价格；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        115,
+                        224,
+                        132
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                115,
+                                224,
+                                132
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        115,
+                                        224,
+                                        132
+                                    ],
+                                    "type": "text",
+                                    "content": "3）所需的备用计划；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        136,
+                        212,
+                        152
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                136,
+                                212,
+                                152
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        136,
+                                        212,
+                                        152
+                                    ],
+                                    "type": "text",
+                                    "content": "4）备用出清价格。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        104,
+                        156,
+                        393,
+                        173
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                156,
+                                393,
+                                173
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        156,
+                                        393,
+                                        173
+                                    ],
+                                    "type": "text",
+                                    "content": "电能量与备用共同优化的最优潮流问题可以表述为"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        185,
+                        178,
+                        414,
+                        207
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                185,
+                                178,
+                                414,
+                                207
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        178,
+                                        414,
+                                        207
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\mathrm{最小化} F (p ^ {g}, r) = \\sum_ {i \\in G} c _ {i} (p _ {i} ^ {g}) + \\sum_ {j \\in R} r _ {j} * b _ {j}\\tag{8-19}",
+                                    "image_path": "5ed95ed3b1bfd145b575acfe9f0df55fc328895dbca0f724f4591d9c0feae239.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        104,
+                        208,
+                        166,
+                        225
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                208,
+                                166,
+                                225
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        208,
+                                        166,
+                                        225
+                                    ],
+                                    "type": "text",
+                                    "content": "约束条件:"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        230,
+                        228,
+                        371,
+                        247
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                230,
+                                228,
+                                371,
+                                247
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        230,
+                                        228,
+                                        371,
+                                        247
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "- p ^ {g} + p ^ {d} + g (\\theta) = 0 \\longleftrightarrow \\lambda^ {e}\\tag{8-20}",
+                                    "image_path": "c33bf8c8cefb63cd0bb28d85c4fd8b0a4569cfdf978810028191b9e9692fe1d7.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        260,
+                        250,
+                        339,
+                        267
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                260,
+                                250,
+                                339,
+                                267
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        260,
+                                        250,
+                                        339,
+                                        267
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "h (\\theta) \\leqslant \\bar {s} \\longleftrightarrow \\mu\\tag{8-21}",
+                                    "image_path": "ac776f27b4df65e5a517c0d21e0bbffc74d5f753afe60e17afb8131e1183547c.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        104,
+                        270,
+                        276,
+                        287
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                270,
+                                276,
+                                287
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        270,
+                                        276,
+                                        287
+                                    ],
+                                    "type": "text",
+                                    "content": "与备用市场出清相关的约束为"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        247,
+                        292,
+                        352,
+                        321
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                247,
+                                292,
+                                352,
+                                321
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        247,
+                                        292,
+                                        352,
+                                        321
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\sum_ {j \\in R} r _ {j} \\geqslant R _ {\\mathrm{sys}} \\longleftrightarrow \\alpha\\tag{8-22}",
+                                    "image_path": "901cf73031eafb5d0264304de480e5ac33b18e9899b2a89860c806038bfc76e5.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "bbox": [
+                        246,
+                        323,
+                        349,
+                        342
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                246,
+                                323,
+                                349,
+                                342
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        246,
+                                        323,
+                                        349,
+                                        342
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} - r _ {i} \\geqslant p _ {i} ^ {g ^ {-}} \\longleftrightarrow \\eta_ {i} ^ {-}\\tag{8-23}",
+                                    "image_path": "b65a1ba38c27db8162846dcac56e82124e6dcdfb862ece39dc08e671b6c5e6a6.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "bbox": [
+                        246,
+                        344,
+                        348,
+                        364
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                246,
+                                344,
+                                348,
+                                364
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        246,
+                                        344,
+                                        348,
+                                        364
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "r _ {i} + p _ {i} ^ {g} \\leqslant p _ {i} ^ {g ^ {+}} \\longleftrightarrow \\eta_ {i} ^ {+}\\tag{8-24}",
+                                    "image_path": "aa129c0326cc4f628c8e66c3b7ef90d9ba06fb1215f25d7ce0b31072c256c458.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "bbox": [
+                        258,
+                        367,
+                        340,
+                        384
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                258,
+                                367,
+                                340,
+                                384
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        258,
+                                        367,
+                                        340,
+                                        384
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} = 0, \\forall i \\notin G\\tag{8-25}",
+                                    "image_path": "f7ee365b161552b1ba133fc377f36720bd83df717bc4a30838f04e703188fb7a.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14
+                },
+                {
+                    "bbox": [
+                        76,
+                        388,
+                        521,
+                        528
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                76,
+                                388,
+                                521,
+                                528
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": "式（18-19）~式（18-25）中，"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "r_{j}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为备用供应商 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "j"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 提供的备用规模；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "b_{j}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为备用供应商提交的备用价格；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "j \\in R"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": "，"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "R"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为参与备用市场的备用供应商集合，系统中发电机集合为该集合 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "G"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 的子集；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "R_{\\mathrm{sys}}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为系统备用需求；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "r_{i}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为发电机 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "i"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 出清的备用。式（8-23）和式（8-24）表示任何参与的发电机出力和出清备用之和不应小于其最小出力或大于其最大出力。与系统备用需求相关的影子价格 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\alpha"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 代表整个系统的备用市场出清价格。这也相当于（固定）备用需求每次增量变化的最小总成本增量。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        77,
+                        539,
+                        223,
+                        558
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                539,
+                                223,
+                                558
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        539,
+                                        223,
+                                        558
+                                    ],
+                                    "type": "text",
+                                    "content": "8.1.3 统一价格拍卖"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        77,
+                        570,
+                        520,
+                        751
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                570,
+                                520,
+                                751
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        570,
+                                        520,
+                                        751
+                                    ],
+                                    "type": "text",
+                                    "content": "基于分区或节点定价方法的市场出清过程会产生市场出清\n表示需求与供给相交点。然而这一过程本身并没有说明哪些市场参\n产电力时按何种价格支付或收取费用。如果市场出清规则基于统一\n时假设系统中没有阻塞，那么报价等于或高于出清价格的买家将按出、\n所购买电量，报价等于或低于出清价格的供应商将按出清价获得费用。\n当电能量市场出清价格为 50 $/(MW·h)，一个边际成本为 20 $/(MW\n的发电机组将按 50 $/(MW·h) 获得收入。30 $/(MW·h) 的超边际利润，\n于弥补机组固定成本。事实上，所有市场上出清的供应商都按最后边际机组对\n应报价进行结算。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 17,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        77,
+                        753,
+                        518,
+                        792
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                753,
+                                518,
+                                792
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        753,
+                                        518,
+                                        792
+                                    ],
+                                    "type": "text",
+                                    "content": "对于节点定价机制，如果系统发生阻塞，那么系统中每个节点的市场出清价格都可能会不同。这种情况下，每个用户按照负荷节点出清价格进行支付，"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 18,
+                    "merge_prev": false
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        80,
+                        31,
+                        205,
+                        47
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                80,
+                                31,
+                                205,
+                                47
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        80,
+                                        31,
+                                        205,
+                                        47
+                                    ],
+                                    "type": "text",
+                                    "content": "电力市场：理论与应用"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        79,
+                        806,
+                        101,
+                        819
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                79,
+                                806,
+                                101,
+                                819
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        79,
+                                        806,
+                                        101,
+                                        819
+                                    ],
+                                    "type": "text",
+                                    "content": "172"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 19
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 0,
+            "para_blocks": [
+                {
+                    "bbox": [
+                        104,
+                        74,
+                        224,
+                        91
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                74,
+                                224,
+                                91
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        74,
+                                        224,
+                                        91
+                                    ],
+                                    "type": "text",
+                                    "content": "1）所需的调度计划；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        94,
+                        224,
+                        111
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                94,
+                                224,
+                                111
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        94,
+                                        224,
+                                        111
+                                    ],
+                                    "type": "text",
+                                    "content": "2）节点电能量价格；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        115,
+                        224,
+                        132
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                115,
+                                224,
+                                132
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        115,
+                                        224,
+                                        132
+                                    ],
+                                    "type": "text",
+                                    "content": "3）所需的备用计划；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        103,
+                        136,
+                        212,
+                        152
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                103,
+                                136,
+                                212,
+                                152
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        103,
+                                        136,
+                                        212,
+                                        152
+                                    ],
+                                    "type": "text",
+                                    "content": "4）备用出清价格。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        104,
+                        156,
+                        393,
+                        173
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                156,
+                                393,
+                                173
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        156,
+                                        393,
+                                        173
+                                    ],
+                                    "type": "text",
+                                    "content": "电能量与备用共同优化的最优潮流问题可以表述为"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        185,
+                        178,
+                        414,
+                        207
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                185,
+                                178,
+                                414,
+                                207
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        185,
+                                        178,
+                                        414,
+                                        207
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\mathrm{最小化} F (p ^ {g}, r) = \\sum_ {i \\in G} c _ {i} (p _ {i} ^ {g}) + \\sum_ {j \\in R} r _ {j} * b _ {j}\\tag{8-19}",
+                                    "image_path": "5ed95ed3b1bfd145b575acfe9f0df55fc328895dbca0f724f4591d9c0feae239.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        104,
+                        208,
+                        166,
+                        225
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                208,
+                                166,
+                                225
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        208,
+                                        166,
+                                        225
+                                    ],
+                                    "type": "text",
+                                    "content": "约束条件:"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        230,
+                        228,
+                        371,
+                        247
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                230,
+                                228,
+                                371,
+                                247
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        230,
+                                        228,
+                                        371,
+                                        247
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "- p ^ {g} + p ^ {d} + g (\\theta) = 0 \\longleftrightarrow \\lambda^ {e}\\tag{8-20}",
+                                    "image_path": "c33bf8c8cefb63cd0bb28d85c4fd8b0a4569cfdf978810028191b9e9692fe1d7.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        260,
+                        250,
+                        339,
+                        267
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                260,
+                                250,
+                                339,
+                                267
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        260,
+                                        250,
+                                        339,
+                                        267
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "h (\\theta) \\leqslant \\bar {s} \\longleftrightarrow \\mu\\tag{8-21}",
+                                    "image_path": "ac776f27b4df65e5a517c0d21e0bbffc74d5f753afe60e17afb8131e1183547c.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        104,
+                        270,
+                        276,
+                        287
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                270,
+                                276,
+                                287
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        270,
+                                        276,
+                                        287
+                                    ],
+                                    "type": "text",
+                                    "content": "与备用市场出清相关的约束为"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        247,
+                        292,
+                        352,
+                        321
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                247,
+                                292,
+                                352,
+                                321
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        247,
+                                        292,
+                                        352,
+                                        321
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\sum_ {j \\in R} r _ {j} \\geqslant R _ {\\mathrm{sys}} \\longleftrightarrow \\alpha\\tag{8-22}",
+                                    "image_path": "901cf73031eafb5d0264304de480e5ac33b18e9899b2a89860c806038bfc76e5.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "bbox": [
+                        246,
+                        323,
+                        349,
+                        342
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                246,
+                                323,
+                                349,
+                                342
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        246,
+                                        323,
+                                        349,
+                                        342
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} - r _ {i} \\geqslant p _ {i} ^ {g ^ {-}} \\longleftrightarrow \\eta_ {i} ^ {-}\\tag{8-23}",
+                                    "image_path": "b65a1ba38c27db8162846dcac56e82124e6dcdfb862ece39dc08e671b6c5e6a6.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "bbox": [
+                        246,
+                        344,
+                        348,
+                        364
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                246,
+                                344,
+                                348,
+                                364
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        246,
+                                        344,
+                                        348,
+                                        364
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "r _ {i} + p _ {i} ^ {g} \\leqslant p _ {i} ^ {g ^ {+}} \\longleftrightarrow \\eta_ {i} ^ {+}\\tag{8-24}",
+                                    "image_path": "aa129c0326cc4f628c8e66c3b7ef90d9ba06fb1215f25d7ce0b31072c256c458.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "bbox": [
+                        258,
+                        367,
+                        340,
+                        384
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                258,
+                                367,
+                                340,
+                                384
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        258,
+                                        367,
+                                        340,
+                                        384
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} = 0, \\forall i \\notin G\\tag{8-25}",
+                                    "image_path": "f7ee365b161552b1ba133fc377f36720bd83df717bc4a30838f04e703188fb7a.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14
+                },
+                {
+                    "bbox": [
+                        76,
+                        388,
+                        521,
+                        528
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                76,
+                                388,
+                                521,
+                                528
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": "式（18-19）~式（18-25）中，"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "r_{j}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为备用供应商 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "j"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 提供的备用规模；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "b_{j}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为备用供应商提交的备用价格；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "j \\in R"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": "，"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "R"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为参与备用市场的备用供应商集合，系统中发电机集合为该集合 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "G"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 的子集；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "R_{\\mathrm{sys}}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为系统备用需求；"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "r_{i}"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 为发电机 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "i"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 出清的备用。式（8-23）和式（8-24）表示任何参与的发电机出力和出清备用之和不应小于其最小出力或大于其最大出力。与系统备用需求相关的影子价格 "
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\alpha"
+                                },
+                                {
+                                    "bbox": [
+                                        76,
+                                        388,
+                                        521,
+                                        528
+                                    ],
+                                    "type": "text",
+                                    "content": " 代表整个系统的备用市场出清价格。这也相当于（固定）备用需求每次增量变化的最小总成本增量。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        77,
+                        539,
+                        223,
+                        558
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                539,
+                                223,
+                                558
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        539,
+                                        223,
+                                        558
+                                    ],
+                                    "type": "text",
+                                    "content": "8.1.3 统一价格拍卖"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        77,
+                        570,
+                        520,
+                        751
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                570,
+                                520,
+                                751
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        570,
+                                        520,
+                                        751
+                                    ],
+                                    "type": "text",
+                                    "content": "基于分区或节点定价方法的市场出清过程会产生市场出清\n表示需求与供给相交点。然而这一过程本身并没有说明哪些市场参\n产电力时按何种价格支付或收取费用。如果市场出清规则基于统一\n时假设系统中没有阻塞，那么报价等于或高于出清价格的买家将按出、\n所购买电量，报价等于或低于出清价格的供应商将按出清价获得费用。\n当电能量市场出清价格为 50 $/(MW·h)，一个边际成本为 20 $/(MW\n的发电机组将按 50 $/(MW·h) 获得收入。30 $/(MW·h) 的超边际利润，\n于弥补机组固定成本。事实上，所有市场上出清的供应商都按最后边际机组对\n应报价进行结算。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 17,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        77,
+                        753,
+                        518,
+                        792
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                77,
+                                753,
+                                518,
+                                792
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        77,
+                                        753,
+                                        518,
+                                        792
+                                    ],
+                                    "type": "text",
+                                    "content": "对于节点定价机制，如果系统发生阻塞，那么系统中每个节点的市场出清价格都可能会不同。这种情况下，每个用户按照负荷节点出清价格进行支付，"
+                                }
+                            ]
+                        },
+                        {
+                            "bbox": [
+                                89,
+                                74,
+                                530,
+                                132
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        89,
+                                        74,
+                                        530,
+                                        132
+                                    ],
+                                    "type": "text",
+                                    "content": "统边际电价。在标准分解方法下，参考节点的选择非常重要，因为不同参考节点可能会对标准边际电价中的各组成部分带来不同的结果。无论选择哪个节点为参考节点，最终的边际电价都是相同的。",
+                                    "cross_page": true
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 18,
+                    "merge_prev": false
+                }
+            ]
+        },
+        {
+            "preproc_blocks": [
+                {
+                    "bbox": [
+                        89,
+                        74,
+                        530,
+                        132
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                89,
+                                74,
+                                530,
+                                132
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        89,
+                                        74,
+                                        530,
+                                        132
+                                    ],
+                                    "type": "text",
+                                    "content": "统边际电价。在标准分解方法下，参考节点的选择非常重要，因为不同参考节点可能会对标准边际电价中的各组成部分带来不同的结果。无论选择哪个节点为参考节点，最终的边际电价都是相同的。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        90,
+                        136,
+                        530,
+                        194
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                136,
+                                530,
+                                194
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        136,
+                                        530,
+                                        194
+                                    ],
+                                    "type": "text",
+                                    "content": "目前，阿根廷、智利、爱尔兰、新西兰、俄罗斯、新加坡和美国的电力市场都采用节点边际电价（LMP）方法。这种设计明确了电气节点的重要程度并应反映在价格中，所有主体根据所在节点对应的节点价格进行结算。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        116,
+                        195,
+                        189,
+                        211
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                195,
+                                189,
+                                211
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        195,
+                                        189,
+                                        211
+                                    ],
+                                    "type": "text",
+                                    "content": "1. 数学公式"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        90,
+                        216,
+                        531,
+                        315
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                216,
+                                531,
+                                315
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        216,
+                                        531,
+                                        315
+                                    ],
+                                    "type": "text",
+                                    "content": "为便于理解电力市场下的节点电价，这里提供了一个基本的、简短的节点电价数学公式。一个节点的边际电价指在不违反任何预先确定的系统安全限制的情况下，在该节点提供额外负荷增量的边际成本。利用最优潮流（OPF）问题的拉格朗日解法，通过采用公式中等式和不等式约束相关的拉格朗日乘子（影子价格）可以确定边际电价。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        90,
+                        317,
+                        531,
+                        417
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                317,
+                                531,
+                                417
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        317,
+                                        531,
+                                        417
+                                    ],
+                                    "type": "text",
+                                    "content": "计算边际电价所需的关键输入变量包括机组报价、负荷报价（固定报价或响应型报价）、发电机组运行约束（每台机组最小和最大出力限值、适用的爬坡限值）、输电网参数和拓扑，以及线路潮流限值（最小和最大）。其他例如节点的电压限值或环境约束等并没有明确地包含在边际电价计算中。每台机组的环境约束被假定隐含在机组报价曲线模型中。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        90,
+                        419,
+                        530,
+                        476
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                419,
+                                530,
+                                476
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        419,
+                                        530,
+                                        476
+                                    ],
+                                    "type": "text",
+                                    "content": "目前工程实践和主流研究中，节点边际电价的主要计算方法是在基于最优潮流的市场模型基础上，利用拉格朗日公式形成目标函数。节点边际电价的一般公式可以写成如下的最优潮流问题："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        236,
+                        481,
+                        384,
+                        508
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                236,
+                                481,
+                                384,
+                                508
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        236,
+                                        481,
+                                        384,
+                                        508
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\mathrm{最小化} F (p ^ {g}) = \\sum_ {i \\in G} c _ {i} (p _ {i} ^ {g})",
+                                    "image_path": "9f26fee5ff4b722dc169769ee9264c619e6b3e6292d13805fe129564b1a30631.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        117,
+                        510,
+                        178,
+                        526
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                117,
+                                510,
+                                178,
+                                526
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        117,
+                                        510,
+                                        178,
+                                        526
+                                    ],
+                                    "type": "text",
+                                    "content": "约束条件:"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        243,
+                        528,
+                        382,
+                        547
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                243,
+                                528,
+                                382,
+                                547
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        243,
+                                        528,
+                                        382,
+                                        547
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "- p ^ {g} + p ^ {d} + g (\\theta) = 0 \\longleftrightarrow \\lambda^ {e}\\tag{8-2}",
+                                    "image_path": "612b1fd4fef9e0339a0a8a5c135d7ddebf5b7226b4b93c58fc8759ebe8e62669.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        273,
+                        550,
+                        351,
+                        567
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                273,
+                                550,
+                                351,
+                                567
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        273,
+                                        550,
+                                        351,
+                                        567
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "h (\\theta) \\leqslant \\bar {s} \\longleftrightarrow \\mu\\tag{8-3}",
+                                    "image_path": "839c9e176b118bda12d5f8347a41f6c39a8fa0d6dac603c5e584b633758b2e9d.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "bbox": [
+                        220,
+                        569,
+                        401,
+                        587
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                220,
+                                569,
+                                401,
+                                587
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        569,
+                                        401,
+                                        587
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g ^ {-}} \\leqslant p _ {i} ^ {g} \\leqslant p _ {i} ^ {g ^ {+}} \\longleftrightarrow \\eta_ {i} ^ {-}, \\eta_ {i} ^ {+}; \\forall i \\in G\\tag{8-4}",
+                                    "image_path": "e63bf8ca7601aa4ca4f2f856385552b90c667b45fcf4faf389f973411bd1113c.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "bbox": [
+                        271,
+                        591,
+                        352,
+                        608
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                271,
+                                591,
+                                352,
+                                608
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        271,
+                                        591,
+                                        352,
+                                        608
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} = 0, \\forall i \\notin G\\tag{8-5}",
+                                    "image_path": "952df73af26d52c47450cae6996d951c90787dd47e8694c284dd4d191bb71351.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "bbox": [
+                        90,
+                        612,
+                        528,
+                        715
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                612,
+                                528,
+                                715
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": "式中，"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\theta \\in \\Re^n"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为状态变量（节点的电压相角，参考节点的角度除外）；函数 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "g(\\theta): \\Re^n \\longmapsto \\Re^{n+1}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为所有节点的有功功率潮流函数，包括非零支路电阻造成的损耗；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p^g(p^d) \\in \\Re^{n+1}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为每个节点注入（或输出）功率，并且有 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^g \\equiv 0 (i \\notin G)"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": "；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^{g-}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 和 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^{g+}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为节点 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "i"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 处发电机发电功率的下限和上限；函数 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "h(\\theta): \\Re^n \\longmapsto \\Re^{|B|}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为以电压相角表示的电力支路有功潮流；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\bar{s}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为电力支路有功潮流的限值。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        115,
+                        718,
+                        329,
+                        734
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                115,
+                                718,
+                                329,
+                                734
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        115,
+                                        718,
+                                        329,
+                                        734
+                                    ],
+                                    "type": "text",
+                                    "content": "2. 基于直流最优潮流的节点电价公式"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        91,
+                        738,
+                        528,
+                        775
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                91,
+                                738,
+                                528,
+                                775
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        91,
+                                        738,
+                                        528,
+                                        775
+                                    ],
+                                    "type": "text",
+                                    "content": "目前美国的所有节点市场采用的都是基于直流潮流的节点电价公式。为了使直流潮流模型能够近似交流电力系统，需要提出以下几个假设："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        116,
+                        778,
+                        276,
+                        794
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                778,
+                                276,
+                                794
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        778,
+                                        276,
+                                        794
+                                    ],
+                                    "type": "text",
+                                    "content": "1）无功平衡方程可以忽略；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16,
+                    "merge_prev": false
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        92,
+                        31,
+                        217,
+                        47
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                92,
+                                31,
+                                217,
+                                47
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        92,
+                                        31,
+                                        217,
+                                        47
+                                    ],
+                                    "type": "text",
+                                    "content": "电力市场：理论与应用"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        93,
+                        810,
+                        114,
+                        822
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                93,
+                                810,
+                                114,
+                                822
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        93,
+                                        810,
+                                        114,
+                                        822
+                                    ],
+                                    "type": "text",
+                                    "content": "166"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 17
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 1,
+            "para_blocks": [
+                {
+                    "bbox": [
+                        89,
+                        74,
+                        530,
+                        132
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [],
+                    "index": 1,
+                    "merge_prev": false,
+                    "lines_deleted": true
+                },
+                {
+                    "bbox": [
+                        90,
+                        136,
+                        530,
+                        194
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                136,
+                                530,
+                                194
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        136,
+                                        530,
+                                        194
+                                    ],
+                                    "type": "text",
+                                    "content": "目前，阿根廷、智利、爱尔兰、新西兰、俄罗斯、新加坡和美国的电力市场都采用节点边际电价（LMP）方法。这种设计明确了电气节点的重要程度并应反映在价格中，所有主体根据所在节点对应的节点价格进行结算。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        116,
+                        195,
+                        189,
+                        211
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                195,
+                                189,
+                                211
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        195,
+                                        189,
+                                        211
+                                    ],
+                                    "type": "text",
+                                    "content": "1. 数学公式"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        90,
+                        216,
+                        531,
+                        315
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                216,
+                                531,
+                                315
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        216,
+                                        531,
+                                        315
+                                    ],
+                                    "type": "text",
+                                    "content": "为便于理解电力市场下的节点电价，这里提供了一个基本的、简短的节点电价数学公式。一个节点的边际电价指在不违反任何预先确定的系统安全限制的情况下，在该节点提供额外负荷增量的边际成本。利用最优潮流（OPF）问题的拉格朗日解法，通过采用公式中等式和不等式约束相关的拉格朗日乘子（影子价格）可以确定边际电价。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        90,
+                        317,
+                        531,
+                        417
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                317,
+                                531,
+                                417
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        317,
+                                        531,
+                                        417
+                                    ],
+                                    "type": "text",
+                                    "content": "计算边际电价所需的关键输入变量包括机组报价、负荷报价（固定报价或响应型报价）、发电机组运行约束（每台机组最小和最大出力限值、适用的爬坡限值）、输电网参数和拓扑，以及线路潮流限值（最小和最大）。其他例如节点的电压限值或环境约束等并没有明确地包含在边际电价计算中。每台机组的环境约束被假定隐含在机组报价曲线模型中。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        90,
+                        419,
+                        530,
+                        476
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                419,
+                                530,
+                                476
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        419,
+                                        530,
+                                        476
+                                    ],
+                                    "type": "text",
+                                    "content": "目前工程实践和主流研究中，节点边际电价的主要计算方法是在基于最优潮流的市场模型基础上，利用拉格朗日公式形成目标函数。节点边际电价的一般公式可以写成如下的最优潮流问题："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        236,
+                        481,
+                        384,
+                        508
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                236,
+                                481,
+                                384,
+                                508
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        236,
+                                        481,
+                                        384,
+                                        508
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "\\mathrm{最小化} F (p ^ {g}) = \\sum_ {i \\in G} c _ {i} (p _ {i} ^ {g})",
+                                    "image_path": "9f26fee5ff4b722dc169769ee9264c619e6b3e6292d13805fe129564b1a30631.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        117,
+                        510,
+                        178,
+                        526
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                117,
+                                510,
+                                178,
+                                526
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        117,
+                                        510,
+                                        178,
+                                        526
+                                    ],
+                                    "type": "text",
+                                    "content": "约束条件:"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        243,
+                        528,
+                        382,
+                        547
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                243,
+                                528,
+                                382,
+                                547
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        243,
+                                        528,
+                                        382,
+                                        547
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "- p ^ {g} + p ^ {d} + g (\\theta) = 0 \\longleftrightarrow \\lambda^ {e}\\tag{8-2}",
+                                    "image_path": "612b1fd4fef9e0339a0a8a5c135d7ddebf5b7226b4b93c58fc8759ebe8e62669.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        273,
+                        550,
+                        351,
+                        567
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                273,
+                                550,
+                                351,
+                                567
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        273,
+                                        550,
+                                        351,
+                                        567
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "h (\\theta) \\leqslant \\bar {s} \\longleftrightarrow \\mu\\tag{8-3}",
+                                    "image_path": "839c9e176b118bda12d5f8347a41f6c39a8fa0d6dac603c5e584b633758b2e9d.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "bbox": [
+                        220,
+                        569,
+                        401,
+                        587
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                220,
+                                569,
+                                401,
+                                587
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        569,
+                                        401,
+                                        587
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g ^ {-}} \\leqslant p _ {i} ^ {g} \\leqslant p _ {i} ^ {g ^ {+}} \\longleftrightarrow \\eta_ {i} ^ {-}, \\eta_ {i} ^ {+}; \\forall i \\in G\\tag{8-4}",
+                                    "image_path": "e63bf8ca7601aa4ca4f2f856385552b90c667b45fcf4faf389f973411bd1113c.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "bbox": [
+                        271,
+                        591,
+                        352,
+                        608
+                    ],
+                    "type": "interline_equation",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                271,
+                                591,
+                                352,
+                                608
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        271,
+                                        591,
+                                        352,
+                                        608
+                                    ],
+                                    "type": "interline_equation",
+                                    "content": "p _ {i} ^ {g} = 0, \\forall i \\notin G\\tag{8-5}",
+                                    "image_path": "952df73af26d52c47450cae6996d951c90787dd47e8694c284dd4d191bb71351.jpg"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "bbox": [
+                        90,
+                        612,
+                        528,
+                        715
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                90,
+                                612,
+                                528,
+                                715
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": "式中，"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\theta \\in \\Re^n"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为状态变量（节点的电压相角，参考节点的角度除外）；函数 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "g(\\theta): \\Re^n \\longmapsto \\Re^{n+1}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为所有节点的有功功率潮流函数，包括非零支路电阻造成的损耗；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p^g(p^d) \\in \\Re^{n+1}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为每个节点注入（或输出）功率，并且有 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^g \\equiv 0 (i \\notin G)"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": "；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^{g-}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 和 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "p_i^{g+}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为节点 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "i"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 处发电机发电功率的下限和上限；函数 "
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "h(\\theta): \\Re^n \\longmapsto \\Re^{|B|}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为以电压相角表示的电力支路有功潮流；"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "inline_equation",
+                                    "content": "\\bar{s}"
+                                },
+                                {
+                                    "bbox": [
+                                        90,
+                                        612,
+                                        528,
+                                        715
+                                    ],
+                                    "type": "text",
+                                    "content": " 为电力支路有功潮流的限值。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        115,
+                        718,
+                        329,
+                        734
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                115,
+                                718,
+                                329,
+                                734
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        115,
+                                        718,
+                                        329,
+                                        734
+                                    ],
+                                    "type": "text",
+                                    "content": "2. 基于直流最优潮流的节点电价公式"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14,
+                    "level": 2
+                },
+                {
+                    "bbox": [
+                        91,
+                        738,
+                        528,
+                        775
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                91,
+                                738,
+                                528,
+                                775
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        91,
+                                        738,
+                                        528,
+                                        775
+                                    ],
+                                    "type": "text",
+                                    "content": "目前美国的所有节点市场采用的都是基于直流潮流的节点电价公式。为了使直流潮流模型能够近似交流电力系统，需要提出以下几个假设："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15,
+                    "merge_prev": false
+                },
+                {
+                    "bbox": [
+                        116,
+                        778,
+                        276,
+                        794
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                778,
+                                276,
+                                794
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        778,
+                                        276,
+                                        794
+                                    ],
+                                    "type": "text",
+                                    "content": "1）无功平衡方程可以忽略；"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16,
+                    "merge_prev": false
+                }
+            ]
+        }
+    ],
+    "_backend": "hybrid",
+    "_effort": "medium",
+    "_ocr_enable": true,
+    "_version_name": "3.4.4"
+}
