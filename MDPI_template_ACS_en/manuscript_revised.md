@@ -1080,14 +1080,14 @@ The authors declare no conflicts of interest. The funder had no role in study de
 
 # Nomenclature and Abbreviations
 
-Symbols are grouped by model component. In combined entries, units follow the order of symbols; “—” denotes dimensionless or not applicable.
+Symbols are organized into sets and indices, parameters, variables, and abbreviations. Parameters and variables are grouped by model component. Variables include decision and auxiliary variables and state or derived quantities. Units in combined entries follow the symbol order; “—” denotes dimensionless or not applicable.
 
 ## Sets and indices
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
 | $t,\tau,t_0,t_D$ | Scheduling period, summation period, and batch release and deadline periods | — |
-| $u,v$; $i,j,a,n,g,m,k$ | Indices of data centers; source/destination and general regions, buses, generators, consortia, and bid blocks | — |
+| $u,v$； $i,j,a,n,g,m,k$ | 数据中心；迁出/迁入区域、一般区域、节点、机组、联合体及报价档位的索引 | — |
 | $d,D,e,L,l$ | Elapsed-period index and limit, task-arrival sample index and count, and line index | — |
 | $s\in\{0,c\}$ | Operating state: no migration or migration activation | — |
 | $U,U_i,V_j,G_j$ | All data centers, source centers, destination centers, and destination complementary upward-reserve generators | — |
@@ -1097,79 +1097,100 @@ Symbols are grouped by model component. In combined entries, units follow the or
 | $\mathcal J_{\mathrm{sch}},\mathcal N_{\mathrm{RE}}$ | Sets of monitored tie lines and renewable-energy buses | — |
 | $\mathcal W,\mathcal W_t$ | Renewable-error box sets for the full horizon and one period | — |
 | $\mathcal C_{\mathrm{opt},e},\mathcal C_{\mathrm{fea},e}$ | Index sets of sample optimality and feasibility cuts | — |
+| $IDC,B_{\mathrm{IDC}}^{ij},\mathcal P_m,G_j(m),\mathcal N_g$ | Sets of IDC buses, interregional center pairs, consortium migration paths, destination generators, and generator offer blocks | — |
+| $N,M$ | Task-class labels: not yet migrated and already migrated | — |
 
-## Data-center tasks and migration
+## Parameters
+
+### Data-center tasks and migration
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
 | $\Delta t,s$ | Scheduling-period duration; average data size per task | h; GB/task |
-| $a_{u,t}(\xi),\widehat a_{u,t},\xi_{u,t},a_{u,t,e}$ | External task-arrival rate, forecast rate, forecast error, and sample arrival rate | tasks/h |
-| $p_{u,t,e}^{(d)},q_{u,t,e}^{(d)},r_{u,t,e}^{(d)},y_{u\to v,t,e}^{(d)}$ | Processing, available queue, remaining queue, and outgoing migration rates by elapsed period | tasks/h |
-| $p_{u,t,e},y_{u\to v,t,e},\overline p_{u,t}$ | Total processing and migration rates and deterministic processing limit | tasks/h |
-| $B_{uv,t},\overline B_{uv},S_{uv,t,e}$ | Allocated bandwidth, physical bandwidth limit, and data migrated in a period | GB/h; GB/h; GB |
-| $d_{uv},c_f$ | Route distance and effective propagation speed in fiber | km; km/s |
-| $\tau_{\mathrm{tx},uv,t,e},\tau_{\mathrm{prop},uv}$ | Transmission time and propagation delay | h |
-| $n_{\mathrm{tx},uv,t,e},n_{uv,t,e}$ | Transmission-period count and arrival-period offset including propagation | — |
-| $T_{\mathrm{res},t},p_{\mathrm{base},u,t}$ | Reserve response window and no-migration baseline processing rate | h; tasks/h |
-| $\alpha_{u,t},\beta_{i,t}$ | Facility-power coefficient per unit processing rate and fixed power | MWh/task; MW |
-| $E_{\mathrm{send},uv,t},E_{\mathrm{recv},uv,t},P_{\mathrm{mig},u,t}$ | Additional sending and receiving energy and associated facility power | kWh; kWh; MW |
-| $P_{\mathrm{IDC},i,t},P_{\mathrm{DC},u,t,e}(x^s)$ | Aggregate regional data-center power and a center’s sample-state power | MW |
-| $M_{u\to v}^{i\to j}(t),M_{\mathrm{total}}^{i\to j}(t)$ | Transferable load capacity of a path and between regions | MW |
-| $R_{\mathrm{release}}^{i,u}(t),R_{\mathrm{release}}^i(t)$ | Net released power of a center and source region | MW |
-| $R_{\mathrm{consume}}^{j,v}(t),R_{\mathrm{consume},e}^{j}(t)$ | Additional destination-center power and sample-specific complementary generation-reserve requirement | MW |
-| $\Delta D_{j,t,e}^{\mathrm{dest}},\Delta I_{\mathrm{DC},n,t,e}$ | Destination-region load increase and change in data-center bus injection | MW |
+| $\widehat a_{u,t},\overline p_{u,t},\overline B_{uv}$ | Forecast task-arrival rate, deterministic processing limit, and migration-link bandwidth limit | tasks/h; tasks/h; GB/h |
+| $d_{uv},c_f,\tau_{\mathrm{prop},uv}$ | Route distance, effective propagation speed in fiber, and distance-based propagation delay | km; km/s; h |
+| $T_{\mathrm{res},t},p_{\mathrm{base},u,t}$ | Reserve response window and prescribed no-migration baseline processing rate | h; tasks/h |
+| $\alpha_{u,t},\beta_{i,t},\beta_{n,t}$ | Facility-power coefficient per processing rate and regional and bus fixed power | MWh/task; MW; MW |
 
-## Power system and reserves
+### Power system and reserves
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
-| $D_{n,t}(x),D_{\mathrm{other},n,t},\beta_{n,t}$ | Total bus demand, other demand, and fixed data-center power | MW |
-| $P_{g,t},P_g^{\min},P_g^{\max},v_{g,t}$ | Base generator output, output limits, and commitment state | MW; MW; MW; — |
-| $r_{g,t}^{+},r_{g,t}^{-},R_{\mathrm{gen},g,t}$ | Directly sold positive and negative reserves and consortium-purchased destination complementary upward reserve | MW |
-| $\overline R_{g,t}^{+},\overline R_{g,t}^{-},RU_g,RD_g$ | Positive/negative reserve offer limits and upward/downward ramp rates | MW; MW; MW/h; MW/h |
-| $s_{g,t}^{\mathrm{on}},s_{g,t}^{\mathrm{off}},T_g^{\mathrm{on}},T_g^{\mathrm{off}}$ | Start-up and shut-down indicators and minimum on/off period counts | — |
-| $L_g^{\mathrm{init}},d_g^{\mathrm{init}},\tau_{\mathrm{resp}}$ | Elapsed and remaining initial-state periods and reserve response time | —; —; h |
-| $\widehat W_{n,t},\omega_{n,t},\Omega_{a,t}$ | Forecast renewable output, bus forecast error, and regional aggregate error | MW |
-| $\mu_{g,t},\delta_{g,t,e}^{s,\xi},P_{g,t,e}^{s}(\omega)$ | Generator affine participation factor, task-sample adjustment, and actual output | —; MW; MW |
-| $I_{n,t}^{0},\Delta P_{g,t,e}^{c}$ | Base bus net injection and generator output change due to migration activation | MW |
+| $D_{\mathrm{other},n,t},\widehat W_{n,t},D_{a,t}^{+},D_{a,t}^{-}$ | Other bus demand, forecast renewable output, and regional positive and negative load-following reserve requirements | MW |
+| $P_g^{\min},P_g^{\max},\overline R_{g,t}^{+},\overline R_{g,t}^{-}$ | Generator output limits and positive and negative reserve offer limits | MW |
+| $RU_g,RD_g,\tau_{\mathrm{resp}}$ | Generator upward and downward ramp rates and reserve response time | MW/h; MW/h; h |
+| $T_g^{\mathrm{on}},T_g^{\mathrm{off}},L_g^{\mathrm{init}},d_g^{\mathrm{init}}$ | Minimum on/off period counts and elapsed and remaining initial-state periods | — |
 | $G_{l,n},G_{\mathrm{tie},j,n}$ | Bus-to-line and bus-to-tie-line power-transfer distribution factors | — |
-| $F_{l,t,e}^{s}(\omega),F_{\mathrm{tie},j,t,e}^{s}(\omega)$ | Actual line and tie-line flows under a sample and operating state | MW |
-| $F_{\mathrm{sch},j,t},\underline F_l,\overline F_l,\underline F_{\mathrm{tie},j},\overline F_{\mathrm{tie},j}$ | Scheduled base tie-line flow and line/tie-line flow limits | MW |
-| $A_{l,n,t},A_{\mathrm{tie},j,n,t}$ | Net line and tie-line flow sensitivities to renewable error at a bus | — |
-| $D_{a,t}^{+},D_{a,t}^{-}$ | Regional positive and negative load-following reserve requirements | MW |
+| $\underline F_l,\overline F_l,\underline F_{\mathrm{tie},j},\overline F_{\mathrm{tie},j}$ | Line and tie-line flow limits | MW |
 
-## Market transactions and costs
+### Market transactions and costs
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
-| $R_{\mathrm{virtual}}^{i\leftarrow j}(t),R_{\mathrm{bid}}^{i\leftarrow j}(t)$ | Available interregional virtual reserve and consortium offer capacity | MW |
-| $\mathcal P_m,G_j(m),\mathcal N_g$ | Feasible migration paths, destination generators, and existing generator offer blocks | — |
-| $\overline d_{m,p,t},d_{m,p,t},r_{m,t}$ | DCO path offer limit, accepted source net reserve, and consortium award | MW |
-| $\overline z_{g,n,t},z_{m,g,n,t}$ | GO generator-block complementary upward-reserve offer limit and capacity accepted for a consortium | MW |
-| $\lambda_{\mathrm{DCO},m,p,t},\lambda_{\mathrm{GO},g,n,t},\lambda_{\mathrm{profit},m,t}$ | DCO and GO unit offers and margin per unit of source reserve | CNY/MWh |
-| $\lambda_{g,t}^{+},\lambda_{g,t}^{-}$ | Direct generator positive and negative reserve offers | CNY/MWh |
-| $C_{m,t}^{\mathrm{bid}}$ | Consortium activation cost including both participants' offers and margin | CNY |
-| $p_{\mathrm{base},u,t},P^{\mathrm{base}}_{m,t},R^{\mathrm{meas}}_{m,t}$ | Baseline processing rate, consortium source baseline power, and metered delivery | tasks/h; MW; MW |
-| $P^{\mathrm{meas}}_{m,t}$ | Consortium source-side metered power after activation | MW |
-| $\delta_{m,t},\epsilon_{\mathrm{market}},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | Delivery deviation, market tolerance, settlement factor, and settled capacity | —; —; —; MW |
-| $\lambda_{\mathrm{clear}}(t),R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$ | Marginal clearing price, consortium settlement receipt, and delivery deduction | CNY/MWh; CNY; CNY |
-| $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$ | Accepted offer-cost contributions and revenue allocation shares | CNY; CNY; —; — |
-| $C^{\mathrm{AS}}_{\mathrm{DCO},m,t},C^{\mathrm{AS}}_{\mathrm{GO},m,t}$ | Participant A--S cost allocations for the linear cost extension at fixed accepted combinations and prices | CNY; CNY |
-| $R_{\mathrm{revenue,DCO}}^{m}(t),R_{\mathrm{revenue,GO}-j}^{m}(t)$ | Settlement income received by the DCO and GO | CNY |
-| $C_{\mathrm{market}},F_g(P_{g,t}),SU_{g,t},c_g^{\mathrm{on}}$ | Market procurement cost, generator energy cost, start-up cost, and cost per start | CNY |
-| $\bar y_{u\to v},C_{\mathrm{mig}}^{u,v},C_{\mathrm{opp}}^{u,v},C_{\mathrm{risk},legacy}^{u,v}$ | Case-study path migration-rate limit and per-task migration, opportunity, and empirical risk costs used in the baseline case | tasks/h; CNY/task; CNY/task; CNY/task |
+| $\overline d_{m,p,t},\overline z_{g,n,t}$ | DCO path and GO generator-block reserve offer limits | MW |
+| $\lambda_{\mathrm{DCO},m,p,t},\lambda_{\mathrm{GO},g,n,t},\lambda_{\mathrm{profit},m,t},\lambda_{g,t}^{+},\lambda_{g,t}^{-}$ | Given DCO and GO offers, consortium margin, and generator positive and negative reserve offers | CNY/MWh |
+| $P^{\mathrm{base}}_{m,t},P^{\mathrm{meas}}_{m,t},\epsilon_{\mathrm{market}}$ | Registered source baseline power, metered power after activation, and market tolerance | MW; MW; — |
+| $c_g^{\mathrm{on}},\bar y_{u\to v}$ | Cost per generator start and case-study path migration-rate limit | CNY; tasks/h |
+| $C_{\mathrm{mig}}^{u,v},C_{\mathrm{opp}}^{u,v},C_{\mathrm{risk},legacy}^{u,v}$ | Given case-study per-task migration, opportunity, and empirical risk costs | CNY/task |
 
-## Uncertainty and solution method
+### Uncertainty and solution method
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
-| $\xi_e,e,L$ | Task-arrival error sample, sample index, and risk-sample count | tasks/h; —; — |
+| $\xi_{u,t},\xi_e,a_{u,t}(\xi),a_{u,t,e}$ | Random task-arrival forecast error, error sample, and corresponding external arrival rates (not decision variables) | tasks/h |
+| $\omega_{n,t},\Omega_{a,t}$ | Bus renewable forecast error and regional aggregate error (uncertain inputs) | MW |
 | $\underline\omega_{n,t},\overline\omega_{n,t},\underline\Omega_{a,t},\overline\Omega_{a,t}$ | Box bounds on bus and regional renewable errors | MW |
-| $H_e(x),\eta,z_e,\psi,\theta$ | Sample deadline loss, VaR quantile threshold, tail excess, CVaR limit, and confidence level | tasks; tasks; tasks; tasks; — |
-| $x^0,x^c,X,h_t(e),\bar p_{u,t,h}^{s}$ | No-migration and migration plans, master decisions, observed arrival history, and history-indexed processing rate | —; —; —; —; tasks/h |
-| $Y_e,Q_e(X),q_e$ | Continuous sample-subproblem variables, minimum deadline loss, and master-problem lower bound | component-specific; tasks; tasks |
-| $W_e,T_e,b_e,c_e$ | Subproblem constraint matrices, right-hand-side vector, and objective coefficients | implied by the corresponding constraints |
-| $\pi_{e,j},\rho_{e,j}$ | Dual solution for a sample optimality cut and extreme ray for a feasibility cut | implied by the corresponding constraints |
+| $\psi,\theta,h_t(e)$ | CVaR tolerance, confidence level, and observed sample arrival history | tasks; —; — |
+| $W_e,T_e,b_e,c_e$ | Subproblem coefficient matrices, right-hand-side vector, and objective coefficients formed with the master decisions fixed | implied by the corresponding constraints |
+
+## Variables
+
+### Data-center tasks and migration
+
+| Symbol | Meaning | Unit |
+| --- | --- | --- |
+| $p_{u,t,e}^{(d)},p_{u,t,e},p_{u,t}^{c},y_{u\to v,t,e}^{(d)},y_{u\to v,t,e}$ | Layer and total processing rates, nominal activation processing rate, and migration rates (decision variables) | tasks/h |
+| $q_{u,t,e}^{(d)},r_{u,t,e}^{(d)}$ | Available and remaining queue rates (state quantities) | tasks/h |
+| $q^{N,(d)},q^{M,(d)},p^{N,(d)},p^{M,(d)},r^{N,(d)},r^{M,(d)}$ | Queue states and processing decisions for both task classes (center, period, and sample indices omitted) | tasks/h |
+| $S_{uv,t},\tau_{\mathrm{tx},uv,t},n_{uv,t}$ | Period migration data volume, transmission time, and arrival offset (derived quantities) | GB; h; — |
+| $B_{uv,t},B_{uv,t,e}$ | Allocated link bandwidth in the English task model (decision variable) | GB/h |
+| $S_{uv,t,e},\tau_{\mathrm{tx},uv,t,e},n_{\mathrm{tx},uv,t,e},n_{uv,t,e}$ | Sample-indexed migrated data, transmission time, transmission-period count, and arrival offset in the English task model (derived quantities) | GB; h; —; — |
+| $E_{\mathrm{send},uv,t},E_{\mathrm{recv},uv,t},E_{\mathrm{mig},u,t}$ | Additional sending, receiving, and total migration energy (derived quantities) | kWh |
+| $P_{\mathrm{mig},u,t},P_{\mathrm{proc},u,t},P_{\mathrm{IDC},i,t},P_{\mathrm{DC},u,t,e}(x^s)$ | Migration, processing, aggregate regional, and center-state power (derived quantities) | MW |
+| $M_{u\to v}^{i\to j}(t),M_{\mathrm{total}}^{i\to j}(t),R_{\mathrm{release}}^{i,u}(t),R_{\mathrm{release}}^i(t)$ | Path and regional transferable load and center and source-region net released power (derived quantities) | MW |
+| $R_{\mathrm{consume}}^{j,v}(t),R_{\mathrm{consume},e}^{j}(t),\Delta D_{j,t,e}^{\mathrm{dest}},\Delta I_{\mathrm{DC},n,t,e}$ | Destination additional power, auxiliary support capacity, and load and bus-injection changes | MW |
+| $I_{u,t,e}$ | Tasks departed but not yet arrived (state quantity) | tasks |
+
+### Power system and reserves
+
+| Symbol | Meaning | Unit |
+| --- | --- | --- |
+| $P_{g,t},r_{g,t}^{+},r_{g,t}^{-},R_{\mathrm{gen},g,t}$ | Base generator output, directly sold positive and negative reserve, and destination complementary upward reserve (decision variables) | MW |
+| $v_{g,t},s_{g,t}^{\mathrm{on}},s_{g,t}^{\mathrm{off}}$ | Binary commitment, start-up, and shut-down decisions | — |
+| $\mu_{g,t},\delta_{g,t,e}^{s,\xi}$ | Affine participation factor and task-sample generator adjustment (decision variables) | —; MW |
+| $D_{n,t}(x),P_{g,t,e}^{s}(\omega),I_{n,t}^{0},\Delta P_{g,t,e}^{c}$ | Bus demand, actual generator output, base net injection, and activation output change (derived quantities) | MW |
+| $F_{l,t,e}^{s}(\omega),F_{\mathrm{tie},j,t,e}^{s}(\omega),F_{\mathrm{sch},j,t}$ | Actual line and tie-line flows and scheduled base tie-line flow (derived quantities) | MW |
+| $A_{l,n,t},A_{\mathrm{tie},j,n,t}$ | Net flow sensitivities to renewable error (derived from participation factors) | — |
+
+### Market transactions and costs
+
+| Symbol | Meaning | Unit |
+| --- | --- | --- |
+| $R_{\mathrm{virtual}}^{i\leftarrow j}(t),R_{\mathrm{bid}}^{i\leftarrow j}(t),d_{m,p,t},z_{m,g,n,t},r_{m,t}$ | Available virtual reserve, offered capacity, and awarded path, generator, and consortium capacities | MW |
+| $R^{\mathrm{meas}}_{m,t},\delta_{m,t},\phi^{\mathrm{perf}}_{m,t},r^{\mathrm{settle}}_{m,t}$ | Metered delivery, deviation rate, performance factor, and settled capacity (derived quantities) | MW; —; —; MW |
+| $\lambda_{\mathrm{clear}}(t),C_{m,t}^{\mathrm{bid}},R_{\mathrm{revenue},m,t},C^{\mathrm{pen}}_{m,t}$ | Clearing price, consortium activation cost, settlement income, and delivery deduction (derived quantities) | CNY/MWh; CNY; CNY; CNY |
+| $C_{\mathrm{DCO},m,t},C_{\mathrm{GO},m,t},\phi_{\mathrm{DCO},m,t},\phi_{\mathrm{GO},m,t}$ | Participant accepted offer-cost contributions and income shares (derived quantities) | CNY; CNY; —; — |
+| $C^{\mathrm{AS}}_{\mathrm{DCO},m,t},C^{\mathrm{AS}}_{\mathrm{GO},m,t},R_{\mathrm{revenue,DCO}}^{m}(t),R_{\mathrm{revenue,GO}-j}^{m}(t)$ | Participant A–S cost allocations and allocated settlement income (derived quantities) | CNY |
+| $C_{\mathrm{market}},F_g(P_{g,t}),SU_{g,t}$ | Market procurement, energy, and start-up costs (derived quantities) | CNY |
+
+### Risk measures and solution method
+
+| Symbol | Meaning | Unit |
+| --- | --- | --- |
+| $H_{u,t_D,e},H_e,Q_e(X)$ | Center deadline loss, aggregate sample loss, and minimum subproblem loss (derived quantities) | tasks |
+| $\eta,z_e,q_e$ | VaR quantile threshold, tail excess, and Benders loss lower bound (auxiliary variables) | tasks |
+| $x^0,x^c,X,Y_e,\bar p_{u,t,h}^{s}$ | Baseline and activation plans, master decisions, continuous subproblem variables, and history-indexed processing rate | —; —; component-specific; component-specific; tasks/h |
+| $\pi_{e,j},\rho_{e,j}$ | Dual solution for an optimality cut and extreme ray for a feasibility cut (subproblem outputs) | implied by the corresponding constraints |
 
 ## Abbreviations
 
