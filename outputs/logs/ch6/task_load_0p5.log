@@ -1,0 +1,279 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 04:27:57 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/task_load_0p5.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147420 columns and 7552749 nonzeros (Min)
+Model fingerprint: 0xe9faedc0
+Model has 6615 linear objective coefficients
+Variable types: 145092 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 9e+01]
+
+Presolve removed 82513 rows and 63658 columns (presolve time = 5s)...
+Presolve removed 199843 rows and 64300 columns (presolve time = 10s)...
+Presolve removed 202071 rows and 66922 columns (presolve time = 15s)...
+Presolve removed 204576 rows and 67461 columns (presolve time = 20s)...
+Presolve removed 204527 rows and 67412 columns
+Presolve time: 20.17s
+Presolved: 263356 rows, 80008 columns, 2658430 nonzeros
+Variable types: 78785 continuous, 1223 integer (1223 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Elapsed ordering time = 5s
+Elapsed ordering time = 9s
+Elapsed ordering time = 10s
+Elapsed ordering time = 13s
+Elapsed ordering time = 15s
+Elapsed ordering time = 18s
+Elapsed ordering time = 20s
+Ordering time: 21.92s
+
+Barrier statistics:
+ Dense cols : 1682
+ AA' NZ     : 6.703e+06
+ Factor NZ  : 2.022e+08 (roughly 1.8 GB of memory)
+ Factor Ops : 3.738e+11 (roughly 3 seconds per iteration)
+ Threads    : 1
+
+Barrier performed 0 iterations in 46.32 seconds (50.07 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 10.75s (can be avoided by choosing Method=3)
+
+Solved with primal simplex
+
+Root relaxation: objective 3.077359e+02, 110706 iterations, 25.12 seconds (17.59 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  307.73593    0  373          -  307.73593      -     -   50s
+
+Cutting planes:
+  Gomory: 9
+  Cover: 72
+  Implied bound: 643
+  Clique: 4
+  MIR: 2970
+  StrongCG: 2
+  Flow cover: 1032
+  Zero half: 3
+  RLT: 106
+  Relax-and-lift: 200
+  PSD: 594
+
+Explored 1 nodes (112129 simplex iterations) in 120.22 seconds (141.35 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 0
+
+Time limit reached
+Best objective -, best bound 3.077359327402e+02, gap -
+
+User-callback calls 28367, time in user-callback 0.15 sec
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 04:30:21 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/task_load_0p5.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Unknown name 'dco_award_183' for Start - ignored
+Unknown name 'dco_award_184' for Start - ignored
+Unknown name 'dco_award_185' for Start - ignored
+Unknown name 'dco_award_186' for Start - ignored
+Unknown name 'dco_award_187' for Start - ignored
+Unknown name 'dco_award_188' for Start - ignored
+Unknown name 'dco_award_189' for Start - ignored
+Unknown name 'dco_award_190' for Start - ignored
+Unknown name 'dco_award_191' for Start - ignored
+Unknown name 'dco_award_192' for Start - ignored
+Unknown name 'dco_award_193' for Start - ignored
+Unknown name 'dco_award_194' for Start - ignored
+Unknown name 'dco_award_195' for Start - ignored
+Unknown name 'dco_award_196' for Start - ignored
+Unknown name 'dco_award_197' for Start - ignored
+Unknown name 'dco_award_198' for Start - ignored
+Unknown name 'dco_award_199' for Start - ignored
+Unknown name 'dco_award_200' for Start - ignored
+Unknown name 'dco_award_201' for Start - ignored
+Unknown name 'dco_award_202' for Start - ignored
+Unknown name 'dco_award_203' for Start - ignored
+Unknown name 'dco_award_204' for Start - ignored
+Unknown name 'dco_award_205' for Start - ignored
+Unknown name 'dco_award_206' for Start - ignored
+Unknown name 'dco_award_207' for Start - ignored
+Unknown name 'dco_award_208' for Start - ignored
+Unknown name 'dco_award_209' for Start - ignored
+Unknown name 'dco_award_210' for Start - ignored
+Unknown name 'dco_award_211' for Start - ignored
+Unknown name 'dco_award_212' for Start - ignored
+Unknown name 'dco_award_213' for Start - ignored
+Unknown name 'dco_award_214' for Start - ignored
+Unknown name 'dco_award_215' for Start - ignored
+Unknown name 'dco_award_216' for Start - ignored
+Unknown name 'dco_award_217' for Start - ignored
+Unknown name 'dco_award_218' for Start - ignored
+Unknown name 'dco_award_219' for Start - ignored
+Unknown name 'dco_award_220' for Start - ignored
+Unknown name 'dco_award_221' for Start - ignored
+Unknown name 'dco_award_222' for Start - ignored
+Unknown name 'dco_award_223' for Start - ignored
+Unknown name 'dco_award_224' for Start - ignored
+Unknown name 'dco_award_225' for Start - ignored
+Unknown name 'dco_award_226' for Start - ignored
+Unknown name 'dco_award_227' for Start - ignored
+Unknown name 'dco_award_228' for Start - ignored
+Unknown name 'dco_award_229' for Start - ignored
+Unknown name 'dco_award_230' for Start - ignored
+Unknown name 'dco_award_231' for Start - ignored
+Unknown name 'dco_award_232' for Start - ignored
+Unknown name 'dco_award_233' for Start - ignored
+Unknown name 'dco_award_234' for Start - ignored
+Unknown name 'dco_award_235' for Start - ignored
+Unknown name 'dco_award_236' for Start - ignored
+Unknown name 'dco_award_237' for Start - ignored
+Unknown name 'dco_award_238' for Start - ignored
+Unknown name 'dco_award_239' for Start - ignored
+Unknown name 'dco_award_240' for Start - ignored
+Unknown name 'dco_award_241' for Start - ignored
+Unknown name 'dco_award_242' for Start - ignored
+Unknown name 'dco_award_243' for Start - ignored
+Unknown name 'dco_award_244' for Start - ignored
+Unknown name 'dco_award_245' for Start - ignored
+Unknown name 'dco_award_246' for Start - ignored
+Unknown name 'dco_award_247' for Start - ignored
+Unknown name 'dco_award_248' for Start - ignored
+Unknown name 'dco_award_249' for Start - ignored
+Unknown name 'dco_award_250' for Start - ignored
+Unknown name 'dco_award_251' for Start - ignored
+Unknown name 'dco_award_252' for Start - ignored
+Unknown name 'dco_award_253' for Start - ignored
+Unknown name 'dco_award_254' for Start - ignored
+Unknown name 'dco_award_255' for Start - ignored
+Unknown name 'dco_award_256' for Start - ignored
+Unknown name 'dco_award_257' for Start - ignored
+Unknown name 'dco_award_258' for Start - ignored
+Unknown name 'dco_award_259' for Start - ignored
+Unknown name 'dco_award_260' for Start - ignored
+Unknown name 'dco_award_261' for Start - ignored
+Unknown name 'dco_award_262' for Start - ignored
+Unknown name 'dco_award_263' for Start - ignored
+Unknown name 'dco_award_264' for Start - ignored
+Unknown name 'dco_award_265' for Start - ignored
+Unknown name 'dco_award_266' for Start - ignored
+Unknown name 'dco_award_267' for Start - ignored
+Unknown name 'dco_award_268' for Start - ignored
+Unknown name 'dco_award_269' for Start - ignored
+Unknown name 'dco_award_270' for Start - ignored
+Unknown name 'dco_award_271' for Start - ignored
+Unknown name 'dco_award_272' for Start - ignored
+Unknown name 'dco_award_273' for Start - ignored
+Unknown name 'dco_award_274' for Start - ignored
+Unknown name 'dco_award_275' for Start - ignored
+Unknown name 'dco_award_276' for Start - ignored
+Unknown name 'dco_award_277' for Start - ignored
+Unknown name 'dco_award_278' for Start - ignored
+Unknown name 'dco_award_279' for Start - ignored
+Unknown name 'dco_award_280' for Start - ignored
+Unknown name 'dco_award_281' for Start - ignored
+Unknown name 'dco_award_282' for Start - ignored
+Unknown name 'dco_award_283' for Start - ignored
+Read solution from file outputs/logs/ch6/diag_demand3p5_fixed_incumbent.sol
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147420 columns and 7552749 nonzeros (Min)
+Model fingerprint: 0x0dfc2a06
+Model has 6615 linear objective coefficients
+Variable types: 145092 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 9e+01]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R9288 by 6.000000000
+
+Presolve removed 82513 rows and 63658 columns (presolve time = 5s)...
+Presolve removed 200095 rows and 64552 columns (presolve time = 10s)...
+Presolve removed 202071 rows and 66922 columns (presolve time = 15s)...
+Presolve removed 204429 rows and 67335 columns (presolve time = 20s)...
+Presolve removed 204527 rows and 67412 columns
+Presolve time: 21.38s
+Presolved: 263356 rows, 80008 columns, 2658430 nonzeros
+Variable types: 78785 continuous, 1223 integer (1223 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Elapsed ordering time = 5s
+Elapsed ordering time = 7s
+Elapsed ordering time = 10s
+Elapsed ordering time = 11s
+Elapsed ordering time = 15s
+Elapsed ordering time = 16s
+Elapsed ordering time = 20s
+Elapsed ordering time = 22s
+Elapsed ordering time = 25s
+Ordering time: 26.46s
+
+Barrier statistics:
+ Dense cols : 1682
+ AA' NZ     : 6.703e+06
+ Factor NZ  : 1.996e+08 (roughly 1.7 GB of memory)
+ Factor Ops : 3.617e+11 (roughly 3 seconds per iteration)
+ Threads    : 1
+
+Barrier performed 0 iterations in 53.08 seconds (50.25 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 11.17s (can be avoided by choosing Method=3)
+
+Solved with primal simplex
+
+Root relaxation: objective 3.077359e+02, 110196 iterations, 30.58 seconds (19.07 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  307.73593    0  373          -  307.73593      -     -   58s
+Another try with MIP start
+
+Explored 1 nodes (111195 simplex iterations) in 120.08 seconds (129.89 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 0
+
+Time limit reached
+Best objective -, best bound 3.077359327402e+02, gap -
+
+User-callback calls 34627, time in user-callback 0.20 sec
