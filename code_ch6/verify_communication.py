@@ -19,7 +19,7 @@ def main():
             assert m.Status==GRB.OPTIMAL
             audit=audit_arrivals(com)
             amount=sum(v.X for v in com['migration'].values())*s.tasks
-            expected=0 if bandwidth==0 else 80 if forced_offset==1 else 100
+            expected=0 if bandwidth==0 else 79.99 if forced_offset==1 else 100
             assert abs(amount-expected)<1e-6,(amount,expected)
             # Reprice with a different continuous objective: minimize migration.
             # Fixed arrival interval must still enforce its lower bound.

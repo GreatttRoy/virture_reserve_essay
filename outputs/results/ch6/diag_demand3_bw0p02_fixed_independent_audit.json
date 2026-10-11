@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "run_id": "diag_demand3_bw0p02_fixed",
+  "scope": "CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof",
+  "max_award_error_MW": 2.220446049250313e-16,
+  "max_batch_reuse_tasks": 3.1093350116861984e-11,
+  "max_unsupported_source_shift_tasks": 2.942215360235423e-10,
+  "max_source_delivery_deficit_MW": 2.879918525877656e-13,
+  "max_destination_pairing_deficit_MW": 3.062439191126032e-12,
+  "max_settlement_imbalance_CNY": null
+}

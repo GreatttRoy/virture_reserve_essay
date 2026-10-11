@@ -30,7 +30,9 @@ def main():
     for row in reserve.itertuples():
         if abs(row.quantity_MW-award_t.get((row.consortium,row.t),0))>1e-5:raise ValueError('Award/reserve mismatch')
     colors=['#266a89','#d28431','#658548'];progress=Progress(3,'单场景结果诊断图')
-    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,
+                         'font.sans-serif':['Arial Unicode MS','PingFang SC','DejaVu Sans'],
+                         'axes.unicode_minus':False})
     fig,axes=plt.subplots(1,3,figsize=(14,4.4),layout='constrained')
     x=np.arange(len(pool));ax=axes[0]
     ax.bar(x-.18,pool.capacity_MW,.36,color='#d6dfe6',label='Submitted')
@@ -52,7 +54,8 @@ def main():
         axes[2].plot(series.index*.25,series['min'],color=color,label=name+' DCO bid')
         axes[2].fill_between(series.index.to_numpy()*.25,series['min'].to_numpy(),series['max'].to_numpy(),color=color,alpha=.2)
     axes[2].set(xlabel='Hour',ylabel='Price (CNY/MWh)',title='(c) Price context (DCO component only)');axes[2].legend(fontsize=7)
-    fig.suptitle(f'{tag}: '+('no virtual reserve cleared; benefit not demonstrated' if zero else 'awards and price context; causal attribution requires controls'),fontsize=14)
+    demand=35*float(status.get('sensitivity_changes',{}).get('reserve_demand_factor',1))
+    fig.suptitle(f'区域3正备用需求 {demand:g} MW：'+('联合体未中标' if zero else '联合体中标、交付与价格'),fontsize=14)
     fig.supxlabel('DCO bids exclude GO pairing and markup. Submitted tiers are not jointly guaranteed deliverable capacity.',fontsize=9)
     metrics=[dict(consortium=name,submitted_capacity_duration_MWh=row.capacity_MW,awarded_capacity_duration_MWh=row.quantity_MW) for name,row in pool.iterrows()]
     write_csv(a.results/f'{tag}_plot_metrics.csv',metrics)

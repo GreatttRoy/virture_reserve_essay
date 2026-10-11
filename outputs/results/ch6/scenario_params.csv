@@ -4,3 +4,10 @@ diag_demand2,70.0,1.0,same S3 physical inputs except stated factor,diag_demand2_
 diag_demand2p5,87.5,1.0,same S3 physical inputs except stated factor,diag_demand2p5_status.json
 diag_demand3,105.0,1.0,same S3 physical inputs except stated factor,diag_demand3_status.json
 diag_demand4,140.0,1.0,same S3 physical inputs except stated factor,diag_demand4_status.json
+diag_demand1_fixed,35.0,1.0,same S3 physical inputs except stated factor,diag_demand1_fixed_status.json
+diag_demand2_fixed,70.0,1.0,same S3 physical inputs except stated factor,diag_demand2_fixed_status.json
+diag_demand2p5_fixed,87.5,1.0,same S3 physical inputs except stated factor,diag_demand2p5_fixed_status.json
+diag_demand3_bw0p02_fixed,105.0,0.02,same S3 physical inputs except stated factor,diag_demand3_bw0p02_fixed_status.json
+diag_demand3_bw0p1_fixed,105.0,0.1,same S3 physical inputs except stated factor,diag_demand3_bw0p1_fixed_status.json
+diag_demand3_bw1_fixed,105.0,1.0,same S3 physical inputs except stated factor,diag_demand3_bw1_fixed_status.json
+diag_demand4_fixed,140.0,1.0,same S3 physical inputs except stated factor,diag_demand4_fixed_status.json

@@ -17,12 +17,13 @@ class Link:
 
 
 def add_communication(model, links, departures, scales, max_response_h=.5,
-                      interval_margin_periods=1e-7):
+                      interval_margin_periods=1e-4):
     """Each batch selects at most one positive arrival offset.
 
     Strict ceil lower endpoints need a declared numerical margin. Values within
-    margin of a later interval's open boundary are conservatively excluded;
-    upper endpoints remain included. This is a numerical approximation, not
+    margin of either interval endpoint are conservatively excluded. This
+    protects physical arrival classification against LP feasibility tolerance,
+    especially on narrow links. This is a numerical approximation, not
     claimed exact real-arithmetic ceil encoding. Audit every accepted solution.
     Zero-bandwidth paths have no variables and no division by bandwidth.
     All continuous variables are task amounts/task_scale. Energy timing here
@@ -43,7 +44,8 @@ def add_communication(model, links, departures, scales, max_response_h=.5,
             choices=[]
             for n in range(1,nmax+1):
                 low=max(0.,(n-1+interval_margin_periods-delay)/factor)
-                high=min(qmax,(n-delay)/factor,(max_response_h/scales.dt_h-delay)/factor)
+                high=min(qmax,(n-delay-interval_margin_periods)/factor,
+                         (max_response_h/scales.dt_h-delay)/factor)
                 if high<=0 or low>high:continue
                 key=(link.source,link.destination,h,h+n)
                 if key in migration:raise ValueError('Duplicate link/departure')

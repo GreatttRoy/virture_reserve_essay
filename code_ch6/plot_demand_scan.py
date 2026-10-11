@@ -11,8 +11,9 @@ from .common import RESULTS, FIGURES, Progress, write_csv
 
 def main():
     progress = Progress(4, '备用需求离散诊断图')
-    cases = [('S3', 1), ('diag_demand2', 2), ('diag_demand2p5', 2.5),
-             ('diag_demand3', 3), ('diag_demand4', 4)]
+    cases = [('diag_demand1_fixed', 1), ('diag_demand2_fixed', 2),
+             ('diag_demand2p5_fixed', 2.5),
+             ('diag_demand3_bw1_fixed', 3), ('diag_demand4_fixed', 4)]
     rows = []
     sources = []
     for tag, factor in cases:
@@ -21,9 +22,11 @@ def main():
         sources.append(status_path)
         assert float(status.get('sensitivity_changes', {}).get('reserve_demand_factor', 1)) == factor
         if status.get('exports_complete'):
+            audit_path = RESULTS / f'{tag}_independent_audit.json'
+            assert json.loads(audit_path.read_text())['status'] == 'PASS'
             reserve_path = RESULTS / f'{tag}_reserve.csv'
             reserve = pd.read_csv(reserve_path)
-            sources.append(reserve_path)
+            sources.extend([reserve_path, audit_path])
             award = float(reserve.quantity_MW.sum() / 4)
             state = 'feasible'
         else:
@@ -69,7 +72,9 @@ def main():
     manifest = pd.DataFrame([{'path': str(p.relative_to(RESULTS.parents[2])),
                               'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
                              for p in [*sources, output]])
-    write_csv(FIGURES / 'demand_scan_manifest.csv', manifest.to_dict('records'))
+    manifest_path = FIGURES / 'demand_scan_manifest.csv'
+    write_csv(manifest_path, manifest.to_dict('records'))
+    manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n', b'\n'))
     progress.step('输入哈希清单')
 
 

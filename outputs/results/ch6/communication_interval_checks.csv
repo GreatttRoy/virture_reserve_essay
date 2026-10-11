@@ -1,4 +1,4 @@
 ﻿bandwidth_GB_h,selected_offset,maximum_tasks,SCED_minimum_tasks,status
 0.0,,0.0,0.0,PASS
-400.0,1,80.0,0.0,PASS
-400.0,2,100.0,80.00001,PASS
+400.0,1,79.99000000000001,0.0,PASS
+400.0,2,100.0,80.01,PASS

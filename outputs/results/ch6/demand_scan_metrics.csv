@@ -1,6 +1,6 @@
 ﻿run_id,demand_factor,source_up_reserve_MW,virtual_reserve_MWh,state
-S3,1,35,0.0,feasible
-diag_demand2,2,70,0.0,feasible
-diag_demand2p5,2.5,87.5,0.0,feasible
-diag_demand3,3,105,10.00000000000006,feasible
-diag_demand4,4,140,nan,infeasible
+diag_demand1_fixed,1,35,0.0,feasible
+diag_demand2_fixed,2,70,0.0,feasible
+diag_demand2p5_fixed,2.5,87.5,0.0,feasible
+diag_demand3_bw1_fixed,3,105,10.000000000000002,feasible
+diag_demand4_fixed,4,140,nan,infeasible

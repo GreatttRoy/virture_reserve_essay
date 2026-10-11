@@ -1,0 +1,3 @@
+﻿scenario,bandwidth_factor,system_objective_CNY,delta_from_fixed_baseline_CNY,virtual_reserve_MWh,source_event_price_min_CNY_MWh,source_event_price_max_CNY_MWh,DCO_bid_min_CNY_MWh,DCO_bid_max_CNY_MWh,caveat
+diag_baseline_bw0p1_fixed,0.1,3468992.5270497343,9.313225746154785e-10,0.0,30.00000000000003,30.00000000000003,78.60900937522766,85.55780998423674,"DCO bid excludes GO pairing and markup; objective is procurement model, not verified social cost"
+diag_demand1_fixed,1.0,3468992.1926705553,-0.334379178006202,0.0,30.00000000000003,30.00000000000003,78.60900937522766,85.55780998423674,"DCO bid excludes GO pairing and markup; objective is procurement model, not verified social cost"

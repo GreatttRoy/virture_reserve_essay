@@ -31,7 +31,7 @@
 
 `task_queue.py` 以归一化任务数量实现单批 N/M 队列、在途量、名义截止及经验 CVaR。`python -m code_ch6.verify_task_queue` 检查零迁移与延迟迁移的任务守恒和已知 CVaR。通信模块必须另行提供合法到达时段及传输区间约束；当前队列核验不代表该通信联接已经完成。
 
-`communication.py` 以迁移任务数量分解到达时段，保留固定整数后的传输区间，两端能耗各计一次。`python -m code_ch6.verify_communication` 核验零带宽、两种到达偏移及 SCED 下界。ceil 严格下边界使用显式 1e-7 时段的数值裕度，属于保守数值近似；正式解必须通过 `audit_arrivals`，并记录该裕度。通信核验中的长传播距离仅用于测试，不是实验参数。
+`communication.py` 以迁移任务数量分解到达时段，保留固定整数后的传输区间，两端能耗各计一次。`python -m code_ch6.verify_communication` 核验零带宽、两种到达偏移及 SCED 下界。通信上下边界均留 1e-4 时段保守数值裕度，求解可行性容差收紧至 1e-9；正式解必须通过 `audit_arrivals`，否则不导出有效结果。该裕度会排除靠近整数时段分界的极少量任务，不是物理传播参数。通信核验中的长传播距离仅用于测试，不是实验参数。
 
 `joint_model.py` 连接机组、通信、任务、归属及鲁棒网络，接收外部可行计划生成的 DCO/GO 报价。`python -m code_ch6.verify_joint` 完成 8 时段两节点端到端核验：零带宽虚拟备用为 0，开放带宽为 10 MW。核验报价是合成输入；IEEE14 参数标定、可行报价生成和 DR 基线尚待实现。
 

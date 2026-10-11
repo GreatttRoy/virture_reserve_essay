@@ -23,11 +23,13 @@ def main():
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
     write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
     progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor),changes)
-    progress.step(f'共同输入已读取，带宽系数 {factor:g}')
+    effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
+    progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,
     # where a MIP-only callback cannot provide a continuous visible status.
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
         m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
+        m.Params.FeasibilityTol=1e-9
         m.Params.LogFile=str(LOGS/f'{tag}.log')
         result=build_joint(m,data,s);m.update()
         progress.step(f'{m.NumVars} 变量，{m.NumConstrs} 约束')
@@ -36,7 +38,7 @@ def main():
             if where==GRB.Callback.MIP and time.monotonic()-last[0]>15:
                 print(f'[{tag}] 用时 {model.cbGet(GRB.Callback.RUNTIME):.1f}s，界 {model.cbGet(GRB.Callback.MIP_OBJBND):.7g}，目标 {model.cbGet(GRB.Callback.MIP_OBJBST):.7g}',flush=True);last[0]=time.monotonic()
         m.optimize(callback)
-        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=factor,solver_status=m.Status,sol_count=m.SolCount,
+        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
                     offer_sha256=sha256(RESULTS/'DCO_offer_candidates.csv'),exports_complete=False)
         write_json(RESULTS/f'{tag}_status.json',status)
@@ -48,7 +50,13 @@ def main():
                 m.Params.TimeLimit=60;m.computeIIS();m.write(str(LOGS/f'{tag}.ilp'))
             return
         status.update(objective_CNY=m.ObjVal*s.money_CNY,gap=m.MIPGap)
-        write_csv(RESULTS/f'{tag}_migration.csv',audit_arrivals(result['communication']))
+        try:
+            migration_rows=audit_arrivals(result['communication'])
+        except ValueError as exc:
+            status.update(validation_error=str(exc),next_action='REPAIR_ARRIVAL_DISJUNCTION',exports_complete=False)
+            write_json(RESULTS/f'{tag}_status.json',status)
+            raise
+        write_csv(RESULTS/f'{tag}_migration.csv',migration_rows)
         m.write(str(LOGS/f'{tag}_incumbent.sol'))
         if m.Status!=GRB.OPTIMAL:
             status['next_action']='STOP_EXPANSION_PREPARE_SERVER_MIGRATION'
