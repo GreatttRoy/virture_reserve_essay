@@ -10,3 +10,5 @@
 - 6. Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets：existing-local，14 页。
 
 详见 papers.tsv、download_manifest.tsv、references.bib 与 metadata/。正文引用前按实际版本核验。
+
+“市场效率”的定义、两篇可直接引用的全文论点、与本章备用模型的差异，见 [`market_efficiency_note.md`](market_efficiency_note.md)。
