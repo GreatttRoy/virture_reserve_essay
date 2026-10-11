@@ -14,7 +14,9 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True)
     parser.add_argument('--changes-json',help='JSON object of supported sensitivity factors relative to chosen scenario')
     parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
+    parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
     args=parser.parse_args();tag=args.run_id or args.scenario
+    if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
@@ -28,7 +30,7 @@ def main():
     # Native solver output also covers presolve, root relaxation and SCED,
     # where a MIP-only callback cannot provide a continuous visible status.
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
-        m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
+        m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=args.threads or cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
         m.Params.FeasibilityTol=1e-9
         m.Params.LogFile=str(LOGS/f'{tag}.log')
         result=build_joint(m,data,s);m.update()

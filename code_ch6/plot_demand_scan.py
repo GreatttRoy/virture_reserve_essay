@@ -12,8 +12,10 @@ from .common import RESULTS, FIGURES, Progress, write_csv
 def main():
     progress = Progress(4, '备用需求离散诊断图')
     cases = [('diag_demand1_fixed', 1), ('diag_demand2_fixed', 2),
-             ('diag_demand2p5_fixed', 2.5),
-             ('diag_demand3_bw1_fixed', 3), ('diag_demand4_fixed', 4)]
+             ('diag_demand2p5_fixed', 2.5), ('diag_demand3_bw1_fixed', 3),
+             ('diag_demand3p5_fixed', 3.5), ('diag_demand3p55_fixed', 3.55),
+             ('diag_demand3p625_fixed', 3.625), ('diag_demand3p75_fixed', 3.75),
+             ('diag_demand4_fixed', 4)]
     rows = []
     sources = []
     for tag, factor in cases:
@@ -36,34 +38,41 @@ def main():
         rows.append({'run_id': tag, 'demand_factor': factor,
                      'source_up_reserve_MW': 35 * factor,
                      'virtual_reserve_MWh': award, 'state': state})
-    progress.step('五个已计算点与可行性核对')
+    progress.step('九个已计算点与可行性核对')
     output = RESULTS / 'demand_scan_metrics.csv'
     write_csv(output, rows)
     output.write_bytes(output.read_bytes().replace(b'\r\n', b'\n'))
     progress.step('逐点指标CSV')
     plt.rcParams['font.sans-serif'] = ['Arial Unicode MS', 'PingFang SC', 'DejaVu Sans']
     plt.rcParams['axes.unicode_minus'] = False
-    fig, ax = plt.subplots(figsize=(9.0, 4.8))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.0),
+                            gridspec_kw={'width_ratios':[1.1,1]})
+    ax, zoom = axes
     for row in rows:
         x = row['source_up_reserve_MW']
         if row['state'] == 'feasible':
             y = row['virtual_reserve_MWh']
-            ax.scatter(x, y, s=130, color='#177e89' if y else '#606c76', zorder=3)
-            ax.annotate(f'{y:g} MWh', (x, y), xytext=(0, 11),
-                        textcoords='offset points', ha='center', fontsize=10)
+            for panel in axes:
+                panel.scatter(x, y, s=100, color='#177e89' if y else '#606c76', zorder=3)
+            if x < 122:
+                ax.annotate(f'{y:g}', (x,y), xytext=(0,9),textcoords='offset points',ha='center',fontsize=9)
+            if x>=105:
+                zoom.annotate(f'{y:g}',(x,y),xytext=(0,9),textcoords='offset points',ha='center',fontsize=9)
         else:
-            ax.axvline(x, color='#be5a38', linestyle=':', linewidth=1.2, alpha=.55)
-            ax.annotate('不可行\n无中标量', (x, 6), ha='center', va='center',
-                        fontsize=10, color='#a1472c')
-    ax.set(xlim=(27, 148), ylim=(-1.8, 13.4),
-           xlabel='区域3正备用需求 / MW', ylabel='联合体虚拟备用中标量 / MWh',
-           title='已求解需求点：3倍需求点出现虚拟备用中标')
-    ax.set_xticks([35, 70, 87.5, 105, 140])
-    ax.grid(axis='y', color='#dbe3e9')
-    ax.spines[['top', 'right']].set_visible(False)
-    fig.text(.12, .02, '各点仅改变区域3正备用需求；未连线表示两点之间未求解。140 MW为不可行工况。',
-             fontsize=9, color='#465765')
-    fig.tight_layout(rect=(0, .05, 1, 1))
+            for panel in axes:
+                panel.axvline(x,color='#be5a38',linestyle=':',linewidth=1.1,alpha=.6)
+                panel.scatter(x, 0, marker='x', s=65, color='#be5a38',zorder=4)
+    ax.set(xlim=(27,148),ylim=(-5,62),title='全部离散点',ylabel='联合体虚拟备用中标量 / MWh')
+    ax.set_xticks([35,70,87.5,105,122.5,140])
+    zoom.set(xlim=(100,143),ylim=(-5,62),title='高需求区局部放大')
+    zoom.set_xticks([105,122.5,126.875,140])
+    zoom.tick_params(axis='x',labelrotation=35)
+    for panel in axes:
+        panel.set_xlabel('区域3正备用需求 / MW')
+        panel.grid(axis='y',color='#dbe3e9')
+        panel.spines[['top','right']].set_visible(False)
+    fig.text(.07,.012,'× 表示模型判定不可行，非零中标；不连接离散点，不推断其间变化。',fontsize=9,color='#465765')
+    fig.tight_layout(rect=(0,.06,1,1))
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / 'demand_scan.png', dpi=180)
     fig.savefig(FIGURES / 'demand_scan.pdf')

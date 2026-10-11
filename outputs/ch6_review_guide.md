@@ -7,8 +7,8 @@
 ## 先核对论文中已写的三组观察
 
 1. **S2 与 S3 为零中标。** 看 `outputs/Figures/ch6/baseline_bandwidth_fixed_outcome.png`；再看 `outputs/results/ch6/diag_baseline_bw0p1_fixed_reserve.csv` 与 `diag_demand1_fixed_reserve.csv` 中三个联合体的逐时中标量是否全为零。核对 `diag_baseline_bw0p1_fixed_status.json`、`diag_demand1_fixed_status.json` 的SCUC/SCED状态、gap和目标值。论文只写“此参数下带宽变化未使联合体中标”，不写带宽没有价值。
-2. **区域3正备用需求离散诊断。** 先看 `outputs/Figures/ch6/demand_scan.png`：35、70、87.5 MW为零中标，105 MW为10 MWh，140 MW不可行；点之间未求解，不可插值。两倍及2.5倍需求见各自的`status.json`、`reserve.csv`和`independent_audit.json`。三倍需求看 `outputs/Figures/ch6/diag_demand3_bw1_fixed_market_diagnostic.png`，然后核对 `diag_demand3_bw1_fixed_status.json` 的 `reserve_demand_factor=3`，`diag_demand3_bw1_fixed_reserve.csv` 的 CRVRC-1 中标量时长10 MWh、`diag_demand3_bw1_fixed_migration.csv` 的正迁移路径、`diag_demand3_bw1_fixed_prices.csv` 的服务时段价格。核对 `diag_demand3_bw1_fixed_member_economics.csv`：DCO净收入1034.69元，低于对应DR外部选择3624.37元；GO报价成本代理利润约9.89元，不能称实测利润。
-3. **四倍备用需求不可行。** 看 `diag_demand4_fixed_status.json`：SCUC状态3、零可行解，并查 `outputs/logs/ch6/diag_demand4_fixed.ilp`。将其标为不可行工况；禁止在成本曲线中填零。正式物理解释仍需检查具体冲突行。
+2. **区域3正备用需求离散诊断。** 先看 `outputs/Figures/ch6/demand_scan.png`：35、70、87.5 MW为零中标，105 MW为10 MWh，122.5/124.25 MW分别为45/48.5 MWh；126.875、131.25、140 MW不可行。点之间未求解，不可插值。逐点见对应`status.json`、`reserve.csv`和`independent_audit.json`。三倍需求看 `outputs/Figures/ch6/diag_demand3_bw1_fixed_market_diagnostic.png`，然后核对`diag_demand3_bw1_fixed_member_economics.csv`：DCO净收入1034.69元，低于对应DR外部选择3624.37元；GO报价成本代理利润约9.89元。3.5倍点CRVRC-2首次取得9 MWh，3.55倍点为12.5 MWh；两点DCO收益仍低于DR，3.55倍点CRVRC-2 GO报价成本代理利润为负。不能称该代理数为实际利润。
+3. **高需求不可行。** 看 `diag_demand3p625_fixed_status.json`、`diag_demand3p75_fixed_status.json`和`diag_demand4_fixed_status.json`：SCUC状态3、零可行解。本机IIS诊断文件较大，未随本次结果提交；物理原因尚未独立确认。将其标为不可行工况；禁止在成本曲线中填零。
 4. **固定105 MW需求的带宽对照。** 看 `outputs/Figures/ch6/bandwidth_scan.png` 与 `bandwidth_scan_metrics.csv`：0.02倍、0.1倍、1倍带宽分别中标2.35、10、10 MWh；相对1倍的采购目标差额为579.74、188.02、0元。三点均使用修正后通信约束并通过各自的`independent_audit.json`。该差额不是社会真实资源成本。
 
 ## 审阅输入与模型的关键文件

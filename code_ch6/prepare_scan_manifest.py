@@ -34,7 +34,7 @@ def main():
                   'Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.',
                   'Inactive consortium centers participate in DR, generators remain available for conventional reserve.',
                   'Outage is a physical outage, unlike a change to reserve-only availability.',
-                  'Rows are a design manifest, not an implemented or completed batch runner.',
+                  'This 60-row design manifest is not execution evidence; the separate run_scan_batch.py covers only four supported numeric axes and their bandwidth-availability joint grid.',
                   'Every feasible-plan revaluation includes a sequence of subproblems, not just one SCUC.'],
         budget_seconds=7200))
     print(f'已登记 {len(records)} 个敏感性候选运行，另有 4 个主场景；尚未执行',flush=True)

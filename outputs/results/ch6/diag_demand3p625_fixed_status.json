@@ -1,0 +1,16 @@
+{
+  "scenario": "S3",
+  "run_id": "diag_demand3p625_fixed",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3.625
+  },
+  "bandwidth_factor": 1.0,
+  "solver_status": 3,
+  "sol_count": 0,
+  "SCUC_runtime_s": 1.1613638401031494,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "exports_complete": false,
+  "next_action": "DIAGNOSE_INFEASIBILITY"
+}

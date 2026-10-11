@@ -174,3 +174,27 @@ python -u -m code_ch6.evaluate_consortium --scenario S2
 本机已同步S3结果并审查旧五张图。S2和S3三个联合体均零中标；旧 `plot_results.py` 有任务字段退化、跨区域均价、不同物理量堆叠等问题，已替换为S2/S3共同口径结果图。详细审计见 `outputs/ch6_visualization_audit.md`。一张正确显示零中标的图无法支撑预期的带宽收益结论。下一步先诊断报价与物理约束，再决定经透明校准后的运行命令；遵循用户最新要求，每次大规模求解前停下并交由用户在可见终端启动。性能瓶颈需要服务器时，先提交并push相关修改，再让服务器同步。不使用容器。
 
 诊断工况自定义 `--run-id` 的成员收益核算入口已补齐。用户自行完成 `diag_demand3` SCUC/SCED 且状态文件显示 `exports_complete=true`、`SCED_status=2` 后，可运行 `python -u -m code_ch6.evaluate_consortium --scenario S3 --run-id diag_demand3`。该核算仅支持 `scan_inputs.py` 当前四类不需重估报价/DR机会成本的扰动；更改任务负载、迁移成本、截止时间、CVaR或成员集合必须先做对应重估，不可复用此命令。自定义工况图可用 `python -u -m code_ch6.plot_market_result --scenario diag_demand3`，这两个命令均不调用SCUC/SCED。
+
+## 13. 2026-10-12 更新：先提交可并行的服务器扫描，不在本机继续大规模求解
+
+用户最新决定：后续求解可由助手运行，但本轮先停止新增本机大规模求解，将脚本提交并推送，明天由用户在服务器上运行。上述第11节旧“每次都让用户粘贴命令”的要求由这一决定覆盖。本轮只做结果核验、单张图生成、脚本静态/干运行测试。
+
+现有已核验需求点：35、70、87.5 MW均零中标；105 MW为10 MWh；122.5 MW为45 MWh（CRVRC-2 9 MWh）；124.25 MW为48.5 MWh（CRVRC-2 12.5 MWh）。126.875、131.25、140 MW为SCUC不可行。后两点的成员核算均未证明DCO收益超过DR；124.25 MW时CRVRC-2 GO按报价成本代理的利润为负。不可行原因未核实，不能在图中填零。
+
+新增 `code_ch6/run_scan_batch.py`：31个去重工况，涵盖带宽、目的端机组**备用申报可用量**、源区备用需求、统一外生报价加成和带宽×可用性联合扫描。以105 MW需求作为带宽/可用性锚点，加成扫描以122.5 MW为锚点。部分已有点按原run-id复用，逐项查验状态、报价哈希、SCED导出、独立审计和成员核算；已判不可行的同输入点也复用。每工况独立终端日志、原生Gurobi日志和状态；每15秒打印总数/已完成/当前工况，工况内有阶段进度。每工况SCUC和SCED各继承配置中的900秒上限；`--jobs`与`--threads-per-job`控制资源。遇到不完整旧结果需先检查，再显式加`--retry-incomplete`。脚本会在求解后自动做成员收益评价和独立CSV审计，不批量绘图。
+
+服务器先同步仓库，进入仓库根目录，激活已安装`gurobipy`及所需依赖的Python环境，执行只读预检：
+
+```bash
+python -u -m code_ch6.run_scan_batch --dry-run --jobs 2 --threads-per-job 4
+```
+
+确认许可证、内存和可用CPU后，从同一目录正式运行：
+
+```bash
+python -u -m code_ch6.run_scan_batch --jobs 2 --threads-per-job 4
+```
+
+可先用`--group bandwidth`或`--group availability`小组运行；再运行`--group all`会跳过已核验点。两个进程不要同时运行同一组或同一run-id。服务器并行2个工况共最多8个求解线程，实际内存消耗应在启动后监控；不足时用`--jobs 1`。终端可看到聚合进度，详细阶段和Gurobi原生日志见`outputs/logs/ch6/<run-id>_terminal.log`与`<run-id>.log`。批次结果为`outputs/results/ch6/server_batch_all_report.json`，状态`complete`或`infeasible`才算结束；`error_stage_*`或`incomplete_solve`必须检查日志，不能补成零值。服务器完成后将结果提交/同步回共享仓库，助手再基于真实CSV统一绘图和解释。
+
+任务负载、迁移成本、截止时间、CVaR阈值、成员集合与物理停机**未进入这批可运行工况**。它们需要重建任务样本/DR机会成本/报价或修改物理模型，不能用旧报价替代；须随后单独实现并校验。`prepare_scan_manifest.py`的60候选行是研究计划，不表示60项已可运行。成员利润空间也尚不能仅以外生加成替代完整参与激励分析。新批次运行不等于第六章目标完成。

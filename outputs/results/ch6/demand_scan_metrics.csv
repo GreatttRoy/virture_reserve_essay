@@ -3,4 +3,8 @@ diag_demand1_fixed,1,35,0.0,feasible
 diag_demand2_fixed,2,70,0.0,feasible
 diag_demand2p5_fixed,2.5,87.5,0.0,feasible
 diag_demand3_bw1_fixed,3,105,10.000000000000002,feasible
+diag_demand3p5_fixed,3.5,122.5,44.999999999999986,feasible
+diag_demand3p55_fixed,3.55,124.25,48.49999999999995,feasible
+diag_demand3p625_fixed,3.625,126.875,nan,infeasible
+diag_demand3p75_fixed,3.75,131.25,nan,infeasible
 diag_demand4_fixed,4,140,nan,infeasible
