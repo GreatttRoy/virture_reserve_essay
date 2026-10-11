@@ -14,7 +14,7 @@ from .run_scan_batch import cases
 AXES = {
     'bandwidth': ('bandwidth_factor','迁移带宽系数','带宽变化能否增加可交付备用？',105),
     'availability': ('destination_reserve_factor','联合体机组配套申报上限系数','配套备用申报量如何影响虚拟备用？',105),
-    'markup': ('markup_factor','统一外生报价加成系数','报价加成如何影响联合体中标？',122.5),
+    'markup': ('markup_factor','统一外生报价加成系数','外生加成对中标与成员激励有何影响？',122.5),
 }
 COLORS = ['#19647e','#d98731','#755c9d']
 
@@ -61,7 +61,11 @@ def plot_axis(group, allow_partial):
         raise RuntimeError(f'{group}: audited factor-one anchor required')
     anchor = anchors[0]['SCED_objective_CNY']
     setup_font()
-    fig,axes = plt.subplots(1,2,figsize=(11,4.8),gridspec_kw={'width_ratios':[1.1,1]})
+    if group == 'markup':
+        fig,grid = plt.subplots(2,2,figsize=(11,8.4))
+        axes = grid.ravel()
+    else:
+        fig,axes = plt.subplots(1,2,figsize=(11,4.8),gridspec_kw={'width_ratios':[1.1,1]})
     x = np.arange(len(rows))
     bottom = np.zeros(len(rows))
     for i in (1,2,3):
@@ -78,7 +82,12 @@ def plot_axis(group, allow_partial):
             axes[0].text(j,.03,marker,ha='center',va='bottom',fontsize=17,color='#a84a34')
     axes[0].set(title='虚拟备用中标量与成员构成',ylabel='中标能量 / MWh',
                 ylim=(0,max(1,max(bottom)*1.22)))
-    axes[0].legend(frameon=False,fontsize=9)
+    if group == 'markup':
+        handles,labels=axes[0].get_legend_handles_labels()
+        fig.legend(handles,labels,loc='upper left',bbox_to_anchor=(.07,.91),
+                   ncol=3,frameon=False,fontsize=9)
+    else:
+        axes[0].legend(loc='upper left',frameon=False,fontsize=9)
     deltas = [row.get('SCED_objective_CNY',np.nan)-anchor for row in rows]
     for j,(row,value) in enumerate(zip(rows,deltas)):
         if row['state'] == 'complete':
@@ -95,6 +104,20 @@ def plot_axis(group, allow_partial):
     low = -0.08*scale if np.min(finite) >= -1e-4 else -1.2*scale
     axes[1].set(ylim=(low,1.2*scale),title='相对1倍系数的采购目标差额',
                 ylabel='SCED目标差额 / 元')
+    if group == 'markup':
+        for i in (1,2):
+            active = [row['state']=='complete' and row.get(f'CRVRC_{i}_MWh',0)>1e-6 for row in rows]
+            for ax,metric_field in ((axes[2],f'CRVRC_{i}_DCO_increment_over_DR_CNY'),
+                                    (axes[3],f'CRVRC_{i}_GO_profit_bid_proxy_CNY')):
+                values = [row.get(metric_field,np.nan) if yes else np.nan for row,yes in zip(rows,active)]
+                ax.plot(x,values,marker='o',lw=1.8,color=COLORS[i-1],label=f'CRVRC-{i}')
+        axes[2].set(title='数据中心相对DR的收益差额',ylabel='DCO净收益减DR外部收益 / 元')
+        axes[3].set(title='配套机组报价成本代理利润',ylabel='GO分配收入减报价成本 / 元')
+        for ax in axes[2:]:
+            ax.axhline(0,color='#6c7880',lw=1)
+            ax.legend(frameon=False,fontsize=9)
+        fig.text(.5,.055,'CRVRC-3在五点均未中标；GO利润仅以报价成本为代理。',
+                 ha='center',fontsize=9,color='#465765')
     for ax in axes:
         ax.set_xticks(x,[f'{row[field]:g}' for row in rows])
         ax.set_xlabel(label)
@@ -104,7 +127,7 @@ def plot_axis(group, allow_partial):
     fig.suptitle(f'{question}  区域3正备用需求固定{demand:g} MW'+('（部分结果）' if partial else ''),fontsize=13)
     fig.text(.06,.012,'仅比较离散工况；×为不可行，…为未核验；差额是采购目标而非真实资源成本。',
              fontsize=9,color='#465765')
-    fig.tight_layout(rect=(0,.06,1,.93))
+    fig.tight_layout(rect=(0,.08 if group=='markup' else .06,1,.93))
     FIGURES.mkdir(parents=True,exist_ok=True)
     name=f'server_scan_{group}'+('_partial' if partial else '')
     fig.savefig(FIGURES/f'{name}.png',dpi=180)

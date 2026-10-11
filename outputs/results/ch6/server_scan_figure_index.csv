@@ -1,3 +1,4 @@
 ﻿group,figure,total,audited_complete,infeasible,partial
 availability,server_scan_availability,5,5,0,False
 joint,server_scan_joint_partial,4,3,0,True
+markup,server_scan_markup,5,5,0,False
