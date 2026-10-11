@@ -1,9 +1,9 @@
 {
   "dimensions": 9,
-  "csv_sha256": "85c47ee0d2a51944f9e6775c1ab355ea4e9803f7327c873e9bed9ba208b713ea",
+  "csv_sha256": "c04e1adf2c78bdc06cf6132be1bb9d3ffe6163d00734be0d103d20858f88ee94",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
-    "Figures/ch6/deadline63_fixed_baseline_cliff.png": "972eec29ec246529fad64ad43298483e6ccfbb5f1457049fd3e3223a702ba701",
+    "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
     "Figures/ch6/demand_scan.png": "83275c568bff677a417559e2ebf530b95fa741feb1b336335ad4788dbdf39867",
     "Figures/ch6/membership_high_demand_contrast.png": "b17b86d138546648f84d3e14e275a9a17a71f106e70e9e1899fa7731e87d1af0",
     "Figures/ch6/migration_energy_scan.png": "7106f653c6c4efb3af01cc52fd163bd40f91346dc10cabf1a7127f56a5d84abf",
@@ -14,6 +14,8 @@
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
+    "results/ch6/deadline_95_independent_audit.json": "f3d161740999a9e16954500d36ed9b7f48ecff3cabe023d0eb4e05ef348f3cca",
+    "results/ch6/deadline_95_status.json": "21d465d7ea677356a90e300811a2df9e45704e6d47dea207bd3a035a47ab42a0",
     "results/ch6/diag_demand1_fixed_independent_audit.json": "820f1a6172112ce2de515d6cae814e4d88c9f5a5c28a69aec635b62ea690b923",
     "results/ch6/diag_demand1_fixed_status.json": "eb4e3c7905ba1c15baffe7f706725773682085e9f98cf4a8141073dce60b62b0",
     "results/ch6/diag_demand2_fixed_independent_audit.json": "5b5cc4be651bc804321adc34276801b72690f0ce91f2993e73b25d14544b7d6b",

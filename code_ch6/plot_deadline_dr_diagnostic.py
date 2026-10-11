@@ -75,7 +75,7 @@ def main():
     for ax in axes:
         ax.grid(axis='y',color='#dce3e8',lw=.8);ax.set_axisbelow(True)
         ax.spines[['top','right']].set_visible(False)
-    fig.text(.5,.025,'当前五档的无迁移DR收入相同；尚未重算联合体报价和SCUC/SCED，不能推断虚拟备用不受截止时间影响。',
+    fig.text(.5,.025,'五档无迁移DR收入相同；报价已逐档重算，只有95档得到经审计的联合市场结果，不能推断虚拟备用不受截止时间影响。',
              ha='center',fontsize=9,color='#536271')
     fig.tight_layout(rect=[0,.06,1,1])
     FIGURES.mkdir(parents=True,exist_ok=True)
