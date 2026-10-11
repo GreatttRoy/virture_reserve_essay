@@ -8,7 +8,7 @@ def main():
         'bandwidth_factor':[0,.5,1,2,4],
         'destination_reserve_factor':[0,.5,1,1.5,2],
         'reserve_demand_factor':[.5,.75,1,1.25,1.5],
-        'task_load_factor':[.5,1,1.5,3,4],
+        'task_load_factor':[.5,1,1.5,2,3,4],
         'migration_cost_factor':[0,.5,1,2,4],
         'migration_energy_factor':[.5,1,2],
         'deadline_period':[63,71,79,87,95],

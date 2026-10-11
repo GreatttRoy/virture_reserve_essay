@@ -8,6 +8,7 @@ from .scan_inputs import transform_inputs
 from .communication import audit_arrivals
 from .scaling import Scales,fixed_integer_dispatch
 from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
+from .task_load_case import task_samples_for_factor
 
 
 def main():
@@ -15,32 +16,54 @@ def main():
     parser.add_argument('--changes-json',help='JSON object of supported sensitivity factors relative to chosen scenario')
     parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
+    parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
     if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
-    if 'migration_energy_factor' in changes and args.scenario!='S3':
-        parser.error('Migration-energy revaluation is currently prepared for S3 only')
-    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes
+    if ('migration_energy_factor' in changes or 'task_load_factor' in changes) and args.scenario!='S3':
+        parser.error('Case-specific DCO revaluation is currently prepared for S3 only')
+    task_path=(task_samples_for_factor(changes['task_load_factor']) if 'task_load_factor' in changes
+               else RESULTS/'task_samples.csv')
+    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if 'task_load_factor' in changes else 'DR_pool_metrics.csv')
+    if 'task_load_factor' in changes:
+        dr_status_path=RESULTS/f'{tag}_DR_pool_status.json'
+        if not dr_status_path.is_file() or not dr_path.is_file():
+            parser.error('Complete this task-load case DR outside option before market clearing')
+        dr_status=json.loads(dr_status_path.read_text(encoding='utf-8'))
+        if (dr_status.get('status')!='COMPLETE'
+                or dr_status.get('task_load_factor')!=float(changes['task_load_factor'])
+                or dr_status.get('task_samples_sha256')!=sha256(task_path)
+                or dr_status.get('metrics_sha256')!=sha256(dr_path)):
+            parser.error('Task-load DR outside option or its source inputs changed')
+    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes or 'task_load_factor' in changes
                         else 'DCO_offer_candidates.csv')
-    if 'migration_energy_factor' in changes:
+    if 'migration_energy_factor' in changes or 'task_load_factor' in changes:
         prepared=RESULTS/f'{tag}_offer_generation_status.json'
         if not offer_path.exists() or not prepared.exists():
             parser.error('Regenerate this case\'s DCO offers before the market solve')
         provenance=json.loads(prepared.read_text(encoding='utf-8'))
         if (provenance.get('status')!='COMPLETE'
-                or provenance.get('migration_energy_factor')!=float(changes['migration_energy_factor'])
+                or provenance.get('migration_energy_factor')!=float(changes.get('migration_energy_factor',1.))
+                or provenance.get('task_load_factor')!=(float(changes['task_load_factor']) if 'task_load_factor' in changes else None)
                 or provenance.get('offer_sha256')!=sha256(offer_path)
-                or provenance.get('task_samples_sha256')!=sha256(RESULTS/'task_samples.csv')
+                or provenance.get('task_samples_file','task_samples.csv')!=str(task_path.relative_to(RESULTS))
+                or provenance.get('task_samples_sha256')!=sha256(task_path)
                 or provenance.get('centers_sha256')!=sha256(RESULTS/'centers.csv')
-                or provenance.get('dr_metrics_sha256')!=sha256(RESULTS/'DR_pool_metrics.csv')):
+                or provenance.get('dr_metrics_file','DR_pool_metrics.csv')!=str(dr_path.relative_to(RESULTS))
+                or not dr_path.is_file()
+                or provenance.get('dr_metrics_sha256')!=sha256(dr_path)):
             parser.error('Case offers or their task/DR provenance changed; regenerate offers')
+    if args.validate_only:
+        print(f'VALIDATED: scenario={args.scenario}, task={task_path.name}, DR={dr_path.name}, offer={offer_path.name}',flush=True)
+        return
     LOGS.mkdir(parents=True,exist_ok=True)
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
     write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
-    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path),changes)
+    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
+        task_samples_path=task_path),{k:v for k,v in changes.items() if k!='task_load_factor'})
     effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
     progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,
@@ -58,7 +81,10 @@ def main():
         m.optimize(callback)
         status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
-                    offer_file=offer_path.name,offer_sha256=sha256(offer_path),exports_complete=False)
+                    offer_file=offer_path.name,offer_sha256=sha256(offer_path),
+                    task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
+                    dr_metrics_file=str(dr_path.relative_to(RESULTS)),dr_metrics_sha256=sha256(dr_path),
+                    exports_complete=False)
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')
         if not m.SolCount:

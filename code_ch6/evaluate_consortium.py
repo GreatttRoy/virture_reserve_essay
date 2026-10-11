@@ -13,7 +13,7 @@ def main():
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
         raise RuntimeError('Requested scenario and run-id do not match result provenance')
-    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor'}
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor'}
     if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
@@ -28,8 +28,17 @@ def main():
     reserve=pd.read_csv(RESULTS/f'{tag}_reserve.csv');prices=pd.read_csv(RESULTS/f'{tag}_prices.csv')
     awards=pd.read_csv(RESULTS/f'{tag}_awards.csv');dispatch=pd.read_csv(RESULTS/f'{tag}_dispatch.csv')
     loss=pd.read_csv(RESULTS/f'{tag}_deadline_losses.csv');cs=pd.read_csv(RESULTS/'centers.csv')
-    baseline=pd.read_csv(RESULTS/'task_samples.csv');baseline=baseline[baseline.t==0]
-    dr=pd.read_csv(RESULTS/'DR_pool_metrics.csv').set_index('consortium')
+    task_file=status.get('task_samples_file','task_samples.csv')
+    dr_file=status.get('dr_metrics_file','DR_pool_metrics.csv')
+    if (task_file.startswith('/') or '..' in task_file.split('/')
+            or dr_file.startswith('/') or '..' in dr_file.split('/')):
+        raise RuntimeError('Unexpected case input provenance path')
+    if status.get('task_samples_sha256') and sha256(RESULTS/task_file)!=status['task_samples_sha256']:
+        raise RuntimeError('Task-sample input changed after market run')
+    if status.get('dr_metrics_sha256') and sha256(RESULTS/dr_file)!=status['dr_metrics_sha256']:
+        raise RuntimeError('DR outside option changed after market run')
+    baseline=pd.read_csv(RESULTS/task_file);baseline=baseline[baseline.t==0]
+    dr=pd.read_csv(RESULTS/dr_file).set_index('consortium')
     gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
     try:migration=pd.read_csv(RESULTS/f'{tag}_migration.csv')
     except pd.errors.EmptyDataError:migration=pd.DataFrame(columns=['source','normalized_tasks'])

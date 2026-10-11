@@ -1,22 +1,39 @@
 """Optimize three actual-input member-pool DR outside options, before network check."""
-import json,time
+import argparse,json,time,re
 import pandas as pd
 import gurobipy as gp
 from gurobipy import GRB
-from .common import ROOT,RESULTS,LOGS,config,Progress,Budget,write_csv,write_json
+from .common import ROOT,RESULTS,LOGS,config,Progress,Budget,write_csv,write_json,sha256
+from .task_load_case import task_samples_for_factor
 from .demand_response import build_dr
 from .scaling import Scales
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--run-id',help='Separate prefix for a task-load case')
+    parser.add_argument('--task-load-factor',type=float)
+    args=parser.parse_args()
+    if (args.run_id is None)!=(args.task_load_factor is None):
+        parser.error('--run-id and --task-load-factor must be given together')
+    if args.run_id and (not re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id)
+                        or args.run_id in {'S0','S1','S2','S3'}):
+        parser.error('Invalid task-load run id')
+    sample_path=task_samples_for_factor(args.task_load_factor) if args.run_id else RESULTS/'task_samples.csv'
+    prefix=f'{args.run_id}_' if args.run_id else ''
     cfg=config();s=Scales();settings=json.loads((ROOT/'code_ch6/market_research_settings.json').read_text())
-    centers=pd.read_csv(RESULTS/'centers.csv');profiles=pd.read_csv(RESULTS/'dc_profiles.csv')
-    samples=pd.read_csv(RESULTS/'task_samples.csv');E=sorted(samples['sample'].unique())
+    centers=pd.read_csv(RESULTS/'centers.csv')
+    samples=pd.read_csv(sample_path);E=sorted(samples['sample'].unique())
+    if args.run_id:
+        write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='RUNNING',
+            task_load_factor=args.task_load_factor,task_samples_file=str(sample_path.relative_to(RESULTS)),
+            task_samples_sha256=sha256(sample_path),centers_sha256=sha256(RESULTS/'centers.csv')))
     progress=Progress(3,'三联合体DR外部机会');budget=Budget(cfg['batch_seconds']);times=[];metrics=[];trajectory=[]
     for consortium,cs in centers.groupby('consortium',sort=True):
         budget.check(3-len(metrics),times);started=time.monotonic()
         names=set(cs.center);sp=samples[samples.center.isin(names)]
-        mean=profiles[profiles.center.isin(names)].groupby('t').baseline_power_MW.sum().mean()
+        nominal=sp[sp['sample']==0].merge(cs[['center','alpha_MWh_per_task','fixed_power_MW']],on='center',validate='many_to_one')
+        mean=(nominal.fixed_power_MW+nominal.alpha_MWh_per_task*nominal.baseline_rate_tasks_per_h).sum()/96
         cap=settings['DR_pool_cap_fraction_of_mean_baseline']*mean
         data=dict(periods=96,samples=E,
             centers={r.center:dict(alpha_MWh_per_task=r.alpha_MWh_per_task,fixed_power_MW=r.fixed_power_MW) for _,r in cs.iterrows()},
@@ -29,7 +46,7 @@ def main():
             up_price={(u,t):settings['DR_up_price_CNY_MWh'] for u in names for t in range(96)})
         with gp.Env(params={'OutputFlag':0}) as env,gp.Model(f'DR_{consortium}',env=env) as m:
             m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
-            m.Params.LogFile=str(LOGS/f'DR_{consortium}.log')
+            m.Params.LogFile=str(LOGS/f'{prefix}DR_{consortium}.log')
             result=build_dr(m,data,s)
             # Revenue first, then smallest physical adjustments among optimal plans.
             # No epsilon weight can trade off income against arbitrary smoothing.
@@ -41,7 +58,14 @@ def main():
                     print(f'[{consortium}] 求解中，用时 {model.cbGet(GRB.Callback.RUNTIME):.1f}s',flush=True);last[0]=time.monotonic()
             m.optimize(callback)
             if m.Status!=GRB.OPTIMAL:
-                write_json(RESULTS/'DR_baseline_failure.json',dict(consortium=consortium,status=m.Status,sol_count=m.SolCount))
+                failure=dict(consortium=consortium,solver_status=m.Status,sol_count=m.SolCount,
+                             task_samples_file=str(sample_path.relative_to(RESULTS)),
+                             task_samples_sha256=sha256(sample_path))
+                write_json(RESULTS/f'{prefix}DR_baseline_failure.json',failure)
+                if args.run_id:
+                    write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='FAILED',
+                        task_load_factor=args.task_load_factor,**failure))
+                progress.step(f'{consortium} 求解失败，状态 {m.Status}，可行解 {m.SolCount}')
                 raise RuntimeError('DR outside option not solved to required status')
             income=result['revenue'][0].getValue()*s.money_CNY
             metrics.append(dict(consortium=consortium,income_nominal_CNY=income,pool_cap_MW=cap,
@@ -55,8 +79,17 @@ def main():
                             DR_down_MW=result['down'][u,t,e].X*s.power_MW,
                             DR_up_MW=result['up'][u,t,e].X*s.power_MW))
         times.append(time.monotonic()-started);progress.step(f'{consortium} 名义最优收益 {income:.2f} 元')
-    write_csv(RESULTS/'DR_pool_metrics.csv',metrics);write_csv(RESULTS/'DR_pool_trajectory.csv',trajectory)
-    write_json(RESULTS/'DR_pool_settings.json',settings)
+    metrics_path=RESULTS/f'{prefix}DR_pool_metrics.csv';trajectory_path=RESULTS/f'{prefix}DR_pool_trajectory.csv'
+    write_csv(metrics_path,metrics);write_csv(trajectory_path,trajectory)
+    if args.run_id:
+        for path in (metrics_path,trajectory_path):
+            path.write_bytes(path.read_bytes().replace(b'\r\n',b'\n'))
+    write_json(RESULTS/f'{prefix}DR_pool_settings.json',settings)
+    if args.run_id:
+        write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='COMPLETE',
+            task_load_factor=args.task_load_factor,task_samples_file=str(sample_path.relative_to(RESULTS)),
+            task_samples_sha256=sha256(sample_path),centers_sha256=sha256(RESULTS/'centers.csv'),
+            metrics_sha256=sha256(metrics_path),trajectory_sha256=sha256(trajectory_path)))
 
 
 if __name__=='__main__':main()

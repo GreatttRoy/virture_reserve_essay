@@ -24,7 +24,13 @@ def main():
     r=pd.read_csv(RESULTS/f'{tag}_reserve.csv');a=pd.read_csv(RESULTS/f'{tag}_awards.csv')
     d=pd.read_csv(RESULTS/f'{tag}_dispatch.csv');q=pd.read_csv(RESULTS/f'{tag}_task_trajectory.csv')
     x=pd.read_csv(RESULTS/f'{tag}_attribution.csv');cs=pd.read_csv(RESULTS/'centers.csv')
-    samples=pd.read_csv(RESULTS/'task_samples.csv')
+    task_file=status.get('task_samples_file','task_samples.csv')
+    task_path=RESULTS/task_file
+    if task_file.startswith('/') or '..' in Path(task_file).parts:
+        raise RuntimeError('Unexpected task-sample provenance path')
+    if status.get('task_samples_sha256') and sha256(task_path)!=status['task_samples_sha256']:
+        raise RuntimeError('Task-sample input hash mismatch')
+    samples=pd.read_csv(task_path)
     try:m=pd.read_csv(RESULTS/f'{tag}_migration.csv')
     except pd.errors.EmptyDataError:m=pd.DataFrame(columns=['source','destination','departure','arrival','normalized_tasks'])
     tol=1e-4

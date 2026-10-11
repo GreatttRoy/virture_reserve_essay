@@ -6,8 +6,8 @@ from .communication import Link
 from .unit_commitment import Generator
 
 
-def consortium_inputs(bandwidth_factor=1., offer_path=None):
-    cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(RESULTS/'task_samples.csv')
+def consortium_inputs(bandwidth_factor=1., offer_path=None, task_samples_path=None):
+    cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(task_samples_path or RESULTS/'task_samples.csv')
     bus=pd.read_csv(RESULTS/'network_buses.csv');br=pd.read_csv(RESULTS/'network_branches.csv')
     wind=pd.read_csv(RESULTS/'wind_box.csv');offers=pd.read_csv(offer_path or RESULTS/'DCO_offer_candidates.csv')
     expected=set(cs.consortium)

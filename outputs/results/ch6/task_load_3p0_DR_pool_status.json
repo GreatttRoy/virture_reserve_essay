@@ -1,0 +1,10 @@
+{
+  "run_id": "task_load_3p0",
+  "status": "FAILED",
+  "task_load_factor": 3.0,
+  "consortium": "CRVRC-1",
+  "solver_status": 3,
+  "sol_count": 0,
+  "task_samples_file": "task_load_inputs/task_samples_load_3p0.csv",
+  "task_samples_sha256": "3430506cfe63bb7716bf58c38ac0b7ba78691aebed4f26afec54b9f91320903b"
+}

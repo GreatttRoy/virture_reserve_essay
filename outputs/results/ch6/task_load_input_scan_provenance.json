@@ -5,11 +5,12 @@
     0.5,
     1.0,
     1.5,
+    2.0,
     3.0,
     4.0
   ],
   "deadline_period": 95,
   "dt_h": 0.25,
   "interpretation": "Scale each center/sample initial batch, hold alpha and processing capacity fixed, retime no-migration baseline.",
-  "limitation": "Input preparation only. Recompute DR outside options and DCO offers per factor before SCUC/SCED; nominal loss may make a case infeasible under the current zero-loss condition."
+  "limitation": "Input preparation only. Recompute DR outside options and DCO offers per factor before SCUC/SCED. A no-migration reference loss does not establish joint-model infeasibility; migration may relieve it."
 }

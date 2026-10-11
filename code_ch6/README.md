@@ -49,7 +49,9 @@
 
 `python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。
 
-`python -m code_ch6.prepare_task_load_scan` 在保持任务单位电耗、处理上限和 96 时段截止不变的条件下，按 0.5、1、1.5、3、4 倍重建各中心的单批任务样本及无迁移基线，逐中心检查任务守恒与处理上限。`outputs/results/ch6/task_load_inputs/` 为输入候选文件，`task_load_input_scan_metrics.csv` 记录截止损失和哈希。4 倍名义样本已有截止损失，不满足当前联合模型的名义零损失约束；其余点也必须先重新优化对应 DR 外部选择与 DCO 报价，不能直接复用基准报价出清。此步骤未完成任务负载敏感性求解。
+`python -m code_ch6.prepare_task_load_scan` 在保持任务单位电耗、处理上限和 96 时段截止不变的条件下，按 0.5、1、1.5、2、3、4 倍重建各中心的单批任务样本及无迁移基线，逐中心检查任务守恒与处理上限。`outputs/results/ch6/task_load_inputs/` 为输入候选文件，`task_load_input_scan_metrics.csv` 记录截止损失和哈希，`task_load_dr_capacity_bounds.csv` 给出各资源池、样本的无迁移处理能力下界。3、4 倍下部分样本超过无迁移处理上限，因此零风险阈值下的 DR 外部选择不可行；这不能推断联合体模型不可行。每个可行档位仍须先分别重新优化 DR 外部选择与 DCO 报价，不能复用基准报价出清。此步骤未完成任务负载敏感性求解。
+
+任务负载档位逐档运行：`python -m code_ch6.run_dr_baselines --run-id task_load_0p5 --task-load-factor 0.5` 先求同样本的 DR 外部收益；`python -m code_ch6.generate_dco_offers --run-id task_load_0p5 --task-load-factor 0.5 --validate-only` 可只检查报价输入，去掉 `--validate-only` 才启动约 288 次候选报价求解；随后 `python -m code_ch6.run_consortium --scenario S3 --run-id task_load_0p5 --changes-json '{"task_load_factor":0.5}' --validate-only` 核验报价与输入哈希，去掉该选项才启动 SCUC/SCED。当前本机已完成 0.5、1、1.5、2 倍的三资源池 DR 求解；3 倍的 CRVRC-1 DR 返回不可行状态 3，4 倍没有启动 DR 求解。`python -m code_ch6.plot_task_load_dr_boundary` 生成仅含 DR 外部收益和处理能力边界的诊断图；它不是联合体市场敏感性结果。
 
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
