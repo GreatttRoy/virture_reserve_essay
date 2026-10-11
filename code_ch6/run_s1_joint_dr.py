@@ -1,7 +1,9 @@
 """Endogenous no-migration S1: DR, normalized SCUC and robust network clear together."""
 import argparse
 import json
+import re
 import time
+from pathlib import Path
 
 import gurobipy as gp
 import pandas as pd
@@ -19,10 +21,19 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--time-limit',type=float,default=180)
     parser.add_argument('--threads',type=int,default=4)
+    parser.add_argument('--run-id',default='S1_joint_DR')
     args=parser.parse_args()
     if args.time_limit<=0 or args.threads<1:
         parser.error('Positive time limit and thread count required')
-    tag='S1_joint_DR'
+    if not re.fullmatch(r'S1_[A-Za-z0-9_-]+',args.run_id):
+        parser.error('run-id must start with S1_ and contain only letters, digits, _ or -')
+    tag=args.run_id
+    reserved=[RESULTS/f'{tag}_{suffix}' for suffix in
+              ('status.json','DR_trajectory.csv','prices.csv','dispatch.csv')]
+    reserved.append(LOGS/f'{tag}.log')
+    existing=[str(path) for path in reserved if path.exists()]
+    if existing:
+        parser.error(f'run-id already has outputs; choose a new --run-id: {existing}')
     progress=Progress(5,tag)
     settings_path=ROOT/'code_ch6/market_research_settings.json'
     settings=json.loads(settings_path.read_text(encoding='utf-8'))
@@ -39,6 +50,10 @@ def main():
                  RESULTS/'network_branches.csv',RESULTS/'network_ptdf.csv',
                  RESULTS/'wind_box.csv',settings_path,start_path]
     provenance={p.name:sha256(p) for p in input_files}
+    model_sources=[Path(__file__),ROOT/'code_ch6/demand_response.py',
+                   ROOT/'code_ch6/task_queue.py',ROOT/'code_ch6/unit_commitment.py',
+                   ROOT/'code_ch6/robust_network.py',ROOT/'code_ch6/scaling.py']
+    source_provenance={p.name:sha256(p) for p in model_sources}
     progress.step('读取三资源池、校准机组、21个任务样本与风电盒')
     LOGS.mkdir(parents=True,exist_ok=True)
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
@@ -129,10 +144,17 @@ def main():
         status=dict(scenario='S1',run_id=tag,scope='Endogenous network-coupled DR procurement',
                     solver_status=m.Status,sol_count=m.SolCount,SCUC_runtime_s=m.Runtime,
                     time_limit_s=args.time_limit,variables=m.NumVars,constraints=m.NumConstrs,
-                    input_sha256=provenance,exports_complete=False)
+                    input_sha256=provenance,model_source_sha256=source_provenance,
+                    exports_complete=False)
         if m.SolCount:
             status.update(SCUC_gap=m.MIPGap,SCUC_objective_CNY=m.ObjVal*s.money_CNY,
-                          SCUC_best_bound_CNY=m.ObjBound*s.money_CNY)
+                          SCUC_best_bound_CNY=m.ObjBound*s.money_CNY,
+                          incumbent_DR_compensation_CNY=sum(
+                              dr['revenue'][0].getValue() for dr,_ in dr_models.values())*s.money_CNY,
+                          incumbent_DR_paid_reduction_MWh=sum(
+                              dr['down'][u,t,0].X*s.power_MW*s.dt_h
+                              for dr,data in dr_models.values() for u in data['centers']
+                              for t in settings['DR_paid_periods']))
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC状态{m.Status}、整数可行解{m.SolCount}')
         if not m.SolCount or m.Status!=GRB.OPTIMAL or m.MIPGap>.001+1e-10:
@@ -140,7 +162,14 @@ def main():
             write_json(RESULTS/f'{tag}_status.json',status)
             progress.step('未达到正式S1精度；只保存状态和日志')
             return
-        dispatch=fixed_integer_dispatch(m,time_limit=180)
+        try:
+            dispatch=fixed_integer_dispatch(m,time_limit=180)
+        except RuntimeError as exc:
+            status['next_action']='SCED_DID_NOT_REACH_LP_OPTIMALITY'
+            status['SCED_error']=str(exc)
+            write_json(RESULTS/f'{tag}_status.json',status)
+            progress.step(f'固定整数SCED未达最优；保存状态：{exc}')
+            return
         status.update(SCED_status=dispatch.Status,SCED_runtime_s=dispatch.Runtime,
                       SCED_objective_CNY=dispatch.ObjVal*s.money_CNY)
         prices=[dict(region=a,t=t,direction=direction,
