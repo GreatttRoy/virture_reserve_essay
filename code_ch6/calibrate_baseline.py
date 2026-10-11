@@ -4,7 +4,7 @@ from dataclasses import replace,asdict
 import pandas as pd
 import gurobipy as gp
 from gurobipy import GRB
-from .common import RESULTS,LOGS,Progress,write_csv,write_json,config
+from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
 from .unit_commitment import Generator,add_unit_commitment
 from .robust_network import add_robust_network
 from .scaling import Scales,fixed_integer_dispatch
@@ -44,6 +44,11 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--dr',action='store_true');args=parser.parse_args()
     prefix='DR_network' if args.dr else 'baseline_calibration'
     cfg=config();progress=Progress(4,'IEEE14 DR网络核验' if args.dr else 'IEEE14基线校准');s,gens,regions,ptdf,limits,loads,forecast,errors,E=inputs()
+    input_files=['generator_candidates.csv','network_buses.csv','network_branches.csv',
+                 'network_ptdf.csv','centers.csv','task_samples.csv','wind_box.csv']
+    if args.dr:
+        input_files.extend(['calibrated_generator_candidates.json','DR_pool_trajectory.csv'])
+    input_sha256={name:sha256(RESULTS/name) for name in input_files}
     original_initial=None
     if args.dr:
         original_initial=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
@@ -103,6 +108,7 @@ def main():
             info=dict(status='CALIBRATION_FEASIBLE' if m.SolCount else 'CALIBRATION_NO_SOLUTION',gurobi_status=m.Status,
                 solutions=m.SolCount,runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
                 task_samples=len(E),periods=96,ramp_multiplier=2.5,line_cut_limit_MW=30,other_line_limit_MW=150,
+                input_sha256=input_sha256,
                 scope='Network check of independently optimal DR pool trajectories' if args.dr else 'No-migration fixed baseline; not DR S1 or virtual-reserve result')
             progress.step(f'求解状态 {m.Status}，可行解 {m.SolCount}，用时 {m.Runtime:.2f}s')
             if m.SolCount:

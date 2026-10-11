@@ -2,7 +2,7 @@
   "status": "CALIBRATION_FEASIBLE",
   "gurobi_status": 2,
   "solutions": 2,
-  "runtime_s": 29.33547306060791,
+  "runtime_s": 9.055278062820435,
   "variables": 29952,
   "constraints": 201888,
   "task_samples": 21,
@@ -10,9 +10,20 @@
   "ramp_multiplier": 2.5,
   "line_cut_limit_MW": 30,
   "other_line_limit_MW": 150,
+  "input_sha256": {
+    "generator_candidates.csv": "56e12e0871a1ce38dc75082978727975b695838746f4b1477718416d07609c9e",
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "task_samples.csv": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+    "DR_pool_trajectory.csv": "812a24ee497fb1341d8be5f13fd93cc5ccaf20be57fadb75a74fe965db2d093c"
+  },
   "scope": "Network check of independently optimal DR pool trajectories",
   "objective_CNY": 3476309.934948065,
   "gap": 2.5732687807916106e-06,
-  "SCED_runtime_s": 7.39231014251709,
+  "SCED_runtime_s": 2.1288981437683105,
   "SCED_objective_CNY": 3476309.9349480662
 }

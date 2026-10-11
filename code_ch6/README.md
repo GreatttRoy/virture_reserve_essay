@@ -47,7 +47,7 @@
 
 `python -m code_ch6.calibrate_baseline --dr` 固定三个资源池的最优DR轨迹，以S0相同初始出力、风电盒、线路和备用需求进行网络校核。当前通过，并保存固定整数SCED价格。系统采购目标不包括外部DR补偿，比较系统成本和支付时必须单列DR补偿，不能混用。
 
-`python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。
+`python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。`python -m code_ch6.audit_dr_network` 对 24,192 条中心—时段—样本轨迹独立复算任务守恒、处理上限、功率恒等式、容量和名义补偿，并核对 S0/固定 DR 网络校核的 7/9 个输入哈希；结果为 `S0_S1_DR_independent_audit.json`。该审计没有独立重建电网鲁棒约束，网络可行性仍由最优求解状态支持。
 
 `python -m code_ch6.prepare_task_load_scan` 在保持任务单位电耗、处理上限和 96 时段截止不变的条件下，按 0.5、1、1.5、2、3、4 倍重建各中心的单批任务样本及无迁移基线，逐中心检查任务守恒与处理上限。`outputs/results/ch6/task_load_inputs/` 为输入候选文件，`task_load_input_scan_metrics.csv` 记录截止损失和哈希，`task_load_dr_capacity_bounds.csv` 给出各资源池、样本的无迁移处理能力下界。3、4 倍下部分样本超过无迁移处理上限，因此零风险阈值下的 DR 外部选择不可行；这不能推断联合体模型不可行。每个可行档位仍须先分别重新优化 DR 外部选择与 DCO 报价，不能复用基准报价出清。此步骤未完成任务负载敏感性求解。
 

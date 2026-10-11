@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Independent CSV-level DR task, payment and input-hash checks; network/robust constraints are supported by solver status, not independently rebuilt here",
+  "trajectory_rows": 24192,
+  "network_input_hashes_S0": 7,
+  "network_input_hashes_DR": 9,
+  "max_power_identity_error_MW": 3.47455397786689e-12,
+  "max_service_upper_violation_tasks_h": 0.0,
+  "max_service_lower_violation_tasks_h": 0.0,
+  "max_task_completion_error_tasks": 1.6298145055770874e-09,
+  "simultaneous_up_down_rows": 0,
+  "max_pool_cap_violation_MW": 0.0,
+  "max_nominal_income_error_CNY": 0.0,
+  "nominal_net_adjustment_MWh": 7.105427357601002e-15,
+  "network_objective_S0_CNY": 3468992.5270497333,
+  "network_objective_fixed_DR_CNY": 3476309.934948065,
+  "input_sha256": {
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "task_samples.csv": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+    "DR_pool_trajectory.csv": "812a24ee497fb1341d8be5f13fd93cc5ccaf20be57fadb75a74fe965db2d093c",
+    "DR_pool_metrics.csv": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+    "DR_pool_settings.json": "faeed98e5834be048e1b0baae0aa8468c3b81b87b7498752f08a4e7089d380db"
+  }
+}
