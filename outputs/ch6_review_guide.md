@@ -8,6 +8,8 @@
 
 **高需求成员消融图：**先看 `outputs/Figures/ch6/membership_high_demand_contrast.png`，再核对 `membership_high_demand_metrics.csv`、`membership_high_demand_cost_interval.csv` 和 `membership_high_demand_manifest.csv`。需求为基准的3.5倍；全部八种成员集合均有固定整数SCED、输入哈希和独立CSV审计。图中斜线柱 `C2+C3*` 为90秒限时有解、MIP间隙0.1912%，其他七组达到0.1%阈值；人工须核对它未被标为达阈值的最优结果。八组中标量依次为0、45、36、0、45、45、36、45 MWh。零成员对三成员采购目标差额4,841.66元，保守降幅下界899.66元；其余成员组相对零成员的差额均未超出保守界，核对误差线是否跨零。再看 `membership_scheduling_control.csv` 与 `members_none_flex_d3p5_independent_audit.json`：放开无成员中心本地处理时序后，标称采购目标未变，但间隙区间仍跨零。人工还应核对各组 `*_member_economics.csv`：仅CRVRC-1时DCO相对DR为+512.85元，加入CRVRC-2后为−253.41元，三成员时为−438.74元。GO成本仅为报价代理；采购目标下降尚不能直接称为社会效率提高。暖启动文件哈希见各状态JSON；同一路径暖启动与输出覆盖已由程序禁止。
 
+**采购目标与资源成本代理分解：**看 `outputs/Figures/ch6/membership_cost_decomposition.png`，逐项核对 `membership_cost_decomposition.csv` 和同名manifest。八组均须由 `dispatch.csv` 的出力、直接/配套备用与机组参数重建SCED目标，对账误差小于$10^{-4}$元。三成员相对零成员的模型燃料+启机费用低2,784.67元，直接备用报价项低12,619.76元，配套机组和数据中心报价项合计高10,562.77元，采购目标净低4,841.66元。人工应特别核对：迁移电耗已进入数据中心负荷及机组发电成本，成员表的迁移电费只用于私人收益核算，不能在系统资源成本中重复相加；报价项不是经测量的真实机会成本，不能把此图写成社会福利已提高的证明。
+
 ## 先核对论文中已写的三组观察
 
 0. **S0 与固定 DR 轨迹的 S1 网络校核。** 看 `outputs/Figures/ch6/S0_S1_DR_network_check.png` 和同名 PDF；核对 `outputs/results/ch6/S0_S1_DR_network_metrics.csv` 与 `baseline_calibration_status.json`、`DR_network_status.json`、`DR_pool_metrics.csv`、`DR_pool_trajectory.csv`。两组均为 96 时段、21 样本的最优状态；名义样本下调与回补各 56.14 MWh，DR 补偿合计 11,227.56 元，网络采购目标比 S0 高 7,317.41 元。该图将两种费用分别展示；不能相加为社会净成本，亦不能把固定外部 DR 轨迹的网络校核写成统一市场内生 S1。图表来源及 SHA256 见 `outputs/Figures/ch6/S0_S1_DR_network_check_manifest.csv`。

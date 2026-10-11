@@ -63,6 +63,8 @@
 
 高需求成员消融采用同一S3输入、3.5倍备用需求。零成员、三个单成员、三个双成员及三成员共八组均通过固定整数SCED和独立审计。三个单成员组从 `members_none_d3p5_incumbent.sol` 暖启动，双成员组分别从其成员的单组解暖启动，三成员组从 `diag_demand3p5_fixed_incumbent.sol` 暖启动；Gurobi在当前模型中重新检验候选起点。`members_C2C3_d3p5` 使用 `--export-time-limited-incumbent` 保存90秒限时可行解，MIP间隙0.1912%，其余七组达到0.1%阈值。程序禁止暖启动文件与当前输出文件同路径，以防哈希被覆盖。运行 `python -m code_ch6.summarize_membership_high_demand` 再运行 `python -m code_ch6.plot_membership_high_demand` 可重建八组差额界限与图11；对应输入和图表哈希由manifest记录。零成员对三成员采购目标下降4,841.66元，保守下界899.66元；其他组相对零成员的方向未超出误差界。仅CRVRC-1组DCO净收益比独立DR高512.85元，加入CRVRC-2后变为−253.41元。另用 `{"active_consortia":[],"inactive_center_policy":"flexible","reserve_demand_factor":3.5}` 完成无成员但允许本地调度控制组，禁止迁移和虚拟备用；其标称采购目标与固定基线组相同，但误差界不允许断言调度价值严格为零。真实资源成本效率仍待核定。
 
+`python -m code_ch6.analyze_resource_cost_proxy` 从八组SCED出力及逐档报价CSV独立重建分段燃料、启机、直接备用、配套GO、DCO基础报价和加成；全部对账误差小于$10^{-4}$元。`python -m code_ch6.plot_membership_cost_decomposition` 绘制图12。三成员相对零成员的燃料+启机费用低2,784.67元，但该值仍是标定模型的运行成本代理，不涵盖真实备用机会成本及未计价的服务质量变化。迁移能耗已经进入数据中心负荷和发电费用，不能将成员结算中的迁移电费再次加到系统成本。完整的社会配置效率论证仍待真实资源成本证据。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh
