@@ -33,11 +33,11 @@ deadline_period_71,one_factor,deadline_period,71,1,PLANNED_NOT_EXECUTED
 deadline_period_79,one_factor,deadline_period,79,1,PLANNED_NOT_EXECUTED
 deadline_period_87,one_factor,deadline_period,87,1,PLANNED_NOT_EXECUTED
 deadline_period_95,one_factor,deadline_period,95,1,PLANNED_NOT_EXECUTED
-CVaR_limit_factor_0,one_factor,CVaR_limit_factor,0,1,PLANNED_NOT_EXECUTED
-CVaR_limit_factor_0.5,one_factor,CVaR_limit_factor,0.5,1,PLANNED_NOT_EXECUTED
-CVaR_limit_factor_1,one_factor,CVaR_limit_factor,1,1,PLANNED_NOT_EXECUTED
-CVaR_limit_factor_2,one_factor,CVaR_limit_factor,2,1,PLANNED_NOT_EXECUTED
-CVaR_limit_factor_4,one_factor,CVaR_limit_factor,4,1,PLANNED_NOT_EXECUTED
+risk_limit_fraction_0,one_factor,risk_limit_fraction,0,1,PLANNED_NOT_EXECUTED
+risk_limit_fraction_0.0025,one_factor,risk_limit_fraction,0.0025,1,PLANNED_NOT_EXECUTED
+risk_limit_fraction_0.005,one_factor,risk_limit_fraction,0.005,1,PLANNED_NOT_EXECUTED
+risk_limit_fraction_0.01,one_factor,risk_limit_fraction,0.01,1,PLANNED_NOT_EXECUTED
+risk_limit_fraction_0.02,one_factor,risk_limit_fraction,0.02,1,PLANNED_NOT_EXECUTED
 markup_factor_0,one_factor,markup_factor,0,0,PLANNED_NOT_EXECUTED
 markup_factor_0.5,one_factor,markup_factor,0.5,0,PLANNED_NOT_EXECUTED
 markup_factor_1,one_factor,markup_factor,1,0,PLANNED_NOT_EXECUTED

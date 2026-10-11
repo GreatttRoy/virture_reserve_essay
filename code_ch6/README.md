@@ -55,6 +55,10 @@
 
 `python -m code_ch6.prepare_deadline_scan` 保持同一批任务量，按截止时段 63、71、79、87、95 重排无迁移基线并核验任务守恒及处理能力。`python -m code_ch6.run_dr_baselines --run-id deadline_63 --deadline-period 63` 使用对应样本和真实截止时段求独立 DR 外部选择；五档均已完成，收入在数值精度内相同。`python -m code_ch6.plot_deadline_dr_diagnostic` 生成任务时序与 DR 收入诊断图。`python -m code_ch6.generate_dco_offers --run-id deadline_63 --deadline-period 63 --validate-only` 只检查报价输入；去掉校验选项后逐档重算报价，再用 `python -m code_ch6.run_consortium --scenario S3 --run-id deadline_63 --changes-json '{"deadline_period":63}' --validate-only` 核验出清输入，去掉校验选项后才启动 SCUC/SCED。当前尚未完成截止时间维度的联合体市场结果。
 
+`python -m code_ch6.prepare_risk_scan` 从固定名义任务总量构造 0、0.25%、0.5%、1%、2% 五档**绝对**CVaR任务损失限额，并按各资源池任务量比例分配事前报价/DR 限额。`python -m code_ch6.run_dr_baselines --run-id risk_0p01 --risk-limit-fraction 0.01` 已用于逐档 DR 重估；五档均完成，名义收入未变。`python -m code_ch6.generate_dco_offers --run-id risk_0p01 --risk-limit-fraction 0.01 --validate-only` 检查报价输入，去掉校验选项后才逐档求约288个候选报价；随后 `python -m code_ch6.run_consortium --scenario S3 --run-id risk_0p01 --changes-json '{"risk_limit_fraction":0.01}' --validate-only` 检查出清输入，去掉校验选项后才启动归一化 SCUC/SCED。联合模型使用全局绝对限额，事前资源池使用分摊限额；两者不能混同为同一个 CVaR 值。当前尚未完成该维度的市场结果。
+
+`python -m code_ch6.summarize_risk_dr` 从五档已保存的 DR 状态、CSV 和限额清单核验哈希及限额，再生成 `outputs/results/ch6/risk_dr_outside_option_summary.csv` 供人工逐池复核；不启动求解。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh

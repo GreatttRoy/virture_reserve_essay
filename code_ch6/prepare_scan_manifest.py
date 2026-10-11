@@ -12,10 +12,10 @@ def main():
         'migration_cost_factor':[0,.5,1,2,4],
         'migration_energy_factor':[.5,1,2],
         'deadline_period':[63,71,79,87,95],
-        'CVaR_limit_factor':[0,.5,1,2,4],
+        'risk_limit_fraction':[0,.0025,.005,.01,.02],
         'markup_factor':[0,.5,1,2,4]}
     records=[]
-    regenerate={'task_load_factor','migration_cost_factor','migration_energy_factor','deadline_period','CVaR_limit_factor'}
+    regenerate={'task_load_factor','migration_cost_factor','migration_energy_factor','deadline_period','risk_limit_fraction'}
     for axis,values in axes.items():
         for value in values:
             records.append(dict(run_id=f'{axis}_{value}',group='one_factor',parameter=axis,value=str(value),
@@ -31,7 +31,7 @@ def main():
     write_csv(RESULTS/'sensitivity_run_manifest.csv',records)
     write_json(RESULTS/'sensitivity_manifest_notes.json',dict(planned_runs_before_deduplication=len(records),
         main_scenarios_separate=4,
-        warnings=['CVaR factors cannot multiply the current zero calibration limit: choose and disclose a nonzero task-loss reference scale.',
+        warnings=['CVaR sensitivity uses absolute task-loss limits equal to 0, 0.25%, 0.5%, 1% and 2% of the fixed nominal task batch; never multiply the zero base limit.',
                   'Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.',
                   'Inactive consortium centers participate in DR, generators remain available for conventional reserve.',
                   'Outage is a physical outage, unlike a change to reserve-only availability.',

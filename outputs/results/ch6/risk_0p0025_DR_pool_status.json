@@ -1,0 +1,14 @@
+{
+  "run_id": "risk_0p0025",
+  "status": "COMPLETE",
+  "task_load_factor": null,
+  "deadline_period": null,
+  "risk_limit_fraction": 0.0025,
+  "global_CVaR_limit_tasks": 36600.0,
+  "risk_manifest_sha256": "c6361bb753a19853c1f532ec64a43abf34e5c443e7a75a218f27b9d63eead564",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "centers_sha256": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+  "metrics_sha256": "07274c94207fe86f5f1b3ff5c1ca8455465403efcb43c063f1de2f992bdbfef5",
+  "trajectory_sha256": "22a18a4a482626e1db88d131200febae88a5bd7311f50f11e0615809046641ce"
+}

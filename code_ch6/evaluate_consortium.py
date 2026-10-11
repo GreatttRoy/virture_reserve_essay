@@ -13,7 +13,7 @@ def main():
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
         raise RuntimeError('Requested scenario and run-id do not match result provenance')
-    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period'}
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction'}
     if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')

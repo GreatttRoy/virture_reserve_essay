@@ -10,6 +10,7 @@ from .scaling import Scales,fixed_integer_dispatch
 from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
 from .task_load_case import task_samples_for_factor
 from .deadline_case import task_samples_for_deadline
+from .risk_case import risk_limits_for_fraction
 
 
 def main():
@@ -24,17 +25,21 @@ def main():
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
-    if 'task_load_factor' in changes and 'deadline_period' in changes:
-        parser.error('Task-load and deadline changes require a separately prepared joint case')
-    if ('migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes) and args.scenario!='S3':
+    if sum(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))>1:
+        parser.error('Combined task-load, deadline and CVaR changes need a separately prepared joint case')
+    if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')) and args.scenario!='S3':
         parser.error('Case-specific DCO revaluation is currently prepared for S3 only')
     task_path=(task_samples_for_factor(changes['task_load_factor']) if 'task_load_factor' in changes
                else task_samples_for_deadline(changes['deadline_period']) if 'deadline_period' in changes
                else RESULTS/'task_samples.csv')
     deadline=int(changes.get('deadline_period',95))
-    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if 'task_load_factor' in changes or 'deadline_period' in changes
+    global_risk_limit,_=(risk_limits_for_fraction(changes['risk_limit_fraction'])
+        if 'risk_limit_fraction' in changes else (None,None))
+    risk_manifest_sha256=(sha256(RESULTS/'risk_limit_cases.csv')
+        if 'risk_limit_fraction' in changes else None)
+    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if any(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))
                     else 'DR_pool_metrics.csv')
-    if 'task_load_factor' in changes or 'deadline_period' in changes:
+    if any(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction')):
         dr_status_path=RESULTS/f'{tag}_DR_pool_status.json'
         if not dr_status_path.is_file() or not dr_path.is_file():
             parser.error('Complete this task-load case DR outside option before market clearing')
@@ -42,12 +47,15 @@ def main():
         if (dr_status.get('status')!='COMPLETE'
                 or dr_status.get('task_load_factor')!=(float(changes['task_load_factor']) if 'task_load_factor' in changes else None)
                 or dr_status.get('deadline_period')!=(deadline if 'deadline_period' in changes else None)
+                or dr_status.get('risk_limit_fraction')!=(float(changes['risk_limit_fraction']) if 'risk_limit_fraction' in changes else None)
+                or dr_status.get('global_CVaR_limit_tasks')!=global_risk_limit
+                or dr_status.get('risk_manifest_sha256')!=risk_manifest_sha256
                 or dr_status.get('task_samples_sha256')!=sha256(task_path)
                 or dr_status.get('metrics_sha256')!=sha256(dr_path)):
             parser.error('Task-load DR outside option or its source inputs changed')
-    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes
+    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction'))
                         else 'DCO_offer_candidates.csv')
-    if 'migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes:
+    if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')):
         prepared=RESULTS/f'{tag}_offer_generation_status.json'
         if not offer_path.exists() or not prepared.exists():
             parser.error('Regenerate this case\'s DCO offers before the market solve')
@@ -56,6 +64,9 @@ def main():
                 or provenance.get('migration_energy_factor')!=float(changes.get('migration_energy_factor',1.))
                 or provenance.get('task_load_factor')!=(float(changes['task_load_factor']) if 'task_load_factor' in changes else None)
                 or provenance.get('deadline_period')!=(deadline if 'deadline_period' in changes else None)
+                or provenance.get('risk_limit_fraction')!=(float(changes['risk_limit_fraction']) if 'risk_limit_fraction' in changes else None)
+                or provenance.get('global_CVaR_limit_tasks')!=global_risk_limit
+                or provenance.get('risk_manifest_sha256')!=risk_manifest_sha256
                 or provenance.get('offer_sha256')!=sha256(offer_path)
                 or provenance.get('task_samples_file','task_samples.csv')!=str(task_path.relative_to(RESULTS))
                 or provenance.get('task_samples_sha256')!=sha256(task_path)
@@ -72,7 +83,9 @@ def main():
     write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
     progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
         task_samples_path=task_path,deadline=deadline),
-        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period'}})
+        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period','risk_limit_fraction'}})
+    if global_risk_limit is not None:
+        data['risk_limit_tasks']=global_risk_limit
     effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
     progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,
@@ -93,6 +106,8 @@ def main():
                     offer_file=offer_path.name,offer_sha256=sha256(offer_path),
                     task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
                     dr_metrics_file=str(dr_path.relative_to(RESULTS)),dr_metrics_sha256=sha256(dr_path),
+                    global_CVaR_limit_tasks=global_risk_limit,
+                    risk_manifest_sha256=risk_manifest_sha256,
                     exports_complete=False)
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')

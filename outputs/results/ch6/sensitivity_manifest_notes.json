@@ -2,7 +2,7 @@
   "planned_runs_before_deduplication": 64,
   "main_scenarios_separate": 4,
   "warnings": [
-    "CVaR factors cannot multiply the current zero calibration limit: choose and disclose a nonzero task-loss reference scale.",
+    "CVaR sensitivity uses absolute task-loss limits equal to 0, 0.25%, 0.5%, 1% and 2% of the fixed nominal task batch; never multiply the zero base limit.",
     "Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.",
     "Inactive consortium centers participate in DR, generators remain available for conventional reserve.",
     "Outage is a physical outage, unlike a change to reserve-only availability.",

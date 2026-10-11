@@ -1,0 +1,16 @@
+﻿limit_fraction_of_nominal_batch,global_CVaR_limit_tasks,consortium,pool_nominal_batch_tasks,pool_CVaR_limit_tasks,interpretation
+0.0,0.0,CRVRC-1,4800000.0,0.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.0,0.0,CRVRC-2,5039999.999999999,0.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.0,0.0,CRVRC-3,4800000.0,0.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.0025,36600.0,CRVRC-1,4800000.0,12000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.0025,36600.0,CRVRC-2,5039999.999999999,12599.999999999998,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.0025,36600.0,CRVRC-3,4800000.0,12000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.005,73200.0,CRVRC-1,4800000.0,24000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.005,73200.0,CRVRC-2,5039999.999999999,25199.999999999996,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.005,73200.0,CRVRC-3,4800000.0,24000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.01,146400.0,CRVRC-1,4800000.0,48000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.01,146400.0,CRVRC-2,5039999.999999999,50399.99999999999,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.01,146400.0,CRVRC-3,4800000.0,48000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.02,292800.0,CRVRC-1,4800000.0,96000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.02,292800.0,CRVRC-2,5039999.999999999,100799.99999999999,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
+0.02,292800.0,CRVRC-3,4800000.0,96000.0,Absolute expected-tail task-loss limit; pool prevaluation receives proportional share
