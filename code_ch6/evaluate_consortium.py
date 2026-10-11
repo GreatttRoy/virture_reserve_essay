@@ -1,13 +1,20 @@
 """Traceable member settlement from priced SCED output CSVs."""
-import argparse,json
+import argparse,json,re
 import pandas as pd
 from .common import RESULTS,Progress,write_csv,sha256,exported_csv_matches
 from .economics import empirical_cvar,evaluate_members,allocate_revenue
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True);args=parser.parse_args();tag=args.scenario
+    parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True)
+    parser.add_argument('--run-id',help='Result prefix for a completed supported sensitivity run')
+    args=parser.parse_args();tag=args.run_id or args.scenario
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
+    if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
+        raise RuntimeError('Requested scenario and run-id do not match result provenance')
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor'}
+    if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
     for suffix in ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses']:

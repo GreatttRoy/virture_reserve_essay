@@ -1,11 +1,12 @@
-# 第六章图表清单
+# 第六章图表与正文对应
 
-本清单登记本轮新建诊断图，不覆盖已有 figure-1.png 至 figure-10.png。以下图均为准备阶段材料，尚未分配正文正式图号，也未回写论文。
+本清单只登记已生成且经视觉审查的新版图。四倍备用需求不可行点无成本柱或价格曲线；完整九维敏感性尚无正式图。
 
-|文件（PNG 与同名 PDF）|CSV 来源（位于 ../results/ch6/）|回答的问题|正文状态|
-|---|---|---|---|
-|`ch6/diagnostic_inputs.png`|`dc_curve_reconstruction.csv`、`wind_box.csv`|重构输入形状与风电集合是什么？|待模型确认后的输入设置候选图|
-|`ch6/diagnostic_legacy_profit.png`|`legacy_profit_audit.csv`，scenario=3、supplier=CRVRC-*|含加成报价成本与组成成本如何影响旧余额？|旧代码诊断，不作为新版成员利润|
-|`ch6/diagnostic_zero_migration.png`|`zero_migration_counterexample.csv`|现有局部关系是否排除了零迁移正备用？|模型诊断，不作为正式网络结果|
+| 图 | 回答的问题 | CSV来源 | 稿件位置 | 人工校核 |
+| --- | --- | --- | --- | --- |
+| [图2](ch6/S2_S3_outcome.png) | 放宽带宽后是否中标、成本差是否超出求解精度、源区服务价与报价如何对应 | `../results/ch6/S2_S3_plot_metrics.csv`、S2/S3 `reserve.csv`、`prices.csv`、`awards.csv`、`status.json` | 6.3.1 | 核查三个联合体均零中标、成本差小于gap金额 |
+| [图3](ch6/diag_demand3_market_diagnostic.png) | 三倍源区备用需求下谁中标、何时交付、价差如何 | `../results/ch6/diag_demand3_awards.csv`、`reserve.csv`、`prices.csv` | 6.3.2 | 核查10 MWh仅属于CRVRC-1；DCO报价不等于联合体总价 |
+| [图4](ch6/diag_demand3_member_comparison.png) | 虚拟备用给DCO带来的收益是否高于DR、GO收入是否覆盖报价成本代理 | `../results/ch6/diag_demand3_member_economics.csv`、`diag_demand3_member_plot_metrics.csv` | 6.3.2 | 核查DCO差额、GO负利润及成本代理口径 |
+| [图5](ch6/demand_scan.png) | 已计算备用需求点何时出现中标及何处不可行 | `../results/ch6/demand_scan_metrics.csv`、各点`status.json`与`reserve.csv` | 6.3.2 | 核查各点未连线、140 MW未填零 |
 
-生成命令：`/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.plot_diagnostics`。所有数值读取 CSV，源文件哈希见 `ch6/diagnostic_manifest.csv`。三张 PNG 已逐张检查，坐标、图例与标题可读，无截断。图中英文标签仅为诊断输出，正文图最终语言及统一排版将在正式结果阶段处理。
+数据表：`../results/ch6/scenario_params.csv`、`method_metrics.csv`。图的逐文件来源哈希在 `ch6/S2_S3_figure_manifest.csv` 与 `ch6/diag_demand3_market_diagnostic_manifest.csv`。准备阶段图和旧确定性图不列入新版论文证据。

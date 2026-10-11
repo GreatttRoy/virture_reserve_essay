@@ -1,0 +1,8 @@
+﻿run_id,scope,solver_status,exports_complete,SCUC_runtime_s,SCED_runtime_s,objective_CNY,virtual_reserve_MWh,source_status_file,interpretation
+S0_calibration,fixed-load network calibration,2,,25.111270904541016,,3468992.5270497333,0,baseline_calibration_status.json,calibration_only
+S1_DR_network_check,independently optimized DR trajectory network check; external DR compensation not in objective,2,,29.33547306060791,7.39231014251709,3476309.934948065,0,DR_network_status.json,calibration_only
+S3,formal wide-bandwidth baseline,2,True,358.71399998664856,73.76800012588501,3468992.192670556,0.0,S3_status.json,completed_run
+diag_demand2,double demand diagnostic,2,True,283.14730310440063,66.10161685943604,3619066.1871703696,0.0,diag_demand2_status.json,completed_run
+diag_demand2p5,intermediate demand diagnostic,2,True,352.1465280056,66.64181590080261,3715651.3817929253,0.0,diag_demand2p5_status.json,completed_run
+diag_demand3,triple demand diagnostic,2,True,281.14988708496094,80.41814684867859,3822565.2267549187,10.00000000000006,diag_demand3_status.json,completed_run
+diag_demand4,infeasible demand boundary,3,False,1.1702499389648438,,,,diag_demand4_status.json,infeasible_no_cost_point

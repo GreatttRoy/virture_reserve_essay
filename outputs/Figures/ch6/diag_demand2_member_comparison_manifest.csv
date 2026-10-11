@@ -1,0 +1,2 @@
+﻿figure,source_csv,sha256,question,limitation
+diag_demand2_member_comparison.png,diag_demand2_member_economics.csv,7dcc87b4424c52650aa498725c6da24a741cfe71606323d57e7f2976337efec2,Do DCO and GO gain compared with their outside options?,GO true cost not measured

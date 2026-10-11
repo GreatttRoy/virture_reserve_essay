@@ -172,3 +172,5 @@ python -u -m code_ch6.evaluate_consortium --scenario S2
 ## 12. 服务器提交 8f39a4f 同步后的可视化更新
 
 本机已同步S3结果并审查旧五张图。S2和S3三个联合体均零中标；旧 `plot_results.py` 有任务字段退化、跨区域均价、不同物理量堆叠等问题，已替换为S2/S3共同口径结果图。详细审计见 `outputs/ch6_visualization_audit.md`。一张正确显示零中标的图无法支撑预期的带宽收益结论。下一步先诊断报价与物理约束，再决定经透明校准后的运行命令；遵循用户最新要求，每次大规模求解前停下并交由用户在可见终端启动。性能瓶颈需要服务器时，先提交并push相关修改，再让服务器同步。不使用容器。
+
+诊断工况自定义 `--run-id` 的成员收益核算入口已补齐。用户自行完成 `diag_demand3` SCUC/SCED 且状态文件显示 `exports_complete=true`、`SCED_status=2` 后，可运行 `python -u -m code_ch6.evaluate_consortium --scenario S3 --run-id diag_demand3`。该核算仅支持 `scan_inputs.py` 当前四类不需重估报价/DR机会成本的扰动；更改任务负载、迁移成本、截止时间、CVaR或成员集合必须先做对应重估，不可复用此命令。自定义工况图可用 `python -u -m code_ch6.plot_market_result --scenario diag_demand3`，这两个命令均不调用SCUC/SCED。

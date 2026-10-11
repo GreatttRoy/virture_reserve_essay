@@ -1,0 +1,6 @@
+﻿run_id,source_region_up_reserve_MW,bandwidth_factor,other_inputs,status_file
+S3,35.0,1.0,same S3 physical inputs except stated factor,S3_status.json
+diag_demand2,70.0,1.0,same S3 physical inputs except stated factor,diag_demand2_status.json
+diag_demand2p5,87.5,1.0,same S3 physical inputs except stated factor,diag_demand2p5_status.json
+diag_demand3,105.0,1.0,same S3 physical inputs except stated factor,diag_demand3_status.json
+diag_demand4,140.0,1.0,same S3 physical inputs except stated factor,diag_demand4_status.json

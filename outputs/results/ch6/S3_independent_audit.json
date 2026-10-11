@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "run_id": "S3",
+  "scope": "CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof",
+  "max_award_error_MW": 0.0,
+  "max_batch_reuse_tasks": 0.0,
+  "max_unsupported_source_shift_tasks": 3.092281986027956e-09,
+  "max_source_delivery_deficit_MW": 4.860112312599085e-12,
+  "max_destination_pairing_deficit_MW": 3.0304647680168273e-12,
+  "max_settlement_imbalance_CNY": 0.0
+}
