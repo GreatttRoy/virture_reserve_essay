@@ -27,7 +27,7 @@ DIMENSIONS = [
          remains="其他机会成本和风险成本参数不随该系数联动"),
     dict(name="任务截止时间", key="deadline",
          runs="deadline_63 deadline_71 deadline_79", figure="deadline63_fixed_baseline_cliff.png",
-         conclusion="五档输入与DR已完成；63、71、79时段各288条报价均可行；63档联合模型不可行，71与79档限时无整数解；79档固定基线名义网络UC可行",
+         conclusion="五档输入、DR和固定基线网络诊断已完成；63、71、79时段各288条报价均可行；63档联合模型不可行，71与79档限时无整数解",
          remains="87、95档报价和联合出清；71与79档需可行整数解；63与71档固定基线冲突的进一步分析"),
     dict(name="CVaR风险限额", key="risk_limit",
          runs="diag_demand3p5_fixed risk_0p02", figure="risk_equal_cost_diagnostic.png",

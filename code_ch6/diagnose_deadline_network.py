@@ -28,7 +28,8 @@ def main():
             for item in json.loads(saved.read_text(encoding="utf-8"))]
     tag = f'{"baseline" if args.baseline_task else f"deadline{args.deadline_period}"}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
     progress = Progress(4, f"{tag}分层网络诊断")
-    t0, t1 = args.deadline_period, args.deadline_period + 1
+    t0, t1 = ((94, 95) if args.deadline_period == 95 else
+              (args.deadline_period, args.deadline_period + 1))
     load_before = sum(loads[n, t0, 0, "0"] for n in regions) * s.power_MW
     load_after = sum(loads[n, t1, 0, "0"] for n in regions) * s.power_MW
     wind_before = sum(forecast.get((n, t0), 0) for n in regions) * s.power_MW

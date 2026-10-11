@@ -1,0 +1,6 @@
+﻿deadline_period,transition,required_generation_drop_MW,generous_drop_bound_MW,bound_violated,nominal_UC,robust_network,diagnostic_scope
+63,63→64,494.5697,350.0,True,PROVEN_INFEASIBLE,NOT_RUN,fixed_no_migration_baseline
+71,71→72,325.5931,350.0,False,PROVEN_INFEASIBLE,NOT_RUN,fixed_no_migration_baseline
+79,79→80,194.8408,350.0,False,FEASIBLE,TIME_LIMIT_NO_SOLUTION,fixed_no_migration_baseline
+87,87→88,162.8346,350.0,False,FEASIBLE,TIME_LIMIT_NO_SOLUTION,fixed_no_migration_baseline
+95,94→95,-0.2362,350.0,False,FEASIBLE,FEASIBLE,fixed_no_migration_baseline

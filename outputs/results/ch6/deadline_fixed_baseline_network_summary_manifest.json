@@ -1,0 +1,11 @@
+{
+  "csv_sha256": "57767c184eda906e051e294965b12ab9cc75ab445c7e9089b63855a401d0a9cd",
+  "source_sha256": {
+    "deadline63_network_d1_diagnostic.json": "b84a03e700ffef95a06715c85d7f74a00572ba5076cf5a688c854706d5f47559",
+    "deadline71_network_d1_diagnostic.json": "d205460ff673094e7472bde1379d798a41bfa8ba0c725b6603c1b235d496becf",
+    "deadline79_network_d1_diagnostic.json": "e3812f5bcdb00227884dceae3a05049d3c48043ab47b0845a8a5fa60c021c4ff",
+    "deadline87_network_d1_diagnostic.json": "a14278289f759dbda01b8d15a34b917d277a50f7b9c04ef458fc020e06f055e5",
+    "deadline95_network_d1_diagnostic.json": "32d88f7e9d35debd6297ccf06bbf4b90f0beae16ac73aa0f4b89866bcf7082a9"
+  },
+  "warning": "These statuses concern a fixed no-migration baseline, not the full consortium market; time limits do not prove infeasibility."
+}
