@@ -1,0 +1,2 @@
+﻿scenario,consortium,consortium_revenue,DCO_income,GO_income,DCO_net_before_opportunity,DCO_increment_over_DR,GO_profit_using_bid_cost_proxy,combined_profit_before_DR,migration_cost_CNY,incremental_risk_cost_CNY,DR_outside_option_CNY,caveat
+members_C1_d3p5,CRVRC-1,12248.924937624419,4290.105713967507,7958.819223656912,4137.218338388506,512.846438376851,1244.503186731814,5381.72152512032,152.88737557900055,-8.976712706498803e-14,3624.371900011655,Planned full performance; GO cost uses bid proxy; not observed realized profit

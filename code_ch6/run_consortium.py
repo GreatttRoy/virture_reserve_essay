@@ -1,5 +1,6 @@
 """One budgeted full consortium SCUC/SCED run with transparent diagnostics."""
 import argparse,time,json,re,math
+from pathlib import Path
 import gurobipy as gp
 from gurobipy import GRB
 from .experiment_inputs import consortium_inputs
@@ -20,11 +21,14 @@ def main():
     parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
     parser.add_argument('--time-limit',type=float,help='Bound this local SCUC attempt in seconds')
+    parser.add_argument('--mip-start',type=Path,help='Existing Gurobi .sol file used only as a candidate MIP start')
     parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
     if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
     if args.time_limit is not None and (not math.isfinite(args.time_limit) or args.time_limit<=0):
         parser.error('--time-limit must be finite and positive')
+    if args.mip_start is not None and (not args.mip_start.is_file() or args.mip_start.suffix!='.sol'):
+        parser.error('--mip-start must be an existing .sol file')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
@@ -110,6 +114,9 @@ def main():
         m.Params.LogFile=str(LOGS/f'{tag}.log')
         result=build_joint(m,data,s);m.update()
         progress.step(f'{m.NumVars} 变量，{m.NumConstrs} 约束')
+        if args.mip_start is not None:
+            m.read(str(args.mip_start))
+            print(f'[{tag}] 已加载候选 MIP start {args.mip_start.name}，SHA256 {sha256(args.mip_start)}；求解器将独立检验其可行性',flush=True)
         last=[time.monotonic()]
         def callback(model,where):
             if where==GRB.Callback.MIP and time.monotonic()-last[0]>15:
@@ -125,6 +132,8 @@ def main():
                     dr_metrics_file=str(dr_path.relative_to(RESULTS)),dr_metrics_sha256=sha256(dr_path),
                     global_CVaR_limit_tasks=global_risk_limit,
                     risk_manifest_sha256=risk_manifest_sha256,
+                    mip_start_file=str(args.mip_start) if args.mip_start else None,
+                    mip_start_sha256=sha256(args.mip_start) if args.mip_start else None,
                     exports_complete=False)
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')

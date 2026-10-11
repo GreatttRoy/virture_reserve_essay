@@ -6,6 +6,8 @@
 
 **敏感性图：**`server_scan_availability.png`、`server_scan_markup.png`及`migration_energy_scan.png`是已完成的正式图；其余`server_scan_*_partial.png`仍仅是绘图程序检查图，灰色或“待求解”表示缺少经过核验的工况，不能据此解释单调性或写入正文。带宽×配套上限联合对照收敛为2×2，低带宽×低配套上限点 `server_joint_b0p02_a0p02` 在本机运行约6分钟仍无整数可行解，主动中断，状态11、可行解0；不能将该点标零或不可行。`*_manifest.csv`列出图表来源文件SHA256。`server_scan_figure_index.csv`分别记录可行、不可行和待补的工况数量；迁移能耗图另有`migration_energy_scan_manifest.csv`。
 
+**高需求成员消融图：**先看 `outputs/Figures/ch6/membership_high_demand_contrast.png`，再核对 `membership_high_demand_metrics.csv`、`membership_high_demand_cost_interval.csv` 和 `membership_high_demand_manifest.csv`。需求为基准的3.5倍；零、仅CRVRC-1、三成员三组均有固定整数SCED、输入哈希和独立CSV审计。仅CRVRC-1组由零成员可行解暖启动，三成员组由先前保存的可行解暖启动，两个起点均由当前Gurobi模型重新验可行；文件SHA256见状态JSON。零成员对三成员采购目标差额4,841.66元，考虑两组MIP间隙后的保守降幅下界899.66元；零成员对仅CRVRC-1组的2,293.37元差额未超出保守界，人工须核对图中误差线跨过零。另核对 `members_C1_d3p5_member_economics.csv`：该组DCO净收益高于独立DR外部收益512.85元；三成员组同一中心的差额为负。采购目标下降尚不能直接称为社会效率提高。
+
 ## 先核对论文中已写的三组观察
 
 0. **S0 与固定 DR 轨迹的 S1 网络校核。** 看 `outputs/Figures/ch6/S0_S1_DR_network_check.png` 和同名 PDF；核对 `outputs/results/ch6/S0_S1_DR_network_metrics.csv` 与 `baseline_calibration_status.json`、`DR_network_status.json`、`DR_pool_metrics.csv`、`DR_pool_trajectory.csv`。两组均为 96 时段、21 样本的最优状态；名义样本下调与回补各 56.14 MWh，DR 补偿合计 11,227.56 元，网络采购目标比 S0 高 7,317.41 元。该图将两种费用分别展示；不能相加为社会净成本，亦不能把固定外部 DR 轨迹的网络校核写成统一市场内生 S1。图表来源及 SHA256 见 `outputs/Figures/ch6/S0_S1_DR_network_check_manifest.csv`。

@@ -1,0 +1,53 @@
+{
+  "scenario": "S3",
+  "run_id": "members_all_d3p5",
+  "sensitivity_changes": {
+    "active_consortia": [
+      "CRVRC-1",
+      "CRVRC-2",
+      "CRVRC-3"
+    ],
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 1,
+  "time_limit_s": 90.0,
+  "SCUC_runtime_s": 67.84466099739075,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/diag_demand3p5_fixed_incumbent.sol",
+  "mip_start_sha256": "5ffca0647827f1a2e19c152a1e19aa53ab0524c1f28c3182ab5b1f56831d3541",
+  "exports_complete": true,
+  "objective_CNY": 3947647.5462417286,
+  "gap": 0.0009857067378898788,
+  "SCED_runtime_s": 73.80289816856384,
+  "SCED_objective_CNY": 3947647.5462417277,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.0339953599755063e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "18d1e8d8f53590bab71de3ff16e2f3f2526c11d39c1f14672b7a140ef4ab34e4",
+    "reserve": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+    "prices": "083f918ef9eec4837f53ee4aa7467cd4214be7eee77689f55d167fb0f41cca06",
+    "awards": "67b56f091c3b7fe9ba8427c677258c59eabf9944f7942ef99c653a4010ef198a",
+    "dispatch": "edcb7f2311478a8edf705bc52368c9eefb906f42392ca96807dddd9b5b97445c",
+    "task_trajectory": "63ff3b508ecff9b79cbaf9fd0377e55b8c9a330e7c73b93a339c28b0f235fd37",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "10759ea7b8db7b64eb92da85bb1c32c5c0cdda365a440c02065a0e273597fc11",
+    "attribution": "1923a222ec5016309ed9accb53263074837187e5e0b5ba8c80c921a2d5c2caea"
+  }
+}
