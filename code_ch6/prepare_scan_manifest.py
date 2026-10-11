@@ -10,11 +10,12 @@ def main():
         'reserve_demand_factor':[.5,.75,1,1.25,1.5],
         'task_load_factor':[.5,.75,1,1.25,1.5],
         'migration_cost_factor':[0,.5,1,2,4],
+        'migration_energy_factor':[.5,1,2],
         'deadline_period':[63,71,79,87,95],
         'CVaR_limit_factor':[0,.5,1,2,4],
         'markup_factor':[0,.5,1,2,4]}
     records=[]
-    regenerate={'task_load_factor','migration_cost_factor','deadline_period','CVaR_limit_factor'}
+    regenerate={'task_load_factor','migration_cost_factor','migration_energy_factor','deadline_period','CVaR_limit_factor'}
     for axis,values in axes.items():
         for value in values:
             records.append(dict(run_id=f'{axis}_{value}',group='one_factor',parameter=axis,value=str(value),
@@ -34,7 +35,7 @@ def main():
                   'Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.',
                   'Inactive consortium centers participate in DR, generators remain available for conventional reserve.',
                   'Outage is a physical outage, unlike a change to reserve-only availability.',
-                  'This 60-row design manifest is not execution evidence; the separate run_scan_batch.py covers only four supported numeric axes and their bandwidth-availability joint grid.',
+                  'This design manifest is not execution evidence; the separate run_scan_batch.py supports five numeric axes, with migration-energy offer regeneration required, and a bandwidth-availability joint grid.',
                   'Every feasible-plan revaluation includes a sequence of subproblems, not just one SCUC.'],
         budget_seconds=7200))
     print(f'已登记 {len(records)} 个敏感性候选运行，另有 4 个主场景；尚未执行',flush=True)

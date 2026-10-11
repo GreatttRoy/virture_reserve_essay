@@ -1,12 +1,12 @@
 {
-  "planned_runs_before_deduplication": 60,
+  "planned_runs_before_deduplication": 63,
   "main_scenarios_separate": 4,
   "warnings": [
     "CVaR factors cannot multiply the current zero calibration limit: choose and disclose a nonzero task-loss reference scale.",
     "Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.",
     "Inactive consortium centers participate in DR, generators remain available for conventional reserve.",
     "Outage is a physical outage, unlike a change to reserve-only availability.",
-    "This 60-row design manifest is not execution evidence; the separate run_scan_batch.py covers only four supported numeric axes and their bandwidth-availability joint grid.",
+    "This design manifest is not execution evidence; the separate run_scan_batch.py supports five numeric axes, with migration-energy offer regeneration required, and a bandwidth-availability joint grid.",
     "Every feasible-plan revaluation includes a sequence of subproblems, not just one SCUC."
   ],
   "budget_seconds": 7200
