@@ -1,0 +1,102 @@
+"""Build a reviewer-facing nine-dimension evidence matrix from current files."""
+import json
+
+from .common import FIGURES, RESULTS, Progress, sha256, write_csv, write_json
+
+
+DIMENSIONS = [
+    dict(name="区域3正备用需求", key="reserve_demand",
+         runs="diag_demand1_fixed diag_demand2_fixed diag_demand2p5_fixed diag_demand3_bw1_fixed diag_demand3p5_fixed diag_demand3p55_fixed diag_demand3p625_fixed diag_demand3p75_fixed diag_demand4_fixed",
+         figure="demand_scan.png", conclusion="六个可行离散点及三个不可行高需求点；点间不插值",
+         remains="高需求不可行的物理冲突解释"),
+    dict(name="通信带宽", key="bandwidth",
+         runs="diag_demand3_bw0p02_fixed diag_demand3_bw0p1_fixed diag_demand3_bw1_fixed",
+         figure="bandwidth_scan.png", conclusion="三档离散市场结果；与配套上限的2×2互补对照缺一角",
+         remains="低带宽×低配套上限点未取得整数可行解"),
+    dict(name="目的端机组配套备用可用量", key="generator_availability",
+         runs="local_goavailability_0 server_availability_0p005 local_goavailability_0p02 server_availability_0p05 diag_demand3_bw1_fixed",
+         figure="server_scan_availability.png", conclusion="五档配套申报上限市场结果；不等于物理停运",
+         remains="物理机组停运工况仍未求解"),
+    dict(name="任务负载", key="task_load",
+         runs="task_load_0p5", figure="task_load_dr_boundary.png",
+         conclusion="六档输入、四档DR；0.5和1.5倍报价已重估，0.5倍SCUC限时无解",
+         remains="可行档位的联合SCUC/SCED市场扫描"),
+    dict(name="迁移成本（双端传输能耗）", key="migration_cost",
+         runs="migration_energy_0p5 diag_demand3p5_fixed migration_energy_2",
+         figure="migration_energy_scan.png", conclusion="三个离散能耗档位完成市场及成员审计",
+         remains="其他机会成本和风险成本参数不随该系数联动"),
+    dict(name="任务截止时间", key="deadline",
+         runs="", figure="deadline_dr_diagnostic.png",
+         conclusion="五档输入与DR已完成；63时段报价288条均可行",
+         remains="各档联合SCUC/SCED及截止损失"),
+    dict(name="CVaR风险限额", key="risk_limit",
+         runs="diag_demand3p5_fixed risk_0p02", figure="risk_equal_cost_diagnostic.png",
+         conclusion="零与2%档有市场记录；2%档限时gap 0.1362%，风险轨迹非唯一",
+         remains="其余三档报价和出清；2%档最优界收敛及风险轨迹选择"),
+    dict(name="联合体成员集合", key="membership",
+         runs="members_none_d3p5 members_C1_d3p5 members_C2_d3p5 members_C3_d3p5 members_C1C2_d3p5 members_C1C3_d3p5 members_C2C3_d3p5 members_all_d3p5",
+         figure="membership_high_demand_contrast.png", conclusion="高需求八种集合均有SCED；C2+C3仅限时有界",
+         remains="基准需求下八种集合未全部复算；成员真实成本仍待校准"),
+    dict(name="利润空间（统一外生报价加成）", key="profit_margin",
+         runs="server_markup_0 server_markup_0p5 diag_demand3p5_fixed server_markup_1p5 server_markup_2",
+         figure="server_scan_markup.png", conclusion="五档市场及成员审计；仅表示预设加成，不是策略报价",
+         remains="GO真实增发成本与成员自愿参与条件"),
+]
+
+
+def market_state(run_id):
+    path = RESULTS / f"{run_id}_status.json"
+    if not path.is_file():
+        return "NO_MARKET", []
+    status = json.loads(path.read_text(encoding="utf-8"))
+    sources = [path]
+    if status.get("solver_status") == 3 and status.get("sol_count", 0) == 0:
+        return "PROVEN_INFEASIBLE", sources
+    if not status.get("exports_complete") or status.get("SCED_status") != 2:
+        return "UNRESOLVED", sources
+    audit = RESULTS / f"{run_id}_independent_audit.json"
+    if not audit.is_file() or json.loads(audit.read_text(encoding="utf-8")).get("status") != "PASS":
+        return "UNVERIFIED_EXPORT", sources
+    sources.append(audit)
+    if status.get("solver_status") == 2 and status.get("gap", 1) <= .001 + 1e-10:
+        return "VERIFIED_MARKET", sources
+    return "BOUNDED_MARKET", sources
+
+
+def main():
+    progress = Progress(len(DIMENSIONS) + 1, "第六章九维证据覆盖表")
+    rows, sources = [], []
+    for item in DIMENSIONS:
+        runs = item["runs"].split()
+        states = {run_id: market_state(run_id) for run_id in runs}
+        figure = FIGURES / item["figure"]
+        if not figure.is_file():
+            raise FileNotFoundError(figure)
+        sources.append(figure)
+        for _, paths in states.values():
+            sources.extend(paths)
+        counts = {kind: sum(state == kind for state, _ in states.values())
+                  for kind in ("VERIFIED_MARKET", "BOUNDED_MARKET", "PROVEN_INFEASIBLE", "UNRESOLVED", "UNVERIFIED_EXPORT", "NO_MARKET")}
+        rows.append(dict(dimension=item["name"], key=item["key"],
+                         curated_run_count=len(runs), **counts,
+                         run_states="; ".join(f"{run_id}:{state}" for run_id, (state, _) in states.items()),
+                         figure=str(figure.relative_to(RESULTS.parent.parent)),
+                         evidence_summary=item["conclusion"], remaining_work=item["remains"]))
+        progress.step(f'{item["name"]}：正式{counts["VERIFIED_MARKET"]}、有界{counts["BOUNDED_MARKET"]}、未解{counts["UNRESOLVED"]}')
+    csv_path = RESULTS / "chapter6_nine_dimension_coverage.csv"
+    write_csv(csv_path, rows)
+    md = ["# 第六章九维实验覆盖核对", "", "本表按当前状态文件、固定整数SCED和独立CSV审计分类；只列代表性离散工况，不把计划清单当作结果。`VERIFIED_MARKET`指SCUC达到0.1%间隙阈值、SCED最优且独立审计通过；`BOUNDED_MARKET`指有可行SCUC与最优固定整数SCED，但未达到该阈值。", "",
+          "| 维度 | 达阈值市场点 | 限时有界点 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---|"]
+    for row in rows:
+        md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
+    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`，并检查图题只描述已计算的离散点。任务负载、截止时间和CVaR尚未形成完整市场敏感性结论。", ""])
+    (RESULTS.parent.parent / "ch6_experiment_coverage.md").write_text("\n".join(md), encoding="utf-8")
+    sources = sorted(set(sources))
+    write_json(RESULTS / "chapter6_nine_dimension_coverage_manifest.json", dict(
+        dimensions=len(rows), csv_sha256=sha256(csv_path),
+        source_sha256={str(path.relative_to(RESULTS.parent.parent)):sha256(path) for path in sources}))
+    progress.step("保存CSV、人工审阅表和来源哈希")
+
+
+if __name__ == "__main__":
+    main()
