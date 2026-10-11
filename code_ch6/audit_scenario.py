@@ -28,6 +28,17 @@ def main():
     r=pd.read_csv(RESULTS/f'{tag}_reserve.csv');a=pd.read_csv(RESULTS/f'{tag}_awards.csv')
     d=pd.read_csv(RESULTS/f'{tag}_dispatch.csv');q=pd.read_csv(RESULTS/f'{tag}_task_trajectory.csv')
     x=pd.read_csv(RESULTS/f'{tag}_attribution.csv');cs=pd.read_csv(RESULTS/'centers.csv')
+    outage=status.get('sensitivity_changes',{}).get('generator_outage')
+    generator_file=RESULTS/'calibrated_generator_candidates.json'
+    if (status.get('calibrated_generators_sha256') and
+            sha256(generator_file)!=status['calibrated_generators_sha256']):
+        raise AssertionError('Generator input hash mismatch')
+    generator_names={g['name'] for g in json.loads(generator_file.read_text())}
+    expected_generators=generator_names-{outage} if outage else generator_names
+    if outage and outage not in generator_names:
+        raise AssertionError('Unknown physical outage')
+    if set(d.generator)!=expected_generators or len(d)!=96*len(expected_generators):
+        raise AssertionError('Dispatch does not match the physical generator set')
     task_file=status.get('task_samples_file','task_samples.csv')
     task_path=RESULTS/task_file
     if task_file.startswith('/') or '..' in Path(task_file).parts:
@@ -79,6 +90,7 @@ def main():
     dest=j[j.center.isin(cs[(cs.role=='destination')&cs.consortium.isin(active)].center)].copy();dest['increment_MW']=dest.power_MW-dest.baseline_power_MW
     inc=dest.groupby(['consortium','t','sample']).increment_MW.sum()
     gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
+    if outage:gens=[g for g in gens if g['name']!=outage]
     go_owner={g['name']:g['consortium'] for g in gens if g['consortium']}
     d['consortium']=d.generator.map(go_owner)
     paired=d[d.consortium.notna()].groupby(['consortium','t']).paired.sum()

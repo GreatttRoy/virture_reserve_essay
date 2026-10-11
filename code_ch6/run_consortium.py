@@ -146,6 +146,7 @@ def main():
                     offer_file=offer_path.name,offer_sha256=sha256(offer_path),
                     task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
                     dr_metrics_file=str(dr_path.relative_to(RESULTS)),dr_metrics_sha256=sha256(dr_path),
+                    calibrated_generators_sha256=sha256(RESULTS/'calibrated_generator_candidates.json'),
                     global_CVaR_limit_tasks=global_risk_limit,
                     risk_manifest_sha256=risk_manifest_sha256,
                     mip_start_file=str(args.mip_start) if args.mip_start else None,

@@ -9,17 +9,26 @@ import math
 
 
 SUPPORTED = {'bandwidth_factor', 'destination_reserve_factor',
-             'reserve_demand_factor', 'markup_factor', 'migration_energy_factor'}
+             'reserve_demand_factor', 'markup_factor', 'migration_energy_factor',
+             'generator_outage'}
 
 
 def transform_inputs(base, changes):
     unknown = set(changes) - SUPPORTED
     if unknown:
         raise ValueError(f'Case needs separate physical/offer preparation: {sorted(unknown)}')
-    factors = {key: float(value) for key, value in changes.items()}
+    factors = {key: float(value) for key, value in changes.items() if key != 'generator_outage'}
     if any(not math.isfinite(v) or v < 0 for v in factors.values()):
         raise ValueError('Sensitivity factors must be finite and nonnegative')
     data = deepcopy(base)
+    if 'generator_outage' in changes:
+        name=changes['generator_outage']
+        matches=[g for g in data['generators'] if g.name==name]
+        if len(matches)!=1 or matches[0].region!=1 or not matches[0].consortium:
+            raise ValueError('generator_outage must name one destination-area consortium generator')
+        data['generators']=[g for g in data['generators'] if g.name!=name]
+        data['go_offers']=[offer for offer in data['go_offers'] if offer['generator']!=name]
+        data['generator_outage']=name
     if 'bandwidth_factor' in factors:
         f = factors['bandwidth_factor']
         data['links'] = [replace(link, bandwidth_GB_h=link.bandwidth_GB_h*f)

@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--baseline-task", action="store_true", help="Use the original deadline-95 sample as a control")
     parser.add_argument("--task-load-factor", type=float, choices=(.5, 1., 1.5, 2.),
                         help="Use a prepared task-load sample at deadline 95")
+    parser.add_argument("--outage-generator", help="Remove one generator before the 96-period study")
     parser.add_argument("--reserve-demand-factor", type=float, default=1.)
     parser.add_argument("--time-limit", type=float, default=90.)
     args = parser.parse_args()
@@ -32,7 +33,13 @@ def main():
     saved = RESULTS / "calibrated_generator_candidates.json"
     gens = [Generator(**{**item, "energy_segments": tuple(tuple(x) for x in item["energy_segments"])})
             for item in json.loads(saved.read_text(encoding="utf-8"))]
+    if args.outage_generator:
+        if args.outage_generator not in {g.name for g in gens}:
+            parser.error("Unknown outage generator")
+        gens = [g for g in gens if g.name != args.outage_generator]
     case_tag = f"taskload{load_tag}" if load_tag else "baseline" if args.baseline_task else f"deadline{args.deadline_period}"
+    if args.outage_generator:
+        case_tag += f"_outage{args.outage_generator}"
     tag = f'{case_tag}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
     progress = Progress(4, f"{tag}分层网络诊断")
     t0, t1 = ((94, 95) if args.deadline_period == 95 else
@@ -93,6 +100,7 @@ def main():
     write_json(RESULTS / f"{tag}_diagnostic.json", dict(
         status="DIAGNOSTIC_ONLY", deadline_period=95 if args.baseline_task else args.deadline_period,
         task_load_factor=args.task_load_factor,
+        outage_generator=args.outage_generator,
         reserve_demand_factor=args.reserve_demand_factor,
         scope="Fixed no-migration task baseline; separates nominal UC from wind-box/sample-network feasibility",
         transition_periods=[t0, t1],

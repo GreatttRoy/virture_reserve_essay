@@ -1,0 +1,53 @@
+{
+  "scenario": "S3",
+  "run_id": "outage_A5_d3p5",
+  "input_case_id": "outage_A5_d3p5",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3.5,
+    "generator_outage": "A5"
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 1,
+  "time_limit_s": 120.0,
+  "SCUC_runtime_s": 76.37660002708435,
+  "variables": 142145,
+  "constraints": 442347,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": null,
+  "mip_start_sha256": null,
+  "exports_complete": true,
+  "objective_CNY": 3949819.032857164,
+  "gap": 0.0,
+  "result_quality": "MIP_GAP_TARGET_MET",
+  "SCED_runtime_s": 50.83781909942627,
+  "SCED_objective_CNY": 3949819.032857153,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.855837953954278e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "a43ac80ddd53cdb864c771f70b059851ed409ecf1b851746025e1e0a3e7e601e",
+    "reserve": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+    "prices": "ca4ea75fe9f0e5d050ff4fbc62fe7ab68dd0e854280a97027c1cf222c224116a",
+    "awards": "4a90cd40a1cfb1037e753d4f31dd25819d49f02feef98feffc4813dd0182c612",
+    "dispatch": "3cae8d5a544bd54babf3a86c441c4747e10d8dfb89c373af03241bd8833f957d",
+    "task_trajectory": "1c26ae41369d3273459a49b9197f6cff2e328e1cbfbc951f52ba0128a49a2c55",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "3d93bc08d20a6903a2d6e4de7a890146acc2bb7f06f21540882d6d99202f06a6",
+    "attribution": "46aec22a34cf79aa8525fd997c6eae5b512e9fa9c56fc754f6b54aa64e9e0b4a"
+  }
+}

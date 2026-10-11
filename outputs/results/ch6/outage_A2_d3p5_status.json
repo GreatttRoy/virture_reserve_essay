@@ -1,0 +1,53 @@
+{
+  "scenario": "S3",
+  "run_id": "outage_A2_d3p5",
+  "input_case_id": "outage_A2_d3p5",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3.5,
+    "generator_outage": "A2"
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 1,
+  "time_limit_s": 120.0,
+  "SCUC_runtime_s": 103.42995190620422,
+  "variables": 142145,
+  "constraints": 442347,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": null,
+  "mip_start_sha256": null,
+  "exports_complete": true,
+  "objective_CNY": 4231973.167054558,
+  "gap": 2.370309281323692e-05,
+  "result_quality": "MIP_GAP_TARGET_MET",
+  "SCED_runtime_s": 65.83583402633667,
+  "SCED_objective_CNY": 4231973.167054557,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.021227795192317e-13,
+  "SCED_bound_violation": 5.551115123125783e-17,
+  "export_sha256": {
+    "migration": "69214100bfd6cae3de1cd28d52a4bded7bc6084337a6fc1521e6dea8030e80a7",
+    "reserve": "a7335722507b7297480eb57d298fef855d1c538ca0786f07634de6102775e427",
+    "prices": "b4cedd6d0c336a30ef4050a636b8bbd4d47d56bc71436719033bccd9f28737a9",
+    "awards": "4087f1c8701b1b803833dd6218d7d33c5b6a03c52f070404af95410fd6e61228",
+    "dispatch": "59c4c3d0caef2d1924c2f6da8cdfbe38ac85d11d9b1a76376a6fb8e41355dcc7",
+    "task_trajectory": "3bcc2f889308a7f24ac8c134b2def688466769c1b7293b7bf329e81a1c063b3a",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "05a601b5e9fa9c4766b21b9f188ac788cdcecba23dac1ecb9cdbff9fdf3f4de5",
+    "attribution": "4eb55ee6a7b83053cadabee25e57bdd41392e266a499c5f38a7dc6a8ee3dc2f1"
+  }
+}

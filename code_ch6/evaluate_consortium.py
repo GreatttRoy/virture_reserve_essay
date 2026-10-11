@@ -13,7 +13,7 @@ def main():
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
         raise RuntimeError('Requested scenario and run-id do not match result provenance')
-    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction','active_consortia','inactive_center_policy'}
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction','active_consortia','inactive_center_policy','generator_outage'}
     if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
@@ -41,6 +41,14 @@ def main():
     baseline=pd.read_csv(RESULTS/task_file);baseline=baseline[baseline.t==0]
     dr=pd.read_csv(RESULTS/dr_file).set_index('consortium')
     gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
+    if (status.get('calibrated_generators_sha256') and
+            sha256(RESULTS/'calibrated_generator_candidates.json')!=status['calibrated_generators_sha256']):
+        raise RuntimeError('Generator input changed after market run')
+    outage=status.get('sensitivity_changes',{}).get('generator_outage')
+    if outage:
+        if outage not in {g['name'] for g in gens} or outage in set(dispatch.generator):
+            raise RuntimeError('Physical outage is inconsistent with generator dispatch')
+        gens=[g for g in gens if g['name']!=outage]
     try:migration=pd.read_csv(RESULTS/f'{tag}_migration.csv')
     except pd.errors.EmptyDataError:migration=pd.DataFrame(columns=['source','normalized_tasks'])
     active=set(status.get('active_consortia',cs.consortium.unique()))
