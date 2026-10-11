@@ -23,10 +23,15 @@ def main():
     parser.add_argument('--threads',type=int,default=4)
     parser.add_argument('--lp-method',type=int,choices=(-1,0,1,2,3),default=-1,
                         help='Gurobi root LP Method; 1 is dual simplex')
+    parser.add_argument('--reserve-demand-factor',type=float,default=1.,
+                        help='Scale only region-3 upward reserve demand; baseline is 35 MW')
+    parser.add_argument('--sced-method',type=int,choices=(-1,0,1,2,3),default=-1)
+    parser.add_argument('--sced-time-limit',type=float,default=180.)
     parser.add_argument('--run-id',default='S1_joint_DR')
     args=parser.parse_args()
-    if args.time_limit<=0 or args.threads<1:
-        parser.error('Positive time limit and thread count required')
+    if (args.time_limit<=0 or args.sced_time_limit<=0 or args.threads<1
+            or args.reserve_demand_factor<=0):
+        parser.error('Positive time limits, thread count and reserve factor required')
     if not re.fullmatch(r'S1_[A-Za-z0-9_-]+',args.run_id):
         parser.error('run-id must start with S1_ and contain only letters, digits, _ or -')
     tag=args.run_id
@@ -114,7 +119,8 @@ def main():
             m.addConstr(gp.quicksum(injection.values())==0,name=f'S1_nominal_balance_{t}')
             for a in (1,2,3):
                 m.addConstr(gp.quicksum(uc['up'][g.name,t] for g in gens if g.region==a)
-                            >=(35 if a==3 else 5)/s.power_MW,name=f'reserve_up_{a}_{t}')
+                            >=(35*args.reserve_demand_factor if a==3 else 5)/s.power_MW,
+                            name=f'reserve_up_{a}_{t}')
                 m.addConstr(gp.quicksum(uc['down'][g.name,t] for g in gens if g.region==a)
                             >=5/s.power_MW,name=f'reserve_down_{a}_{t}')
             for line,(lo,hi) in limits.items():
@@ -148,6 +154,10 @@ def main():
                 last[0]=time.monotonic()
         m.optimize(callback)
         status=dict(scenario='S1',run_id=tag,scope='Endogenous network-coupled DR procurement',
+                    reserve_demand_factor=args.reserve_demand_factor,
+                    region3_up_demand_MW=35*args.reserve_demand_factor,
+                    sced_method=(args.sced_method if args.sced_method!=-1 else args.lp_method),
+                    sced_time_limit_s=args.sced_time_limit,
                     solver_status=m.Status,sol_count=m.SolCount,SCUC_runtime_s=m.Runtime,
                     time_limit_s=args.time_limit,threads=args.threads,lp_method=args.lp_method,
                     variables=m.NumVars,constraints=m.NumConstrs,
@@ -170,7 +180,9 @@ def main():
             progress.step('未达到正式S1精度；只保存状态和日志')
             return
         try:
-            dispatch=fixed_integer_dispatch(m,time_limit=180)
+            if args.sced_method != -1:
+                m.Params.Method=args.sced_method
+            dispatch=fixed_integer_dispatch(m,time_limit=args.sced_time_limit)
         except RuntimeError as exc:
             status['next_action']='SCED_DID_NOT_REACH_LP_OPTIMALITY'
             status['SCED_error']=str(exc)

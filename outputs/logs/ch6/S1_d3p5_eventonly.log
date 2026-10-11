@@ -1,0 +1,140 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 07:39:22 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/S1_d3p5_eventonly.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  150
+FeasibilityTol  1e-09
+MIPGap  0.001
+Method  1
+Threads  4
+
+Optimize a model with 316875 rows, 175455 columns and 6091107 nonzeros (Min)
+Model fingerprint: 0x9374eed0
+Model has 6240 linear objective coefficients
+Variable types: 172863 continuous, 2592 integer (2592 binary)
+Coefficient statistics:
+  Matrix range     [7e-05, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [4e-18, 6e+01]
+
+User MIP start did not produce a new incumbent solution
+
+Presolve removed 182574 rows and 117848 columns (presolve time = 5s)...
+Presolve removed 186579 rows and 121461 columns
+Presolve time: 9.36s
+Presolved: 130296 rows, 53994 columns, 1286217 nonzeros
+Variable types: 52768 continuous, 1226 integer (1226 binary)
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0    1.1461307e+02   4.257103e+04   0.000000e+00     10s
+   28306    3.2098649e+02   1.709015e+05   0.000000e+00     15s
+   51834    3.6206332e+02   7.212242e+06   0.000000e+00     20s
+   71078    3.7861068e+02   1.594476e+05   0.000000e+00     25s
+   90023    3.9405550e+02   3.926244e+04   0.000000e+00     30s
+  104038    3.9444163e+02   0.000000e+00   0.000000e+00     33s
+
+Root relaxation: objective 3.944416e+02, 104038 iterations, 22.62 seconds (42.72 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                     395.0112636  394.44163  0.14%     -   34s
+     0     0  394.44163    0  275  395.01126  394.44163  0.14%     -   34s
+     0     0          -    0       395.01126  394.61900  0.10%     -   35s
+
+Cutting planes:
+  Gomory: 5
+  Implied bound: 735
+  MIR: 1382
+  Flow cover: 601
+  RLT: 73
+  Relax-and-lift: 115
+
+Explored 1 nodes (104695 simplex iterations) in 35.91 seconds (68.59 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 1: 395.011
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 3.950112636271e+02, best bound 3.946190042824e+02, gap 0.0993%
+
+User-callback calls 4674, time in user-callback 0.01 sec
+Set parameter TimeLimit to value 180
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  180
+FeasibilityTol  1e-09
+MIPGap  0
+Method  1
+Threads  4
+
+Optimize a model with 316875 rows, 175455 columns and 6091107 nonzeros (Min)
+Model fingerprint: 0x0e5ad826
+Model has 6240 linear objective coefficients
+Coefficient statistics:
+  Matrix range     [7e-05, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [4e-18, 6e+01]
+
+Presolve removed 153609 rows and 125925 columns
+Presolve time: 2.32s
+Presolved: 48657 rows, 210563 columns, 2243568 nonzeros
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0      handle free variables                          2s
+   16868    1.0025280e+34   2.956747e+37   2.005056e+04      5s
+Warning: Markowitz tolerance tightened to 0.03125
+   25124    8.0468398e+33   7.356167e+36   1.609368e+04     10s
+   30753    6.4926990e+33   9.384657e+35   1.298540e+04     15s
+   35691    5.7246723e+33   2.927417e+36   1.144934e+04     20s
+   40266    4.7130621e+33   4.935163e+36   9.426124e+03     25s
+   44612    4.2017886e+33   8.826931e+35   8.403577e+03     30s
+   48775    3.6711471e+33   1.312744e+38   7.342294e+03     35s
+   52470    3.2401114e+33   3.473086e+37   6.480223e+03     40s
+   56574    2.7852101e+33   2.052253e+36   5.570420e+03     45s
+   59511    2.5414577e+33   8.309378e+36   5.082915e+03     50s
+   62150    2.2693277e+33   1.972834e+37   4.538655e+03     55s
+   64649    1.9430220e+33   9.438310e+36   3.886044e+03     60s
+   66768    1.7596184e+33   9.895180e+36   3.519237e+03     65s
+   69094    1.5572528e+33   3.752807e+36   3.114506e+03     70s
+   70814    1.4407809e+33   3.969385e+36   2.881562e+03     75s
+   72543    1.3298678e+33   2.358970e+37   2.659736e+03     80s
+   74253    1.2437402e+33   3.662495e+36   2.487480e+03     86s
+   75712    1.1610224e+33   2.007858e+36   2.322045e+03     90s
+   77412    1.0712445e+33   6.093732e+36   2.142489e+03     96s
+   78632    1.0168538e+33   5.643290e+36   2.033708e+03    100s
+   80022    9.5397927e+32   1.227771e+37   1.907959e+03    105s
+   81411    8.8650536e+32   1.204455e+37   1.773011e+03    110s
+   83651    7.9083923e+32   9.404725e+35   1.581678e+03    115s
+   85764    7.1821496e+32   6.481165e+36   1.436430e+03    120s
+   87084    6.6613572e+32   4.657656e+36   1.332271e+03    125s
+   88704    6.1378312e+32   2.153458e+37   1.227566e+03    131s
+   89874    5.7406051e+32   1.047148e+37   1.148121e+03    135s
+   91334    5.3315836e+32   5.277976e+36   1.066317e+03    140s
+   92843    4.9257176e+32   6.989588e+35   9.851436e+02    145s
+   94501    4.4403752e+32   4.407062e+36   8.880751e+02    150s
+   96249    4.0537529e+32   1.109721e+36   8.107506e+02    156s
+   97747    3.7336619e+32   4.624451e+37   7.467324e+02    160s
+   99543    3.3698450e+32   3.356568e+37   6.739690e+02    165s
+  101212    3.1036930e+32   1.419447e+37   6.207386e+02    170s
+  102701    2.8745649e+32   2.401174e+36   5.749130e+02    175s
+
+Stopped in 104328 iterations and 180.00 seconds (324.38 work units)
+Time limit reached

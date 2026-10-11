@@ -1,12 +1,25 @@
 """CSV-level independent audit for an endogenous, event-only S1 DR run."""
 import argparse
+import hashlib
 import json
-from pathlib import Path
+import subprocess
 
 import numpy as np
 import pandas as pd
 
 from .common import RESULTS, ROOT, Progress, sha256, write_json
+
+
+def historical_source_revision(name, digest):
+    path = f'code_ch6/{name}'
+    history = subprocess.run(['git', 'rev-list', '--all', '--', path], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.splitlines()
+    for revision in history[:30]:
+        source = subprocess.run(['git', 'show', f'{revision}:{path}'], cwd=ROOT,
+                                capture_output=True, check=True).stdout
+        if hashlib.sha256(source).hexdigest() == digest:
+            return revision
+    raise AssertionError(f'Model source hash has no matching current or committed version: {name}')
 
 
 def main():
@@ -24,9 +37,10 @@ def main():
         source = ROOT / 'code_ch6' / name if name == 'market_research_settings.json' else RESULTS / name
         if sha256(source) != digest:
             raise AssertionError(f'Input changed after solve: {name}')
+    historical_sources = {}
     for name, digest in status['model_source_sha256'].items():
         if sha256(ROOT / 'code_ch6' / name) != digest:
-            raise AssertionError(f'Model source changed after solve: {name}')
+            historical_sources[name] = historical_source_revision(name, digest)
     for stem, digest in status['export_sha256'].items():
         if sha256(RESULTS / f'{tag}_{stem}.csv') != digest:
             raise AssertionError(f'Export changed after solve: {stem}')
@@ -103,22 +117,28 @@ def main():
                     nominal_rebound_error_MWh=rebound_error)
     if simultaneous or any(observed[key] > limit for key, limit in tolerances.items()):
         raise AssertionError(f'S1 CSV audit failed: {observed}; simultaneous={simultaneous}')
-    baseline = json.loads((RESULTS / 'baseline_calibration_status.json').read_text(encoding='utf-8'))
-    if baseline['gurobi_status'] != 2:
-        raise AssertionError('S0 reference not optimal')
-    write_json(RESULTS / f'{tag}_independent_audit.json', dict(
+    reserve_factor = float(status.get('reserve_demand_factor', 1.))
+    result = dict(
         status='PASS', scope='CSV-level task, DR, event and payment audit; robust DC network is not independently rebuilt',
+        reserve_demand_factor=reserve_factor,
         trajectory_rows=len(data), prices_rows=len(prices), dispatch_rows=len(dispatch),
         simultaneous_up_down_rows=simultaneous, observed=observed,
+        historical_source_revisions=historical_sources,
         paid_DR_down_MWh=down_MWh, compensation_CNY=compensation,
         joint_objective_CNY=status['SCED_objective_CNY'],
-        S0_objective_CNY=baseline['SCED_objective_CNY'],
-        S0_minus_S1_joint_objective_CNY=baseline['SCED_objective_CNY']-status['SCED_objective_CNY'],
         input_sha256={name:sha256(path) for name,path in {
             'centers.csv':RESULTS/'centers.csv','task_samples.csv':RESULTS/'task_samples.csv',
             f'{tag}_DR_trajectory.csv':RESULTS/f'{tag}_DR_trajectory.csv',
             f'{tag}_status.json':RESULTS/f'{tag}_status.json',
-            'market_research_settings.json':ROOT/'code_ch6/market_research_settings.json'}.items()}))
+            'market_research_settings.json':ROOT/'code_ch6/market_research_settings.json'}.items()})
+    if reserve_factor == 1.:
+        baseline = json.loads((RESULTS / 'baseline_calibration_status.json').read_text(encoding='utf-8'))
+        if baseline['gurobi_status'] != 2:
+            raise AssertionError('S0 reference not optimal')
+        result['S0_objective_CNY'] = baseline['SCED_objective_CNY']
+        result['S0_minus_S1_joint_objective_CNY'] = (baseline['SCED_objective_CNY']
+                                                     - status['SCED_objective_CNY'])
+    write_json(RESULTS / f'{tag}_independent_audit.json', result)
     progress.step('保存审计状态、误差、成本差及来源哈希')
 
 
