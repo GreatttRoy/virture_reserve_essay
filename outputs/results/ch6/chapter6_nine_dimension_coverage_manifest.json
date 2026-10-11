@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "98fde44769677429b34befa3e934d1de1d7780c39b23f89ca793b9721316fa6c",
+  "csv_sha256": "c281068c090d264e7bad3900fad3f0d0f9166a11c0b1d3355a298b2bfa8cbf99",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline63_fixed_baseline_cliff.png": "972eec29ec246529fad64ad43298483e6ccfbb5f1457049fd3e3223a702ba701",
@@ -12,6 +12,7 @@
     "Figures/ch6/server_scan_markup.png": "adbe8f2e1880acc6801d7f5238af2f54b660ea431949be532c7f87b4c850ec90",
     "Figures/ch6/task_load_dr_boundary.png": "c58109185c17e5bbe825ea2c747fe4f150c420f45ceaea8a4e94c0a225c0d3f8",
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
+    "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/diag_demand1_fixed_independent_audit.json": "820f1a6172112ce2de515d6cae814e4d88c9f5a5c28a69aec635b62ea690b923",
     "results/ch6/diag_demand1_fixed_status.json": "eb4e3c7905ba1c15baffe7f706725773682085e9f98cf4a8141073dce60b62b0",
     "results/ch6/diag_demand2_fixed_independent_audit.json": "5b5cc4be651bc804321adc34276801b72690f0ce91f2993e73b25d14544b7d6b",

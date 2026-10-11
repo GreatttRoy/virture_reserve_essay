@@ -18,23 +18,24 @@ def main():
     parser.add_argument("--reserve-demand-factor", type=float, default=1.)
     parser.add_argument("--time-limit", type=float, default=90.)
     args = parser.parse_args()
-    if args.deadline_period != 63 or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
-        parser.error("This diagnostic currently uses the prepared deadline-63 sample and positive bounds")
+    if args.deadline_period not in (63, 71, 79, 87, 95) or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
+        parser.error("Use a prepared deadline period and positive bounds")
     task_path = RESULTS / ("task_samples.csv" if args.baseline_task else
-                           "deadline_inputs/task_samples_deadline_63.csv")
+                           f"deadline_inputs/task_samples_deadline_{args.deadline_period}.csv")
     s, _, regions, ptdf, limits, loads, forecast, errors, samples = inputs(task_path)
     saved = RESULTS / "calibrated_generator_candidates.json"
     gens = [Generator(**{**item, "energy_segments": tuple(tuple(x) for x in item["energy_segments"])})
             for item in json.loads(saved.read_text(encoding="utf-8"))]
-    tag = f'{"baseline" if args.baseline_task else "deadline63"}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
+    tag = f'{"baseline" if args.baseline_task else f"deadline{args.deadline_period}"}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
     progress = Progress(4, f"{tag}分层网络诊断")
-    load_63 = sum(loads[n, 63, 0, "0"] for n in regions) * s.power_MW
-    load_64 = sum(loads[n, 64, 0, "0"] for n in regions) * s.power_MW
-    wind_63 = sum(forecast.get((n, 63), 0) for n in regions) * s.power_MW
-    wind_64 = sum(forecast.get((n, 64), 0) for n in regions) * s.power_MW
-    required_generation_drop = (load_63 - wind_63) - (load_64 - wind_64)
+    t0, t1 = args.deadline_period, args.deadline_period + 1
+    load_before = sum(loads[n, t0, 0, "0"] for n in regions) * s.power_MW
+    load_after = sum(loads[n, t1, 0, "0"] for n in regions) * s.power_MW
+    wind_before = sum(forecast.get((n, t0), 0) for n in regions) * s.power_MW
+    wind_after = sum(forecast.get((n, t1), 0) for n in regions) * s.power_MW
+    required_generation_drop = (load_before - wind_before) - (load_after - wind_after)
     possible_generation_drop_bound = sum(max(g.ramp_down_MW_h * s.dt_h, g.pmin) for g in gens)
-    progress.step(f"63→64时段所需降出力 {required_generation_drop:.2f} MW，逐台宽松上界 {possible_generation_drop_bound:.2f} MW")
+    progress.step(f"{t0}→{t1}时段所需降出力 {required_generation_drop:.2f} MW，逐台宽松上界 {possible_generation_drop_bound:.2f} MW")
     rows = []
     with gp.Env(params={"OutputFlag": 0}) as env, gp.Model(tag, env=env) as m:
         m.Params.TimeLimit = args.time_limit
@@ -79,12 +80,15 @@ def main():
         status="DIAGNOSTIC_ONLY", deadline_period=95 if args.baseline_task else args.deadline_period,
         reserve_demand_factor=args.reserve_demand_factor,
         scope="Fixed no-migration task baseline; separates nominal UC from wind-box/sample-network feasibility",
-        load_t63_MW=load_63, load_t64_MW=load_64,
-        wind_t63_MW=wind_63, wind_t64_MW=wind_64,
+        transition_periods=[t0, t1],
+        load_before_MW=load_before, load_after_MW=load_after,
+        wind_before_MW=wind_before, wind_after_MW=wind_after,
+        **({"load_t63_MW": load_before, "load_t64_MW": load_after,
+            "wind_t63_MW": wind_before, "wind_t64_MW": wind_after} if t0 == 63 else {}),
         required_generation_drop_MW=required_generation_drop,
         generous_downward_transition_bound_MW=possible_generation_drop_bound,
         fixed_baseline_transition_ruled_out=bool(required_generation_drop > possible_generation_drop_bound + 1e-7),
-        transition_bound_scope="Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods 63 to 64",
+        transition_bound_scope=f"Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods {t0} to {t1}",
         task_samples_sha256=sha256(task_path), calibrated_generators_sha256=sha256(saved),
         stages=rows))
 

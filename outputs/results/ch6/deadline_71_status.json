@@ -1,0 +1,34 @@
+{
+  "scenario": "S3",
+  "run_id": "deadline_71",
+  "input_case_id": "deadline_71",
+  "sensitivity_changes": {
+    "deadline_period": 71,
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 9,
+  "sol_count": 0,
+  "time_limit_s": 180.0,
+  "SCUC_runtime_s": 180.45155501365662,
+  "variables": 123333,
+  "constraints": 449235,
+  "offer_file": "deadline_71_DCO_offer_candidates.csv",
+  "offer_sha256": "f00c309c449a99a2865cd80fbaf384771250c584cada019f1454ad3d4ead4803",
+  "task_samples_file": "deadline_inputs/task_samples_deadline_71.csv",
+  "task_samples_sha256": "98c3373a335dd21e5d96c4899ee019e8fd5bfff3c8fec071c4ef23c91eb09fc4",
+  "dr_metrics_file": "deadline_71_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "4d73d10c8e777cbcb005b4e29906590289472582f5216f06dafaf7cfdb1c1a25",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/diag_demand3p5_fixed_integer_only.sol",
+  "mip_start_sha256": "6faea1c334132828817df11f86adc8edf22d09b6797101e6bb44a1b34511322a",
+  "exports_complete": false,
+  "next_action": "REVIEW_SOLVE_LIMIT_BEFORE_RETRY"
+}
