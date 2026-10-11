@@ -1,0 +1,18 @@
+{
+  "scenario": "S3",
+  "run_id": "server_joint_b0p02_a0p02",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3,
+    "bandwidth_factor": 0.02,
+    "destination_reserve_factor": 0.02
+  },
+  "bandwidth_factor": 0.02,
+  "solver_status": 11,
+  "sol_count": 0,
+  "SCUC_runtime_s": 376.22787404060364,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "exports_complete": false,
+  "next_action": "REVIEW_SOLVE_LIMIT_BEFORE_RETRY"
+}

@@ -64,8 +64,10 @@ def cases(group='all'):
     # Markup is an exogenous common bid parameter, not strategic bidding.
     for p in [0, .5, 1, 1.5, 2]:
         add('markup', str(p).replace('.', 'p'), {'reserve_demand_factor': 3.5, 'markup_factor': p})
-    for b in [.02, .1, 1]:
-        for a in [0, .02, 1]:
+    # The four corners isolate the interaction; zero-GO rows repeat the
+    # availability-zero structural case and add no mechanism information.
+    for b in [.02, 1]:
+        for a in [.02, 1]:
             add('joint', f'b{str(b).replace(".", "p")}_a{str(a).replace(".", "p")}',
                 {**anchor, 'bandwidth_factor': b, 'destination_reserve_factor': a})
     if group != 'all':

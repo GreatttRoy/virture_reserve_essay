@@ -1,5 +1,6 @@
 """CSV-driven, status-aware scientific figures for server sensitivity scans."""
 import argparse
+import csv
 import hashlib
 
 import matplotlib.pyplot as plt
@@ -166,6 +167,11 @@ def main():
                             infeasible=infeasible,partial=name.endswith('_partial')))
         progress.step(f'{group}: {complete}/{total} 已审计可行、{infeasible} 不可行，图 {name}')
     index=RESULTS/'server_scan_figure_index.csv'
+    if index.exists():
+        with index.open(newline='',encoding='utf-8-sig') as handle:
+            previous=list(csv.DictReader(handle))
+        updated={record['group'] for record in records}
+        records=[record for record in previous if record['group'] not in updated]+records
     write_csv(index,records)
     index.write_bytes(index.read_bytes().replace(b'\r\n',b'\n'))
 

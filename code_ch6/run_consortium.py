@@ -46,7 +46,7 @@ def main():
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')
         if not m.SolCount:
-            status['next_action']='DIAGNOSE_INFEASIBILITY' if m.Status==GRB.INFEASIBLE else 'STOP_EXPANSION_PREPARE_SERVER_MIGRATION'
+            status['next_action']='DIAGNOSE_INFEASIBILITY' if m.Status==GRB.INFEASIBLE else 'REVIEW_SOLVE_LIMIT_BEFORE_RETRY'
             write_json(RESULTS/f'{tag}_status.json',status)
             if m.Status==GRB.INFEASIBLE:
                 m.Params.TimeLimit=60;m.computeIIS();m.write(str(LOGS/f'{tag}.ilp'))
@@ -61,12 +61,12 @@ def main():
         write_csv(RESULTS/f'{tag}_migration.csv',migration_rows)
         m.write(str(LOGS/f'{tag}_incumbent.sol'))
         if m.Status!=GRB.OPTIMAL:
-            status['next_action']='STOP_EXPANSION_PREPARE_SERVER_MIGRATION'
+            status['next_action']='REVIEW_SOLVE_LIMIT_BEFORE_RETRY'
             write_json(RESULTS/f'{tag}_status.json',status);return
         try:
             lp=fixed_integer_dispatch(m,time_limit=cfg['single_solve_seconds'])
         except RuntimeError as exc:
-            status.update(SCED_error=str(exc),next_action='STOP_EXPANSION_PREPARE_SERVER_MIGRATION')
+            status.update(SCED_error=str(exc),next_action='REVIEW_SOLVE_LIMIT_BEFORE_RETRY')
             write_json(RESULTS/f'{tag}_status.json',status)
             raise
         status.update(SCED_runtime_s=lp.Runtime,SCED_objective_CNY=lp.ObjVal*s.money_CNY,
