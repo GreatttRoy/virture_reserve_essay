@@ -1,0 +1,9 @@
+﻿scenario,supplier,capacity_MW,clearing_price_CNY_per_MWh,bid_cost_old_interval,income_old_interval,income_minus_bid_old_interval,embedded_markup_old_interval,income_minus_component_cost_old_interval,time_basis
+1,S1,75.0,68,4060.0,5100.0,1040.0,0,1040.0,legacy: no dt factor; not reinterpreted as 15min
+1,S2,25.0,68,1580.0,1700.0,120.0,0,120.0,legacy: no dt factor; not reinterpreted as 15min
+2,CRVRC-1,44.2,58,1745.2,2563.6000000000004,818.4000000000003,22.1,840.5000000000003,legacy: no dt factor; not reinterpreted as 15min
+2,S1,55.8,58,2916.3999999999996,3236.3999999999996,320.0,0,320.0,legacy: no dt factor; not reinterpreted as 15min
+3,CRVRC-1,44.2,43.01063829787234,1745.2,1901.0702127659576,155.8702127659576,22.1,177.9702127659576,legacy: no dt factor; not reinterpreted as 15min
+3,CRVRC-2,35.8,43.01063829787234,1503.5148936170212,1539.7808510638297,36.26595744680844,17.9,54.16595744680844,legacy: no dt factor; not reinterpreted as 15min
+3,CRVRC-3,20.0,43.01063829787234,845.5102040816325,860.2127659574468,14.70256187581424,10.0,24.70256187581424,legacy: no dt factor; not reinterpreted as 15min
+3,S1,0.0,43.01063829787234,0.0,0.0,0.0,0,0.0,legacy: no dt factor; not reinterpreted as 15min

@@ -1,0 +1,14 @@
+{
+  "scenario": "S2",
+  "bandwidth_factor": 0.1,
+  "solver_status": 2,
+  "sol_count": 1,
+  "SCUC_runtime_s": 581.3787009716034,
+  "variables": 151349,
+  "constraints": 468435,
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "objective_CNY": 3468992.1926705544,
+  "gap": 2.154193947259231e-06,
+  "SCED_runtime_s": 105.04689288139343,
+  "SCED_objective_CNY": 3468992.1926705553
+}

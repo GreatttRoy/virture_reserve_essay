@@ -1,0 +1,81 @@
+"""Generate externally fixed incremental offers from feasible pool plans."""
+import json,time,itertools
+import pandas as pd
+import gurobipy as gp
+from gurobipy import GRB
+from .common import ROOT,RESULTS,Progress,Budget,write_csv,config
+from .communication import Link,add_communication,audit_arrivals
+from .task_queue import add_task_queues
+from .attribution import add_attribution
+from .scaling import Scales
+
+
+def main():
+    cfg=config();s=Scales();cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(RESULTS/'task_samples.csv')
+    dr=pd.read_csv(RESULTS/'DR_pool_metrics.csv').set_index('consortium')
+    periods=list(range(40,48));E=sorted(sp['sample'].unique());out=[];attempts=[];times=[];budget=Budget()
+    # Legacy task-based migration cost is only a synthetic calibration anchor.
+    # At 0.6 CNY/kWh and 1 GB/task, 0.0015 CNY/task => 0.00125 kWh/GB per end.
+    for consortium,centers in cs.groupby('consortium',sort=True):
+        sources=centers[centers.role=='source'].center.tolist();dest=centers[centers.role=='destination'].center.tolist()
+        paths=list(itertools.product(sources,dest));names=set(centers.center);sample=sp[sp.center.isin(names)]
+        candidates=[(u,v,t) for tier in range(3) for u,v in paths for t in periods]
+        progress=Progress(len(candidates),f'{consortium}可行报价')
+        with gp.Env(params={'OutputFlag':0}) as env,gp.Model(f'offers_{consortium}',env=env) as m:
+            m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=1e-6
+            links=[Link(u,v,80000.,1.,1000.,.00125,.00125) for u,v in paths]
+            com=add_communication(m,links,[38,39],s)
+            center_data={r.center:dict(alpha_MWh_per_task=r.alpha_MWh_per_task,fixed_power_MW=r.fixed_power_MW) for _,r in centers.iterrows()}
+            tasks=add_task_queues(m,center_data,96,E,
+                {(r.center,int(r['sample'])):r.batch_tasks/s.tasks for _,r in sample[sample.t==0].iterrows()},
+                {(r.center,t):s.service(r.max_rate_tasks_per_h) for _,r in centers.iterrows() for t in range(96)},
+                com['migration'],s,95,migration_power=com['power'],confidence=.9,risk_limit=0)
+            base={(r.center,int(r.t),int(r['sample'])):s.service(r.baseline_rate_tasks_per_h) for _,r in sample.iterrows()}
+            allocations,_=add_attribution(m,com['migration'],{u:periods for u in sources},E,com['migration'],base,tasks['service'],arrival_period={b:b[3] for b in com['migration']})
+            target=m.addVars([(u,v,t) for u,v in paths for t in periods],lb=0,ub=0,name='fixed_offer_target')
+            for u,v in paths:
+                for t in periods:
+                    for e in E:
+                        amount=gp.quicksum(x for b,x in allocations.items() if b[0]==u and b[1]==v and b[-2:]==(t,e))
+                        m.addConstr(target[u,v,t]<=s.power_from_service(amount,center_data[u]['alpha_MWh_per_task']))
+            for u in sources:
+                for t in periods:
+                    for e in E:
+                        basepower=s.power_from_service(base[u,t,e],center_data[u]['alpha_MWh_per_task'])+center_data[u]['fixed_power_MW']/s.power_MW
+                        m.addConstr(gp.quicksum(target[u,v,t] for v in dest)<=basepower-tasks['power'][u,t,e])
+            migration_cost=gp.quicksum(com['power'].values())*s.power_MW*s.dt_h*1000*.6
+            risk_cost=tasks['cvar']*s.tasks*.00005
+            m.setObjective((migration_cost+risk_cost)/s.money_CNY)
+            previous_cost=0.;accepted=[]
+            for index,key in enumerate(candidates):
+                budget.check(len(candidates)-index,times)
+                started=time.monotonic();var=target[key];m.update();old=var.LB
+                var.LB=var.UB=old+2/s.power_MW;m.optimize()
+                duration=time.monotonic()-started;times.append(duration)
+                status=m.Status
+                if status==GRB.OPTIMAL:
+                    audit_arrivals(com)
+                    cost=migration_cost.getValue()+risk_cost.getValue()
+                    accepted.append(dict(consortium=consortium,source=key[0],destination=key[1],t=key[2],
+                        capacity_MW=2.,increment_cost_CNY=cost-previous_cost,cumulative_cost_CNY=cost,
+                        runtime_s=duration,sequence=len(accepted)+1))
+                    previous_cost=cost
+                elif status==GRB.INFEASIBLE:
+                    var.LB=var.UB=old
+                else:raise RuntimeError(f'Offer solve interrupted/status {status}; do not treat as infeasible')
+                attempts.append(dict(consortium=consortium,attempt=index+1,source=key[0],destination=key[1],t=key[2],status=status,runtime_s=duration))
+                progress.step(f'{key}, 状态 {status}，已接受 {len(accepted)} 档')
+            volume=sum(r['capacity_MW']*s.dt_h for r in accepted)
+            maximum=0.
+            for row in accepted:
+                weight=row['capacity_MW']*s.dt_h/volume
+                opportunity=weight*dr.loc[consortium].income_nominal_CNY
+                raw=(row['increment_cost_CNY']+opportunity)/(row['capacity_MW']*s.dt_h)
+                maximum=max(maximum,raw,0.)
+                row.update(opportunity_weight=weight,opportunity_CNY=opportunity,raw_price_CNY_MWh=raw,
+                           price=maximum,parameter_basis='research: bandwidth 80000 GB/h, 1 GB/task, 1000 km, 0.00125 kWh/GB/end, 0.6 CNY/kWh, kappa 0.00005 CNY/task, zero risk limit')
+            out.extend(accepted)
+            write_csv(RESULTS/'DCO_offer_candidates.csv',out);write_csv(RESULTS/'DCO_offer_attempts.csv',attempts)
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_NECESSARY_CONDITION",
+  "minimum_ramp_multiplier": 2.10888601706662,
+  "failed_transitions": 77,
+  "explanation": "For each generator, interval width of consecutive-output change must fit combined up/down ramp headroom. Taking mu sums by region yields this necessary bound even before dispatch changes.",
+  "scope": "All region-2 candidate units continuously on; startup/shutdown cannot carry independent wind error through an offline unit. Not a sufficient feasibility test.",
+  "proposed_next": "Evaluate explicitly reported fast-ramp research setting; keep wind data and uncertainty calibration unchanged."
+}

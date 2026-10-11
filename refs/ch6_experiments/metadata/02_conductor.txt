@@ -1,0 +1,378 @@
+           Conductor: A Collaboration Framework for
+             Multi-Data-Center Demand Response
+                                   Fatih Acun, Ioannis Ch. Paschalidis, Ayse K. Coskun
+                                                    Boston University
+                                                      Boston, USA
+                                     acun@bu.edu, yannisp@bu.edu, acoskun@bu.edu
+
+
+
+   Abstract—Power consumption of data centers is rapidly be-         independent service operators (ISOs) offer Demand Response
+coming more prominent as the demand for computation in-              (DR) programs to coordinate with the flexible power con-
+creases. Next-generation systems are expected to require signifi-    sumers in the grid to help maintain the balance. DR refers
+cantly more power, making it essential to design them to operate
+under power constraints to achieve sustainability goals. Power       to the demand side regulating its power depending on the
+utilities are responsible for constantly providing reliable power    specific program requirements (e.g., [4], [5]). As data centers
+and this task becomes harder as a higher amount of renewables        are large-scale and relatively flexible power consumers, they
+are integrated into the grid. Demand response (DR) programs          possess the potential to have a high impact on helping the ISOs
+are promising solutions to maintain grid reliability by exploiting   by joining DR programs. By applying grid-aware workload
+the flexibility of power consumers, such as data centers.
+   While prior research explores data center participation in        scheduling and power management methods, they can quickly
+DR, real-world examples are still limited due to the risks of        adjust to the power targets determined by DR programs.
+operating under power constraints, such as quality-of-service           Data center DR participation has been explored over a
+(QoS) violations. To provide greater flexibility in power consump-   decade pointing out the monetary benefits that data centers
+tion while improving data centers’ ability to meet QoS targets,      can have by reducing their power costs [6]. Although recent
+we propose Conductor, a novel framework that coordinates the
+participation of multiple data centers in DR, increasing their       real-world examples of data center DR are promising [7], [8],
+resilience to operate under power constraints without requiring      practical applications are still limited due to several reasons:
+any inter-data-center workload migration. Conductor assigns          (1) the risks of user job quality-of-service (QoS) violations
+dynamic power targets to data centers based on their real-time       while operating under power constraints, (2) the lack of ability
+QoS information and mitigates the risks of joining DR programs       to track the enforced power target. This paper argues that
+by recovering the QoS violations of jobs while achieving up to
+78% better tracking of the power targets compared to individual      collaboration of multiple data centers for DR is a promising
+data center DR participation.                                        solution that can reduce the risks of QoS violations and enable
+   Index Terms—data center collaboration, demand response,           lower energy costs by better tracking the power targets using
+data center power management                                         the joint flexibility of multiple data centers at runtime (e.g.,
+                                                                     in load, power consumption, and utilization). Collaboration
+                      I. I NTRODUCTION                               enhances grid flexibility, enabling sustainable growth and more
+   The data center industry has been growing dramatically            renewable integration by uniting data centers into a cohesive
+since the demand for computation is elevating with the recent        entity with improved power tracking capability.
+advancements in AI and industrial workloads. The most pow-              This paper introduces Conductor, a collaborative framework
+erful systems today consume substantial amounts of power.            designed to enable multiple data centers under the same ISO to
+For instance, Frontier, the top-ranked computer in the TOP500        collectively provide flexibility to the power grid through partic-
+list [1], has a peak power consumption of 22.7 MW. By 2030,          ipating in DR programs. Conductor allocates power targets to
+data centers are expected to account for 8% of total power           collaborating data centers by monitoring their real-time QoS
+consumption in the US, up from 3% in 2022 [2]. The increased         metrics. Through collaboration, data centers can reduce the
+size and number of data centers pose important sustainability        risks of QoS violations of their workloads and provide better
+challenges due to their huge power and energy consumption.           tracking of the dynamic power targets compared to scenarios
+This growth indicates the urgent need for action by data centers     in which data centers individually join DR programs. Key
+to transform their operations to become more sustainable.            contributions of this paper are as follows:
+   Power utilities, in tandem, are restructuring their power            • A QoS-aware multi-data-center power balancing policy
+supply sources with ambitious goals to decrease their carbon              that improves system performance by mitigating QoS
+footprint by heavily relying on renewables. CAISO, as the                 violations for all the collaborating data centers without
+most renewable-heavy utility in the US, plans to achieve                  implementing any inter-data-center workload migration.
+a carbon-free power system by 2045 [3]. The intermittent                • Improved tracking capability of the power target intro-
+nature of renewable energy amplifies the existing challenge of            duced by the ISO.
+balancing the supply and demand in the grid. As a solution,             • An experimental evaluation of collaboration scenarios
+Fig. 1: Architecture diagram for Conductor. Data center collaboration provides its total average power consumption forecast
+P̄ and reserve R bids to the ISO. Through the demand response execution over 1 hour, the power balancer distributes the
+collaborative power target, Pi,target (t), to each data center based on the collected real-time QoS, QR
+                                                                                                      i (t), at each time step.
+
+
+
+      with various data center configurations and workload         in DR, a substantial priority for data centers is to satisfy the
+      properties through data center DR simulations.               QoS requirements of their workloads, and QoS-aware methods
+   Across a variety of scenarios with different numbers of data    are developed to address this need [13], [14].
+centers, utilization levels, and a wide range of workloads, we        The collaboration of multiple data centers has been studied
+show that Conductor mitigates all the QoS service violations       for different goals such as carbon footprint and DR partici-
+of each data center and simultaneously provides up to 78%          pation. To minimize the operational carbon footprint of data
+better tracking of the collaborative target power compared to      centers over multiple regions, Yang et al. [15] propose a spatio-
+individual data center DR participations. To the best of our       temporal workload migration method to adjust data center
+knowledge, our framework is the first to introduce power cap       power to align spatially with the renewable energy available
+balancing among data centers through collaboration to track a      across different geographical regions, and temporally with
+joint total power target determined by a DR program.               the time-varying local renewable generation. Lin et al [16]
+   The rest of the paper starts with a discussion of related       implement a load-balancing mechanism to minimize the en-
+work in Section II, followed by a description of our framework     ergy cost and carbon footprint of geographically dispersed
+in Section III. We present our experimental methodology in         data centers. Similarly, studies explore workload migration
+Section IV. We provide our results in Section V, followed by       to avoid energy curtailment [17] and minimize locational
+a discussion in Section VI. We conclude in Section VII.            marginal carbon emissions [18]. DR participation is another
+                                                                   area in which collaborative approaches are utilized. Lin and
+                     II. R ELATED W ORK                            Guo [16] use a coalitional game theory method for data centers
+   Data center sustainability remains a critical issue as their    to collaboratively join capacity bidding DR programs and
+power consumption grows significantly with the latest power-       mitigate the unreliability of data centers’ DR capability due
+demanding applications and the deployment of newer systems.        to their random workload arrivals. Moghaddam et al. [19]
+Addressing the carbon footprint of data centers has been           propose a cloud federation approach using spatial workload
+a major concern. Various studies explore the flexibility of        migration and find the optimal workload allocation of cloud
+data centers on workload scheduling to execute the work-           providers over different locations of the world. Another ap-
+loads and align the power consumption with the time-varying        proach for multi-data center demand response utilizes the co-
+carbon intensity [9], [10]. Another crucial factor in data         optimization of grid aggregators and multiple data centers that
+center sustainability is their impact on power grids since         cooperatively operate using workload migration by providing
+they influence grid stability as large-scale consumers. Their      QoS guarantees [20].
+flexibility on power consumption allows them to cooperate             While some of the related studies enable collaboration by
+with ISOs through DR programs. Data center DR participation        workload migration, it is not always a feasible option due to
+methods explore workload scheduling and power management           its time and energy costs as well as the challenges of executing
+techniques to adjust the power consumption of data centers in      workloads on different platforms. Our approach is unique
+response to grid objectives [6], [11], [12]. While participating   among the related work since it does not require workload
+migration and mitigates the QoS violations by providing flex-        B. Our Data Center Model
+ibility for data centers over the collectively subscribed power         For intra-data-center workload scheduling and power man-
+target. In other words, instead of migration of workloads, we        agement, we use AQA, an Adaptive Policy with QoS Assur-
+allow the data centers that need more computation capacity to        ance for data center demand response [14]. AQA’s data center
+consume more power dynamically.                                      model poses multiple job queues for different job types and
+ III. A C OLLABORATIVE DATA C ENTER F RAMEWORK FOR                   assigns weights w to each queue to determine how many
+                     D EMAND R ESPONSE                               servers to allocate for each job type and satisfy the QoS
+                                                                     constraints. It controls the cluster-level power consumption by
+   Our aim for designing Conductor is to allow multiple data
+                                                                     idling/activating the servers and applying power caps to active
+centers to participate in demand response programs collab-
+                                                                     servers based on the power target. In this work, we execute
+oratively to reduce the risk of QoS violations and closely
+                                                                     AQA for internal scheduling and power-capping decisions
+track the power targets of the ISO. Instead of each a single
+                                                                     for each data center. The AQA framework also provides a
+data center joining DR programs independently, we present
+                                                                     gradient descent optimization method, which is done prior to
+a collaborative approach in which a data center collaboration
+                                                                     demand response execution starts, to estimate optimal demand
+interacts with the ISO through Conductor’s QoS-aware power
+                                                                     response parameters P̄ , R, and job queue weight parameters
+balancer. Conductor receives the power target, Ptarget (t), from
+                                                                     w for a single data center. The objective function for AQA
+the ISO and distributes it to data centers in the collaboration
+                                                                     optimization includes the monetary cost and QoS degradation
+based on the monitored real-time QoS metric, QR (t). Figure 1
+                                                                     costs as:
+sketches the architecture diagram for Conductor.
+                                                                         C = ΠP P̄ − ΠR R + Πϵ Rϵ̄ × T
+                                                                                                            
+                                                                                                                                 (4)
+A. Background on Demand Response                                                       X                                   
+    Power utilities offer various DR programs tailored for a                      +β       SoftPlus ρ Prob[Qj − Qjth ] − δ j ,
+wide range of problems in the grid. One such program is                               j
+
+Emergency DR [4], where ISOs request power cuts from large           where Q is the QoS degradation, and Qjth is the relative QoS
+                                                                             j
+consumers during severe conditions in the power grid caused          threshold for job type j. The term ln(1 + ex ) is used as the
+by extreme weather, wildfires, and similar events. Another type      SoftPlus function to penalize QoS degradations, which are
+of DR program, dynamic pricing, incentivizes the demand side         defined probabilistically with a limit of δ j = 10% allowing
+to avoid peak hours by providing a varying price of electricity      only a small portion of jobs to violate the QoS thresholds.
+over time.                                                           β and ρ are weighing factors to balance the monetary cost
+    Regulation Service Reserves (RSR) [5] is a DR program            and unitless QoS cost. The QoS degradation, Qj , defined in
+in which power utilities broadcast a regulation signal y(t) ∈        Equation (5), is formulated as the difference between a job’s
+[−1, 1] at a certain frequency (e.g., every 4 seconds) to guide      total elapsed time from job submission to completion (Tso ),
+the power consumption of the demand side participants. We            and minimum execution time (Tmin j
+                                                                                                         ) without any power caps:
+use RSR for data center DR since data centers can rapidly
+                                                                                                         j
+adjust their power consumption in response to the frequent                                        Tso − Tmin
+                                                                                           Qj =       j
+                                                                                                               .                  (5)
+regulation signal. To join RSR for a future period, data centers                                     Tmin
+need to provide their forecasts of average power consumption
+                                                                     C. Multi-Data-Center Power Balancer
+P̄ , and reserve capacity R, which defines the amount of
+flexibility above and below P̄ . Their power target at time t,          Power sharing within the DC collaboration is acquired by a
+Ptarget (t), is then defined in Equation (1). In RSR, participants   central power balancer that distributes the available power to
+are incentivized by discounting their energy use by their            DCs by introducing individual power targets, decomposing the
+offered reserve amount of R, such that a larger R results            power enforced by the power utility fairly. The power balancer
+in a reduced monetary cost. Similarly, they are penalized for        enforces the fairness criteria by considering the monitored
+their average tracking error, ϵ̄. The monetary cost of electricity   real-time QoS metric, defined as a function of time t as
+use for time interval T (e.g., 1 hour) is calculated as in           follows:
+                                                                                                                            !
+Equation (2), where ΠP , ΠR , and Πϵ denote the constants                                             Twait (t) + Texec (t)
+for the monetary price coefficients. Equation (3) defines the                                  q0.9               j
+                                                                               R        1 X                   Tmin
+tracking error at time t as the absolute difference of the power              Q (t) =                                         , (6)
+consumption P (t) with Ptarget (t) relative to R. In this work,                        |j| j                 Qjth
+we constrain the tracking error to be less than a threshold of                j
+                                                                     where Tmin   refers to the minimum job execution time without
+0.3 for 90% of the time.
+                                                                     any power cap applied, and Qjth defines the QoS threshold
+                                                                     for job type j. For timestep t, Twait (t) and Texec (t) denote
+                   Ptarget (t) = P̄ + y(t)R,                  (1)
+                                                                     the job wait time in the queue and execution time after being
+                   ΠP P̄ − ΠR R + Πϵ Rϵ̄ T,
+                                          
+                                                              (2)    scheduled. The QR (t) metric is aggregated over j different job
+                           |P (t) − Ptarget (t)|                     types by calculating the average of 90th percentiles (q0.9 ) for
+                  ϵ(t) =                         .            (3)    each job type. During demand response execution, each data
+                                    R
+center calculates QR (t) at every second by the current state       TABLE I: Workload traces and their properties used in the
+of their jobs’ progress and delivers it to the power balancer.      scenarios.
+   The power balancer calculates the specific power targets for       Workload Trace   Property                   Description
+each data center in the collaboration. Equation (7) determines            WLP          Low Power          Low power consuming jobs
+                                                                          WHP          High Power         High power consuming jobs
+the power target at time t for data center i by distributing the          WT Q         Tight QoS              Jobs with Qthres ≤ 5
+total target power as follows:                                            WSQ          Slack QoS              Jobs with Qthres > 5
+                                                            !             WLU          Low Util         Average system utilization is 25%
+                                   QR
+                                    i (t)            P̄i                  WHU          High Util        Average system utilization is 90%
+  Pi,target (t) = Ptarget (t) τ PS            + ϕ PS          ,
+                                        R
+                                  k=1 Qk (t)        k=1 P̄k         TABLE II: List of collaboration scenarios used in experiments.
+                                                             (7)
+where Ptarget (t) shows the total collaborative power target             Scenario   # of Data Centers         Workload Traces
+                                                                            S1              2                    W(LP,HP )
+calculated as in Equation (1), and Pi,target denotes power                  S2              2                    W(T Q,SQ)
+target assigned to data center i (DCi ). The quantities QRi and             S3              2                    W(LU,HU )
+P̄i are the real-time QoS value and the average power bid for               S4              4                 W(T Q,SQ,LU,HU )
+DCi . QR  i (t) and P̄i are normalized by their corresponding
+                                                                            S5              6             W(LP,HP,T Q,SQ,LU,HU )
+total sums for S data centers in the collaboration. The param-
+eters τ and ϕ are balancing factors and set to 0.5 to give equal
+importance to average power consumption and the real-time           multi-data-center power balancer, we execute our data center
+QoS values of data centers.                                         simulator for S data centers using S parallel processes. For
+                                                                    each time step during the execution, we use a shared-file-based
+            IV. E XPERIMENTAL M ETHODOLOGY                          approach between all the simulator processes to implement
+   Our experiments assess Conductor’s capability compared to        the communication between the data centers and the power
+the scenarios in which data centers individually participate        balancer module.
+in DR programs. We evaluate our framework based on two                                        V. R ESULTS
+criteria: (1) QoS constraints of the jobs, (2) the tracking error     In this section, we present the results of collaborative
+of the power target introduced by the DR program. We use            experiments for data center DR participation with Conductor,
+an in-house data center DR simulator to do experiments with         compared to individual DR participation.
+large-scale data centers. The simulator input consists of the ex-
+periment configurations such as data center size, job types and     A. Avoiding QoS Violations with Collaboration
+their power performance properties, and data center utilization.       One important risk of operating under a power constraint
+The jobs used in this study, are NAS parallel benchmarks [21],      for a data center is not satisfying the QoS requirements of
+and their power performance properties are collected by profil-     their jobs. As the power budget goes down, the slowdown that
+ing them in [14] using Massachusetts Green High-Performance         each job experiences becomes greater, and so is the probability
+Computing Center [22]. The benchmark applications we use            of QoS violations. Conductor assigns higher power targets
+include is, ep, cg, mg, ft and we run the benchmarks with           for data centers with higher real-time QoS (QR ) values and
+inputs C and D with different numbers of threads and using          therefore prevents QoS violations. Figure 2 shows the QoS
+up to 8 nodes. In this paper, we format the job configurations      degradation results for scenario S2 , in which we execute 2 data
+as <benchmark_name>.<input>.<num_threads>.                          centers with workload traces WT Q and WSQ . Experiments
+   To represent data centers with various configurations, we        without Conductor show QoS violations for two job types
+explore data centers with high/low utilization, tight/slack QoS     ep.D.100 and lu.D.112, in the tight-QoS data center,
+constraints, and high/low power-consuming applications. Ta-         and one violation in the slack-QoS data center for is.D.32,
+ble I describes the workload traces that we use to simulate         exceeding their QoS thresholds as indicated by the gray-
+different data centers. More detail for the generation of those     shaded bars. If the collaborative execution is activated with
+workloads can be found in [14]. We build different types of         Conductor, all the QoS violations are avoided for both data
+experiment scenarios with different numbers of data centers         centers by bringing the QoS degradations within thresholds.
+joining the collaboration having varying configurations. Ta-        Summarized results for all scenarios are shown in Table IV.
+ble II summarizes the scenarios that cover the collaboration           In addition to avoiding QoS violations, we also compare the
+experiments in this work. Each data center in our experiments       average of QR values across all data centers. We calculate the
+comprises 1,000 servers, representing a mid-scale facility.         mean of QR defined in Equation (6) for each scenario after
+This size is sufficiently large to conceptually demonstrate the     the simulations are completed. The results in Table III show
+capabilities of our framework.                                      that the mean QR value is improved in every scenario.
+   We first run gradient descent optimization of the objective
+function, C, for each data center to independently find the         B. Tracking the Power Target
+optimal values for P̄i and Ri . After the data center collabora-       In DR participation, data centers need to track the power
+tion delivers the total bids, P̄ and R, to the ISO, we start the    targets strictly or they will face the risk of increased monetary
+collaborative DR simulation with Conductor. To implement the        penalties for tracking errors and even lose their DR contracts
+                                                                  TABLE IV: QoS violation recoveries with Conductor. Only
+                                                                  the data centers with non-zero violations in ‘w/o Conductor’
+                                                                  are shown for simplicity.
+                                                                                                % of Job Types Violating QoS
+                                                                      Scenario   Data Center    w/o Conductor w/ Conductor
+                                                                                 DC1 (WT Q )        25.0%           0.0%
+                                                                         S2
+                                                                                 DC2 (WSQ )         12.5%           0.0%
+                                                                         S3      DC2 (WHU )         25.0%           0.0%
+                                                                                 DC1 (WT Q )        25.0%           0.0%
+                                                                         S4      DC2 (WSQ )         12.5%           0.0%
+                                                                                 DC4 (WHU )         25.0%           0.0%
+                                                                                 DC3 (WT Q )        25.0%           0.0%
+                                                                         S5      DC4 (WSQ )         12.5%           0.0%
+                                                                                 DC6 (WHU )         25.0%           0.0%
+
+
+                                                                     We present the power tracking ability of the collaboration
+                                                                  for scenario S3 in Figure 3. For illustration purposes, we
+        (a) DC1 running Tight QoS workload mix WT Q .             trigger Conductor at the end of the first hour. As seen in the
+                                                                  top of Figure 3, the data center collaboration can closely track
+                                                                  the collaborative power target as each data center tracks their
+                                                                  power targets assigned by the power balancer shown in the
+                                                                  second subfigure. Power targets are assigned based on QR (t)
+                                                                  metric shown in the bottom subfigure. We include the tracking
+                                                                  errors at the 90th percentile in Figure 4 with and without
+                                                                  Conductor for the same scenario S3 . Without Conductor, the
+                                                                  data center with WLU violates the tracking error constraint of
+                                                                  0.3, reaching a value of 0.54. In contrast, with Conductor, the
+                                                                  collaborative tracking error stays within the constraint at 0.27
+                                                                  as shown with the blue bar. Also, Table III shows that there is
+                                                                  a minor improvement in the monetary cost up to %0.96 across
+                                                                  all scenarios. The reason for this improvement is attributed to
+                                                                  achieving less penalty for lower tracking errors. Improving
+                                                                  tracking error has a minor effect on the monetary cost since
+                                                                  it holds smaller values compared to P̄ and R, which control
+        (b) DC2 running Slack QoS workload mix WSQ .              the other terms of the monetary cost defined in Equation (2).
+Fig. 2: QoS degradation results at 90th percentile for each job   C. Analysis of the Size of the Collaborating Data Center
+type for scenario S2 . Gray-shaded bars show the QoS thresh-      Cohort
+olds for each job type. Violations exceeding the thresholds are
+                                                                     In this set of experiments, we test Conductor for collabora-
+recovered for both data centers with Conductor.
+                                                                  tions with more than 2 data centers by including the scenarios
+                                                                  S4 , and S5 . We present tracking errors of Conductor compared
+                                                                  to individual DR participations of different scenarios in Fig-
+with the ISO. By participating in DR alone, data centers might    ure 4. The results certify that Conductor can still achieve good
+not provide good tracking capabilities under certain conditions   tracking results by providing a collaborative tracking error
+such as tight QoS constraints, too low/high utilizations, or      within constraints. We also observe that tracking capability
+unexpected workload spikes and performance variations. In         improves with the increasing number of data centers in the
+such scenarios, Conductor exploits complementary behaviors        collaboration.
+of the data centers in collaboration to match the power target.      Table IV presents the results for the scenarios in which
+                                                                  QoS violations are observed for individual DR participations.
+                                                                  We provide the percentage of job types that violate their QoS
+TABLE III: Monetary cost and mean QR results. Lower values        threshold in a data center and violations in all scenarios are
+of mean QR indicate less QoS degradations.                        recovered with Conductor, proving its ability to operate with
+                   w/o Conductor          w/ Conductor            collaborations having a higher number of data centers.
+     Scenario   Cost ($)  Mean QR     Cost ($)  Mean QR
+        S1      45.29 $     0.33      45.26 $      0.27                                 VI. D ISCUSSION
+        S2      45.09 $     0.60      45.07 $      0.37
+        S3      44.02 $     0.40      43.60 $      0.26              In this work, we design Conductor for data center collab-
+        S4      89.12 $     0.50      88.53 $      0.33           oration to participate in DR programs by providing better
+        S5      134.40 $    0.44      133.83 $     0.33           tracking capability of the power targets and simultaneously
+Fig. 3: Power tracking as a collaboration for scenario S3 . Three subplots show the collaborative power tracking, the tracking of
+power targets assigned by the power balancer, and the collected QR (t) metric over time, respectively. Conductor is activated
+at the end of the first hour, as indicated by the vertical dashed line.
+
+
+                                                                      Our framework stands as a research prototype that demon-
+                                                                   strates a way to implement such collaborative methods by
+                                                                   sharing minimal information between data centers. Our re-
+                                                                   sults show the opportunity to use the joint flexibility of
+                                                                   multiple data centers stemming from their workloads with
+                                                                   different characteristics during DR participation. The real-
+                                                                   world adoption of such collaborative methods is relatively easy
+                                                                   to implement for data centers owned by the same company.
+                                                                   However, collaboration among data centers owned by different
+                                                                   companies may bring additional challenges due to privacy
+                                                                   concerns for sharing information such as QoS, and power
+                                                                   consumption. A potential solution to such challenges is using
+                                                                   privacy-preserving methods (e.g., differential privacy) to pre-
+                                                                   vent data centers from inferring other data centers’ confidential
+Fig. 4: Comparison of tracking errors at 90th percentile for in-   information.
+dividual DR participation of data centers to collaboration with              VII. C ONCLUSION AND F UTURE W ORK
+scenarios of varying numbers of data centers. The horizontal
+                                                                      In this study, we provide Conductor, a multi-data-center
+dashed line shows the tracking error constraint at 0.3.
+                                                                   collaboration framework that provides flexible capacity to the
+                                                                   power grid through DR participation. By sharing minimal in-
+recovering from QoS violations. Our framework targets the          formation between data centers in the collaboration, Conductor
+data centers joining demand response programs in the same          utilizes a QoS-aware power balancer to reduce the risk of QoS
+ISO region. Since those data centers are located in the same       violations and achieves lower power costs by better tracking
+region, they can collaborate by only properly arranging their      the power target by the ISO.
+power consumption, without a need for workload migration.             As future work, our goal is to explore collaborative opti-
+While we achieve improvements in monetary cost, it is im-          mization methods to significantly decrease monetary costs of
+portant to underline that collaborative data center demand         energy by offering lower average power and higher reserve to
+response methods hold promising potential for the impact of        the ISO using the increased flexibility provided by the Con-
+data centers on grid stability. Since data centers are already     ductor. To address the potential privacy concerns of different
+large-scale power consumers, enabling them to operate in           companies, we aim to extend our approach to information
+collaboration will escalate their impact when responding to        sharing with a privacy-preserving method.
+the ISO’s requests in DR programs.
+                              R EFERENCES                                        [12] Z. Liu, A. Wierman, Y. Chen, B. Razon, and N. Chen, “Data center
+                                                                                      demand response: avoiding the coincident peak via workload shifting
+ [1] TOP500.org, “Top500: The list.” https://www.top500.org/lists/top500/,            and local generation,” SIGMETRICS Perform. Eval. Rev., vol. 41,
+     2024. Accessed: 2024-06-10.                                                      p. 341–342, jun 2013.
+ [2] Goldman Sachs, “Ai poised to drive 160% increase in power                   [13] A. Jahanshahi, N. Yu, and D. Wong, “Powermorph: Qos-aware server
+     demand.”              https://www.goldmansachs.com/intelligence/pages/           power reshaping for data center regulation service,” ACM Trans. Archit.
+     AI-poised-to-drive-160-increase-in-power-demand.html,              2024.         Code Optim., vol. 19, aug 2022.
+     Accessed: 2024-06-10.                                                       [14] Y. Zhang, D. C. Wilson, I. C. Paschalidis, and A. K. Coskun, “Hpc data
+ [3] California Independent System Operator (CAISO), “2022-2026 strategic             center participation in demand response: An adaptive policy with qos
+     plan.” https://www.caiso.com/Documents/2022-2026-Strategic-Plan.pdf,             assurance,” IEEE Transactions on Sustainable Computing, vol. 7, no. 1,
+     2022. Accessed: 2024-06-10.                                                      pp. 157–171, 2022.
+ [4] California Public Utilities Commission, “Emergency Load                     [15] T. Yang, H. Jiang, Y. Hou, and Y. Geng, “Carbon management of multi-
+     Reduction Program.” https://www.cpuc.ca.gov/industries-and-topics/               datacenter based on spatio-temporal task migration,” IEEE Transactions
+     electrical-energy/electric-costs/demand-response-dr/                             on Cloud Computing, vol. 11, no. 1, pp. 1078–1090, 2023.
+     emergency-load-reduction-program. Accessed: 2024-06-29.                     [16] W.-T. Lin, G. Chen, and H. Li, “Carbon-aware load balance control of
+ [5] PJM Interconnection, “Manual 12: Balancing operations.” https://pjm.             data centers with renewable generations,” IEEE Transactions on Cloud
+     com/∼/media/documents/manuals/m12.ashx. Accessed: 2024-06-10.                    Computing, vol. 11, no. 2, pp. 1111–1121, 2023.
+ [6] A. Wierman, Z. Liu, I. Liu, and H. Mohsenian-Rad, “Opportunities            [17] J. Zheng, A. A. Chien, and S. Suh, “Mitigating curtailment and carbon
+     and challenges for data center demand response,” in IEEE International           emissions through load migration between data centers,” Joule, vol. 4,
+     Green Computing Conference, pp. 1–10, 2014.                                      no. 10, pp. 2208–2222, 2020.
+ [7] V. Mehra and R. Hasegawa, “Using demand response to reduce data             [18] J. Lindberg, L. Roald, and B. Lesieutre, “The environmental potential
+     center power consumption — google cloud blog,” Oct 2023.                         of hyper-scale data centers: Using locational marginal co2 emissions to
+ [8] J. Kwan, “Climate change threatens supercomputers,” Science (New                 guide geographical load shifting,” in Proceedings of the 54th Hawaii
+     York, NY), vol. 378, no. 6616, pp. 124–124, 2022.                                International Conference on System Sciences (HICSS), 2021.
+ [9] A. Radovanović, R. Koningstein, I. Schneider, B. Chen, A. Duarte,          [19] M. M. Moghaddam, M. H. Manshaei, W. Saad, and M. Goudarzi,
+     B. Roy, D. Xiao, M. Haridasan, P. Hung, N. Care, S. Talukdar, E. Mullen,         “On data center demand response: A cloud federation approach,” IEEE
+     K. Smith, M. Cottman, and W. Cirne, “Carbon-aware computing for                  Access, vol. 7, pp. 101829–101843, 2019.
+     datacenters,” IEEE Transactions on Power Systems, vol. 38, no. 2,           [20] Y. Zhang, A. Tsiligkaridis, I. C. Paschalidis, and A. K. Coskun, “Data
+     pp. 1270–1280, 2023.                                                             center and load aggregator coordination towards electricity demand
+[10] F. Yang and A. A. Chien, “Zccloud: Exploring wasted green power for              response,” Sustainable Computing: Informatics and Systems, vol. 42,
+     high-performance computing,” in 2016 IEEE International Parallel and             p. 100957, 2024.
+     Distributed Processing Symposium (IPDPS), pp. 1051–1060, 2016.              [21] NASA Advanced Supercomputing Division, “NASA Parallel Bench-
+[11] W. Wang, A. Abdolrashidi, N. Yu, and D. Wong, “Frequency regulation              marks.” https://www.nas.nasa.gov/software/npb.html. Accessed: 2024-
+     service provision in data center with computational flexibility,” Applied        06-29.
+     Energy, vol. 251, p. 113304, 2019.                                          [22] Massachusetts Green High Performance Computing Center, “MGHPCC
+                                                                                      Website.” https://www.mghpcc.org/. Accessed: 2024-06-29.
+

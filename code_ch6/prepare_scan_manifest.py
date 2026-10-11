@@ -1,0 +1,43 @@
+"""Declare the full requested scan before estimating local/server work."""
+import itertools
+from .common import RESULTS,write_csv,write_json
+
+
+def main():
+    axes={
+        'bandwidth_factor':[0,.5,1,2,4],
+        'destination_reserve_factor':[0,.5,1,1.5,2],
+        'reserve_demand_factor':[.5,.75,1,1.25,1.5],
+        'task_load_factor':[.5,.75,1,1.25,1.5],
+        'migration_cost_factor':[0,.5,1,2,4],
+        'deadline_period':[63,71,79,87,95],
+        'CVaR_limit_factor':[0,.5,1,2,4],
+        'markup_factor':[0,.5,1,2,4]}
+    records=[]
+    regenerate={'task_load_factor','migration_cost_factor','deadline_period','CVaR_limit_factor'}
+    for axis,values in axes.items():
+        for value in values:
+            records.append(dict(run_id=f'{axis}_{value}',group='one_factor',parameter=axis,value=str(value),
+                requires_feasible_plan_revaluation=int(axis in regenerate),status='PLANNED_NOT_EXECUTED'))
+    for count in range(4):
+        for members in itertools.combinations(['CRVRC-1','CRVRC-2','CRVRC-3'],count):
+            records.append(dict(run_id='members_'+('_'.join(members) or 'none'),group='membership',
+                parameter='active_consortia',value=';'.join(members),requires_feasible_plan_revaluation=0,status='PLANNED_NOT_EXECUTED'))
+    for b,a in itertools.product([.5,1,2],repeat=2):
+        records.append(dict(run_id=f'joint_bw{b}_avail{a}',group='joint_scan',parameter='bandwidth;availability',value=f'{b};{a}',requires_feasible_plan_revaluation=0,status='PLANNED_NOT_EXECUTED'))
+    for unit in ['A1','A2','A5']:
+        records.append(dict(run_id=f'outage_{unit}',group='discrete_outage',parameter='outage_unit',value=unit,requires_feasible_plan_revaluation=0,status='PLANNED_NOT_EXECUTED'))
+    write_csv(RESULTS/'sensitivity_run_manifest.csv',records)
+    write_json(RESULTS/'sensitivity_manifest_notes.json',dict(planned_runs_before_deduplication=len(records),
+        main_scenarios_separate=4,
+        warnings=['CVaR factors cannot multiply the current zero calibration limit: choose and disclose a nonzero task-loss reference scale.',
+                  'Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.',
+                  'Inactive consortium centers participate in DR, generators remain available for conventional reserve.',
+                  'Outage is a physical outage, unlike a change to reserve-only availability.',
+                  'Rows are a design manifest, not an implemented or completed batch runner.',
+                  'Every feasible-plan revaluation includes a sequence of subproblems, not just one SCUC.'],
+        budget_seconds=7200))
+    print(f'已登记 {len(records)} 个敏感性候选运行，另有 4 个主场景；尚未执行',flush=True)
+
+
+if __name__=='__main__':main()

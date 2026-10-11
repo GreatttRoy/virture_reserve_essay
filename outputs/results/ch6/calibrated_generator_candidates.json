@@ -1,0 +1,346 @@
+[
+  {
+    "name": "A1",
+    "bus": 1,
+    "region": 1,
+    "pmin": 60.0,
+    "pmax": 182.0,
+    "ramp_up_MW_h": 100.0,
+    "ramp_down_MW_h": 100.0,
+    "min_up_h": 8.0,
+    "min_down_h": 8.0,
+    "initial_on": 1,
+    "initial_power_MW": 60.0,
+    "initial_duration_h": 8.0,
+    "startup_CNY": 3600.0,
+    "energy_segments": [
+      [
+        36.4,
+        200.0
+      ],
+      [
+        36.4,
+        230.0
+      ],
+      [
+        36.4,
+        270.0
+      ],
+      [
+        36.4,
+        320.0
+      ],
+      [
+        36.4,
+        380.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 91.0,
+    "reserve_down_MW": 91.0,
+    "reserve_up_price": 200.0,
+    "reserve_down_price": 50.0,
+    "consortium": "CRVRC-1"
+  },
+  {
+    "name": "A2",
+    "bus": 2,
+    "region": 1,
+    "pmin": 60.0,
+    "pmax": 182.0,
+    "ramp_up_MW_h": 100.0,
+    "ramp_down_MW_h": 100.0,
+    "min_up_h": 8.0,
+    "min_down_h": 8.0,
+    "initial_on": 1,
+    "initial_power_MW": 60.0,
+    "initial_duration_h": 8.0,
+    "startup_CNY": 4000.0,
+    "energy_segments": [
+      [
+        36.4,
+        181.0
+      ],
+      [
+        36.4,
+        221.0
+      ],
+      [
+        36.4,
+        271.0
+      ],
+      [
+        36.4,
+        331.0
+      ],
+      [
+        36.4,
+        401.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 91.0,
+    "reserve_down_MW": 91.0,
+    "reserve_up_price": 181.0,
+    "reserve_down_price": 45.25,
+    "consortium": "CRVRC-2"
+  },
+  {
+    "name": "A5",
+    "bus": 5,
+    "region": 1,
+    "pmin": 10.0,
+    "pmax": 64.8,
+    "ramp_up_MW_h": 60.0,
+    "ramp_down_MW_h": 60.0,
+    "min_up_h": 6.0,
+    "min_down_h": 6.0,
+    "initial_on": 1,
+    "initial_power_MW": 26.438987659512957,
+    "initial_duration_h": 6.0,
+    "startup_CNY": 720.0,
+    "energy_segments": [
+      [
+        12.959999999999999,
+        314.0
+      ],
+      [
+        12.959999999999999,
+        354.0
+      ],
+      [
+        12.959999999999999,
+        374.0
+      ],
+      [
+        12.959999999999999,
+        394.0
+      ],
+      [
+        12.959999999999999,
+        414.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 32.4,
+    "reserve_down_MW": 32.4,
+    "reserve_up_price": 314.0,
+    "reserve_down_price": 78.5,
+    "consortium": "CRVRC-3"
+  },
+  {
+    "name": "B1",
+    "bus": 3,
+    "region": 2,
+    "pmin": 60.0,
+    "pmax": 102.0,
+    "ramp_up_MW_h": 100.0,
+    "ramp_down_MW_h": 100.0,
+    "min_up_h": 8.0,
+    "min_down_h": 8.0,
+    "initial_on": 1,
+    "initial_power_MW": 60.0,
+    "initial_duration_h": 8.0,
+    "startup_CNY": 3600.0,
+    "energy_segments": [
+      [
+        20.4,
+        200.0
+      ],
+      [
+        20.4,
+        230.0
+      ],
+      [
+        20.4,
+        270.0
+      ],
+      [
+        20.4,
+        320.0
+      ],
+      [
+        20.4,
+        380.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 51.0,
+    "reserve_down_MW": 51.0,
+    "reserve_up_price": 200.0,
+    "reserve_down_price": 50.0,
+    "consortium": ""
+  },
+  {
+    "name": "B3",
+    "bus": 4,
+    "region": 2,
+    "pmin": 8.0,
+    "pmax": 52.0,
+    "ramp_up_MW_h": 70.0,
+    "ramp_down_MW_h": 70.0,
+    "min_up_h": 5.0,
+    "min_down_h": 5.0,
+    "initial_on": 1,
+    "initial_power_MW": 8.0,
+    "initial_duration_h": 5.0,
+    "startup_CNY": 440.0,
+    "energy_segments": [
+      [
+        10.4,
+        272.0
+      ],
+      [
+        10.4,
+        302.0
+      ],
+      [
+        10.4,
+        342.0
+      ],
+      [
+        10.4,
+        392.0
+      ],
+      [
+        10.4,
+        452.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 26.0,
+    "reserve_down_MW": 26.0,
+    "reserve_up_price": 272.0,
+    "reserve_down_price": 68.0,
+    "consortium": ""
+  },
+  {
+    "name": "C1",
+    "bus": 6,
+    "region": 3,
+    "pmin": 60.0,
+    "pmax": 182.0,
+    "ramp_up_MW_h": 100.0,
+    "ramp_down_MW_h": 100.0,
+    "min_up_h": 8.0,
+    "min_down_h": 8.0,
+    "initial_on": 1,
+    "initial_power_MW": 121.0,
+    "initial_duration_h": 8.0,
+    "startup_CNY": 3600.0,
+    "energy_segments": [
+      [
+        36.4,
+        230.0
+      ],
+      [
+        36.4,
+        260.0
+      ],
+      [
+        36.4,
+        300.0
+      ],
+      [
+        36.4,
+        350.0
+      ],
+      [
+        36.4,
+        410.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 91.0,
+    "reserve_down_MW": 91.0,
+    "reserve_up_price": 230.0,
+    "reserve_down_price": 57.5,
+    "consortium": ""
+  },
+  {
+    "name": "C2",
+    "bus": 8,
+    "region": 3,
+    "pmin": 60.0,
+    "pmax": 182.0,
+    "ramp_up_MW_h": 100.0,
+    "ramp_down_MW_h": 100.0,
+    "min_up_h": 8.0,
+    "min_down_h": 8.0,
+    "initial_on": 1,
+    "initial_power_MW": 98.37816112848465,
+    "initial_duration_h": 8.0,
+    "startup_CNY": 4000.0,
+    "energy_segments": [
+      [
+        36.4,
+        211.0
+      ],
+      [
+        36.4,
+        251.0
+      ],
+      [
+        36.4,
+        301.0
+      ],
+      [
+        36.4,
+        361.0
+      ],
+      [
+        36.4,
+        431.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 91.0,
+    "reserve_down_MW": 91.0,
+    "reserve_up_price": 211.0,
+    "reserve_down_price": 52.75,
+    "consortium": ""
+  },
+  {
+    "name": "C3",
+    "bus": 14,
+    "region": 3,
+    "pmin": 8.0,
+    "pmax": 52.0,
+    "ramp_up_MW_h": 70.0,
+    "ramp_down_MW_h": 70.0,
+    "min_up_h": 5.0,
+    "min_down_h": 5.0,
+    "initial_on": 1,
+    "initial_power_MW": 8.0,
+    "initial_duration_h": 5.0,
+    "startup_CNY": 440.0,
+    "energy_segments": [
+      [
+        10.4,
+        302.0
+      ],
+      [
+        10.4,
+        332.0
+      ],
+      [
+        10.4,
+        372.0
+      ],
+      [
+        10.4,
+        422.0
+      ],
+      [
+        10.4,
+        482.0
+      ]
+    ],
+    "no_load_CNY_h": 0.0,
+    "reserve_up_MW": 26.0,
+    "reserve_down_MW": 26.0,
+    "reserve_up_price": 302.0,
+    "reserve_down_price": 75.5,
+    "consortium": ""
+  }
+]

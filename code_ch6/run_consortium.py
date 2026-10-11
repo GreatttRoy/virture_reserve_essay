@@ -1,0 +1,111 @@
+"""One budgeted full consortium SCUC/SCED run with transparent diagnostics."""
+import argparse,time,json,re
+import gurobipy as gp
+from gurobipy import GRB
+from .experiment_inputs import consortium_inputs
+from .joint_model import build_joint
+from .scan_inputs import transform_inputs
+from .communication import audit_arrivals
+from .scaling import Scales,fixed_integer_dispatch
+from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True)
+    parser.add_argument('--changes-json',help='JSON object of supported sensitivity factors relative to chosen scenario')
+    parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
+    args=parser.parse_args();tag=args.run_id or args.scenario
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
+    if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
+    changes=json.loads(args.changes_json) if args.changes_json else {}
+    if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
+    LOGS.mkdir(parents=True,exist_ok=True)
+    cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
+    write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
+    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor),changes)
+    progress.step(f'共同输入已读取，带宽系数 {factor:g}')
+    # Native solver output also covers presolve, root relaxation and SCED,
+    # where a MIP-only callback cannot provide a continuous visible status.
+    with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
+        m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
+        m.Params.LogFile=str(LOGS/f'{tag}.log')
+        result=build_joint(m,data,s);m.update()
+        progress.step(f'{m.NumVars} 变量，{m.NumConstrs} 约束')
+        last=[time.monotonic()]
+        def callback(model,where):
+            if where==GRB.Callback.MIP and time.monotonic()-last[0]>15:
+                print(f'[{tag}] 用时 {model.cbGet(GRB.Callback.RUNTIME):.1f}s，界 {model.cbGet(GRB.Callback.MIP_OBJBND):.7g}，目标 {model.cbGet(GRB.Callback.MIP_OBJBST):.7g}',flush=True);last[0]=time.monotonic()
+        m.optimize(callback)
+        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=factor,solver_status=m.Status,sol_count=m.SolCount,
+                    SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
+                    offer_sha256=sha256(RESULTS/'DCO_offer_candidates.csv'),exports_complete=False)
+        write_json(RESULTS/f'{tag}_status.json',status)
+        progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')
+        if not m.SolCount:
+            status['next_action']='DIAGNOSE_INFEASIBILITY' if m.Status==GRB.INFEASIBLE else 'STOP_EXPANSION_PREPARE_SERVER_MIGRATION'
+            write_json(RESULTS/f'{tag}_status.json',status)
+            if m.Status==GRB.INFEASIBLE:
+                m.Params.TimeLimit=60;m.computeIIS();m.write(str(LOGS/f'{tag}.ilp'))
+            return
+        status.update(objective_CNY=m.ObjVal*s.money_CNY,gap=m.MIPGap)
+        write_csv(RESULTS/f'{tag}_migration.csv',audit_arrivals(result['communication']))
+        m.write(str(LOGS/f'{tag}_incumbent.sol'))
+        if m.Status!=GRB.OPTIMAL:
+            status['next_action']='STOP_EXPANSION_PREPARE_SERVER_MIGRATION'
+            write_json(RESULTS/f'{tag}_status.json',status);return
+        try:
+            lp=fixed_integer_dispatch(m,time_limit=cfg['single_solve_seconds'])
+        except RuntimeError as exc:
+            status.update(SCED_error=str(exc),next_action='STOP_EXPANSION_PREPARE_SERVER_MIGRATION')
+            write_json(RESULTS/f'{tag}_status.json',status)
+            raise
+        status.update(SCED_runtime_s=lp.Runtime,SCED_objective_CNY=lp.ObjVal*s.money_CNY,
+                      SCED_status=lp.Status,SCED_constraint_violation=lp.ConstrVio,
+                      SCED_bound_violation=lp.BoundVio)
+        lp.write(str(LOGS/f'{tag}_SCED.sol'))
+        # Report priced LP quantities; original MIP continuous solution may differ.
+        def value(expr):
+            if isinstance(expr,(float,int)):return expr
+            if isinstance(expr,gp.Var):return lp.getVarByName(expr.VarName).X
+            return expr.getConstant()+sum(expr.getCoeff(i)*lp.getVarByName(expr.getVar(i).VarName).X for i in range(expr.size()))
+        export=Progress(9,f'{tag} SCED结果写入')
+        write_csv(RESULTS/f'{tag}_migration.csv',audit_arrivals(result['communication'],variable_value=value))
+        export.step('SCED迁移到达区间独立复核')
+        write_csv(RESULTS/f'{tag}_reserve.csv',[dict(consortium=mname,t=t,quantity_MW=value(expr)*s.power_MW) for (mname,t),expr in result['reserve'].items()])
+        export.step('联合体备用中标量')
+        write_csv(RESULTS/f'{tag}_prices.csv',[dict(region=a,t=t,direction=direction,price_CNY_MWh=s.marginal_price(lp.getConstrByName(f'reserve_{direction}_{a}_{t}').Pi)) for a in [1,2,3] for t in range(96) for direction in ['up','down']])
+        export.step('恢复单位后的备用价格')
+        write_csv(RESULTS/f'{tag}_awards.csv',[dict(offer=j,**data['dc_offers'][j],quantity_MW=lp.getVarByName(v.VarName).X*s.power_MW) for j,v in result['awards'].items()])
+        export.step('逐档中标及报价')
+        write_csv(RESULTS/f'{tag}_dispatch.csv',[dict(generator=g.name,t=t,**{k:lp.getVarByName(result['uc'][k][g.name,t].VarName).X*s.power_MW for k in ['power','up','down','paired']}) for g in data['generators'] for t in range(96)])
+        export.step('机组出力和直接/配套备用')
+        write_csv(RESULTS/f'{tag}_task_trajectory.csv',[dict(center=u,t=t,sample=e,
+            power_MW=value(result['tasks']['power'][u,t,e])*s.power_MW,
+            baseline_power_MW=value(result['baseline_power'][u,t,e])*s.power_MW,
+            processed_tasks=value(result['tasks']['service'][u,t,e])*s.tasks,
+            remaining_N_tasks=value(result['tasks']['rN'][u,t,e])*s.tasks,
+            remaining_M_tasks=value(result['tasks']['rM'][u,t,e])*s.tasks,
+            inflight_tasks=value(result['tasks']['inflight'][u,t,e])*s.tasks)
+            for u in data['centers'] for t in range(96) for e in data['samples']])
+        export.step('全部任务样本的处理、存量及功率')
+        write_csv(RESULTS/f'{tag}_deadline_losses.csv',[dict(center=u,sample=e,loss_tasks=value(expr)*s.tasks) for (u,e),expr in result['tasks']['loss'].items()])
+        export.step('实际截止损失，供独立复算CVaR')
+        write_csv(RESULTS/f'{tag}_recourse.csv',[dict(generator=g,t=t,sample=e,state=state,
+            delta_MW=value(expr)*s.power_MW,
+            wind_participation=value(result['network']['mu'][g,t]),
+            base_power_MW=value(result['uc']['power'][g,t])*s.power_MW,
+            on=value(result['uc']['on'][g,t]))
+            for (g,t,e,state),expr in result['network']['delta'].items()])
+        export.step('全样本两状态机组调整与风电分担，供物理及真实成本复核')
+        write_csv(RESULTS/f'{tag}_attribution.csv',[dict(source=key[0],destination=key[1],
+            departure=key[2],arrival=key[3],service_period=key[-2],sample=key[-1],
+            assigned_tasks=value(expr)*s.tasks) for key,expr in result['attribution'].items()])
+        export.step('迁移任务与源端服务时段容量归属')
+        status['export_sha256']={suffix:sha256(RESULTS/f'{tag}_{suffix}.csv') for suffix in
+            ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses','recourse','attribution']}
+        status['exports_complete']=True
+        write_json(RESULTS/f'{tag}_status.json',status);lp.dispose()
+        progress.step('保存 SCED 价格和连续出清量；成员真实成本仍需复算')
+
+
+if __name__=='__main__':main()

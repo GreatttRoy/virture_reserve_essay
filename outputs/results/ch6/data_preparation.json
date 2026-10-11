@@ -1,0 +1,55 @@
+{
+  "config": {
+    "version": "2026-10-11.1",
+    "seed": 1011,
+    "periods": 96,
+    "dt_h": 0.25,
+    "task_samples": 20,
+    "task_sample_cv": 0.12,
+    "task_common_correlation": 0.35,
+    "cvar_confidence": 0.9,
+    "fixed_power_fraction_of_minimum": 0.25,
+    "task_deadline_period": 95,
+    "task_release_period": 0,
+    "power_scale_MW": 100.0,
+    "task_scale_tasks": 100000.0,
+    "money_scale_CNY": 10000.0,
+    "single_solve_seconds": 900,
+    "batch_seconds": 7200,
+    "mip_relative_gap": 0.001,
+    "threads": 4,
+    "wind_history_capacity_kw": 48500.0,
+    "wind_rolling_days": 28,
+    "wind_training_fraction": 0.6,
+    "wind_calibration_fraction": 0.2,
+    "wind_interval_coverage": 0.9,
+    "wind_capacity_MW": 40.0,
+    "wind_bus": 3,
+    "research_assumptions": [
+      "Task unit and reference alpha/capacity values inherit code/params.py, not measured tasks.",
+      "Single batch released at period 0; sample arrival errors are zero at all later periods.",
+      "Sample CV, correlation, fixed-power share and capacities are explicit synthetic assumptions, not inferred stochastic statistics.",
+      "Wind history includes actual power only; rolling-mean forecasts and residual intervals are research forecasts, not recorded operational forecasts.",
+      "90 percent is a marginal calibration target; it is not a 96-period joint coverage guarantee."
+    ]
+  },
+  "datacenter": {
+    "centers": 12,
+    "samples": 20,
+    "rows": 24192,
+    "max_reconstruction_error_MW": 7.105427357601002e-15
+  },
+  "wind": {
+    "source_file": "data/风电 96 点电功率数据/wind_cleaned_matrix.csv",
+    "sha256": "4637b98f4dc3df1125c7ef30654b6f352df727d586ac93b38101240b2b8805a3",
+    "valid_days": 1059,
+    "removed_days": 0,
+    "training_days": 635,
+    "calibration_days": 211,
+    "holdout_days": 213,
+    "marginal_holdout_coverage": 0.8345559467918623,
+    "daily_joint_holdout_coverage": 0.19718309859154928,
+    "history_capacity_kw": 48500.0,
+    "note": "Actual-only history. Research rolling forecast; no operational forecast accuracy claim. Box is not five scenarios."
+  }
+}

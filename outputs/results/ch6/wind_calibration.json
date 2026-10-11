@@ -1,0 +1,13 @@
+{
+  "source_file": "data/风电 96 点电功率数据/wind_cleaned_matrix.csv",
+  "sha256": "4637b98f4dc3df1125c7ef30654b6f352df727d586ac93b38101240b2b8805a3",
+  "valid_days": 1059,
+  "removed_days": 0,
+  "training_days": 635,
+  "calibration_days": 211,
+  "holdout_days": 213,
+  "marginal_holdout_coverage": 0.8345559467918623,
+  "daily_joint_holdout_coverage": 0.19718309859154928,
+  "history_capacity_kw": 48500.0,
+  "note": "Actual-only history. Research rolling forecast; no operational forecast accuracy claim. Box is not five scenarios."
+}

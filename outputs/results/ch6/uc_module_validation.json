@@ -1,0 +1,12 @@
+{
+  "status": "MODULE_PASS",
+  "periods": 96,
+  "continuous_variables_normalized": true,
+  "objective_CNY": 110299.99999999993,
+  "solve_status": 2,
+  "gap": 0.0,
+  "runtime_s": 0.054723374953027815,
+  "scope": "Synthetic UC fixture only; no network, task or wind constraints in this fixture",
+  "manuscript_equations": "61-78",
+  "terminal_policy": "Within-horizon minimum on/off constraints"
+}

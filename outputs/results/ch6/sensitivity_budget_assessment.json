@@ -1,0 +1,16 @@
+{
+  "observed_offer_subproblem_runtime_s": 596.1940115307225,
+  "revaluation_cases_before_deduplication": 20,
+  "estimated_offer_subproblem_runtime_s": 11923.88023061445,
+  "budget_s": 7200,
+  "excludes": [
+    "SCUC",
+    "SCED",
+    "DR recalculation",
+    "model construction",
+    "exports",
+    "plots"
+  ],
+  "decision": "DO_NOT_START_FULL_LOCAL_SCAN_PREPARE_SERVER",
+  "qualification": "Linear timing estimate for current sequential implementation; future deduplication or reformulation requires a fresh estimate."
+}

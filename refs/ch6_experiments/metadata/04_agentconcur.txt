@@ -1,0 +1,800 @@
+                                                                                                                                                                                      1
+
+
+
+
+                                                   Agent Coordination via Contextual Regression
+                                                   (AgentCONCUR) for Data Center Flexibility
+                                                                                                Vladimir Dvorkin, Member, IEEE
+
+
+
+                                              Abstract—A network of spatially distributed data centers                    pdw   Vectors of maximum ramp down capacity at shot down
+                                           can provide operational flexibility to power systems by shifting               s     Vector of the linear load shedding cost coefficients
+                                           computing tasks among electrically remote locations. However,                  x     Vector of contextual features
+                                           harnessing this flexibility in real-time through the standard
+                                           optimization techniques is challenged by the need for sensitive                α     Latency loss parameters (% of the nominal latency)
+
+
+
+
+arXiv:2309.16792v2 [eess.SY] 20 Jun 2024
+                                           operational datasets and substantial computational resources. To               Γ     Matrix converting computing loads to electric loads
+                                           alleviate the data and computational requirements, this paper                  δ     Vector of user computing demands
+                                           introduces a coordination mechanism based on contextual regres-                ε     Regularization parameter for feature selection
+                                           sion. This mechanism, abbreviated as AgentCONCUR, associates                   ϱ     Regularization parameter for task allocation
+                                           cost-optimal task shifts with public and trusted contextual data
+                                           (e.g., real-time prices) and uses regression on this data as a                 ω     Vector of renewable power injections
+                                           coordination policy. Notably, regression-based coordination does
+                                           not learn the optimal coordination actions from a labeled dataset.           C. Optimization Variables
+                                           Instead, it exploits the optimization structure of the coordination
+                                           problem to ensure feasible and cost-effective actions. A NYISO-                cup Vector of auxiliary variables to model start-up
+                                           based study reveals large coordination gains and the optimal                   ℓ Vector of electric power load shedding
+                                           features for the successful regression-based coordination.                     p Vector of generation dispatch decisions
+                                              Index Terms—Contextual learning, data centers, feature se-                  u Vector of unit commitment decisions
+                                           lection, regression, sustainable computing, system coordination                W Matrix allocating user demand among data centers
+                                                                                                                          β0 Vector of regression intercept coefficient
+                                                                                                                          β ◦ Matrix of regression coefficients associate w/ feature ◦
+                                                                     N OMENCLATURE                                        β Vector stacking β0 and vectorized matrices β ◦
+                                                                                                                          δ̃ Vector of time-shifted user computing demands
+                                             The main symbols used in this paper are stated below.                        ϑ Vector of nominal computing loads of data centers
+                                           Additional symbols are defined in the paper where needed.                      ϑ̃ Vector of time-shifted computing loads of data centers
+                                                                                                                          φ Vector of computing task shifts in a data center network
+                                           A. Dimensions
+                                             b    Number of power system buses                                          D. Notation
+                                             l    Number of transmission lines                                             Lower- and upper-case letters denote vectors and matrices,
+                                             m    Number of data center users                                           respectively. For some matrix A, aij denotes its element
+                                             n    Number of data centers forming a network                              at position (i, j). Symbol ⊤ stands for transposition, and ẋ
+                                             k    Number of virtual links connecting data centers                       denotes the optimal value of x. Vectors 0 and 1 are of zeros
+                                             q    Length of a training dataset                                          and ones, respectively. Operator ⟨·⟩F is the Frobenius inner
+                                             t    Length of the day-ahead planning horizon                              product, and ∥·∥p denotes the p−norm.
+
+                                           B. Optimization Parameters                                                                        I. I NTRODUCTION
+                                                                                                                              OORDINATED operations of bulk power systems and
+                                             A Incidence matrix of the network of data centers
+                                             c    Vector of the 1st −order cost coefficients                            C     coupled infrastructures allow for leveraging their com-
+                                                                                                                        plementarity and offsetting operational and economic ineffi-
+                                             C Matrix of the 2nd −order cost coefficients
+                                             con Vector of start-up cost coefficients                                   ciencies, thus leading to enhanced performance. Coordination
+                                             d    Vector of the electric power loads                                    schemes have been proposed to synchronize grid operations
+                                             F    Matrix of the power transfer distribution factors                     with power distribution [1], natural gas [2], water [3], and
+                                             f    Vector of the maximum power transmission capacity                     district heating [4] systems, and more recently, a large coor-
+                                             G Matrix of distances between users and data centers                       dination potential has emerged from the networks of spatially
+                                             p    Vector of the maximum generation capacities                           distributed data centers (NetDC) [5]. The unique coordination
+                                             p    Vector of the minimum generation capacities                           advantage of such networks is in spatial flexibility, which
+                                                                                                                        distributed data centers provide by shifting computing tasks
+                                             p↑/↑ Vectors of maximum ramp up/down capacity
+                                                                                                                        among electrically remote locations. This flexibility resource
+                                             pup Vectors of maximum ramp up capacity at start up
+                                                                                                                        will be important for future power grids, as electricity demand
+                                             The author is with the Department of Electrical Engineering and Computer   of data centers is rapidly growing, and is expected to reach
+                                           Science at the University of Michigan, Ann Arbor, MI, USA.                   35 GW by 2030 in the U.S. alone [6]. Even at present, the
+                                                                                                                                   2
+
+
+
+coordination potential is significant: training a single GPT-3          coordination under grid and communication constraints,
+language model – the core of the popular ChatGPT chatbot –              the paper develops a bilevel co-optimization where power
+consumes as much as 1.3 GWh [7]. Allocating such energy-                system decision-making is constrained by that of NetDC.
+intensive tasks in the NetDC is thus likely to predetermine the         Similar to grid-aware models in [12]– [20], this model
+dispatch cost and emission intensity in adjacent grids.                 takes the power system perspective, but it represents
+   The growing environmental footprint of computing has                 the NetDC via an embedded optimization problem with
+encouraged large internet companies to optimize NetDC oper-             customer-oriented objectives and constraints, i.e., mini-
+ations in a carbon-aware manner. Using online emission mon-             mizing communication latency. This co-optimization pro-
+itoring tools, such as WATT T IME . ORG and E LECTRICITY M APS .        vides the ideal coordination solution, suitable for the day-
+COM , sthey smartly time and allocate computing tasks in                ahead operational planning of the two systems.
+regions with the least emission footprint [8], [9]. However,         2) To enable fast and data-light implementation of such
+the sole reliance on limited emission data is the form of grid-         coordination in real-time, the paper devices a contex-
+agnostic coordination, which respects NetDC constraints yet             tual regression policy that approximates the ideal coor-
+ignores those of power grids. For grid-aware coordination,              dination. The policy feasibility and cost-consistency is
+the literature offers three coordination mechanisms: demand             ensured by the new training optimization which inher-
+response [5], enhanced market design [10]–[12], and co-                 its the bilevel optimization structure. Using sufficiently
+optimization of grid and NetDC operations [13]. For the                 many operational scenarios in training allows for robust
+former, the work in [14] develops a comprehensive data                  and cost-consistent performance across testing scenarios.
+center management protocol which accounts for a broader                 Furthermore, the proposed training allows for the optimal
+range of signals from the power grid, e.g., including not only          coordination feature selection, such that the coordination
+carbon intensity but also electricity prices and loads; a closely       can be made possible at different data requirements.
+related work also includes [15]–[18]. While demand response
+protocols follow power grid signals, the benefits from this type       To demonstrate the cost-saving potential of the Power–
+of coordination are still limited, as power grid and NetDC          NetDC coordination, we present a case study based on the
+operations are still optimized separately. The second set of        system of the New York Independent System Operator (ISO).
+mechanisms integrate the flexibility of data centers within         First, we demonstrate the performance of the day-ahead
+market-clearing algorithms. Although they features robust           planning, where unit commitment and dispatch decisions are
+market properties guaranteeing theoretical efficiency of system     optimized by leveraging the space-time flexibility of NetDC.
+operations [19], [20], it remains challenging to fully repre-       We then present the results of AgentCONCUR for peak-hour
+sent complex data center objectives (e.g., quality of service)      coordination by means of spatial computing task redistribution.
+and constraints (e.g., latency) via single utility function. The    The results reveal practical trade-offs between the amount of
+third set of mechanism propose to co-optimize the grid and          contextual information (features) and the efficiency of coordi-
+NetDC operations within operational planning routines [13],         nation. Interestingly, the case study found that the economic
+with the full representation of operational constraints, akin to    coordination between the two systems can be achieved by
+coordination models for conventional energy infrastructures         relying on a single contextual feature, i.e., the electric power
+[1]–[4]. While this approach suits the day-ahead planning,          load of the largest electricity demand center – New York City.
+compensating for any deviation from the planning parameters         However, there are more substantial economic gains that come
+in real time by resolving this optimization is challenging due      with more data requirements.
+to large data and computational requirements.                          The AgentCONCUR mechanism contributes to the area of
+   This paper develops a new, regression-based mechanism            optimization with contextual information [21], also referred
+for grid-aware coordination of power systems and NetDC,             to as smart predict-then-optimize [22] or decision-focused
+termed as AgentCONCUR. The grid-awareness is achieved               learning [23]. While most of the prior work in power systems
+by embedding the decision-making of NetDC within the OPF            has focused on decision-optimal data predictions, e.g., demand
+optimization of a system operator, and jointly optimizing           [21] or wind power [24], AgentCONCUR enables contextual
+the objectives of the two systems within one optimization           predictions of the optimal coordination decisions instead. The
+problem. However, unlike optimization-based coordination,           mechanism also relates to learning-based grid coordination
+AgentCONCUR shifts all computational burden to the plan-            approaches, such as the one developed for transmission-
+ning stage, where a linear regression is trained to act on many     distribution system coordination in [25]. However, the distinct
+operational scenarios. The coordination in the real time is         features of the AgentCONCUR mechanism include its small
+then carried out by a trained regression, which solely acts         computational requirements at the time of coordination, ability
+on available contextual grid information, such as electricity       to preserve operational feasibility for coordinating agents, and
+prices. This way, AgentCONCUR resembles industry practices          the optimal coordination feature selection.
+in [8] and [9] by relying on limited grid data, while also             In the remainder, Section II details decision-making of
+leveraging the optimization structure of power system’s and         power grid and NetDC operators, and then introduces the
+NetDC’s problems, thereby ensuring feasibility and economic         bilevel optimization problem for Power-NetDC coordination.
+efficiency of the Power–NetDC coordination. More specifi-           Section III introduces the contextual regression approach for
+cally, this paper provides the following technical contributions:   AgentCONCUR. Section IV applies AgentCONCUR to New
+  1) To estimate economic potential of the Power-NetDC              York ISO system and Section V concludes.
+                                                                                                                                                                   3
+
+
+
+                                          ...         ...                                    system constraints, and the system operators computes the new
+                                                                       ...
+                            2                                                pb + rb
+        1
+                                                                                             generation dispatch p which minimizes the dispatch cost. The
+            ...    ...                                                                       optimal solution φ̇ thus achieves cost-optimal and feasible for
+                                                ...
+                  ...                                                           b            the two systems coordination. Importantly, this hierarchical
+                                    ...                          ...                         optimization structure separates the decision-making of the
+                                                                                    γbn ϑn
+                                                      ...                                    two operators, and coordinates them via a shared variable φ.
+                                                                db − ℓb
+                                                                                               The rest of this section details decision-making of the two
+        1                                                                                    systems, and then presents the coordination problem in detail.
+                                    2                                                ϑn
+                                                                   φ1→n        n
+                                                                                wnm
+                                                                                             A. Power System Optimization
+                                     ...
+                                                                       m
+                                                                                                The power system planning is based on the unit commitment
+                        1                                              δm                    (UC) problem, which computes the least-cost commitment
+                                                                                                                                               b
+                                                                                             ut ∈ {0, 1}b and dispatch pt ∈ [p, p] ∈ R+             decisions, that
+                                                                                                                                                 b
+                  Power system bus                          Data center             User     satisfies electricity net demand – load dt ∈ R+          subtracted by
+                                                                                                                                                 b
+                  Transmission line                            Power–NetDC coupling
+                                                                                             non-dispatchable renewable generation ωt ∈ R+          . The dispatch
+                                                                                             cost is modeled using a quadratic function with the first- and
+                  Virtual link                                 Communication link                                                b                b
+                                                                                             second-order coefficients c ∈ R+        and C ∈ S+      , respectively.
+                                                                                             The power flows are computed using the matrix of power
+Fig. 1. Interfaces and notation of the power system, network of data centers
+(NetDC), and communication network between data centers and users.                           transfer distribution factors F ∈ Rb×l , and must respect the
+                                                                                                                   l
+                                                                                             line capacity f ∈ R+    . In rare cases, when generation lacks to
+                                                                                             satisfy all loads, we model load shedding ℓt ∈ Rb with the
+      II. O PTIMIZING P OWER –N ET DC C OORDINATION                                          most expensive cost s ≫ c. The UC problem takes the form:
+                                                                                                               τ
+   We consider the power-NetDC coordination problem, in
+                                                                                                              X
+                                                                                                                     ⊤        ⊤         ⊤        ⊤ up
+                                                                                                                                                         
+                                                                                                minimize up
+                                                                                                                   c   p t + pt Cp t + s  ℓt + 1     c t        (1a)
+which agents interface as illustrated in Fig. 1. The NetDC op-                                 pt ,ℓt ,ut ,ct
+                                                                                                                t=1
+erator selects the spatial allocation of computing tasks among                                                   ⊤
+                                                                                               subject to 1 (pt + ωt + ℓt − dt − Γϑt ) = 0,                    (1b)
+data centers, receiving these tasks from a spatially distributed
+population of users. The main criterion for allocation is the                                                   |F (pt + ωt + ℓt − dt − Γϑt )| ⩽ f ,           (1c)
+minimization of network latency – a time delay between                                                          cup
+                                                                                                                 t ⩾ 0,     cup   on
+                                                                                                                             t ⩾ ct · (ut − ut−1 ),            (1d)
+sending, executing, and returning the result of a computational                                                 p · ut ⩽ pt ⩽ p · ut ,                         (1e)
+task for every user. The resulting task allocation subsequently                                                                ↑
+                                                                                                                pt − pt−1 ⩽ p · ut−1
+shapes electricity demand, which is then incorporated into the
+optimal power flow (OPF) problem for power system dispatch.                                                           +p · (1 − ut ) + pup · (ut − ut−1 ),     (1f)
+                                                                                                                               ↓
+Thus, these two problems can be simultaneously solved in a                                                      pt−1 − pt ⩽ p · ut
+coordinated fashion to achieve minimal dispatch costs.                                                                +p · (1 − ut−1 ) + pdw · (ut−1 − ut ), (1g)
+   The coordination is performed by means of spatial shifts
+                                                                                                            0 ⩽ ℓt ⩽ dt , ∀t = 1, . . . , τ ,            (1h)
+of computing tasks using virtual links connecting data centers
+into a network [12]. These shifts must be coordinated to satisfy                             which minimizes the total unit commitment and dispatch
+both power system and NetDC objectives and constraints. To                                   cost (1a) across τ hours subject to power balance condition
+enable such coordination, we formulate the following bilevel                                 (1b) and grid limits. Specifically, constraint (1c) ensures that
+optimization, where the power system operator acts as a leader,                              the power flows remain within the maximum transmission
+whose decision space is constrained by the NetDC operator,                                   capacity through the scheduling horizon. The two inequalities
+acting as a follower:                                                                        in (1d) model the cost of generation unit commitment using
+                                                                                             an auxiliary variable cupt . Generation constraints (1e)–(1g)
+. minimize cpwr (p)                         ▷ Dispatch cost
+      p,φ                                                                                    use the binary logic to ensure that the generation units,
+  subject to p ∈ Ppwr (ϑ)                                              ▷ Grid feasibility    when committed, produce within their production and ramping
+                                                                                             limits. Here, p↑ and p↓ are the maximum inter-hour ramping
+                        minimize cnet-dc (ϑ)                           ▷ Latency loss
+                                ϑ                                                            capacities, which can be different from ramping limits pup and
+               subject to ϑ ∈ Wnet-dc (φ) ▷ NetDC feasibility                                pdw at a startup or shutdown of generating units, respectively.
+Here, the task shift φ is the coordination variable, which                                      Modelling Power–NetDC coordination, we distinguish be-
+coordinates the decision-making of the two operators. The                                    tween conventional loads d and power consumption by data
+lower-level problem takes request φ as input, and finds the                                  centers Γϑt in constraints (1b) and (1c), where auxiliary
+new task allocation ϑ among data centers that minimizes the                                  matrix Γ ∈ Rb×n converts computing loads ϑt ∈ Rn of
+latency loss. The new allocation must also be feasible for the                               n data centers into electrical loads. Although restrictive, this
+set Wnet-dc of NetDC operational constraints, parameterized by                               linear conversion model is consistent with power consumption
+φ. The optimized allocation then enters the set Ppwr of power                                models under different utilization regimes of data centers [26].
+                                                                                                                                                  4
+
+
+
+B. NetDC Optimization                                                                       equations (5) and (6),                      (7d)
+                                                                            where the objective function (7a) minimizes the overall latency
+   The NetDC operator allocates computing tasks of m users
+                                                                            loss as the result of altering the latency-optimal allocation
+among n data centers. For some computing demand δt ∈ Rm
+                            n×m                                             Ẇt , plus the regularization term which penalizes the deviation
+at hour t, allocation Wt ∈ RP     is optimized to satisfy
+                                                  Pn con-
+                              m                                             of tasks from the original schedule using a small parameter
+servation conditions ϑti = j=1 wtij and δtj = i=1 wtij ,
+                                                                            ϱ > 0. In case the time re-allocation of tasks incurs costs
+enforced for each data center i and user j, respectively. The
+                                                                            to users, ϱ can also be used to assign those costs. While
+goal is to minimize the latency, which is proportional to
+                                                                            the objective steers the solution in a latency-aware fashion,
+geodesic distance G ∈ Rn×m between users and data centers
+                                                                            inequality (7b) imposes the hard constraint on the latency loss,
+[27]. The proxy function for aggregated latency is defined as
+                                       n                                    such that if the task shift request φt increases the latency be-
+                                      X m X
+         L : Rn×m 7→ R, L(W ) =              gij wij .     (2)              yond the α% of the original latency, the request is considered
+                                             i=1 j=1                        infeasible. Inequality constraints in (7c) simply reinstate the
+The latency-optimal task allocation problem for each hour t                 conservation requirements for the new task schedule and data
+then becomes:                                                               center loading, respectively.
+                minimize L(Wt ) + ϱ2 ∥Wt ∥22           (3a)
+                      Wt ,ϑt ⩾0
+                                                                            C. Bilevel Optimization for Power and NetDC Coordination
+                    subject to Wt⊤ 1 = δt ,                         (3b)
+                              W t 1 = ϑt ,                      (3c)          Since the vector of task shifts affects the UC costs in (1)
+                                                                            and the latency optimality loss in (7) simultaneously, φ is
+which minimizes latency subject to task conservation condi-
+                                                                            considered a coordination variable between power system and
+tions (3b) and (3c). The objective function (3a) additionally
+                                                                            NetDC operators. We propose to optimize the coordination
+includes a quadratic term that evenly allocates tasks among
+                                                                            variable using the following bilevel optimization problem:
+equally remote data centers, using a small parameter ϱ > 0.                                 Pτ      ⊤       ⊤         ⊤       ⊤ up
+                                                                                                                                   
+                                                                               minimize       t=1 c pt + pt Cpt + s ℓt + 1 ct
+   Although the resulting data center loading ϑ̇t is latency-                         up
+                                                                              pt ,ℓt ,ut ,ct ,φ
+optimal, it is ignorant of the processes in the power system                    subject to 1⊤(pt + ωt + ℓt − dt − Γϑ̃t ) = 0,
+and may shape an expensive electricity demand allocation Γϑ̇t .
+                                                                                                   |F (pt + ωt + ℓt − dt − Γϑ̃t )| ⩽ f ,
+In this scenario, the power system may leverage the space-time
+load shifting flexibility of data centers to reduce the cost of                                    cup
+                                                                                                    t ⩾ 0,    cup    on
+                                                                                                               t ⩾ ct · (ut − ut−1 ),
+grid operations. To model NetDC flexibility,                                                       p · ut ⩽ pt ⩽ p · ut ,
+                                            consider a vector                                                                               (BL.U)
+of load shifts φ ∈ Rk along k = n(n−1) 2     τ + n(τ − 1) virtual                                  pt − pt−1 ⩽ p↑ · ut−1
+links, connecting n data centers in space and across τ time
+                                                                                                   + p · (1 − ut ) + pup · (ut − ut−1 ),
+steps. Without loss of generality, we assume that tasks can be
+shifted to any other data center within a given time step or                                       pt−1 − pt ⩽ p↓ ,
+postponed to the adjacent time step at the same data center.                                       + p · (1 − ut−1 ) + pdw · (ut−1 − ut ),
+To model the data center connectivity, consider a space-time                                       0 ⩽ ℓt ⩽ dt ,     ∀t = 1, . . . , τ,
+incidence matrix A ∈ Rnτ ×k of the NetDC graph, with entries
+                                                                            where the data center loading ϑ̃1 , . . . , ϑ̃τ comes from: 
+             +1, if i = n
+    aij =                         ∀j = (n, n′ ) ∈ 1, . . . , k, (4)                       Pτ       1                      2   ϱ        2
+             −1, if i = n′                                                    minimize      t=1 2 ∥L(Wt − Ẇt )∥2 + 2 ∥δ̃t − δt ∥2
+                                                                              ϑ̃t ,δ̃t ,Wt ⩾0
+so that the change in datacenter loading
+                                       is computed as                         subject to L(Wt − Ẇt ) ⩽ αL(Ẇt ),                          (BL.L)
+                             ϑ̃1       ϑ̇1
+                                                                                                  Wt⊤ 1 = δ̃t ,    Wt 1 = ϑ̃t ,
+                     Aφ = . . . − . . . ,                    (5)
+                             ϑ̃τ       ϑ̇τ                                                  ∀t = 1, . . . , τ, equations (5) and (6).
+where ϑ̃t is the vector of new computing loads at a particular              In this bilevel problem, the task shift request φ is the variable
+hour t. Equation (5) preserves the conservation of computing                in (BL.U), that parameterizes the lower-level problem (BL.L),
+loads of data centers across space and time. Advancing or                   which, in turn, responses with the new data center loading.
+postponing computing tasks of individual users results in a                 This way, the bilevel optimization identifies the cost-optimal
+new task schedule δ̃1 , . . . , δ̃τ ∈ R+ m
+                                           , and requires enforcing         and feasible for the two system tasks shifts. A common
+the following conservation condition:                                       solution strategy for this problem is to replace (BL.L) with
+                      X τ                                                   its Karush–Kuhn–Tucker (KKT) conditions [28], yielding a
+                                       
+                               δ̃t − δt = 0.                    (6)         mixed-integer problem reformulation (see Appendix A).
+                           t=1                                                 While solving problem (BL) requires collecting the sensitive
+ Aswering to the load shift request φ, the NetDC operator                   parameters of the two systems into one optimization problem,
+solves the following computing task re-allocation problem:                  the privacy risks for individual NetDC users are limited, as
+                τ
+               X
+                    1                  2   ϱ              2
+                                                                           the NetDC operator submits aggregated computing demands
+  minimize          2 ∥L(W t − Ẇ t )∥ 2 + 2 ∥δ̃ t − δ t ∥2   (7a)          without disclosing any individual computational request.
+ ϑ̃t ,δ̃t ,Wt ⩾0   t=1
+                                                                               The bilevel problem (BL) can be solved within the day-
+  subject to L(Wt − Ẇt ) ⩽ αL(Ẇt ),                               (7b)    ahead planning routines to coordinate the space-time task
+                   Wt⊤ 1 = δ̃t ,   Wt 1 = ϑ̃t ,   ∀t = 1, . . . , τ, (7c)   allocation that favors the UC costs while respecting the latency
+                                                                                                                                                        5
+
+
+
+constraints of NetDC users. However, in case of deviations                      In the remainder, we first present the base regression train-
+from the planning parameters (e.g., due to computing or                      ing, used as a benchmark approach to optimizing policy ϕ(x).
+electricity demand forecast errors), re-solving problem (BL)                 Then, we present the proposed training optimization problem
+in real-time is challenging because of large data requirements,              at the core of AgentCONCUR.
+the possible lack of real-time coordination interfaces between
+the power grid and NetDC operators, and the computational                    A. Base Regression
+burden of bilevel programming that may fail to provide
+                                                                               The base approach to optimize policy ϕ(x) is two-fold:
+the solution within narrow time frames. Motivated by these
+challenges, the next section introduces the AgentCONCUR                       1. Collect a training dataset {(xi , φ̇i )}qi=1 of q records,
+framework for efficient coordination in real-time.                               where each record i includes contextual features xi and
+                                                                                 the optimal solution φ̇i to the single-period problem (BL),
+                                                                                 specific to a particular record i.
+      III. AGENT C OORDINATION VIA C ONTEXTUAL
+                                                                              2. Training the linear regression by solving
+     R EGRESSION (AGENT CONCUR) FOR R EAL T IME                                                              q
+                                                                                                         1X
+   To bypass the real-time coordination challenges, we adopt a                              minimize           ∥β0 + β1 xi − φ̇i ∥22     (9)
+                                                                                             ∥β∥1 ⩽ε     q i=1
+contextual regression approach, which consists of two stages.
+At the first, offline stage, a regression policy is trained to learn              which minimizes the regularized mean squared error over
+the cost-optimal tasks shifts using contextual, easy-to-access                    q historical records. Here, we chose L1 −regularization,
+features. They may include partial yet strongly correlated with                   know as Lasso [31], which encourages sparsity of β up to
+grid conditions features, such as aggregated demand, electric-                    selected regularization parameter ε ∈ R+ . For any given
+ity prices, network flows, and renewable power generation1 .                      value ε, optimization (9) selects optimal coordination fea-
+After being trained on many representative scenarios of gird                      tures and minimizes the prediction error simultaneously.
+operations, e.g., renewable power generation scenarios, the                     While being a data-only approximation of the bilevel prob-
+regression policy instantly maps the unseen realization of                   lem solution, this approach suffers from at least two drawbacks
+features into task shifts at the second, operational stage.                  that may prevent its practical implementation. First, although
+   We present the AgentCONCUR framework for peak-hour                        it minimizes a prediction error, it may result in large decision
+coordination, which is modeled as a single period problem, in                errors in terms of OPF costs, e.g., when under- and over-
+which data centers only use the spatial flexibility, considering             predictions of task shifts have asymmetric cost implications.
+that computational tasks may arrive on demand and can not                    This may result in a large regret, i.e., the average distance
+be delayed (e.g., online streaming), yet could be dispatched                 between the OPF costs induced by trained policy ϕ and the
+elsewhere at some latency loss. In this case, we can drop                    OPF costs of the bilevel problem (BL). Second, optimization
+index t in presentation, and ignore the second term in (7a)                  (9) is myopic to the upper- and lower-level feasible regions,
+and temporal task conservation constraint (6). Moreover, in                  thus risking violating operational limits of both power system
+real time, the commitment of generation units is known and                   and NetDC. These two observations motivate us to internalize
+the UC problem modeled in (BL.U) reduces to a DC-OPF                         the cost and feasibility criteria into model training.
+problem [30]. Let x be a vector of contextual features, and let
+ϕ(x) be the affine regression policy of the form:                            B. Cost- and Feasibility-Aware Regression
+                      ϕ(x) ≜ β0 + β1 x ∈ Rk ,                                   Optimizing policy ϕ(x) for AgentCONCUR, we leverage
+where β = (β0 , β1 ) are regression parameters subject to                    the optimization structure of bilevel model (BL) to guarantee
+optimization. Once they are optimized, for some feature vector               the least-cost and feasible regression-based coordination across
+x
+b, the coordination
+                      in real-time proceeds as follows:                     available historical records. The proposed policy optimization
+                 ϕ(bx), if feasible for NetDC and OPF                        for real-time coordination is based on the DC-OPF re-dispatch
+        φ=                                                       (8)
+                 0,       otherwise.                                         problem and takes the following form:
+                                                                                                q
+That is, implement the regression solution if the task shifts                                1 X
+are feasible for NetDC operations and also produce an OPF-                     minimize             (ṗi + ri )⊤ C(ṗi + ri )
+                                                                               P∪D∪φ∪β       q i=1
+feasible electricity load profile. Otherwise, proceed with a typ-                                                                       
+ically more expensive yet feasible non-coordinated solution.                                                    + c⊤ (ṗi + ri ) + s⊤ ℓi (10a)
+                                                                              subject to φi = β0 + β1 xi , ∥β∥1 ⩽ ε,                                (10b)
+Remark. The coordination rule in (8) is based on DC power                                    ⊤
+                                                                                           1 (ṗi + ri + ωi + ℓi − di − Γϑ̃i ) = 0,                 (10c)
+flow equations. In practice, the shifts under policy ϕ(bx) must
+                                                                                           |F (ṗi + ri + ωi + ℓi − di − Γϑ̃i )| ⩽ f ,              (10d)
+also be verified to respect the AC power flow equations, to
+ensure voltage, apparent, active and reactive power feasibility.                           p ⩽ ṗi + ri ⩽ p, |ri | ⩽ r, 0 ⩽ ℓi ⩽ di ,               (10e)
+This can be achieved by solving a load flow problem, which                                 KKT conditions of single-period (BL.L), (10f)
+projects the task shifts, and resulting bus injections, onto the                                                               ∀i = 1, . . . , q,
+AC power flow equations.
+                                                                             where set P =       {(ri , ℓi , Wi , ϑ̃i )}ni=1
+                                                                                                                     includes DC-OPF and
+  1 Importantly, such contextual information is available online from many   NetDC primal optimization variables, and set D includes the
+power system operators, including the NYISO [29] studied in Sec. IV.         dual variables of the single-period lower-level problem (BL.L).
+                                                                                                                                         6
+
+
+
+Relative to the base regression training in (9), this bilevel            relationship between the sample size and the out-of-sample
+problem requires a larger training dataset, consisting of power          feasibility of the optimized coordination policy ϕ(x).
+system, NetDC, and contextual parameters, each specific to                  The training optimization (10) is solved at the operational
+a particular scenario i, and minimizes the sample average                planning stage using the similar mixed-integer reformation
+OPF cost, subject to policy constraints in (10b), the set of             from Appendix A. Although the problem is NP-hard, modern
+upper-level OPF constraints in (10c)–(10e) and a set of KKT              optimization solvers, e.g., Gurobi [35], make the optimization
+conditions of the lower-level problems (BL.L).                           more practical than its worst-case complexity would imply.
+   In problem (10), ṗi is a vector of fixed generator dispatch          Then, at the real-time stage, the trained regression model
+from the day-ahead planning optimization, and ri ∈ Rb is the             instantly maps contextual features into computing task shifts.
+real-time re-dispatch of generation units, which is bounded
+by the re-dispatch limit r ∈ Rb . There are two scenarios                                 IV. NYISO C ASE S TUDIES
+in which the coordination policy assists with real-time re-              A. Data and Settings
+dispatch. First, when the real-time conditions deviate from
+the planning parameters, e.g., due to stochastic renewable                  We use an 11-zone aggregation of the New York ISO power
+generation and loads, the trained coordination policy offsets            system depicted in Fig. 2, sourcing data from [36]. This zonal
+the cost incurred by re-dispatching conventional generation.             layout corresponds to the granularity of the contextual data
+Second, if the day-ahead dispatch ṗi has been optimized in              from the ISO website [29], which is used to train coordination
+an uncoordinated fashion, the trained regression may still               policies. The power system includes approximately 30 GW
+deliver coordination benefits in real time by re-dispatching             of electricity demand, supplied by approximately 42 GW of
+conventional generation within the limit r. Hence, the flex-             conventional generation (oil, gas, and hydro) and by 1.7 GW of
+ibility of NetDC is limited by r, which provides important               renewable generation (wind and solar). We install n = 5 data
+trade-offs in policy optimization. A larger r allows for more            centers in the West, Central, North, NYC, and MillWd
+flexibility and cost savings. However, larger r also withholds           zones, serving customers in all m = 11 aggregation zones, as
+more reserve capacity from generation units, thus exposing               further shown in Fig. 2. For the day-ahead coordination, we
+grid operations to more risks. It should thus be considered as           consider that NetDC offers space-time flexibility during the
+a tuning parameter of Power-NetDC coordination.                          evening hours from 4pm to 8pm.        Computing loads can thus
+                                                                         be shifted using k = n(n−1)
+                                                                                                        
+   Constraint (10b) couples many instances of bilevel coor-                                         2     τ + n(τ − 1) = 70 virtual links.
+dination via regression policy and its role is two-fold: it              For the peak-hour coordination by means of AgentCONCUR,
+structures task shifts and selects the optimal coordination fea-         we have k = n(n − 1)/2 = 10 virtual links. The task shifts
+tures using the L1 −regularization. This type of regularization          outside the NY state area are not permitted. The computing
+also prevents overfitting and ensures robustness of the trained          demand δi is assumed to be proportional to the maximum peak
+coordination policy in the sense of [32]. Furthermore, this              load di in the ith area, and will be scaled to achieve different
+regularization bounds the optimal solution, which is necessary           NetDC penetration levels in the range from 5% to 30% of the
+when φi = β0 + β1 xi is a rank-deficient system of equations,            peak system load. The operational data spans the period from
+i.e., having more features than virtual links. Without this              January 1, 2018, to June 30, 2019, and includes 546 records,
+regularization, a typical optimization solver returns the status         24 hours each. All data, codes and default settings needed to
+“dual infeasible” or “unbounded”.                                        replicate the results are available at
+   Similar to the base regression, the task shifts are restricted to          https://github.com/wdvorkin/AgentCONCUR
+the affine policy of contextual information. However, problem
+(10) also anticipates how the affine restriction affects the
+average OPF costs. Indeed, the choice of parameters β affects            B. Day-Ahead Power-NetDC Coordination
+the task shift requests φ1 , . . . , φq , which then alter electricity      The average cost-saving potential of the day-ahead coordi-
+load of data centers ϑ1 , . . . , ϑq as they are coupled through the     nation is illustrated in Fig. 3, for the 20% NetDC penetration
+KKT conditions of the lower-level problem (BL.L). Thus, the              level. Here, the left plane illustrates a $137, 812 cost-saving
+optimal solution of problem (10) returns regression parameters           potential of the temporal NetDC flexibility, when latency loss
+that are cost-optimal on average under the affine restriction.           requirement is set to zero, α → 0, thus restricting a spatial
+   Moreover, by solving problem (10), we also guarantee the              task re-allocation. The cost-saving potential then triples when
+feasibility of power system and NetDC operations across                  invoking the spatial flexibility, by allowing the latency loss of
+historical records. Indeed, β = 0 is always a feasible choice,           at most 25% (middle plane). While with such a small latency
+which corresponds to the latency-optimal, non-coordinated                loss the users are likely to observe no difference in the quality
+solution from problem (3). Hence, in the worst-case, problem             of service, it brings a substantial economic benefit to the power
+(10) chooses a non-coordinated solution to ensure feasibility            grid. Further increasing the allowable latency loss results in
+for both systems. We can also reason about the feasibility               additional savings, yet the effect is diminishing with growing
+of ϕ(x) for unseen operational scenarios in a probabilistic              α, as shown in the right plane in Fig. 3. This is because
+sense. Indeed, the theory of sample-based approximation of               the additional flexibility in NetDC would result in a steep
+stochastic programs suggests that feasibility on unseen, out-            net load profile, which would require more units to commit,
+of-sample scenarios improves as the sample size q increases              hence increasing the overall cost of operation. Indeed, relaxing
+[33], [34]. In the numerical experiments, we investigate the             UC constraints, i.e., u ∈ {1, 0} ⇒ 0 ⩽ u ⩽ 1, increases
+                                                                                                                                                                           7
+
+
+
+   á   Data center                                                         +852 MWh
+                                                                     á     +795 MWh
+       Ideal coordination
+                                                                4. NORTH
+       AgentCONCUR
+
+
+
+                     2. GENESE                5. MHK VL
+                                                                    6. CAPITL
+
+           1. WEST               3. CENTRAL
+
++168 MWh                 +911 MWh
++191 MWh     á           +945 MWh   á
+                                                                                              Fig. 3. UC costs throughout the 24-hour planning horizon for three latency
+                                                                                  -1302 MWh   loss bounds. The thick lines depict the average cost and the shaded area is the
+                                                      7. HUD VL            á      -1302 MWh   confidence band. The colored area is the period of Power-NetDC coordination.
+                                                                       8. MILLWD              The cost resulting from coordination is in green, and the non-coordinated
+                                                                                              solution is in gray. The area between the curves is the cost-saving potential.
+                                                  9. DUNWOD
+                                                                                11. LONGIL
+    New York ISO                                          10. NYC
+                                                á
+                                              -629 MWh
+                                              -629 MWh
+
+
+Fig. 2. 11-zone New York ISO system with 5 data centers. The arrows
+show active virtual links for peak-hour, real-time coordination under different
+coordination solutions for the 20% NetDC penetration level and 100%
+maximum latency loss. The change of NetDC electricity demand is given
+as the average across the test dataset.
+
+                                                                                              Fig. 4. Average electricity consumption of five data centers from 4 pm to 8
+                              TABLE I                                                         pm. The horizontal lines depict the constant, baseline consumption without
+  AVERAGE CHARGE FOR N ET DC ELECTRICITY DEMAND DURING THE                                    any coordination. The bars are hourly consumption under coordination.
+ PERIOD FROM 4 TO 20 PM , IN $1, 000. T HE COORDINATED SOLUTION IS
+  PROVIDED FOR VARYING LATENCY OPTIMALITY LOSS REQUIREMENT.
+
+                                                                                              C. Power-NetDC Coordination via AgentCONCUR
+ non-coordinated                       coordinated solution
+    solution                                                                                     In Sec. IV-C through Sec. IV-F, we consider the case of real-
+                        α = 0%                α = 25%                   α = 100%
+       2, 804        2, 636 (−6.0%) 2, 328 (−17.0%) 2, 117 (−34.5%)
+                                                                                              time peak-hour coordination by means of AgentCONCUR.
+                                                                                              We consider that the day-ahead schedule ṗ is optimized for
+                                                                                              the nominal latency solution ϑ̇, and the parameter r is set
+                                                                                              to generation capacity. To train the policy, we use a dataset,
+the cost-saving potential from $445, 059 to $486, 785 for the                                 where each record contains the following contextual features,
+latency loss of α = 100%. This illustrates the importance of                                  which are readily available on the New York ISO website [29]:
+accounting for unit commitment constraints in harnessing the                                    ▶ Zonal real-time electricity demand (d);
+flexibility of data centers at the day-ahead stage.                                             ▶ Zonal electricity prices (λ);
+   Figure 4 illustrates how the baseline electricity consumption                                ▶ Total renewable generation, then disaggregated by zones
+of data centers changes with coordination. Relative to the                                        using data on existing renewable installations (r);
+baseline, the coordinated solution shifts computing tasks from                                  ▶ Power flows between aggregation zones (f ).
+the South, with the largest electricity demand center in NYC,
+                                                                                              Each record includes 45 contextual features, so that the coor-
+to the less-loaded data centers in the Central, Western, and
+                                                                                              dination policy based on these features takes the form:
+Northern parts of the state. At the same time, tasks are shifted                                                                               
+                                                                                                               d1          λ1            r1           f1
+in time such that the data center loading in NYC and MillWd
+                                                                                                            d  ..     λ  ..      r  ..      f  . 
+is minimal during the peak demand hour at 6pm.                                                  ϕ ≜ β0 + β1  .  + β1  .  + β1  .  + β1  .. 
+   If the NetDC operator directly participates in the day-ahead                                                d11          λ11          r11          f12
+market, there are implicit financial incentives to provide the                                To optimize and test the policy, we randomly select q = 250
+grid with NetDC flexibility. Table I reports the average cost for                             records for training and reserve the remaining 296 records
+NetDC electricity consumption in a non-coordinated case and                                   for testing, unless stated otherwise. The performance of the
+three coordination cases, revealing the opportunity to reduce                                 trained coordination policies is discussed using the unseen,
+the cost of electricity from 6% and 34.5%, depending on the                                   test set. The remaining settings include default regularization
+maximum allowable latency optimality loss.                                                    parameters ϱ = 10−5 and ε = 10.
+   For each representative 24-hour horizon, we solve a bilevel                                   The dispatch costs are compared in four cases:
+optimization problem (BL) with 2, 693 continuous and 936                                        ▶ No coordination: NetDC electricity demand obeys the
+binary variables, and 5, 611 constraints. The latency loss α =                                    latency-optimal solution from problem (3);
+100% required longer solution time, taking 19.9s on average,                                    ▶ Ideal coordination: NetDC demand obeys the ideal coor-
+with a standard deviation of 10.7s, on a standard laptop.                                         dination solution obtained from bilevel problem (BL);
+                                                                                                                                                                                                                           8
+
+
+
+  ▶ Base regression: NetDC demand is shifted according to                                                                          Average peak-hour NYISO dispatch cost [$1000]
+    the base regression policy optimized in (9);                                                               1200
+  ▶ AgentCONCUR: NetDC demand is shifted according to                                                                     maximum latency loss α = 25%
+                                                                                                               1000
+    the regression policy optimized in (10).
+                                                                                                                800
+                                                                                                                600
+   Our results reveal that the New York ISO system benefits
+                                                                                                                400
+from coordinating spatial tasks shifts in amount of ≈ 1.9
+GWh from the densely populated South towards the Central,
+                                                                                                               1200
+Northern, and Western parts of the state, as shown in Fig.                                                                maximum latency loss α = 100%
+                                                                                                               1000
+2. Noticeably, the ideal coordination consistently uses the
+                                                                                                                800
+same 4 out of 10 virtual links, while the AgentCONCUR
+coordination policy enjoys more active links. This difference                                                   600
+
+is due to less flexible, affine policy structure, which results in                                              400
+
+more used links to ensure feasibility across the entire training
+                                                                                                               1200
+dataset simultaneously, as opposed to per-scenario feasibility                                                            maximum latency loss α = 200%
+satisfaction provided by the ideal coordination.                                                               1000
+                                                                                                                800
+   Figure 5 illustrates the discrepancies in dispatch costs in all
+                                                                                                                600
+four cases. As the penetration of NetDC increases, the non-
+                                                                                                                400
+coordinated solution demonstrates rapid, quadratic growth of
+dispatch costs in the New York ISO dominated by conven-                                                               5.0      7.5     10.0    12.5    15.0       17.5   20.0    22.5        25.0       27.5    30.0
+                                                                                                                          penetration level of NetDC [% of the system peak load]
+tional generation. On the other hand, the ideal coordination
+demonstrates a rather linear growth (e.g., see the bottom                                                                                  No coordination               AgentCONCUR
+plot) of dispatch costs thanks to the cost-aware allocation                                                                                BaseRegression                Ideal coordination
+of computing tasks. However, the extent of cost reduction
+significantly depends on the maximum allowable latency loss
+                                                                                                          Fig. 5. Average NYISO dispatch cost across the testing dataset under different
+α, specified by the NetDC operator. For a small loss of 25%,                                              coordination models for the varying NetDC penetration level and maximum
+users are likely to observe no difference in the quality of                                               allowable latency loss. The area between the dashed lines defines the cost-
+service. However, this enables savings of up to 24.5% of                                                  saving potential for regression-based coordination.
+dispatch costs in the ideal coordination case, depending on
+the penetration level. The cost-saving potential increases to
+49.0% and 56.7% in the case of double and tripled latency loss,                                           D. Feasibility of Regression-Based Coordination
+respectively, when users experience more noticeable delays                                                   The approximation gaps reported in Fig. 5 are due to
+during peak-hour operations of the power system.                                                          infeasible task shifts, i.e., the shifts that violate power system
+   This cost-saving potential is exploited by both base re-                                               constraints, NetDC constraints, or both. Whenever the task
+gression and AgentCONCUR coordination policies. However,                                                  shift is infeasible in real-time, the two operators resort to a
+the base regression policy, which ignores power system and                                                more expensive yet feasible non-coordinated solution. How-
+NetDC operational constraints, often results in substantively                                             ever, the feasibility of regression-based coordination improves
+higher dispatch costs, which tend to stay closer to the non-                                              with a larger size of the training dataset, as illustrated in Fig.
+coordinated solution than to the ideal one. On the other hand,                                            6. The AgentCONCUR policy dominates the base one and
+the AgentCONCUR policy, which is aware of constraints                                                     achieves zero violations of power system constraints (e.g.,
+of both systems, efficiently approximates the ideal solution,                                             no load shedding) with sample size q ⩾ 150. Moreover,
+i.e., staying relatively close to the ideal solution in many                                              for q ⩾ 150, it keeps infeasibility of NetDC operations
+cases depicted in Fig. 5. However, it tends to show a larger                                              below 7%. The dominance of AgentCONCUR is consistent,
+approximation gap with the allowable latency loss and NetDC                                               which is important when the size of the training dataset with
+penetration increase.                                                                                     representative records is limited. We also observed similar
+
+
+                                                                      TABLE II
+                    S ELECTED REGRESSION FEATURES ( BLACK DOTS ) FOR AGENT CONCUR FOR DIFFERENT REGULARIZATION PARAMETER ε
+
+           # of             zonal electricity demand                                 power flow                                zonal electricity price                       zonal renewable power output
+   ε
+         features
+                    d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 f1 f2 f3 f4 f5 f6 λ7 f8 f9 f10 f11 f12 λ1 λ2 λ3 λ4 λ5 λ6 λ7 λ8 λ9 λ10 λ11 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11
+1000.0     29       ◦   •    •   •   ◦   •   ◦   •   •   ◦   ◦   •   •   •   •   •    •   •   •   •   •    •     ◦    •    •   •   •   •   •   •   ◦   •      •     ◦    ◦   •   •   ◦   ◦    ◦     ◦   ◦   ◦   ◦      •
+ 100.0     28       •   •    •   •   •   •   ◦   •   •   •   ◦   •   •   •   •   •    •   •   •   ◦   •    ◦     ◦    ◦    •   •   •   •   ◦   ◦   •   •      •     •    ◦   •   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      •
+  10.0     24       •   •    •   •   ◦   •   •   •   •   •   •   •   •   •   •   ◦    •   •   •   •   •    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   •   •      •     ◦    ◦   •   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      •
+   5.0     20       •   •    ◦   •   •   •   •   •   •   •   •   •   •   •   ◦   •    ◦   •   •   •   ◦    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   •      •     ◦    ◦   •   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      ◦
+   2.5     13       •   ◦    •   ◦   ◦   •   •   •   •   •   ◦   •   •   ◦   ◦   ◦    •   ◦   ◦   •   ◦    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   •      •     ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      ◦
+   1.0      6       •   ◦    •   ◦   ◦   ◦   ◦   ◦   ◦   •   ◦   •   •   ◦   ◦   ◦    ◦   ◦   ◦   ◦   •    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   ◦      ◦     ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      ◦
+   0.5      3       •   ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   •   ◦   ◦   ◦   •   ◦   ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   ◦      ◦     ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      ◦
+   0.1      1       ◦   ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   •   ◦   ◦   ◦   ◦   ◦   ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦    ◦    ◦   ◦   ◦   ◦   ◦   ◦   ◦   ◦      ◦     ◦    ◦   ◦   ◦   ◦   ◦    ◦     ◦   ◦   ◦   ◦      ◦
+                                                                                                                                                                                                 9
+
+
+
+
+                      80                                                                                                       non-coordinated solution
+
+
+
+
+  infeasibility [%]
+                                                                                                                        800
+
+
+
+
+                                                                                                     OPF cost [$1000]
+                      60
+
+                      40                                                                                                700
+
+                      20
+                                                                                                                        600
+                        0
+                             25   50   75   100   125   150   175    200   225   250   275   300
+                                            size of the training dataset
+                                                                                                                          10⁻¹        10⁰       10¹         10²        10³     10⁴         10⁵
+                                                                                                                             less features   ⟵ regularization parameter ε ⟶   more features
+                                            BaseRegression          NetDC
+                                            AgentCONCUR             Power system
+                                                                                                   Fig. 8. OPF costs for varying regularization parameter ε. The blue dots depict
+                                                                                                   the average costs obtained on the test dataset, and the dash line is the trend.
+Fig. 6. Infeasibility of regression-based coordination as the function of the                      The red dot marks the optimal selection that minimizes the cost on average.
+training dataset size. Results are for 20% NetDC penetration and 25% maxi-
+mum latency loss, averaged across 100 random draws of training scenarios.
+                                                                                                   electricity demands, on the other hand, consistently present
+                                                                                                   among selected features for AgentCONCUR.
+                      10 5                                                                            Figure 8 further reveals the trade-off between the dispatch
+
+
+  CPU time [sec]
+                                                                                                   cost and amount of selected features. Approximately, the same
+                      10 4
+                                                                                                   level of costs (see the dashed trend line) can be achieved in the
+                                                                                   α = 25%
+                      10 3                                                                         range ε ∈ [1, 105 ], selecting from 6 to 30+ features. Moreover,
+                                                                                   α = 100%
+                                                                                   α = 200%        parameter ε can be optimized to achieve the optimal dispatch
+                      10 2                                                                         cost under regression-based coordination. Here, the optimal
+                             25   50   75   100 125 150 175 200 225 250 275 300                    ε⋆ = 10 selects 24 features for coordination.
+                                               size of the training dataset
+                                                                                                      Notably, for ε = 0.1, the coordination of task shifts within
+                                                                                                   the entire NetDC is performed with a single feature, i.e.,
+Fig. 7. Average CPU times to solve the mixed-integer reformulation of the                          electricity demand of the largest demand center – New York
+bilevel program (10). NetDC penetration level is 20%.
+                                                                                                   City. Although this is not the cost-optimal choice, this is the
+                                                                                                   least data-intensive coordination, which still performs better
+results across other NetDC penetration and latency parameters.                                     than the non-coordinated solution, as also shown in Fig. 8.
+
+                                                                                                                           V. C ONCLUSIONS
+E. CPU Times                                                                                          To streamline the economic coordination of power grids
+   While increasing the size of the training dataset improves                                      and data centers, this work proposed to transition from data-
+feasibility, it also increases the computational burden of prob-                                   intensive optimization-based coordination to a light weighted
+lem (10), as further shown in Fig. 7. For a reasonable choice of                                   regression-based coordination. Recognizing the risks of trust-
+q = 150, the CPU times are approximately 8 hours. However,                                         ing a regression model with coordinating two critical infras-
+since the regression training by means of problem (10) is the                                      tructure systems, we devised a new training algorithm which
+off-line process which takes place at the operational planning                                     inherits the structure of the optimization-based coordination
+stage, the CPU time is considered reasonable. In real-time, at                                     and enables feasible and cost-consistent computing task shifts
+the time of coordination, the mapping of contextual features                                       in real-time. The case study on NYISO system with various
+into coordination actions is instant.                                                              NetDC penetration levels revealed 24.5–56.7% cost-saving po-
+                                                                                                   tential, most of which has shown to be delivered by regression
+                                                                                                   policies at different data-intensity preferences.
+F. Coordination Feature Selection                                                                     There are some notable limitations that motivate several di-
+   While 45 contextual features are used in training, we                                           rections for future work. For example, while the optimization-
+demonstrate that the Power–NetDC coordination can also be                                          based coordination remunerates data center flexibility via
+achieved with fewer features, i.e., with less data requirements.                                   duality theory [20], as such, the duality-based solution is
+   We perform the feature selection by tuning regularization                                       unavailable under regression policies. It is thus relevant to
+parameter ε in the regression policy training problem (10).                                        study the integration of regression policies into real-time
+The smaller the ε, the fewer features are used by the policy.                                      electricity markets. Furthermore, although the proposed mech-
+Table II reports the selected features for various assignments of                                  anism does not require any private data exchange at the time
+ε. Observe, as the feature space shrinks (↓ ε), the policy gives                                   of coordination, it still needs sensitive data from the power
+less priority to renewable power output, which is reasonable                                       system and NetDC for training at the planning stage. One
+as the NYISO has a small installed renewable capacity at                                           potential solution to remove this practical bottleneck is the
+present (e.g., only 1.7 GW). As the space further shrinks,                                         use of differentially private algorithms for data obfuscation
+less priority is given to electricity prices, that indeed become                                   [37], yet it will require additional modifications to the training
+less informative in uncongested cases. The power flows and                                         procedure to eliminate the effect of noise.
+                                                                                                                                                                 10
+
+
+
+                 ACKNOWLEDGEMENTS                                                 [11] G. Fridgen et al., “Shifting load through space–The economics of spatial
+                                                                                       demand side management using distributed data centers,” Energy Policy,
+  This work was in part supported by the Marie Skłodowska-                             vol. 109, pp. 400–413, 2017.
+Curie Actions COFUND Postdoctoral Program, Grant Agree-                           [12] W. Zhang et al., “Flexibility from networks of data centers: A market
+ment No. 101034297 – project Learning ORDER.                                           clearing formulation with virtual links,” Electr. Power Syst. Res., vol.
+                                                                                       189, p. 106723, 2020.
+                                                                                  [13] K. Kim et al., “Data centers as dispatchable loads to harness stranded
+                        A PPENDIX                                                      power,” IEEE Trans. Sustain. Energy, vol. 8, no. 1, pp. 208–218, 2016.
+                                                                                  [14] W. Zhang, L. Roald, and V. Zavala, “Exploring the impacts of power grid
+A. Mixed-Integer Reformulation of the Bilevel Problem                                  signals on data center operations using a receding-horizon scheduling
+  The Karush–Kuhn–Tucker conditions of the lower-level                                 model,” IEEE Trans. Sustain. Comput., vol. 8, no. 2, pp. 245–256, 2022.
+                                                                                  [15] D. Paul, W.-D. Zhong, and S. K. Bose, “Demand response in data centers
+problem (BL.L) are derived from the following Lagrangian:                              through energy-efficient scheduling and simple incentivization,” IEEE
+              τ                           τ
+             X
+                 1                   2
+                                         X
+                                             ϱ            2                            Systems Journal, vol. 11, no. 2, pp. 613–624, 2015.
+   max min
+     µ W,ϑ,δ̃    2 ∥L(Wt ) − L(Ẇt )∥2 +     2 ∥δ̃t − δt ∥2                       [16] Q. Fang, J. Wang, H. Zhu, and Q. Gong, “Using model predictive control
+                  t=1                                  t=1                             in data centers for dynamic server provisioning,” IFAC Proceedings
+        τ
+        X                             τ
+                                      X                                                Volumes, vol. 47, no. 3, pp. 9635–9642, 2014.
+    −         µ⊤    ⊤
+               δt (Wt 1 − δ̃t ) −           µ⊤
+                                             ϑt (Wt 1 − ϑ̃t )
+                                                                                  [17] L. Parolini et al., “A cyber–physical systems approach to data center
+                                                                                       modeling and control for energy efficiency,” Proc. of IEEE, vol. 100,
+        t=1                           t=1                                              no. 1, pp. 254–268, 2011.
+         τ                     τ
+        X                      X                                                  [18] H. Wang and Z. Ye, “Renewable energy-aware demand response for
+    −         ⟨µwt , Wt ⟩F −         µαt (−L(Wt − Ẇt ) + αL(Ẇt ))                    distributed data centers in smart grid,” in 2016 IEEE green energy and
+        t=1                    t=1                                                     systems conference (IGSEC). IEEE, 2016, pp. 1–8.
+                       
+                                                                              [19] L. Werner, A. Wierman, and S. H. Low, “Pricing flexibility of shiftable
+                    ϑ̃1      ϑ̇1           τ
+                                           X                                          demand in electricity markets,” in Proceedings of the 12th ACM Inter-
+   − µ⊤  φ
+           Aφ − . . . + . . . − µτ        (δ̃t − δt )                            national Conference on Future Energy Systems, 2021, pp. 1–14.
+                    ϑ̃τ      ϑ̇τ            t=1                                   [20] W. Zhang and V. M. Zavala, “Remunerating space–time, load-shifting
+                                                                                       flexibility from data centers in electricity markets,” Appl. Energy, vol.
+ The stationarity conditions are as follows:                                           326, p. 119930, 2022.
+   ϑ̃t : µϑt + µφ = 0,                                      (11a)                 [21] M. Muñoz, S. Pineda, and J. Morales, “A bilevel framework for decision-
+                                                                                       making under uncertainty with contextual information,” Omega, vol.
+    δ̃t : ϱ(δ̃t − δt ) + µδt − µτ = 0,                                  (11b)          108, p. 102575, 2022.
+                                                                                  [22] A. N. Elmachtoub and P. Grigas, “Smart “predict, then optimize”,”
+ wtij : gij (L(Wt − Ẇt )) − µδtj − µϑti − µwtij + µαt gij = 0,                        Management Science, vol. 68, no. 1, pp. 9–26, 2022.
+                                                                                  [23] J. Mandi et al., “Decision-focused learning: Foundations, state of the art,
+           ∀t = 1, . . . , τ, i = 1, . . . , n, j = 1, . . . , m. (11c)                benchmark and future opportunities,” arXiv preprint arXiv:2307.13565,
+The dual feasibility conditions are:                                                   2023.
+                                                                                  [24] V. Dvorkin and F. Fioretto, “Price-aware deep learning for electricity
+      µwtij ⩾ 0, ∀i = 1, . . . , n, j = 1, . . . , m,             (11d)                markets,” arXiv preprint arXiv:2308.01436, 2023.
+      µαt ⩾ 0, ∀t = 1, . . . , τ.                              (11e)              [25] J. M. Morales, S. Pineda, and Y. Dvorkin, “Learning the price response
+                                                                                       of active distribution networks for TSO-DSO coordination,” IEEE Trans.
+The non-convex complementarity slackness conditions are                                Power Syst., vol. 37, no. 4, pp. 2858–2868, 2021.
+addressed using an equivalent SOS1-based reformulation [38]:                      [26] A. Radovanovic et al., “Power modeling for effective datacenter plan-
+                                                                                       ning and compute management,” IEEE Trans. Smart Grid, vol. 13, no. 2,
+  {µwtij , wtij } ∈ SOS1, ∀i = 1, . . . , n, j = 1, . . . , m, (11f)                   pp. 1611–1621, 2021.
+                                                                                  [27] I. Narayanan, A. Kansal, and A. Sivasubramaniam, “Right-sizing geo-
+  {µαt , L(Wt − Ẇt )−αL(Ẇt )} ∈ SOS1, ∀t = 1, . . . , τ. (11g)                       distributed data centers for availability and latency,” in 37th International
+where notation {x, y} ∈ SOS1 means that at most one variable                           Conference on Distributed Computing Systems, 2017, pp. 230–240.
+                                                                                  [28] D. Pozo, E. Sauma, and J. Contreras, “Basic theoretical foundations and
+may be nonzero. The equivalent reformulation of problem                                insights on bilevel models and their applications to power systems,” Ann.
+(BL) is then obtained when the lower-level problem (BL.L)                              Oper. Res., vol. 254, pp. 303–334, 2017.
+is replaced with constraints (7b)–(7d) and (11).                                  [29] NYISO. (2023) Energy market & operational data. [Online]. Available:
+                                                                                       https://www.nyiso.com/energy-market-operational-data
+                                                                                  [30] S. Chatzivasileiadis, “Lecture notes on optimal power flow (OPF),” arXiv
+                               R EFERENCES                                             preprint arXiv:1811.00943, 2018.
+ [1] A. Papavasiliou and I. Mezghani, “Coordination schemes for the inte-         [31] R. Tibshirani, “Regression shrinkage and selection via the lasso,” J. R.
+     gration of transmission and distribution system operations,” in Power             Stat. Soc., B: Stat., vol. 58, no. 1, pp. 267–288, 1996.
+     Systems Computation Conference, 2018, pp. 1–7.                               [32] D. Bertsimas and M. S. Copenhaver, “Characterization of the equiva-
+ [2] A. Ratha et al., “Affine policies for flexibility provision by natural gas        lence of robustification and regularization in linear and matrix regres-
+     networks to power systems,” Electr. Power Syst. Res., vol. 189, 2020.             sion,” Eur. J. Oper. Res., vol. 270, no. 3, pp. 931–942, 2018.
+ [3] A. Stuhlmacher and J. L. Mathieu, “Water distribution networks as            [33] A. Nemirovski and A. Shapiro, “Convex approximations of chance
+     flexible loads: A chance-constrained programming approach,” Electr.               constrained programs,” SIAM Journal on Optimization, vol. 17, no. 4,
+     Power Syst. Res., vol. 188, p. 106570, 2020.                                      pp. 969–996, 2007.
+ [4] L. Mitridati and J. A. Taylor, “Power systems flexibility from district      [34] K. Margellos, P. Goulart, and J. Lygeros, “On the road between
+     heating networks,” in Power Systems Computation Conference, 2018.                 robust optimization and the scenario approach for chance constrained
+ [5] A. Wierman et al., “Opportunities and challenges for data center demand           optimization problems,” IEEE Trans. Automat. Contr., vol. 59, no. 8,
+     response,” in Internat. Green Computing Conference, 2014, pp. 1–10.               pp. 2258–2263, 2014.
+ [6] McKinsey and Company. (2023) Investing in the rising data center             [35] Gurobi Optimization, LLC, “Gurobi Optimizer Reference Manual,”
+     economy. [Online]. Available: http://tinyurl.com/mppbbh4h                         2023. [Online]. Available: https://www.gurobi.com
+ [7] D. Patterson et al., “Carbon emissions and large neural network train-       [36] H. A. U. Khan, J. Kim, and Y. Dvorkin, “Risk-informed participation
+     ing,” arXiv preprint arXiv:2104.10350, 2021.                                      in T&D markets,” Electr. Power Syst. Res., vol. 202, p. 107624, 2022.
+ [8] A. James and D. Schien, “A low carbon kubernetes scheduler.” in 6th          [37] V. Dvorkin and A. Botterud, “Differentially private algorithms for
+     International Conference on ICT for Sustainability, 2019.                         synthetic power system datasets,” IEEE Control Systems Letters, 2023.
+ [9] A. Radovanović et al., “Carbon-aware computing for datacenters,” IEEE       [38] S. Siddiqui and S. A. Gabriel, “An SOS1-based approach for solving
+     Trans. Power Syst., vol. 38, no. 2, pp. 1270–1280, 2022.                          MPECs with a natural gas market application,” Netw. Spat. Econ.,
+[10] J. Ruddy and M. O’Malley, “Global shifting of data centers demand,” in            vol. 13, pp. 205–227, 2013.
+     IEEE PES Innovative Smart Grid Technologies, Europe, 2014, pp. 1–5.
+

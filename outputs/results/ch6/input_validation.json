@@ -1,0 +1,15 @@
+{
+  "hourly_energy_max_error_MWh": 2.842170943040401e-14,
+  "power_task_identity_max_error_MW": 8.739675649849232e-12,
+  "batch_arrival_max_error_tasks": 2.3283064365386963e-10,
+  "service_and_terminal_loss_max_error_tasks": 1.862645149230957e-09,
+  "wind_box_physical_bounds_pass": true,
+  "network_algebra_pass": true,
+  "status": "INPUT_ALGEBRA_PASS_NOT_FORMAL_MODEL_VALIDATION",
+  "remaining_limits": [
+    "Wind holdout coverage must be reported; calibration target is not a guarantee.",
+    "Task units, sample uncertainty and repeated templates are synthetic assumptions.",
+    "Network ratings and generation parameters remain to be calibrated.",
+    "Spatial-attribution model decision is pending; no formal SCUC/SCED results exist."
+  ]
+}

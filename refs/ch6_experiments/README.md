@@ -1,0 +1,12 @@
+# 第六章实验参数与市场效率参考全文
+
+已校验 PDF 文件头、页数，并保存可搜索文本。开放作者稿与出版版本可能不同；本地已有全文不标记为本轮网络下载。
+
+- 1. Flexibility from Networks of Data Centers: A Market Clearing Formulation with Virtual Links：downloaded-oa，7 页。
+- 2. Conductor: A Collaboration Framework for Multi-Data-Center Demand Response：downloaded-oa，7 页。
+- 3. Modelling energy consumption of network transfers and virtual machine migration：downloaded-oa，52 页。
+- 4. Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility：downloaded-oa，10 页。
+- 5. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility：downloaded-oa，15 页。
+- 6. Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets：existing-local，14 页。
+
+详见 papers.tsv、download_manifest.tsv、references.bib 与 metadata/。正文引用前按实际版本核验。

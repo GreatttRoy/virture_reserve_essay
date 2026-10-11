@@ -1,0 +1,5 @@
+﻿file,sha256,rows,source_unit,interpretation,energy_MWh,reconstructed_energy_MWh
+data/数据中心 24 点电功率曲线/东莞市欧珀通信科技有限公司.csv,7fa55abb6f5da4ec0ec41b36f771a5b281b8c203df76f4007be395aab662f843,24,MWh/hour,hourly average MW,2400.000003,2400.000003
+data/数据中心 24 点电功率曲线/中国电信股份有限公司肇庆分公司.csv,d55dcea10f4b3f6c8586c67159ba135ea185ebca246e7085dcff3ca1101d81b3,24,MWh/hour,hourly average MW,2400.000003,2400.000003
+data/数据中心 24 点电功率曲线/中国电信股份有限公司韶关分公司.csv,c464fd14503614f278e90cf54cab186bafd0c3d37c0b85b3ecfc0ebecb43cf29,24,MWh/hour,hourly average MW,2400.000003,2400.000003
+data/数据中心 24 点电功率曲线/广东南香谷实业有限公司.csv,23573c63584e79e4139e54b992405b1d455fa71c8bdd3f424d1287cf29d43d35,24,MWh/hour,hourly average MW,2399.999999,2399.999999

@@ -1,0 +1,13 @@
+{
+  "planned_runs_before_deduplication": 60,
+  "main_scenarios_separate": 4,
+  "warnings": [
+    "CVaR factors cannot multiply the current zero calibration limit: choose and disclose a nonzero task-loss reference scale.",
+    "Deadline cases retain 96 electricity periods, retime the same task batch, and regenerate the DR outside option.",
+    "Inactive consortium centers participate in DR, generators remain available for conventional reserve.",
+    "Outage is a physical outage, unlike a change to reserve-only availability.",
+    "Rows are a design manifest, not an implemented or completed batch runner.",
+    "Every feasible-plan revaluation includes a sequence of subproblems, not just one SCUC."
+  ],
+  "budget_seconds": 7200
+}

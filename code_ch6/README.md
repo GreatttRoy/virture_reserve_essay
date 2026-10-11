@@ -1,0 +1,48 @@
+# 第六章实验实现
+
+使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
+
+```sh
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.prepare_data
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_legacy
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.verify_model_boundary
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.collect_references
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.prepare_network
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.validate_inputs
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.plot_diagnostics
+```
+
+`config.json` 固化研究设定。数据输出保留原始来源、哈希、单位、样本身份及转换关系。单次和整批预算为 900 s、7200 s。
+
+协议及目前的模型核验问题见 `outputs/ch6_experiment_protocol.md`。正式实验需通过模型门槛；`verify_model_boundary` 当前是反例诊断，不是完整模型的通过测试。
+
+归属及定价核验：
+
+```sh
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.verify_attribution
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.verify_pricing
+```
+
+`attribution.py` 接收归一化任务数量，处理固定或内生到达的容量归属。`scaling.py` 提供量纲恢复和完整线性模型的固定整数 SCED 重求解；不会删除不支持的非线性或指示约束来获得价格。模块核验不代表完整 96 时段模型已实现。
+
+`unit_commitment.py` 实现式（61）—（78），包括凸分段线性电能量成本。核验命令：`/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.verify_unit_commitment`。96 时段核验使用合成机组，不是论文算例；结果见 `uc_module_validation.json`。尚需连接实际网络、任务和鲁棒调用约束。
+
+`robust_network.py` 实现共同仿射分担、两状态调用、跨时段鲁棒爬坡及盒式鲁棒线路约束。核验命令：`python -m code_ch6.verify_box_support` 和 `python -m code_ch6.verify_robust_network`（均使用 env_gurobi）。96 时段两节点核验枚举 768 个状态顶点；不是完整 IEEE14 实验。
+
+`task_queue.py` 以归一化任务数量实现单批 N/M 队列、在途量、名义截止及经验 CVaR。`python -m code_ch6.verify_task_queue` 检查零迁移与延迟迁移的任务守恒和已知 CVaR。通信模块必须另行提供合法到达时段及传输区间约束；当前队列核验不代表该通信联接已经完成。
+
+`communication.py` 以迁移任务数量分解到达时段，保留固定整数后的传输区间，两端能耗各计一次。`python -m code_ch6.verify_communication` 核验零带宽、两种到达偏移及 SCED 下界。ceil 严格下边界使用显式 1e-7 时段的数值裕度，属于保守数值近似；正式解必须通过 `audit_arrivals`，并记录该裕度。通信核验中的长传播距离仅用于测试，不是实验参数。
+
+`joint_model.py` 连接机组、通信、任务、归属及鲁棒网络，接收外部可行计划生成的 DCO/GO 报价。`python -m code_ch6.verify_joint` 完成 8 时段两节点端到端核验：零带宽虚拟备用为 0，开放带宽为 10 MW。核验报价是合成输入；IEEE14 参数标定、可行报价生成和 DR 基线尚待实现。
+
+`demand_response.py` 实现式（41）—（43）的无迁移 DR 机会收益优化。同一资源池每时段方向互斥，名义样本收入用于目标，误差样本收入分别保留，不宣称等于名义收益。`python -m code_ch6.verify_dr` 验证零补偿、已知最优收入、反弹电量守恒和方向互斥。实际实验补偿及调用窗口尚待明确来源或标注研究设定。
+
+`python -m code_ch6.prepare_generators` 从本地蔡帜等论文附表 A1/A2 提取 23 台机组原始参数，另存 8 台 IEEE14 候选机组与 0.4 缩放记录。候选参数尚需出版 PDF 数值核验、初始出力及线路限额标定，不是最终实验参数。
+
+391 个 A1/A2 原始数值已与出版 PDF 提取文本逐项核验。`python -m code_ch6.audit_ramp_box` 检查盒式误差跨时段爬坡必要条件；原 0.4 容量/爬坡同时缩放的候选失败，所需爬坡倍率至少约 2.109。后续测试 2.5 倍候选作为显式快速爬坡研究设定，不能归称为原文参数。
+
+`python -m code_ch6.calibrate_baseline` 使用实际重构负荷、21 个样本（含名义）和风电盒求 IEEE14 无迁移校准基线。快速爬坡倍率 2.5、区域3割集支路限额30 MW、其他支路150 MW均为明确研究设定。当前实例获得最优解，约25 s；不是 S1 最优 DR，也不代表联合体模型已完成。参数和状态分别保存在 calibrated_generator_candidates.json、baseline_calibration_status.json。
+
+`python -m code_ch6.run_dr_baselines` 在实际任务样本上计算三个资源池 DR 最优机会收益，参数见 market_research_settings.json。按词典序先最大名义收入、再最小化无必要调节；结果与全样本功率轨迹已保存。当前是资源池最优解，尚未核验电网可行性，不得直接当作正式 S1。
+
+`python -m code_ch6.calibrate_baseline --dr` 固定三个资源池的最优DR轨迹，以S0相同初始出力、风电盒、线路和备用需求进行网络校核。当前通过，并保存固定整数SCED价格。系统采购目标不包括外部DR补偿，比较系统成本和支付时必须单列DR补偿，不能混用。

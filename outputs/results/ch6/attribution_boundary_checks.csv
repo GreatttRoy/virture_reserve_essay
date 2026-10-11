@@ -1,0 +1,5 @@
+﻿case,migrated_task_limit,bandwidth_tasks_per_h,continuous_delivery_periods,reserve_MW,expected_MW,attributed_tasks,status
+zero_migration,0.0,40000.0,4,0.0,0.0,0.0,PASS
+zero_bandwidth,40000.0,0.0,4,0.0,0.0,0.0,PASS
+one_batch_four_periods,10000.0,40000.0,4,5.000000000000001,5.0,10000.000000000002,PASS
+fourfold_batch,40000.0,160000.0,4,20.0,20.0,40000.0,PASS

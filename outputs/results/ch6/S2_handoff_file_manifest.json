@@ -1,0 +1,13 @@
+{
+  "scope": "Post-run file hashes only; independent physical and economic audit pending",
+  "files": {
+    "S2_awards.csv": "63afa9c47f09d553a2c7780946867f4413bccfcb46e07a8ec16f10a1a980eb2f",
+    "S2_deadline_losses.csv": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "S2_dispatch.csv": "6b8f02e67fc6755daf28daadf3a6ba3af11dd95db6ab31445042842865d9b9a4",
+    "S2_migration.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "S2_prices.csv": "73f398cfbd1b82910e9990e2386eadcbe7bddb6306527320289071d5647ab338",
+    "S2_reserve.csv": "91ac95183271e1dc83f3e853d08adf74e52faee1e7eb69b666d882bc50b51083",
+    "S2_status.json": "ffb08450056d73153456a2cbb1ace3a4a3081036e11e8e0cf9eb350208503170",
+    "S2_task_trajectory.csv": "87b5d9a61b93d5d64c767c66dc2ef48ee58ebfc7556f77a5692a392c26caf321"
+  }
+}

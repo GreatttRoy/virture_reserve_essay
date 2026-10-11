@@ -1,0 +1,10 @@
+{
+  "status": "MODEL_ATTRIBUTION_GAP",
+  "migration_tasks": 0,
+  "feasible_positive_reserve_MW": 20.0,
+  "source_deadline_loss_tasks": 0.0,
+  "claim": "Queue and delivery equations permit positive reserve by temporal shifting with zero migration.",
+  "equations": "(15)-(23),(27),(33)-(37),(84)-(85); network can be nonbinding",
+  "scope": "Necessary local implication check, not a complete IEEE14 scenario or market result",
+  "required_resolution": "Define how migrated tasks are allocated to delivered source reductions; preserve ordinary DR baseline."
+}

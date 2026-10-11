@@ -1,0 +1,656 @@
+% !TeX TXS-program:compile = txs:///latexmk/{}[-pdf -synctex=1 -interaction=nonstopmode -silent -outdir=Temp %.tex]
+\documentclass[journal]{IEEEtran}
+\input{src/Before}
+%\input{Done}
+
+% 输电网对数据中心承载力评估方法 Evaluation Method for Data Center Carrying Capacity in Power Transmission Network
+
+\section*{符号说明}
+\subsection*{集合与索引}
+\begin{itemize}
+\item $T_{\text{set}}=\{0,1,2,\dots,T-1\}$：时间集合，$T$为调度周期长度
+\item $D_{\text{set}}=\{0,1,2,\dots,D\}$：任务延迟级别集合，$D$为最大延迟级别
+\item $\Omega=\{1,2,\dots,N_\Omega\}$：场景集合，$N_\Omega$为场景总数
+\item $N$：电网节点集合
+\item $B$：电网支路集合
+\item $U$：算力节点集合（数据中心编号集合）
+\item $U_i$：接入电力节点$i$的数据中心集合
+\item $IDC$：接入数据中心的电力节点集合
+\item $\mathcal{E}$：算力节点间通信链路集合
+\item $\Omega_{B_k}$：第$k$个环路对应的支路集合
+\item $i,j\in N$：电网节点索引；$u,v\in U$：算力节点索引
+\item $t\in T_{\text{set}}$：时间索引；$d\in D_{\text{set}}$：延迟级别索引；$\omega\in\Omega$：场景索引
+\end{itemize}
+
+\subsection*{决策变量}
+\textbf{电网潮流变量：}
+\begin{itemize}
+\item $V_{i,t}^\omega$：场景$\omega$下节点$i$在时刻$t$的电压幅值
+\item $U_{i,t}^\omega$：场景$\omega$下节点$i$在时刻$t$的电压幅值平方，$U_{i,t}^\omega=(V_{i,t}^\omega)^2$
+\item $\theta_{ij,t}^\omega$：场景$\omega$下支路$(i,j)$在时刻$t$的相角差
+\item $T_{ij,t}^\omega, Z_{ij,t}^\omega$：潮流辅助变量，分别对应$V_iV_j\cos\theta_{ij}$与$V_iV_j\sin\theta_{ij}$
+\item $P_{G,i,t}^\omega, Q_{G,i,t}^\omega$：节点$i$有功/无功发电功率
+\item $P_{IDC,i,t}^\omega$：节点$i$数据中心有功功耗
+\item $P_{ij,t}^\omega, Q_{ij,t}^\omega$：支路$(i,j)$有功/无功潮流
+\end{itemize}
+
+\textbf{数据中心任务调度变量：}
+\begin{itemize}
+\item $\lambda_{t,u}$、$\lambda_{t,u}^\omega$：算力节点$u$在时段$t$的任务到达量（单场景/多场景）
+\item $q^{(d)}_{t,u}$、$q^{(d),\omega}_{t,u}$：第$d$级缓存任务量（单场景/多场景）
+\item $r^{(d)}_{t,u}$、$r^{(d),\omega}_{t,u}$：第$d$级缓存剩余任务量（单场景/多场景）
+\item $p^{(d)}_{t,u}$、$p^{(d),\omega}_{t,u}$：第$d$级缓存任务本地处理量（单场景/多场景）
+\item $y^{(d)}_{t,u\rightarrow v}$、$y^{(d),\omega}_{t,u\rightarrow v}$：从$u$迁移至$v$的第$d$级任务量（单场景/多场景）
+\item $scale$：任务到达分布全局缩放因子（跨场景共享）
+\item $hc$：全局承载力下界（跨场景共享）
+\end{itemize}
+
+\subsection*{参数}
+\textbf{数据中心参数：}
+\begin{itemize}
+\item $\lambda_{t,u}^{\text{shape}}$、$\lambda_{t,u}^{\omega,\text{shape}}$：基础任务分布参数（单场景/多场景）
+\item $B_{\max}$：通信链路带宽上限（job/period）
+\item $s$：单位任务数据量系数（Band/job）
+\item $\mu_{\max,u}$：算力节点$u$单时段最大处理能力（job/period）
+\item $\alpha_{u,t},\beta_{u,t}$：节点$u$任务处理量到功率的线性映射系数
+\end{itemize}
+
+\textbf{电网参数：}
+\begin{itemize}
+\item $G_{ij}, B_{ij}$：支路$(i,j)$电导和电纳
+\item $G_{ii}, B_{ii}$：节点$i$自导纳（对地导纳）
+\item $U_{i,\min}, U_{i,\max}$：节点$i$电压平方上下限
+\item $P_{Gi,\min}, P_{Gi,\max}$：节点$i$有功发电出力上下限
+\item $Q_{Gi,\min}, Q_{Gi,\max}$：节点$i$无功发电出力上下限
+\item $P_{L,i,t}^\omega, Q_{L,i,t}^\omega$：节点$i$有功/无功负荷
+\item $S_{ij}^{\max}$：支路$(i,j)$视在功率容量上限
+\item $T_{ij,t}^{\omega,0}, Z_{ij,t}^{\omega,0}$：环网相角约束线性化参考点
+\item $\kappa=\sqrt{2}+1$：外接八边形线路容量线性化系数
+\end{itemize}
+
+\subsection*{场景削减符号}
+\begin{itemize}
+\item $\mathbf{x}_i\in\mathbb{R}^T$：第$i$个原始日场景功率向量，$i=1,\dots,N_s$
+\item $\tilde{\mathbf{x}}_i$：归一化后的场景向量
+\item $p_i^{(r)}$：第$r$轮迭代时场景$i$的概率
+\item $d_{ij}$：场景$i$与$j$的欧氏距离
+\item $w_i^{(r)}$：第$r$轮迭代中场景$i$的削减代价
+\item $K$：目标典型场景数
+\end{itemize}
+
+\textbf{场景削减参数：}
+\begin{itemize}
+\item $\mathcal{R}=\{1,2,\dots,N_R\}$：原始日场景索引集合，$N_R$为初始日场景总数
+\item $\boldsymbol{\phi}^{(r)}\in\mathbb{R}^{T}$：原始日场景$r$在$T$个离散时段上的功率曲线向量
+\item $\hat{\boldsymbol{\phi}}^{(r)}$：场景$r$经min-max归一化后的日曲线向量
+\item $\pi_r^{(\nu)}$：第$\nu$轮削减后场景$r$的概率权重，初始值为$\pi_r^{(0)}=1/N_R$
+\item $\delta_{r\ell}$：归一化场景$r$与场景$\ell$之间的欧氏距离
+\item $c_r^{(\nu)}$：第$\nu$轮中场景$r$的削减代价
+\item $r^-$, $r^+$：分别表示当前轮被剔除的场景及其最近邻保留场景
+\item $N_{\mathrm{rep}}$：场景削减后保留的典型日场景数量
+\end{itemize}
+
+\section{引言}
+\subsection{研究背景与意义}
+随着全球能源转型进程的加速和"双碳"目标的深入推进，以风电、光伏为代表的新能源在电力系统中的渗透率持续攀升，同时交通电气化和数字经济快速发展带来的新型负荷急剧增长，给电网的安全稳定运行带来了前所未有的挑战。在此背景下，承载力（Hosting Capacity, HC）作为量化电网在不违反安全约束条件下可接纳资源最大容量的重要指标，已成为电力系统规划与运行领域的研究热点。
+
+承载力概念最早源于分布式电源并网分析，用于刻画配电网在不造成电压越限、线路过载等问题的前提下，能够接纳的分布式能源最大容量。随着新型电力系统建设的推进，承载力评估对象已从早期单一的光伏、风电等分布式电源，逐步拓展至电动汽车（EV）、储能系统、数据中心等新型源荷资源。然而，现有承载力研究主要聚焦于配电网层面，针对输电网承载力的系统性研究仍相对薄弱。
+
+与此同时，数字经济的蓬勃发展和人工智能技术的快速迭代，推动数据中心作为算力基础设施的核心载体进入爆发式增长阶段。据统计，全球数据中心耗电量已占全社会用电量的约1\%--2\%，且仍在以每年15\%以上的速度持续增长，预计到2030年将突破全球总用电量的8\%。作为高耗能、高功率密度的特殊负荷，数据中心主要接入输电网运行，其负荷特性与传统工业或居民负荷存在本质差异：一方面，数据中心负荷具有显著的时空转移能力，通过算力任务的灵活调度可实现跨地域、跨时段的负载迁移；另一方面，数据中心对供电可靠性要求极高，其负荷波动性与间歇性新能源并网相互叠加，给输电网的安全稳定运行带来严峻挑战。
+
+在此背景下，科学评估输电网对数据中心的承载能力，对于指导数据中心合理布局、优化电网规划运行、促进算力与电力系统协同演进具有重要的理论价值和实践意义。不同于传统承载力评估仅关注电网侧约束，输电网对数据中心的承载力评估需要构建"电-算"耦合的综合分析框架：既要考虑电网安全约束（如电压稳定、线路热稳定、功角稳定等），又要充分刻画数据中心负荷的可调度特性（如任务延迟容忍度、通信带宽限制、负载迁移能力等），建立计及时空转移能力的精细化评估模型。该问题的复杂性和特殊性，使得现有配电网承载力评估方法和常规输电网分析手段均难以直接适用，亟需开展系统性研究。
+
+\subsection{国内外研究现状}
+\subsubsection{配电网承载力评估研究}
+承载力（Hosting Capacity, HC）概念最早源于分布式电源并网分析，用于量化电网在不违反安全约束条件下可接纳分布式能源的最大容量\cite{rylander2016streamlined}。随着分布式光伏、风电等新能源的规模化接入，配电网承载力评估已成为近年来电力系统领域的研究热点，现有研究主要从评估对象、评估方法和提升策略三个维度展开。
+
+在评估对象方面，早期研究主要聚焦于分布式光伏的承载力分析。文献\cite{rylander2016streamlined}提出了简化的配电网光伏承载力快速评估方法，通过定义最小和最大承载容量，为光伏并网请求的快速筛选提供了有效工具。文献\cite{zhang2023model}构建了考虑Wasserstein距离分布鲁棒机会约束的光伏承载力可行域模型，采用多目标信息间隙决策理论（IGDT）观测可行域边界，揭示了各接入点最大光伏容量之间的相互制约关系。文献\cite{wang2016distributed}研究了考虑有载调压变压器（OLTC）和静止无功补偿器（SVC）鲁棒最优运行的分布式电源最大承载力评估方法，通过分布鲁棒优化处理源荷不确定性。此外，随着电动汽车的普及，部分研究开始关注充电负荷的承载力问题。文献\cite{dai2023hosting}提出了考虑充电负荷耦合效应的配电网承载力评估方法，通过多点近似技术快速搜索电动汽车可充电区域边界。文献\cite{mudiyanselage2025spatio}采用Copula理论刻画电动汽车充电需求与出行参数、光伏出力之间的时空相关性，建立了更加精准的时空概率性承载力评估框架。
+
+在评估方法方面，现有研究主要分为确定性评估、概率性评估和优化评估三类。确定性评估方法基于典型场景计算承载力，计算效率高但难以反映不确定性影响\cite{rylander2016streamlined}。概率性评估方法通过蒙特卡洛模拟或解析法刻画不确定性，文献\cite{islam2025adaptive}提出了基于敏感性增强循环神经网络（SERNN）的自适应承载力预测方法，通过敏感性门控机制动态调整模型对外部条件的响应，有效捕捉了分布网络与分布式能源的动态特性。文献\cite{munikoti2022novel}提出了基于时空概率电压敏感性分析的计算框架，将电压变化概率分布的解析计算与承载力评估相结合，计算效率较传统潮流方法提升约三个数量级。优化评估方法通过建立数学优化模型求解最大承载力，文献\cite{madavan2024risk}提出了基于条件风险价值（CVaR）的分布式光伏承载力风险敏感评估方法，通过构建内外多面体近似集逐步逼近可接受的光伏配置集合。文献\cite{qiu2024twostage}采用两阶段鲁棒优化处理光伏承载力评估中的决策依赖不确定性，有效克服了经典算法在决策依赖不确定性影响下的迭代振荡和非收敛问题。
+
+在提升策略方面，现有研究从源-网-荷-储多维度探索承载力提升路径。文献\cite{cao2021riskaverse}提出了考虑可再生能源并网位置不确定性的风险规避型储能规划方法，建立了三层随机规划模型，通过列生成与约束生成（C\&CG）算法实现高效求解。文献\cite{liang2023multiobjective}研究了统一潮流控制器（UPFC）在交直流输电系统中的优化配置，通过多目标混合整数凸规划方法提升可再生能源消纳能力。文献\cite{jiang2023feasible}提出了配电网可行运行域（FOR）的概念，通过二次型解析表达式刻画热稳定和电压约束边界，为承载力评估提供了新的几何分析视角。文献\cite{lee2024active}提出了基于主动学习的承载力分析方法，通过数据驱动框架纳入DER采纳模式和运行方式的社会经济因素，实现了更准确、更现实的承载力建模。
+
+\subsubsection{输电网承载力与优化调度研究}
+相较于配电网，输电网承载力评估研究相对薄弱，但近年来随着高比例可再生能源在输电层面的接入需求日益增长，该领域逐渐受到关注。输电网承载力评估面临与配电网显著不同的技术挑战：输电网拓扑结构复杂、潮流分布相互耦合性强、功角稳定约束突出，且高压直流输电（HVDC）和柔性交流输电系统（FACTS）等设备的引入进一步增加了分析难度。
+
+在优化潮流模型方面，文献\cite{fan2024improving}从KKT最优性条件出发，提出了基于偏差因子改进的线性最优潮流（OPF）模型，指出传统线性化方法仅对非梯度项进行一阶泰勒展开而忽略梯度项的高阶分量会导致显著误差，通过补偿梯度项的缺失一阶分量有效提升了线性OPF模型的计算精度。文献\cite{tian2019recover}针对二阶锥规划（SOCP）松弛在最优潮流问题中不精确的情况，提出了基于差分凸规划（DCP）的可行解恢复算法，通过惩罚凸凹过程（CCP）高效恢复全局或近全局最优解。文献\cite{yuan2019secondorder}基于锥松弛、泰勒级数展开和McCormick包络技术，提出了三种改进的二阶锥交流最优潮流模型，通过放宽原SOC-ACOPF模型的假设条件显著提高了求解精度，且适用于环网和辐射状网络。
+
+在输电网承载力评估方面，文献\cite{maximization2024renewable}提出了考虑能量市场和灵活性市场参与的可再生能源承载力最大化双层优化模型，揭示了可再生能源通过参与灵活性市场获取额外收益、进而提升并网承载能力的机制。文献\cite{investigating2023efficacy}系统比较了确定性、随机性和优化类承载力评估方法在输电系统中的有效性，研究发现传统优化方法在不确定性条件下存在高估承载力、实施风险较高的局限，强调了风险感知评估方法在输电网承载力分析中的必要性。文献\cite{applsci2022hosting}针对输电系统承载极限评估问题，提出了考虑HVDC接入的随机性评估方法，通过概率化方法量化大规模可再生能源并网对输电断面传输能力的影响。
+
+此外，文献\cite{weng2022fixed}基于Kantorovich不动点定理提出了配电网电压稳定裕度估计技术，为电压稳定性约束下的承载力评估提供了理论支撑；文献\cite{cui2019solvability}通过复数域不动点方程的收缩性分析，给出了潮流方程解的存在唯一性强充分条件，为评估电网可解性边界提供了分析工具。这些理论成果为构建输电网承载力评估的数学基础提供了重要参考。
+
+\subsubsection{数据中心与电力系统协同优化研究}
+数据中心与电力系统的协同优化是近年来兴起的研究热点，随着“东数西算”等国家战略的推进，算力与电力的深度融合已成为新型电力系统发展的重要趋势。现有研究主要从数据中心能耗管理、需求响应能力挖掘、与可再生能源协同调度三个维度展开。
+
+在能耗管理方面，数据中心作为典型的高能耗设施，其功耗主要由IT设备（服务器、存储、网络）和配套基础设施（制冷、供电、照明）两部分构成。研究表明，数据中心的功率消耗与其处理的算力任务量之间存在近似线性映射关系，这为通过任务调度实现功耗控制提供了理论基础。文献通过建立数据中心能耗模型，分析了不同负载率下的电源使用效率（PUE）特性，揭示了优化任务分配对于降低整体能耗的重要作用。
+
+在需求响应方面，数据中心负荷具有独特的可调度特性：通过任务调度、负载迁移、计算延迟等技术手段，可在时空维度上灵活调整功耗。这种特性使得数据中心既是高耗能负荷，又是潜在的灵活性资源。文献研究表明，数据中心可在保证服务质量（QoS）的前提下，通过将非实时计算任务转移至电价低谷时段执行，实现削峰填谷、降低用电成本的目标。部分研究进一步探讨了数据中心作为虚拟储能参与电网调频辅助服务的可能性，论证了其提供快速频率响应的技术可行性。
+
+在与可再生能源协同方面，数据中心被认为是一种理想的可再生能源消纳载体。文献提出了数据中心与风电、光伏协同调度框架，通过将计算任务追踪可再生能源出力曲线，实现了可再生能源的就地消纳和数据中心碳足迹的降低。然而，现有研究多从经济性角度出发，关注运营成本最小化或可再生能源利用率最大化，较少考虑电网安全约束对数据中心接入能力的限制。
+
+然而，现有研究仍存在以下明显不足：（1）现有输电网承载力研究主要针对常规负荷或分布式电源，鲜有针对数据中心这类兼具高能耗与时空转移特性负荷的承载力评估方法；（2）现有数据中心与电网协同研究多聚焦于经济优化调度，缺乏从电网安全约束视角出发的承载力评估框架；（3）数据中心任务调度的通信带宽约束、延迟容忍度等关键参数对电网承载力的影响机制尚不明确；（4）现有研究未充分考虑数据中心之间通过广域网进行任务迁移时的通信延迟和带宽限制，以及这些约束与电网潮流约束之间的耦合关系。
+
+\subsection{本文主要贡献}
+针对上述研究空白，本文围绕输电网对数据中心的承载力评估问题，开展了系统性研究，主要贡献包括：
+
+（1）构建了输电网对数据中心的承载力评估框架。针对网架结构固定、数据中心数量确定的场景，建立了综合考虑电网安全约束与数据中心运行约束的承载力评估模型，提出了基于二阶锥松弛的凸优化求解方法，实现了输电网对数据中心承载能力的量化评估。
+
+（2）建立了适配时空转移负荷的精细化承载力评估模型。充分考虑数据中心负荷的时空转移特性，构建了计及任务调度、负载迁移、通信带宽约束的数据中心运行模型，并将其与输电网潮流约束耦合，形成了电-算联合优化下的承载力评估方法。
+
+（3）揭示了关键参数对承载力的影响机理。系统研究了数据中心负荷模型中通信带宽上限、任务延迟容忍度等关键参数对输电网承载力的影响规律，为数据中心规划设计和电网运行控制提供了理论依据。
+
+本文后续章节安排如下：第2节建立数据中心负荷运行模型，包括任务调度模型和任务-功率映射模型；第3节构建输电网对数据中心承载力评估模型，给出承载力定义、评估指标和数学模型；第4节通过算例分析验证所提方法的有效性；第5节总结全文并展望未来研究方向。
+
+\section{数据中心负荷运行模型}
+\subsection{数据中心任务调度模型}
+为刻画数据中心负载在时空维度上的灵活迁移机制，本文构建了算力任务时空转移模型。模型定义$q^{(d)}_{t,u}$为时段$t$内算力节点$u$的第$d$级缓存队列任务量，$p^{(d)}_{t,u}$为对应的本地处理量，$y^{(d)}_{t, u\rightarrow v}$为从节点$u$迁移至节点$v$的第$d$级缓存任务量，$r^{(d)}_{t,u}$为时段$t$结束后剩余的缓存任务量。任务到达量、队列、缓存、任务处理量变量关系如\cref{fig:timetransfer}所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{\detokenize{pic/时间转移算力任务示例.png}}
+    \caption{时间转移算力任务示例}
+    \label{fig:timetransfer}
+\end{figure}
+
+\cref{fig:timetransfer}描述了任务处理最高延时在3倍时间间隔内（$D \leq 2$）时，任务在时间上的平移方式。为避免任务在不同算力中心之间来回传递，模型引入多级缓存机制，对任务做上标记号$(d)$表征任务寿命状态，这种建模方式是纯线性的，有利于大规模求解。
+
+队列动态方程如下。对于零级缓存（$d=0$），其任务来源包括本地到达任务及来自其他节点的迁移任务：
+\begin{equation}
+q^{(0)}_{t,u} = \lambda_{t,u} + \sum_{v:(v,u)\in\mathcal E} y^{(0)}_{t, v\rightarrow u}, \quad \forall u\in U,\; t\in T_{\text{set}}
+\end{equation}
+
+对于更高级缓存（$d\geq 1$），其任务来源于前一时段剩余任务及迁移任务：
+\begin{equation}\label{eq:queue_dynamics}
+\begin{split}
+q^{(d)}_{t,u} &= r^{(d-1)}_{t-1,u} + \sum_{v:(v,u)\in\mathcal E} y^{(d)}_{t, v\rightarrow u}, \\
+&\quad \forall u\in U,\; d=1,\dots,D,\; t=1,\dots,T-1
+\end{split}
+\end{equation}
+
+缓存队列的剩余任务量为：
+\begin{equation}
+r^{(d)}_{t,u} = q^{(d)}_{t,u} - p^{(d)}_{t,u} - \sum_{v:(u,v)\in\mathcal E} y^{(d)}_{t, u\rightarrow v}, \quad \forall u,\; d,\; t\in T_{\text{set}}
+\end{equation}
+
+最高级缓存清零约束确保任务在有限时间内被处理完毕：
+\begin{equation}
+r^{(D)}_{t,u}=0, \quad \forall u\in U,\; t\in T_{\text{set}}
+\end{equation}
+
+任务迁移受限于节点间通信带宽：
+\begin{equation}
+s\sum_{d=0}^{D} y^{(d)}_{t, u\rightarrow v} \le \bar B_{t,uv}, \quad \forall (u,v)\in\mathcal E,\; t\in T_{\text{set}}
+\end{equation}
+
+本地处理量受限于节点最大处理能力：
+\begin{equation}\label{eq:processing_capacity}
+\sum_{d=0}^{D} p^{(d)}_{t,u} \le \mu_{\max,u}, \quad \forall u \in U, \forall t\in T_{\text{set}}
+\end{equation}
+
+假设承载力评估中各数据中心业务分布不变，且各数据中心业务增速与扩建增速一致，评估该假设下电网的承载力上限。任务到达量通过全局缩放因子$scale$与基础分布参数关联：
+\begin{equation}
+\lambda_{t,u} = \lambda^{\text{shape}}_{t,u} \cdot scale, \quad \forall u\in U,\; t\in T_{\text{set}}
+\end{equation}
+
+周期性闭环约束保证调度周期末与初始状态一致：
+\begin{equation}
+q^{(d)}_{T-1,u}=q^{(d)}_{0,u}, \quad \forall u\in U,\; d=0,\dots,D
+\end{equation}
+
+此外，所有变量需满足非负约束和初始条件约束。该模型通过多级缓存机制实现任务在时间维度上的延迟处理，通过节点间迁移实现空间维度上的负荷转移，为后续承载力评估提供了灵活的负荷建模基础。
+
+\subsection{数据中心任务-功率映射模型}
+数据中心的功率消耗与其处理的算力任务量之间存在线性映射关系：
+\begin{equation}
+\begin{split}
+P_{IDC, i, t}^\omega &= \alpha_{u, t} \sum_{u \in U_i}\sum_{d=0}^{D} p^{(d),\omega}_{t,u} + \beta_{u, t}, \\
+&\quad \forall \omega \in \Omega, \forall i \in IDC, \forall t \in T_{\text{set}}
+\end{split}
+\end{equation}
+其中，$\alpha_{u,t}$为任务处理功率系数，$\beta_{u,t}$为基础功耗（包括冷却系统、网络设备等固定能耗）。该模型为电网承载力评估提供准确的负荷输入。
+
+\section{输电网对数据中心承载力评估模型}
+\subsection{输电网对数据中心承载力定义及指标}
+输电网对数据中心的承载力是指在满足电网安全运行约束条件下，电网所能承载的最大数据中心负荷。本文从承载力定义和评估指标两个维度进行刻画：在固定的网架结构和数据中心数量配置下，考虑数据中心负荷的时空转移特性，通过优化任务调度和空间迁移，在满足通信带宽和任务延迟容忍度约束下，评估电网所能承载的最大数据中心负荷；在承载力指标方面，综合考虑电网的电压稳定性和线路传输容量约束，建立承载力评估指标。
+
+
+承载力评估指标$hc$定义为所有场景、所有时刻下数据中心总功耗的最小值：
+\begin{equation}
+\begin{split}
+hc &= \min_{\omega \in \Omega, t \in T_{\text{set}}} \sum_{i \in IDC} P_{IDC, i, t}^\omega
+\end{split}
+\end{equation}
+该指标反映了在最不利场景下电网的承载能力，保证了评估结果的鲁棒性。
+
+\textbf{电压稳定指标}：为保证电网的电压质量，所有节点在所有场景和时刻下的电压平方值需满足上下限约束：
+\begin{equation}
+U_{i,\min} \leq U_{i,t}^\omega \leq U_{i,\max}
+\end{equation}
+其中$U_{i,\min}$和$U_{i,\max}$分别为节点$i$电压平方的下限和上限，对应电压幅值范围$(V_{i,\min})^2 \leq U_{i,t}^\omega \leq (V_{i,\max})^2$。该指标确保电网在承载数据中心负荷时维持安全的电压水平。
+
+\textbf{传输容量指标}：输电线路的传输容量受视在功率上限约束。对于支路$(i,j)$，其在时刻$t$场景$\omega$下的视在功率需满足：
+\begin{equation}
+\begin{split}
+\sqrt{(P_{ij,t}^\omega)^2 + (Q_{ij,t}^\omega)^2} \leq S_{ij,\max}
+\end{split}
+\end{equation}
+其中$S_{ij,\max}$为支路$(i,j)$的视在功率上限（MVA）。该指标防止线路过载，保证电网的热稳定性和长期运行安全性。
+
+\subsection{基于场景削减的典型日曲线获取方法}
+
+为在保证时序特征表达能力的前提下降低模型求解规模，本文采用后向场景削减法（Backward Scenario Reduction, BSR）构建典型日集合。设原始日场景集为$\{\boldsymbol{\phi}^{(r)}\}_{r\in\mathcal{R}}$，其中$\boldsymbol{\phi}^{(r)}\in\mathbb{R}^{T}$表示原始场景$r$在$T$个离散时段上的功率曲线向量，$N_R=|\mathcal{R}|$为初始场景总数，且每个原始场景的初始发生概率为$\pi_r^{(0)}=1/N_R$。
+
+场景削减的核心目标是在“场景规模可控”与“统计特征保持”之间取得平衡，即在最大限度保留原始场景波动形态与概率分布的前提下，将高维样本压缩为少量典型场景。与直接构造聚类中心的方法相比，BSR方法保留了原始样本中的真实运行轨迹，因而具备更好的物理可解释性。
+
+为消除不同节点功率量纲差异对形态聚类的干扰，首先对所有日曲线执行min-max归一化处理，并采用欧氏距离刻画场景间的相似度：
+\begin{equation}
+\delta_{r\ell}=\left\|\hat{\boldsymbol{\phi}}^{(r)}-\hat{\boldsymbol{\phi}}^{(\ell)}\right\|_2
+\end{equation}
+其中，$\hat{\boldsymbol{\phi}}^{(r)}$和$\hat{\boldsymbol{\phi}}^{(\ell)}$为归一化后的场景向量。该处理使得距离度量更聚焦于曲线的峰谷结构与时序变化趋势。
+
+BSR算法采用迭代剔除策略。在第$\nu$轮迭代中，对当前场景集合中的任意场景$r$，计算其与其余保留场景的最短距离$\min_{\ell\neq r}\delta_{r\ell}$，并定义削减代价函数：
+\begin{equation}
+c_r^{(\nu)}=\pi_r^{(\nu)}\min_{\ell\neq r}\delta_{r\ell}
+\end{equation}
+每次迭代选择削减代价$c_r^{(\nu)}$最小的场景$r^-$予以剔除。剔除后，为保证系统总概率守恒，将场景$r^-$的概率累加至与其距离最近的保留场景$r^+$中，即发生概率的转移更新：
+\begin{equation}
+\pi_{r^+}^{(\nu+1)}=\pi_{r^+}^{(\nu)}+\pi_{r^-}^{(\nu)}
+\end{equation}
+重复上述“评估-剔除-概率转移”过程，直至剩余场景数降至预设规模$N_{\mathrm{rep}}$。本文取$N_{\mathrm{rep}}=5$，即最终保留5个典型日场景。该准则实质上优先剔除“发生概率较小且与其他场景高度相似”的冗余样本，从而在压缩模型维度的同时实现信息损失的最小化。
+
+最终提取的$N_{\mathrm{rep}}$个典型日场景及其概率权重，将直接作为后续多场景优化模型的边界条件输入，在保障评估结果代表性的同时显著提升求解效率。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/风电典型日曲线_海湾石风电场.png}
+    \caption{某南方沿海地区陆上风电场典型日曲线（5场景）}
+    \label{fig:wind_coastal}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/光伏与数据中心典型日曲线_九岗光伏电站.png}
+    \caption{某分布式光伏集群典型日曲线（5场景）}
+    \label{fig:pv_cluster}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/智良站10kV备用线528_典型曲线.png}
+    \caption{某数据中心1典型日曲线（5场景）}
+    \label{fig:idc_1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/云航站10kVF11线_典型曲线.png}
+    \caption{某数据中心2典型日曲线（5场景）}
+    \label{fig:idc_2}
+\end{figure}
+
+\cref{fig:wind_coastal,fig:pv_cluster}展示了典型源侧场景的日内波动特征。陆上风电场功率受风速扰动影响明显，曲线在全天范围内呈现随机起伏、多峰切换和局部尖峰特征，不同场景之间的差异主要体现在出力时段与峰值幅度上，能够较好反映风资源的不确定性；分布式光伏集群则呈现出典型的“零值—爬坡—单峰—回落”形态，夜间出力为零，日间在中午前后达到峰值，且不同场景的峰值高度和持续时间差异较大，体现了辐照强度与云量变化对出力的影响。相比之下，\cref{fig:idc_1,fig:idc_2}所示数据中心负荷曲线全天维持非零水平，波动幅度相对有限，整体表现为较稳定的基荷特征，仅在部分时段出现小幅阶梯式变化，说明数据中心负荷可作为连续、刚性的典型用电对象参与承载力评估。上述典型日曲线为后续多场景承载力优化模型提供了兼具波动性与稳定性的边界条件输入。
+
+\subsection{输电网对数据中心承载力评估模型}
+本节构建综合考虑网架约束、数据中心运行特性和通信带宽限制的承载力评估模型。该模型通过二阶锥松弛将非凸的交流潮流问题转化为可高效求解的凸优化问题，同时耦合数据中心任务调度模型，实现电网运行与数据中心负载的协同优化。
+
+\subsubsection{数学模型}
+承载力评估模型的目标是最大化全局承载力下界$hc$，其数学表述如下：
+
+\textbf{目标函数：}
+\begin{equation}\label{eq:obj}
+\min \quad -hc
+\end{equation}
+\begin{equation}\label{eq:hc_constraint}
+\begin{split}
+hc &\leq \sum_{i \in IDC} P_{IDC, i, t}^\omega, \\
+&\quad \forall \omega \in \Omega, \forall t \in T_{\text{set}}
+\end{split}
+\end{equation}
+
+\textbf{环网潮流约束：}
+\begin{equation}\label{eq:aux_def}
+\begin{split}
+T_{ij, t}^\omega &= V_{i, t}^\omega V_{j, t}^\omega \cos \theta_{ij, t}^\omega, \\
+Z_{ij, t}^\omega &= V_{i, t}^\omega V_{j, t}^\omega \sin \theta_{ij, t}^\omega, \\
+U_{i, t}^\omega &= (V_{i, t}^\omega)^2
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:power_balance_P}
+\begin{split}
+&P_{G, i, t}^\omega - P_{L, i, t}^\omega - P_{IDC, i, t}^\omega - U_{i, t}^\omega G_{ii} \\
+&\quad - \sum_{\substack{j=1 \\ j \neq i}}^{n} \left( T_{ij, t}^\omega G_{ij} + Z_{ij, t}^\omega B_{ij} \right) = 0, \qquad \forall \omega, i, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:power_balance_Q}
+\begin{split}
+&Q_{G, i, t}^\omega - Q_{L, i, t}^\omega + U_{i, t}^\omega B_{ii} \\
+&\quad - \sum_{\substack{j=1 \\ j \neq i}}^{n} \left( Z_{ij, t}^\omega G_{ij} - T_{ij, t}^\omega B_{ij} \right) = 0, \\
+&\qquad \forall \omega, i, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:soc}
+\begin{split}
+&\left\| 2T_{ij, t}^\omega; 2Z_{ij, t}^\omega; U_{i, t}^\omega - U_{j, t}^\omega \right\|_2 \\
+&\qquad \leq U_{i, t}^\omega + U_{j, t}^\omega, \quad \forall \omega, (i,j) \in B, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:symmetry}
+T_{ij, t}^\omega = T_{ji, t}^\omega, \quad Z_{ij, t}^\omega = -Z_{ji, t}^\omega, \quad \forall \omega, (i,j) \in B, t
+\end{equation}
+\begin{equation}\label{eq:angle_ref}
+\begin{split}
+\sum_{(i,j) \in \Omega_{B_k}} & \left[ \arctan \left( \frac{Z_{ij, t}^{\omega,0}}{T_{ij, t}^{\omega,0}} \right) \right. \\
+& \left. + \frac{ T_{ij, t}^{\omega,0} Z_{ij, t}^\omega - Z_{ij, t}^{\omega,0} T_{ij, t}^\omega }{ (T_{ij, t}^{\omega,0})^2 + (Z_{ij, t}^{\omega,0})^2 } \right] = 0, \\
+&\quad \forall \omega, k, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:diagonal}
+\begin{split}
+T_{ii, t}^\omega &= U_{i, t}^\omega, \quad Z_{ii, t}^\omega = 0, \\
+&\quad \forall \omega, i, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:voltage_limits}
+U_{i, \min} \leq U_{i, t}^\omega \leq U_{i, \max}, \quad \forall \omega, i, t
+\end{equation}
+\begin{equation}\label{eq:gen_limits}
+\begin{split}
+P_{Gi, \min} &\leq P_{G, i, t}^\omega \leq P_{Gi, \max}, \\
+Q_{Gi, \min} &\leq Q_{G, i, t}^\omega \leq Q_{Gi, \max}, \\
+&\quad \forall \omega, i, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:slack_bus}
+U_{0,t}^\omega = 1, \quad \forall \omega, t
+\end{equation}
+\begin{equation}\label{eq:branch_flow_P}
+\begin{split}
+P_{ij, t}^\omega &= -U_{i, t}^\omega G_{ij} + \left( T_{ij, t}^\omega G_{ij} + Z_{ij, t}^\omega B_{ij} \right), \\
+&\quad \forall \omega, (i,j) \in B, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:branch_flow_Q}
+\begin{split}
+Q_{ij, t}^\omega &= U_{i, t}^\omega B_{ij} + \left( -T_{ij, t}^\omega B_{ij} + Z_{ij, t}^\omega G_{ij} \right), \\
+&\quad \forall \omega, (i,j) \in B, t
+\end{split}
+\end{equation}
+其中，$\alpha=\sqrt{2}+1$。
+\begin{equation}\label{eq:branch_capacity}
+\begin{split}
+\alpha \left| P_{ij, t}^\omega \right| + \left| Q_{ij, t}^\omega \right| &\leq \alpha S_{ij}^{\max}, \\
+\left| P_{ij, t}^\omega \right| + \alpha \left| Q_{ij, t}^\omega \right| &\leq \alpha S_{ij}^{\max}, \\
+&\qquad \forall \omega, (i,j) \in B, t
+\end{split}
+\end{equation}
+\textbf{数据中心任务调度约束：}
+\begin{equation}\label{eq:task_arrival}
+\begin{split}
+\lambda_{t,u}^\omega &= \lambda_{t,u}^{\omega,\text{shape}} \cdot scale, \\
+&\quad \forall \omega, t, u \in U
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:queue_0}
+q^{(0),\omega}_{t,u} = \lambda_{t,u}^\omega + \sum_{v:(v,u)\in\mathcal{E}} y^{(0),\omega}_{t, v\rightarrow u}, \quad \forall \omega, u, t
+\end{equation}
+\begin{equation}\label{eq:queue_d}
+\begin{split}
+q^{(d),\omega}_{t,u} &= r^{(d-1),\omega}_{t-1,u} + \sum_{v:(v,u)\in\mathcal{E}} y^{(d),\omega}_{t, v\rightarrow u}, \\
+&\quad \forall \omega, u, d=1,\dots,D, t=1,\dots,T-1
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:initial}
+q^{(d),\omega}_{0,u}=0, \quad \forall \omega, u, d=1,\dots,D
+\end{equation}
+\begin{equation}\label{eq:residual}
+\begin{split}
+r^{(d),\omega}_{t,u} &= q^{(d),\omega}_{t,u} - p^{(d),\omega}_{t,u} - \sum_{v:(u,v)\in\mathcal{E}} y^{(d),\omega}_{t, u\rightarrow v}, \\
+&\quad \forall \omega, u, d, t
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:residual_nonneg}
+r^{(d),\omega}_{t,u}\ge 0, \quad \forall \omega, u, d, t
+\end{equation}
+\begin{equation}\label{eq:max_delay}
+r^{(D),\omega}_{t,u}=0, \quad \forall \omega, u, t
+\end{equation}
+\begin{equation}\label{eq:bandwidth}
+s\sum_{d=0}^{D} y^{(d),\omega}_{t, u\rightarrow v} \le B_{\max}, \quad \forall \omega, (u,v)\in\mathcal{E}, t
+\end{equation}
+\begin{equation}\label{eq:nonneg}
+p^{(d),\omega}_{t,u}\ge 0,\; y^{(d),\omega}_{t, u\rightarrow v}\ge 0, \quad \forall \omega, u,(u,v), t, d
+\end{equation}
+\begin{equation}\label{eq:periodic}
+q^{(d),\omega}_{T-1,u}=q^{(d),\omega}_{0,u}, \quad \forall \omega, u, d
+\end{equation}
+\begin{equation}\label{eq:arrival_nonneg}
+\lambda_{t,u}^\omega \ge 0, \quad \forall \omega, u, t
+\end{equation}
+\begin{equation}\label{eq:capacity}
+\sum_{d=0}^{D} p^{(d),\omega}_{t,u} \le \mu_{\max,u}, \quad \forall \omega, u, t
+\end{equation}
+\begin{equation}\label{eq:IDC_power}
+\begin{split}
+P_{IDC, i, t}^\omega &= \alpha_{u, t} \sum_{u \in U_i}\sum_{d=0}^{D} p^{(d),\omega}_{t,u} + \beta_{u, t}, \\
+&\quad \forall \omega, i \in IDC, t
+\end{split}
+\end{equation}
+
+\subsubsection{约束描述}
+上述方程\cref{eq:obj}--\cref{eq:IDC_power}构成完整的输电网对数据中心承载力评估模型。模型中的约束可分为三类：
+
+\textbf{目标函数相关约束：}\cref{eq:obj}定义优化目标为最大化全局承载力下界$hc$，等价于最小化$-hc$。\cref{eq:hc_constraint}确保$hc$不超过所有节点数据中心在任意场景、任意时刻的总功耗。
+
+\textbf{环网潮流约束：}\cref{eq:aux_def}定义辅助变量$T_{ij,t}^\omega$、$Z_{ij,t}^\omega$和$U_{i,t}^\omega$与物理量的关系，其中$V_{i,t}^\omega$为节点$i$电压幅值，$\theta_{ij,t}^\omega$为支路$(i,j)$相角差。\cref{eq:power_balance_P}和\cref{eq:power_balance_Q}为节点有功和无功功率平衡方程，确保发电、负荷和网损之和为零。\cref{eq:soc}为二阶锥松弛约束，将非凸的电压相角关系转化为凸约束。\cref{eq:symmetry}确保辅助变量的对称性，$T_{ij,t}$对称，$Z_{ij,t}$反对称。\cref{eq:angle_ref}为相角参考约束，对第$k$个环中所有支路的相角求和为0，消除潮流方程的旋转不变性，其中$T_{ij,t}^{\omega,0}$、$Z_{ij,t}^{\omega,0}$为辅助变量的初始值或参考值。\cref{eq:diagonal}定义对角线元素，$T_{ii,t}=U_{i,t}$，$Z_{ii,t}=0$。\cref{eq:voltage_limits}和\cref{eq:gen_limits}为运行安全约束，包括电压幅值、有功发电和无功发电的上下限。\cref{eq:slack_bus}设定参考节点电压为标幺值1。\cref{eq:branch_flow_P}和\cref{eq:branch_flow_Q}为支路有功和无功功率流方程。\cref{eq:branch_capacity}为线路容量约束，对支路视在功率上限采用外接八边形保守线性化。该方法以参数$\alpha=\sqrt{2}+1$构造两组绝对值不等式，在平面上形成外接于圆形容量边界 $P_{ij,t}^{\omega 2}+Q_{ij,t}^{\omega 2}\le (S_{ij}^{\max})^2$ 的凸八边形，从而以线性约束近似原始二次容量约束并保持模型的可解性。
+
+\textbf{数据中心任务调度约束：}\cref{eq:task_arrival}定义任务到达量，通过缩放因子$scale$对基础任务分布进行缩放。\cref{eq:queue_0}为第0级缓存任务量，等于新到达任务量加上从其他节点迁移来的任务量。\cref{eq:queue_d}为第$d$级缓存任务量状态更新方程（$d \geq 1$），等于上一时段剩余任务加上迁移来的任务。\cref{eq:initial}为初始条件，0时刻除第0级外的其他级缓存为空。\cref{eq:residual}为缓存剩余任务量更新方程，等于缓存任务量减去处理量和迁移出量。\cref{eq:residual_nonneg}确保缓存剩余任务量非负。\cref{eq:max_delay}为最高级缓存清零约束，确保所有任务最终都被处理。\cref{eq:bandwidth}为带宽约束，所有级别任务的总迁移量不超过带宽上限。\cref{eq:nonneg}确保任务处理量和迁移量非负。\cref{eq:periodic}为周期性闭环约束，适用于周期性调度场景。\cref{eq:arrival_nonneg}确保任务到达量非负。\cref{eq:capacity}为单时段处理能力约束，所有级别任务的总处理量不超过最大处理能力。\cref{eq:IDC_power}为数据中心功耗模型，功耗与处理的任务量成线性关系。
+
+该模型通过二阶锥松弛实现了高效求解，同时准确刻画了数据中心负荷的时空转移特性对电网承载能力的影响。
+
+\section{算例分析}
+通过典型算例验证所提出的输电网对数据中心承载力评估方法的有效性，分析不同参数对承载力的影响。
+
+\subsection{算例系统设置}
+本文采用改进的 IEEE 39 节点输电系统作为算例基础，如\cref{fig:ieee39_system}所示，参考系统包含 39 个母线、10 台发电机和 46 条支路。本文将全网发电机容量统一放大至原值的 2 倍，以诱发潜在线路阻塞并增强算力任务跨区域调度与延迟转移需求，从而更充分地评估承载力随通信带宽和任务延迟容忍度变化的特性。随后，将 18 号母线和 25 号母线分别作为风电、光伏注入节点，将 24 号母线和 30 号母线作为数据中心接入节点，并将全网母线电压上限统一调整为标幺值 1.1。线路容量参数基于标准 39 节点额定容量参数值，并在优化模型中施加外接八边形线路容量约束。评估场景采用前文“基于场景削减的典型日曲线获取方法”的结果，最终获得 5 个典型日场景，覆盖风光出力和数据中心负荷的不同运行工况。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{pic/主网数据中心承载力评估IEEE39节点电网图.png}
+    \caption{IEEE 39 节点主网数据中心承载力评估算例系统}
+    \label{fig:ieee39_system}
+\end{figure}
+
+在承载力评估结果对比部分，数据中心基础参数按源码默认设置取值，如表\ref{tab:idc_base_params}所示。对于本节的基准算例，通信带宽上限$B_{\max}$采用默认值 0，最大时延等级$D$采用默认值 0，即不允许跨节点迁移和跨时段延迟处理，从而突出电网自身在给定风光与负荷场景下对数据中心负荷的原始承载边界。后续在带宽与时延参数敏感性分析中，再将$B_{\max}$与$D$作为可变参数进行扫描，以考察时空调度灵活性对承载力提升的影响。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{基准算例中数据中心主要参数设置}
+    \label{tab:idc_base_params}
+    % 临时增大列间距。在两栏排版中，约 25-30pt 通常能让两列分布在栏目两侧
+    \setlength{\tabcolsep}{28pt} 
+    \begin{tabular}{cc}
+        \toprule
+        参数 & 取值 \\
+        \midrule
+        $IDC$ & $\{24,\,30\}$ \\
+        $\lambda_{\mathrm{local}}$ & $\{\lambda_{\mathrm{dc0}},\,\lambda_{\mathrm{dc1}}\}$ \\
+        $\mathcal{E}$ & $\{(0,1),\,(1,0)\}$ \\
+        $B_{\max}$ & $\{(0,1){:}0,\,(1,0){:}0\}$ \\
+        $s$ & 1.0 \\
+        $D$ & $(0,\,0)$ \\
+        $\mu_{\max}$ & $(5000.0,\,5000.0)$ \\
+        $\alpha$ & 0.5 \\
+        $\beta$ & 0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+其中，$IDC$与$\mathcal{E}$分别对应前文集合定义中的数据中心电力节点集合和数据中心通信连接集合；本算例取$IDC=[24,\,30]$，表示两座数据中心分别接入24号与30号母线，并通过$\mathcal{E}=[(0,1),\,(1,0)]$构成双向任务迁移结构。本地任务到达曲线$\lambda_{\mathrm{local}}$分别对应两座数据中心的时序到达负荷，最大处理能力统一取$\mu_{\max}=[5000.0,\,5000.0]$，设置相当大的处理能力上限，在不影响评估输电网数据中心承载力同时，设置变量数值边界方便求解；同时取$\alpha=0.5$、$\beta=0$以刻画任务处理功率与负载规模之间的线性关系。由于基准算例设置$B_{\max}=0$且$D=[0,\,0]$，模型中不考虑跨节点迁移与跨时段延迟处理，从而更突出电网侧约束对承载力边界的直接影响。
+
+\subsection{承载力评估结果对比}
+如\cref{fig:pidc_envelope.png}所示，在全部场景中，电网承载数据中心负荷的能力差异显著，其最大、最小与平均承载力分别为 1434.17 MW、1272.94 MW和 1370.24 MW。承载力曲线在 10 到 30 时段出现明显谷值，表明这两个时段是系统承载能力的薄弱环节。通过分析对应约束的拉格朗日乘子，分析约束越限情况。发现10到19时段的瓶颈主要在于电压边界约束，4号母线电压取到最低电压边界；而20时段及以后的瓶颈则转变为线路传输容量约束，线路29-38的负载取到容量边界。这揭示了电网承载力主导约束的时变性，为分时段差异化调控提供了依据。蓝色曲线簇是时序承载力曲线。该曲线量化了电网承载能力在96时段内的波动，其波谷直接对应着因电压或线路约束引发的短时承载瓶颈。它服务于电网短期调度，是制定日内滚动计划、实施需求侧响应的直接依据。例如，在承载力充裕的40至80时段，可激励数据中心提升负荷；而在承载力紧张的20时段，则可要求其削减负荷。
+
+绿色点划线表示考虑所有的场景组合下，电网所能承载数据中心负荷的最大值，本文将其定义为场景的最大承载力，也是电网全场景最大承载力。红色直线表示全天全场景最小承载力，是时序曲线的最保守值，代表了电网在最不利组合下可承受数据中心负荷的极限值。它是一个硬性、保守的容量上限，服务于规划者与决策者，用于数据中心选址、核准装机规模、电网升级改造可研等中长期决策。规划时，必须确保数据中心的长期最大负荷需求低于此值，以涵盖所有可能的恶劣场景。简言之，时序承载力指导如何用好现有资源，而最小承载力则界定最差情况下能用多少。将两者结合，方能实现算力中心在安全边界内，发挥最大价值的发展模式。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/pidc_envelope.png}
+    \caption{多场景承载力时序图（无负荷灵活性）}
+    \label{fig:pidc_envelope.png}
+\end{figure}
+
+不同场景组合下的最小承载力分布如\cref{fig:scenario_combination_heatmap}热力图所示，其值域范围为1272.94~1434.17 MW，呈现出显著的空间分异特征。高承载力区域（如深色所示）多集中于场景2与场景3的组合，这通常对应光伏高出力与数据中心负荷低需求的协同场景；而低承载力区域（如浅色所示）则多见于场景1与场景4的组合，往往源于光伏出力低迷与数据中心负荷高峰的叠加效应。这验证了承载力是“源-荷-网”多重因素复杂博弈的结果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{pic/scenario_combination_heatmap.png}
+    \caption{多场景承载力热力图（无负荷灵活性）}
+    \label{fig:scenario_combination_heatmap}
+\end{figure}
+
+\subsection{带宽与时延参数敏感性分析}
+
+算力-电力协同调度通过时间维度的任务延迟处理与空间维度的任务迁移与异地处理，可有效缓解电力供需的时空不平衡。在用电紧缺或线路容量受限场景下，将计算任务延后执行或迁移至其他节点，能够降低局部电网的瞬时负荷压力，从而提高输电网对数据中心的承载能力。上述调度策略的实施依赖于两个关键条件：一是任务具备可延迟执行的时间裕度，二是节点间具备任务传输的通信能力。本文采用通信带宽上限$B_{\max}$与任务延迟容忍度$D$分别刻画空间迁移能力与时间调度裕度，二者通过约束计算任务的可空间迁移量与可延迟时间，间接影响承载力指标$hc$。为检验该作用机制在不同运行条件下的影响情况，本文在最好、适中与最坏三类场景下开展参数敏感性分析。图\ref{fig:best_case_capacity}--\ref{fig:worst_case_capacity}给出了$B_{\max}$与$D$对$hc$的影响热力图，其中横轴为$B_{\max}$（job/period），纵轴为$D$（period）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{\detokenize{pic/最好_hc_sensitivity_heatmap.png}}
+    \caption{最好场景下带宽与时延对承载力的影响}
+    \label{fig:best_case_capacity}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{\detokenize{pic/适中场景_hc_sensitivity_heatmap.png}}
+    \caption{适中场景下带宽与时延对承载力的影响}
+    \label{fig:medium_case_capacity}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{\detokenize{pic/最坏场景_hc_sensitivity_heatmap.png}}
+    \caption{最坏场景下带宽与时延对承载力的影响}
+    \label{fig:worst_case_capacity}
+\end{figure}
+
+三类场景下的结果均表明：随$B_{\max}$与$D$增大，承载力$hc$整体呈上升趋势，但二者的增益特征存在差异。以$B_{\max}=0$、$D=0$为基准，当$B_{\max}$由0增加至40 job/period时，最好、适中与最坏场景下$hc$分别提高125.97\%、119.68\%和127.01\%；当$B_{\max}=0$且$D$由0增加至10 period时，上述三类场景下$hc$分别提高21.14\%、27.57\%和36.16\%。结果显示，在运行条件更为严苛的场景中，增大可延迟时间对应的承载力增益更为明显，表明时间维调度裕度对承载力提升具有更高贡献。
+
+表\ref{tab:sensitivity_analysis_best}--\ref{tab:sensitivity_analysis_worst}给出了三类场景下带宽与时延参数敏感性分析的定量结果。
+
+\begin{table}[htbp]
+    \centering
+    \caption{最好场景下带宽与时延参数敏感性分析结果}
+    \label{tab:sensitivity_analysis_best}
+    \begin{tabular}{cccc}
+        \toprule
+        参数维度 & 参数值 & 承载力 $hc$ (MW) & 相对基准提升率 (\%) \\
+        \midrule
+        \multirow{5}{*}{带宽$B_{\max}$ (固定$D$=0)}
+        & 2 & 1598.0 & 11.42 \\
+        & 4 & 1761.9 & 22.85 \\
+        & 10 & 2253.6 & 57.13 \\
+        & 20 & 3072.4 & 114.22 \\
+        & 40 & 3240.9 & 125.97 \\
+        \midrule
+        \multirow{5}{*}{时延$D$ (固定$B_{\max}$=0)}
+        & 1 & 1581.9 & 10.30 \\
+        & 3 & 1640.5 & 14.38 \\
+        & 5 & 1689.3 & 17.79 \\
+        & 7 & 1707.9 & 19.08 \\
+        & 10 & 1737.4 & 21.14 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{适中场景下带宽与时延参数敏感性分析结果}
+    \label{tab:sensitivity_analysis_medium}
+    \begin{tabular}{cccc}
+        \toprule
+        参数维度 & 参数值 & 承载力 $hc$ (MW) & 相对基准提升率 (\%) \\
+        \midrule
+        \multirow{5}{*}{带宽$B_{\max}$ (固定$D$=0)}
+        & 2 & 1529.7 & 11.43 \\
+        & 4 & 1686.6 & 22.86 \\
+        & 10 & 2157.2 & 57.14 \\
+        & 20 & 2940.9 & 114.23 \\
+        & 40 & 3015.7 & 119.68 \\
+        \midrule
+        \multirow{5}{*}{时延$D$ (固定$B_{\max}$=0)}
+        & 1 & 1609.2 & 17.22 \\
+        & 3 & 1669.6 & 21.62 \\
+        & 5 & 1701.8 & 23.97 \\
+        & 7 & 1720.9 & 25.36 \\
+        & 10 & 1751.3 & 27.57 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{最坏场景下带宽与时延参数敏感性分析结果}
+    \label{tab:sensitivity_analysis_worst}
+    \begin{tabular}{cccc}
+        \toprule
+        参数维度 & 参数值 & 承载力 $hc$ (MW) & 相对基准提升率 (\%) \\
+        \midrule
+        \multirow{5}{*}{带宽$B_{\max}$ (固定$D$=0)}
+        & 2 & 1418.4 & 11.43 \\
+        & 4 & 1563.9 & 22.86 \\
+        & 10 & 2000.3 & 57.15 \\
+        & 20 & 2727.1 & 114.24 \\
+        & 40 & 2889.6 & 127.01 \\
+        \midrule
+        \multirow{5}{*}{时延$D$ (固定$B_{\max}$=0)}
+        & 1 & 1562.2 & 22.73 \\
+        & 3 & 1615.1 & 26.88 \\
+        & 5 & 1672.5 & 31.39 \\
+        & 7 & 1702.9 & 33.78 \\
+        & 10 & 1733.2 & 36.16 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+综合三类场景可见，提高任务可延迟时间与可空间迁移量均能够提升系统承载力。进一步地，$B_{\max}$与$D$分别通过扩展跨节点迁移能力和延后执行能力，对上述两类调度自由度产生间接约束。在低带宽区间，增大$B_{\max}$可显著提高承载力；在高带宽区间，其边际增益逐步减小。相比之下，在更严苛场景中，增大可延迟时间带来的增益更为稳定。该结果表明，在数据中心接入规划与运行优化中，应协同考虑通信资源配置与任务时序调度，以充分释放时空协同调度潜力。
+
+
+上述算例验证了所提模型在不同运行场景下的适用性，并表明通信带宽约束与延迟容忍约束可通过影响任务时空调度自由度，进而改变输电网对数据中心的承载能力。
+
+\section{结论与展望}
+本文针对输电网对数据中心承载力评估问题，建立了计及数据中心时空转移特性的承载力评估模型，并通过实际算例验证了模型的有效性。主要贡献如下：
+
+（1）构建了数据中心负荷的任务时空迁移模型。通过引入多级缓存机制，建立了算力任务在时间与空间维度上的转移模型，实现了任务延迟处理与跨节点迁移的有效刻画；并基于线性能耗模型，构建任务处理量与功率消耗的映射关系，为电网承载力评估提供了准确的负荷建模基础。
+
+（2）建立了输电网对数据中心承载力评估的二阶锥松弛规划模型。模型综合考虑了输电网交流潮流约束、数据中心任务调度约束以及通信带宽限制，采用二阶锥松弛技术处理非凸潮流约束，实现了电网运行与数据中心负载的协同优化，可高效求解输电网对数据中心的最大承载能力。
+
+（3）揭示了通信带宽与任务延迟容忍度对承载力的影响规律。算例分析表明，时空协同调度可显著提升输电网对数据中心的承载能力；在运行条件严苛的场景下，增大任务可延迟时间带来的承载力增益更为显著。该结论为数据中心通信资源配置与任务调度策略优化提供了指导。
+
+本文的研究为数据中心与输电网的协同规划运行提供了理论支撑，但仍存在以下有待深入探索的方向：
+
+（1）本文采用二阶锥松弛处理交流潮流约束，在部分场景下可能存在松弛间隙。后续研究可探索基于半定规划松弛或凸凹过程的精确求解方法，进一步提高承载力评估的精度。
+
+（2）本文假设任务到达分布为已知参数，并基于场景法构建典型场景的任务序列，实际中算力需求具有较强的不确定性。未来研究可结合分布鲁棒优化或随机规划方法，建立考虑需求不确定性的承载力评估模型。
+
+（3）本文仅从电网安全约束角度评估承载力，未涉及经济性考量。后续研究可构建综合考虑投资成本、运行成本与承载能力的多目标优化模型，为数据中心选址与电网扩展规划提供更全面的决策支持。
+
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{src/references}
+
+\clearpage
+\onecolumn
+\appendix
+\section*{A.多场景分析并行求解流程}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{pic/并行化处理_高清.png}
+    \caption{多场景分析并行求解流程图}
+    \label{fig:parallel_flow}
+\end{figure}
+
+如\cref{fig:parallel_flow}所示，若将所有场景统一建模，决策变量规模将随场景数线性膨胀，导致优化问题矩阵维度极高、求解时间过长。为此，本文采用分场景并行求解策略：各场景独立构建优化模型并分配至不同线程并行计算，主进程负责任务调度与结果汇总。该策略将原高维问题解耦为若干低维子问题，在充分利用多核计算资源的同时，避免了大规模矩阵求逆带来的数值稳定性问题。
+
+\end{document}

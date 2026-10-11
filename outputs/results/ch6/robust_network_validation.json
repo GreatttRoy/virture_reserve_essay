@@ -1,0 +1,9 @@
+{
+  "status": "MODULE_INTEGRATION_PASS",
+  "periods": 96,
+  "checked_state_vertices": 768,
+  "max_physical_violation_MW": 2.220446049250313e-14,
+  "SCUC_runtime_s": 0.03738903999328613,
+  "SCED_runtime_s": 0.019141197204589844,
+  "scope": "Synthetic two-bus UC/network fixture. Not the IEEE14/task/consortium experiment."
+}

@@ -1,0 +1,4 @@
+﻿bandwidth_GB_h,delayed_destination_execution,reserve_MW,late_paired_reserve_MWh,objective_CNY,SCUC_runtime_s,SCED_runtime_s,status,scope
+0.0,False,0.0,0.0,26000.000000000015,0.010102987289428711,0.003972053527832031,PASS,"Two-bus 8-period fixture; synthetic offers, not paper result"
+100000.0,False,10.0,0.0,25120.400000000016,0.008217096328735352,0.003384113311767578,PASS,"Two-bus 8-period fixture; synthetic offers, not paper result"
+100000.0,True,10.0,10.019999999999998,25170.300000000025,0.007040977478027344,0.0028519630432128906,PASS,"Two-bus 8-period fixture; synthetic offers, not paper result"

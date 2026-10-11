@@ -1,0 +1,5 @@
+﻿power_scale_MW,money_scale_CNY,row_form,price_CNY_MWh,finite_difference_CNY_MWh,rhs_perturbation_MW,status
+100.0,10000.0,positive_rhs,30.0,30.000000000654836,0.001,PASS
+100.0,10000.0,negative_rhs,30.0,30.000000000654836,0.001,PASS
+10.0,1000.0,positive_rhs,30.0,29.999999998835847,0.001,PASS
+10.0,1000.0,negative_rhs,30.0,29.999999998835847,0.001,PASS

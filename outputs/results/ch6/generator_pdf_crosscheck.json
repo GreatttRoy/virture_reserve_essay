@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "values_checked": 391,
+  "source": "Publication PDF text independently extracted with pdftotext",
+  "note": "Poppler repaired xref warnings; all A1/A2 numeric rows matched."
+}

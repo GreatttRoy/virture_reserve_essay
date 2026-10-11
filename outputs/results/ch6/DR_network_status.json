@@ -1,0 +1,18 @@
+{
+  "status": "CALIBRATION_FEASIBLE",
+  "gurobi_status": 2,
+  "solutions": 2,
+  "runtime_s": 29.33547306060791,
+  "variables": 29952,
+  "constraints": 201888,
+  "task_samples": 21,
+  "periods": 96,
+  "ramp_multiplier": 2.5,
+  "line_cut_limit_MW": 30,
+  "other_line_limit_MW": 150,
+  "scope": "Network check of independently optimal DR pool trajectories",
+  "objective_CNY": 3476309.934948065,
+  "gap": 2.5732687807916106e-06,
+  "SCED_runtime_s": 7.39231014251709,
+  "SCED_objective_CNY": 3476309.9349480662
+}

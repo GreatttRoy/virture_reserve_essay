@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "pools": [
+    {
+      "consortium": "CRVRC-1",
+      "accepted": 96,
+      "opportunity_CNY": 3624.3719000116544,
+      "min_price": 78.60900937522766,
+      "max_price": 79.24380032545076
+    },
+    {
+      "consortium": "CRVRC-2",
+      "accepted": 96,
+      "opportunity_CNY": 3918.077900094073,
+      "min_price": 85.44216580394544,
+      "max_price": 85.55780998423674
+    },
+    {
+      "consortium": "CRVRC-3",
+      "accepted": 92,
+      "opportunity_CNY": 3685.1111001648355,
+      "min_price": 84.38414029229035,
+      "max_price": 84.38414029229043
+    }
+  ]
+}

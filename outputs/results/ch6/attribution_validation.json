@@ -1,0 +1,7 @@
+{
+  "status": "LOCAL_ATTRIBUTION_PASS",
+  "cases": 4,
+  "scope": "Attribution algebra only; full SCUC/SCED integration not yet verified",
+  "approved_by_user": true,
+  "untransferred_temporal_reserve_prohibited": true
+}

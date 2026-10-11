@@ -1,0 +1,16 @@
+{
+  "status": "CALIBRATION_FEASIBLE",
+  "gurobi_status": 2,
+  "solutions": 2,
+  "runtime_s": 25.111270904541016,
+  "variables": 29952,
+  "constraints": 201888,
+  "task_samples": 21,
+  "periods": 96,
+  "ramp_multiplier": 2.5,
+  "line_cut_limit_MW": 30,
+  "other_line_limit_MW": 150,
+  "scope": "No-migration fixed baseline; not DR S1 or virtual-reserve result",
+  "objective_CNY": 3468992.5270497333,
+  "gap": 2.5487507568745634e-06
+}

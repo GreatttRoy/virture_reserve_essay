@@ -1,0 +1,1031 @@
+  3056                                                                                         IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+
+
+              Incentive-Compatible Demand Response for
+               Spatially Coupled Internet Data Centers in
+                           Electricity Markets
+                       Min Chen , Graduate Student Member, IEEE, Ciwei Gao , Member, IEEE,
+                    Mohammad Shahidehpour , Life Fellow, IEEE, and Zuyi Li , Senior Member, IEEE
+
+
+
+
+     Abstract—An incentive-compatible demand response (DR)                          m,n                      Subscript indexes for nodes
+  strategy is proposed for engaging spatially-coupled Internet                      t                        Subscript index for times.
+  data center (IDC) and their spatial load regulation potentials
+  in electricity markets. First, an optimal power flow (OPF) model
+  which considers IDC (referred to as IOPF) is proposed to coor-                  IDC Parameters
+  dinate IDC DRs and power system operations, in which the                          nI /nF                   Number of IDCs/FSs
+  formulated IDC load model is compatible with the conven-                          nEi /nAi /
+  tional OPF model. Second, the IOPF-based locational marginal                                               Number of edge switches/aggregate
+                                                                                    nCi /ni
+                                                                                           S
+  price (LMP) (referred to as ILMP) is derived, which is used to
+  analyze the impact of spatially-coupled DR options on ILMPs
+                                                                                                             switches/core switches/servers in IDCi
+  and the IDC DR’s clearing price. Third, IDC DR activation                         eEi /eAi /eC
+                                                                                               i             Rated power consumption of each active
+  strategy is proposed as an extension of Net Benefit Test (NBT),                                            edge     switch/aggregate    switch/core
+  where the risk of negative benefit to IDCs is derived. An IDC                                              switch in IDCi [kW]
+  DR’s activation strategy is proposed based on NBT to determine                    eIi /ePi                 Idle/peak power of each active server in
+  whether non-zero IDC DR dispatches in IOPF are cost-effective.
+  Last, an extra benefit redistribution mechanism is proposed to
+                                                                                                             IDCi [kW]
+  achieve the incentive-compatibility between social welfare and                    eO
+                                                                                     i                       Other equipment (e.g., lighting, and
+  IDC benefit. The proposed approach is based on the Vickrey–                                                power facility) power consumption in
+  Clarke–Groves mechanism and the contribution factor theory,                                                IDCi [kW]
+  where the market’s revenue adequacy is maintained, and ben-                       b1i , b2i                Empirical constants of cooling system of
+  efits to IDCs and other customers are guaranteed. Simulation
+  results verify the efficiency of the proposed method, implying
+                                                                                                             IDCi
+  that the proposed spatially-coupled DRs are compatible with and                   b3i                      Equivalent thermal resistance of IDCi
+  can enhance existing DR mechanisms.                                                                        [◦ C/kW]
+    Index Terms—Internet data centers, incentive-compatibility,                     ui                       Average service rate of servers in IDCi
+  demand response, IOPF, ILMP.                                                                               [requests/s]
+                                                                                    v                        Tolerant service delay of workload [s]
+                                                                                    fst                      Amount of workload arriving at FSs
+                             N OMENCLATURE                                                                   [requests/s]
+                                                                                    qIi /qO
+                                                                                          it                 Set indoor temperature/outdoor temper-
+  Indices
+                                                                                                             ature of IDCi [◦ C]
+     i,j                     Subscript indexes for IDCs belonged to                 τitB                     Baseline of IDCi load [kW]
+                             one ISC                                                α 1i                     Increased power consumption in IDCi
+     s                       Subscript index for FSs belonged to one                                         when a unit amount of workload is
+                             ISC                                                                             processed [kW·s/request]
+     Manuscript received June 29, 2020; revised September 18, 2020, November
+                                                                                    α1                       Baseline of the increased power con-
+  27, 2020, and January 8, 2021; accepted January 18, 2021. Date of publication                              sumption when a unit amount of work-
+  January 21, 2021; date of current version June 21, 2021. This work was                                     load with the minimum QoS is pro-
+  supported by the Postgraduate Research and Practice Innovation Program of
+  Jiangsu Province under Grant KYCX20_0101. Paper no. TSG-00995-2020.
+                                                                                                             cessed in the set of IDCs [kW·s/request]
+  (Corresponding author: Mohammad Shahidehpour.)                                    α 2i                     Increased power consumption of an
+     Min Chen and Ciwei Gao are with the School of Electrical Engineering,                                   active server in IDCi when it processes
+  Southeast University, Nanjing 210096, China (e-mail: chenmin_ee@seu.                                       the maximum workload [kW/server]
+  edu.cn; ciwei.gao@seu.edu.cn).
+     Mohammad Shahidehpour and Zuyi Li are with the Electrical and                  β 1it                    Baseline of IDCi power consumption
+  Computer Engineering Department, Illinois Institute of Technology, Chicago,                                [kW]
+  IL 60616 USA (e-mail: ms@iit.edu; lizu@iit.edu).                                  β 2it                    Increased power consumption in IDCi
+     Color versions of one or more figures in this article are available at
+  https://doi.org/10.1109/TSG.2021.3053433.                                                                  when the baseline workload is processed
+     Digital Object Identifier 10.1109/TSG.2021.3053433                                                      [kW]
+                                   2021 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                        1949-3053 c
+                                      See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                          3057
+
+
+
+     β 3it                  Number of servers which are not active               ψ                      Lagrange multiplier of system loss bal-
+                            in IDCi                                                                     ance constraint
+     α, β                   Aggregated parameters of IDC load                    κ                      Lagrange multiplier of IDC load balance
+                            model for DR in vector form.                                                constraint
+                                                                                 π                      Lagrange multiplier of transmission
+  IDC Variables                                                                                         constraint
+                                                                                 μ                      Lagrange multiplier of upper and lower
+     φit                    IDC load [kW]                                                               constraints of generation, load except
+     τitR                   Adjusted IDC load compared with set                                         IDCs, IDC load regulation, down-
+                            baseline [kW]                                                               regulation, and up-regulation.
+     τitPR /τitNR           Down-regulated/up-regulated IDC load
+                            [kW]
+     τPR /τNR               Down-regulated/up-regulated IDC load                                       I. I NTRODUCTION
+                            vector [kW].                                          NTERNET-SERVICE companies (ISCs) build Internet
+
+  Power System Parameters
+                                                                              I   data centers (IDCs) which are distributed across multiple
+                                                                              geographical zones to provide Internet-scale services with low
+     cG /cL /cI / cPR /cNR Bidding price matrix of generat-                   latency and high reliability. IDCs have emerged as major
+                           ing units/other loads/IDC loads/IDC                electricity consumers. For example, the Microsoft’s IDC in
+                           load down-regulation/ IDC load                     Quincy, Washington had a peak demand of 48MW, which
+                           up-regulation [$/kW]                               is equivalent to the power consumption in approximately
+     KG /KL /KI            Bus-unit/Bus-load/Bus-IDC incidence                40,000 households [1]. Data centers roughly used 416 TWh
+                           matrix                                             of electricity (i.e., about 3% of the global electricity con-
+     SF/LF                 Shift/loss factor matrix                           sumption) in 2016, which was nearly 40% more than that
+     Pmin /Pmax            Lower/upper limit matrix of generating             of the entire United Kingdom and expected to double every
+                           units [kW]                                         four years [2]. In addition, 5G wireless technology will bring
+     Dmin /Dmax            Lower/upper limit matrix of loads [kW]             faster and denser data streams, a trend that is likely to drive
+     PLmax                 Maximum capacity matrix of transmis-               up data center demands [3].
+                           sion lines [kW].                                      Furthermore, different from other flexible loads with temporal
+                                                                              load regulation potentials, IDCs offer both temporal and spatial
+                                                                              load regulation potentials by utilizing the geographical load bal-
+  Power System Variables                                                      ancing (GLB) method [4]–[6]. The IDC power demand at one
+     Ploss                  System transmission loss [kW]                     location can be massively and discretionarily transferred to other
+     D                      Bus load except IDCs [kW]                         IDC locations via data network (DN), where DN can represent
+     offset                 Energy compensation injected from the             a virtual power network (VPN) for GLB [7]. Accordingly, IDCs
+                            swing bus [kW]                                    can act as important spatial demand response (DR) resources
+     LMP/ILMP               Locational marginal price before/after            to potentially relieve congestions in power networks and help
+                            IDC DR [$/kW]                                     ISCs lower their energy costs. The IDC’s participation in DR
+     γ                      Adjustable coefficient in benefit redistri-       has recently become a popular topic as it can help improve
+                            bution mechanism                                  power system operations economically and efficiently [8]. For
+     rDR                    IDC DR compensation in benefit redis-             example, a post-event restoration method for power distribu-
+                            tribution mechanism [$]                           tion systems, with IDCs presented as critical loads, is proposed
+     Bsum                   Total load’s net benefit after IDC DR             in [9]. A new power system load balancing method for retail
+                            dispatch [$]                                      markets is proposed in [10], which considers spatial load reg-
+     BISO /BISC /BOC        ISO payoff/ISC net benefit/other cus-             ulation potentials of IDCs. The IDC DR’s impact will grow
+                            tomers’ net benefit [$]                           progressively in the foreseeable future when the IDC power
+     P                      Dispatched capacity vector of generat-            consumptions represent a more significant portion of power
+                            ing units [kW]                                    system operations.
+     D                      Load vector except IDCs [kW]                         DR programs have been widely employed in electric-
+     L                     A price-taking incremental bus load vec-          ity markets to alleviate transmission network congestion,
+                            tor [kW]                                          reduce ramping requirements at evening peak hours in photo-
+     LMP/ILMP               Locational marginal price vector                  voltaic (PV) based thermal power systems, and reduce critical
+                            before/after IDC DR [$/kW]                        supply side mandates by shifting non-critical loads, which
+     rB                     Defined contribution vector in benefit            are among key smart grid features [11]–[14]. DR usually
+                            redistribution mechanism                          has a profound impact on locational marginal price (LMP),
+     rEP                    Energy purchase price vector after ben-           which is a dominant element for improving the market effi-
+                            efit redistribution [$/kW]                        ciency in power system operation and planning [15], [16].
+     λ                      Lagrange multiplier of energy balance             DR implementation can change ex-ante and/or ex-post LMPs.
+                            constraint                                        For example, ex-ante LMP calculation methods have taken
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3058                                                                                   IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+
+  day-ahead DR into consideration [15]. The load regulation
+  responding to ex-ante LMPs will change ex-post LMPs, e.g.,
+  real-time prices.
+     In this regard, IDC DR may affect LMPs as DR resources
+  are embedded directly into optimal power flow (OPF) mod-
+  els for LMP calculation, where DR resources are modeled
+  as a bounded variable [15], [17]. However, DR of IDC was
+  never embedded into OPF models for LMP calculation because
+  there is a coupling among spatial variations of IDC loads
+  and any single IDC load reduction can result in an increase
+  in other IDC loads. Furthermore, this feature will inten-
+  sify the risk of increasing the cost per unit of load at                    Fig. 1.   Proposed IDC DR implementation framework.
+  buses where loads are migrated from buses with lowered
+  IDC loads [10].
+     Define the social benefit as the economic value for elec-                DR options on ILMP and IDC DR clearing price are
+  tricity consumption. Define the social cost as the sum of                   analyzed.
+  generation and IDC DR costs. Social welfare is equal to the                    (4) The IDC DR activation strategy is proposed as an exten-
+  social benefit minus the social cost. It has been reported in [11]          sion of Net Benefits Test (NBT) to ensure the cost effective-
+  that the social welfare is likely to be reduced when the total              ness of the market, in which the incentive-incompatibility of
+  load’s net benefit turns negative with DR [15]. In the case of              social welfare and the ISC’s net benefit is derived, signifying
+  IDC loads in particular, the ISC’s participation in DR would                the necessity of benefit redistribution.
+  change LMPs and increase its operation cost. The ISC would                     (5) An extra benefit redistribution mechanism is proposed
+  incur a loss, if the increased ISC operation cost exceeds the               to achieve incentive-compatibility based on Vickrey–Clarke–
+  reduced cost by changing LMPs, which increases the ISC’s                    Groves (VCG) mechanism and the contribution factor theory,
+  risk and prevents it from the DR participation. Furthermore,                where the market’s revenue adequacy is always maintained
+  a negative margin of the ISC’s net benefit may result in                    and the net benefits to IDCs and other customers are guaran-
+  a reduced social welfare, which means a risk to the social                  teed. The adjustable coefficient improves the flexibility of the
+  welfare. The IDC DR economic effect will be fully explained                 proposed mechanism.
+  in the next sections.                                                          The rest of this article is structured as follows. The proposed
+     Accordingly, independent system operators (ISOs) and ISCs                DR implementation framework is presented in Section II. The
+  should coordinate the provision of IDC DR for risk aver-                    IOPF formulation is developed in Section III. The ILMP
+  sion, using proper DR compensation and cost allocation                      calculation is presented in Section IV and the IDC DR acti-
+  methods [15]. However, existing DR mechanisms might not                     vation strategy is presented in Section V. The proposed IDC
+  guarantee the ISC’s net benefit even if the social welfare is               benefit redistribution mechanism is given in Section VI. The
+  maximized and total load’s net benefit is positive. This is                 case study is presented in Section VII. The discussions are
+  because existing DR mechanisms do not include the risk,                     presented in Section VIII and the conclusion is given in
+  i.e., increased ISC’s energy purchase costs would exceed DR                 Section IX.
+  compensations after cost allocations, which bring about incen-
+  tive incompatibility between social welfare and the ISC’s net
+  benefit. Thus, we introduce a DR mechanism for engaging
+  the spatially-coupled DR options in LMP-based electricity                               II. DR I MPLEMENTATION F RAMEWORK
+  markets.                                                                       Considering the risk introduced by individual IDC DR
+     Major contributions of this article are listed as follows.               options to social welfare and the ISC’s net benefit, a two-
+     (1) A two-step IDC DR implementation method is proposed                  step IDC DR implementation method is proposed in Fig. 1 to
+  to facilitate the inclusion of spatial IDC DR in LMP-based                  facilitate the joint optimization of IDC DR and power system
+  electricity markets. Step one coordinates IDC DR and system                 operation for risk aversion. Here, each step is implemented
+  operation to attain the maximum social welfare, while Step                  only once at most in a DR program, where Step two would
+  two redistributes benefits among participants, by which the                 be implemented only if the ISC’s net benefit is not guaran-
+  ISC’s net benefit is guaranteed.                                            teed. The information which needs to be sent from Step one
+     (2) The OPF solution considering IDC DR (which is                        to Step two includes parameters (i.e., KL , KI , D, β 1 , cPR ,
+  referred to as IOPF) is proposed, in which the for-                         cNR ), dispatch results (i.e., τPR , τNR ), and corresponding cal-
+  mulated aggregated IDC load model is compatible with                        culation results (i.e., LMP, ILMP). The two steps in Fig. 1 are
+  conventional OPF model. The solution coordinates IDC                        discussed as follows.
+  DR and power system operation to maximize the social                           (1) Step one coordinates IDC DR and power system oper-
+  welfare.                                                                    ation. At this step, ISO uses aggregated IDC load model,
+     (3) LMPs are derived based on IOPF (which are                            provided by ISCs, to formulate IOPF. The solution includes
+  referred to as ILMPs) for market settlement in LMP-                         ILMPs, which are used to calculate the impact of spatially-
+  based electricity markets and the impacts of spatially-coupled              coupled DR options on ILMPs and IDC DR clearing prices.
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                          3059
+
+
+
+                                                                                The aggregated IDC load model is represented by (1), with
+                                                                              parameters given in (2) [7]. The model is formulated as a lin-
+                                                                              ear function, where φ it is the output variable, τitR is decision
+                                                                              variable.
+
+                                                                                                           φit = β1it − τitR                      (1a)
+                                                                                                           nI
+                                                                                                           
+  Fig. 2.   Illustration of IDC load modeling.                                                                    R      
+                                                                                                                  τit /α1i = 0                    (1b)
+                                                                                                           i=1
+                                                                                                           τitR ≤ β2it                            (1c)
+  Next, an IDC DR activation strategy is proposed as an exten-
+  sion of NBT to ensure the cost effectiveness of the market,                                              − τitR /α2i ≤ β3it                     (1d)
+  in which the incentive-incompatibility between social welfare               where,
+  and the ISC’s net benefit is derived, signifying the necessity                                     
+  of benefit redistribution.                                                      α1i = (1 + b1i )                           i ei /ni + ei /
+                                                                                                        nEi eEi + nAi eAi + nC  C   S    I
+     (2) Step two allocates benefits to participants. At this step,                                                           
+  an extra benefit redistribution mechanism with an adjustable                                       (ui − 1/v) + ePi − eIi /ui                   (2a)
+  coefficient is proposed based on the VCG mechanism and the                      α2i = α1i (ui − 1/v)                                            (2b)
+  contribution factor theory. In this way, net benefits of IDCs and                                        
+  other customers are guaranteed, and market revenue adequacy                    β1it = τitB + (b1i /b3i )      it − qi
+                                                                                                               qO     I
+                                                                                                                          + (1 + b1i )eO
+                                                                                                                                       i + b2i    (2c)
+  is maintained.                                                                 β2it = τitB                                                      (2d)
+                                                                                 β3it = nSi − τitB /α2i                                           (2e)
+
+                                                                                 Eq. (1a) describes the contribution of GLB to load regula-
+                        III. IOPF F ORMULATION                                tion potential of IDCs. Eq. (1b) describes the spatial coupling
+  A. Aggregated IDC Load Modeling                                             of load regulation potentials among multiple IDCs, represent-
+     Fig. 2 shows that the IDC operation starts with the input                ing the essence of the spatial coupling of IDCs. Eq. (1c)
+  workload and environmental parameters [7], [8]. The IDC out-                describes the maximum load regulation potential contributed
+  put is the IDC power demand, where the power consumed by                    by GLB, which cannot be more than the baseline power con-
+  IT equipment and cooling system accounts for 80%-90% of                     sumption for processing the workload. Eq. (1d) describes load
+  the total power consumption [18]. The IT equipment ensures                  regulation limits contributed by GLB for limited computing
+  the workload Quality of Service (QoS) and the cooling system                resources.
+  maintains the normal working temperature. The incoming IDC                     Eq. (2a) describes the increased power consumption when
+  workload is distributed by GLB among various IDCs via front-                a unit amount of workload is processed, where the first term
+  end servers (FSs). Here, workload balance is satisfied, i.e., the           represents the total increased power consumption when a unit
+  total workload allocated from one FS to multiple IDCs is equal              amount of IT equipment power consumption is increased in
+  to the workload assigned to that FS [7], [19]. In this article,             IDCi, the second term represents the increased IT equip-
+  the aggregated IDC load model is formulated based on VPN                    ment power consumption when a unit amount of workload is
+  for compatibility with the OPF model. VPN is illustrated in                 processed [kW·s/request]. Eq. (2b) describes the power con-
+  Fig. 2, which is independent of the data network structure [7].             sumption of an active server when it processes the maximum
+  Here, the virtual load represents the initial energy planning               workload, where the second term represents the maximum
+  and the virtual generator represents the load regulation, which             workload processed by an active server [request/s/server].
+  replace all non-electrical components. The virtual       load has           Eq. (2c) describes the baseline of IDC power consumption,
+                                                   
+  a fixed consumption, which is stated as α1 nF      s=1 st , where
+                                                         f                    where the second term represents the increased power con-
+  α 1 is set according to ISC preferences, which represents an                sumption for eliminating the heat transferred from outdoors
+  average energy efficiency. For example, α 1 is set to the average           [kW]; the third term represents the sum of power con-
+  value of all α 1i . The virtual generation is always zero.                  sumptions in other equipment and the corresponding power
+     In this article, we consider an ISC with multiple geo-                   consumption by the cooling system for eliminating the heat
+  graphically distributed IDCs, where each IDC is powered by                  generated by other equipment [kW]; the fourth term is the
+  a dedicated power distribution substation [10]. Only one type               empirical constant of the cooling system [kW] representing
+  of delay-sensitive workload is considered to demonstrate the                the power consumption of the cooling system when its thermal
+  impact of spatial coupling of IDCs on LMPs [4], [20]. Also,                 cooling power is zero [21]. Eq. (2d) describes the increased
+  the minimum workload QoS is guaranteed [10]. GLB is con-                    power consumption when the baseline workload is processed,
+                                                                                                I                  F
+  sidered to regulate IDC loads. The decisions on workload                    i.e., τitB , where ni=1 (τitB /α1i ) = ns=1 fst is satisfied. Here, τitB
+  allocation and power system dispatch are updated hourly [10].               is set according to ISC preferences, such as the value when
+  Note that with some adjustments, the corresponding load                     workload is allocated in proportion to computing resources in
+  model can also be applied to other scenarios with multiple                  each IDC. Eq. (2e) describes the number of inactive servers,
+  types of workload and load regulation methods.                              and the second term represents the number of active servers.
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3060                                                                                  IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+
+  B. IOPF Formulation                                                         decomposed into two non-negative parts, i.e., τitPR and τitNR , for
+     We adopt the direct current OPF (DCOPF) based incremen-                  formulating IDC DR cost to fit into the LP model. Specifically,
+  tal linear programming (LP) model for the LMP calculation,                  τitR = τitPR − τitNR . Here, τitPR represents the IDCi load which
+  which is straightforward to decompose LMP [15], [16]. The                   is transferred to other IDCs, indicating the scenario that τitR
+  joint optimization of IOPF is formulated in as an LP problem.               is non-negative. Also, τitNR represents the power demand of
+  The objective function (3a) is to minimize the operation cost,              other IDCs which is transferred to IDCi, indicating a scenario
+  which is equivalent to maximizing social welfare. Here, the                 in which τitR is negative. Here, obviously, τitPR τitNR = 0 will be
+  first term is generation cost, the second term is the eco-                  satisfied to minimize the operation cost, where only one of the
+  nomic value for electricity consumption, and the third term is              two scenarios can occur at any given time.
+  IDC DR cost. The economic value for electricity consumption                     Assume that the system loss is balanced at the reference
+  means the electricity consumers’ benefit through electricity                bus [15]. Eq. (3b) represents energy balance constraint con-
+  consumption. For other loads, the benefit through electric-                 sidering IDC DR, where β 1 is the baseline of IDC load, and
+  ity consumption is equal to the bidding price weighted by                   τPR and τNR are dispatched. In comparison, τPR and τNR
+  the actual load, i.e., (cL )T D, as the benefit through electricity         are zero in conventional OPF models [15], [16], [22]. The
+  consumption is reduced when the load is reduced.                            first term in (3b) is the difference between energy supply and
+                                        T                                  demand, which is the same as system loss. Eq. (3c) describes
+                    T              T
+         min cG P − cL D + cI β1                                              the linearized system loss as a function of nodal power injec-
+                                                                              tions using loss factors. LF illustrates the sensitivity of system
+                           T            T                                   loss to a change in the injection at a bus, where its value is
+                     +  cPR τPR + cNR τNR                             (3a)
+                                                                              dependent on the selection of the reference bus. The LFm for
+                                 
+                                                                              busm is calculated as LFm = ∂Ploss/∂Pm . By definition, the
+          s.t. 1T KG P − KL D − KI β 1 − τPR + τNR
+                                                                              loss factor at the reference bus is equal to zero. Thus, the sec-
+                     − Ploss = 0    [λ]                               (3b)    ond term in (3c) illustrates the system loss calculated by using
+                            
+                Ploss − LF K P − KL D
+                          T   G                                               the linearized loss equation; the first term minus the second
+                                                                             term illustrates the error in the system loss calculation caused
+                         − KI β 1 − τPR + τNR                                 by loss linearization. offset illustrates the error compensation
+                     − offset = 0     [ψ]                             (3c)    caused by the loss linearization, which is generally negative as
+                                                                             the system loss calculated by using the linearized loss equation
+                SF K P − K D − K
+                      G        L     I
+                                                                              is larger than the actual loss.
+                         
+                     × β 1 − τPR + τNR ≤ PLmax [π̄ ]                  (3d)        One of the options for calculating LF and offset is to provide
+                                                                             an estimation of dispatch [15], [23]. Eqs. (3d)-(3e) represent
+                − SF KG P − KL D − KI                                         transmission flow limits using shift factors. SF illustrates the
+                                                                           sensitivity of line flow to a bus injection change. SF is a con-
+                     × β 1 − τPR + τNR ≤ PLmax π                      (3e)    stant matrix, which is dependent on the location of reference
+                                                                             bus. By definition, the shift factor at the reference bus is equal
+                Pmin ≤ P ≤ Pmax        μG , μ̄G                       (3f)    to zero. Thus, the left sides of (3d) and (3e) illustrate the power
+                                       
+                Dmin ≤ D ≤ Dmax         μL , μ̄L                      (3g)    flow matrices [15], [24]. Eq. (3f ) represents generation limit of
+                                                                            generators. Eq. (3g) represents load constraint. Eqs. (3h)-(3k)
+                1T τPR − τNR ./α 1 = 0           [κ]                  (3h)    represent the regulation limit of IDC load. Specifically, (3h)
+                                                                             describes the spatial coupling of load regulation potentials
+                − α 2 β 3 ≤ τPR − τNR ≤ β 2         μR , μ̄R          (3i)    among multiple IDCs. Eq. (3i) describes lower and upper lim-
+                                                                             its of load regulation potential, where the upper limit is the
+                0 ≤ τPR        μPR                                    (3j)    baseline power consumption, and the lower limit is based on
+                              
+                0 ≤ τNR         μNR                                   (3k)    available computing resources. Eqs. (3j)-(3k) indicate that τPR
+                                                                              and τNR are non-negative. Lagrange multipliers are presented
+      For IDC loads, the benefit through electricity consumption              in brackets.
+  is expressed as the bidding price weighted by the initial energy                Obviously, the optimal value of IOPF will never exceed that
+  consumption planning, i.e., (cI )T β 1 . This is due to the fact            of the conventional OPF. It is because 1) The conventional
+  that all workload is always processed with guaranteed QoS                   OPF in this article refers to an OPF solution which does not
+  according to (3h)-(3k). That is, the workload migration/IDC                 consider the DR of IDC. That is, conventional OPF in this
+  load regulation will not have an impact on the benefit through              article is a special case of IOPF where τPR = τNR = 0,
+  electricity consumption, although the total actual load might               and therefore the optimal dispatch of the conventional OPF
+  have changed due to the different energy efficiency initiatives             is feasible for IOPF. 2) Both conventional OPF and IOPF are
+  introduced among IDCs. If other loads are assumed fixed, i.e.,              minimization problems. That is, the optimal value of IOPF will
+  Dmin = D = Dmax , then the social benefit (i.e., (cL )T D +                 never exceed that of feasible solutions. Accordingly, IOPF has
+  (cI )T β 1 ) is fixed, and the increased social welfare is the same         financial benefits compared with conventional OPF. Besides,
+  as the reduced social cost. Considering that the dispatch result            the proposed IOPF model offers three other advantages: 1) The
+  τitR for some of the IDCs is negative according to (1), τitR is             embedded aggregated IDC load model is linear, indicating
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                          3061
+
+
+
+  a small additional calculation burden compared with conven-                 α1j . Applying KKT conditions to (3), it has μitR = μPR it = 0,
+  tional OPF models. 2) The initial IDC energy scheduling, i.e.,              μ̄Rjt = μNR
+                                                                                        jt  =   0. Then, (10)-(11) are obtained  according  to
+  β1it , is contained. That is, the IOPF model is degenerated                 (6)-(7) when τitPR > 0 and τjtNR > 0. Obviously, if cPR       or
+                                                                                                                                         it
+  into conventional OPF models when IDC DR is not activated,                  cNR
+                                                                               jt is large, (10) or (11) holds only if ILMPmt is also large.
+  indicating the IOPF compatibility with existing mechanisms.                                         NR
+                                                                              Otherwise, if cPRit or cjt is large while ILMPmt is not, then
+  3) The dispatch results of IDC DR, i.e., τPR , τNR , are aggre-
+                                                                              τit = 0 or τjt = 0. Thus, IDCs are dispatched according
+                                                                                PR            NR
+  gated and the ISC parameters, i.e., α, β, are encapsulated.
+                                                                              to their bids, and the higher the bid, the lower the dispatched
+  That is, load is controlled by ISC for preserving its privacy
+                                                                              DR will be. In this regard, a lower bid, e.g., bidding at truth-
+  and facilitating the IOPF implementation.
+                                                                              ful regulation cost, can improve the possibility of IDC DR
+                                                                              dispatch.
+                         IV. ILMP C ALCULATION
+                                                                                                  it − κ/α1i + μ̄it = ILMPmt
+                                                                                                 cPR             R
+     Given a price-taking incremental bus load vector L, we                                                                                      (10)
+  define the corresponding Lagrange function of (3) as F (see                                     jt + κ/α1j + μjt = −ILMPnt
+                                                                                                 cNR             R
+                                                                                                                                                  (11)
+  the Appendix). Then, the bus LMP considering the IDC DR
+  dispatch, defined as ILMP, is given as (4). ILMP has the                      Accordingly, the IDC DR dispatch has an impact on ILMPs,
+  same structure as that of LMP, which is decomposed into three               which indicates the necessity for the ISO to coordinate power
+  components, including marginal energy price, marginal loss                  system operation and IDC DR for maximizing the social
+  price, and marginal congestion price [15], [16]. The relation-              welfare. In addition, bidding at the truthful regulation cost
+  ships among Lagrange multipliers λ, ψ, π̄ , π are stated as (5),            improves the possibility of the IDC DR dispatch.
+  which is the part of KKT conditions applied to (3).
+                                                                                          V. IDC DR ACTIVATION S TRATEGY
+      ILMP = ∂F/∂ L = 1 · λ − LF · ψ − SFT π̄ − π             (4)
+                                                                                 An NBT can be considered in any compensation mech-
+                                                                              anisms and incentives that would mitigate DR cases which
+                       T             T         T
+     ∂F/∂P=cG − KG · 1 · λ+ KG LF · ψ+ KG SFT                                 are not be supported by efficient compensation rules [25]. An
+                                                                            IDC DR activation strategy based on NBT is proposed to
+          π̄ −π +μ̄G −μG =0                           (5a)                    determine whether non-zero IDC DR dispatches in IOPF are
+                         T             T         T                         cost-effective.
+     ∂F/∂D=−cL + KL · 1 · λ− KL LF · ψ− KL SFT                                   Assume other loads are fixed; then the electricity con-
+              
+          π̄ −π +μ̄L −μL =0                           (5b)                    sumers’ benefit through electricity consumption is fixed, and
+                          T            T         T                         the load’s net benefit after IDC DR dispatch is the same as
+     ∂F/∂τPR =cPR − KI · 1 · λ+ KI LF · ψ+ KI SFT                             the reduced load cost. At a minimum, an NBT would ensure
+                                                                            that the DR program does not have negative net benefits as
+          π̄ −π −1./α T1 · κ+μ̄R −μR −μPR =0          (5c)
+                                                                           compared to implementing no program at all [25]. That is, the
+                            T             T         T
+     ∂F/∂τNR =cNR + KI · 1 · λ− KI LF · ψ− KI SFT                             dispatch of IDC DR is cost-effective only if (12) is satisfied.
+                                                                            Here, the total net benefits to all customers from dispatching
+          π̄ −π +1./α T1 · κ−μ̄R +μR −μNR =0          (5d)                    IDC DR is the difference between their total costs before and
+     ∂F/∂Ploss=λ−ψ=0                                  (5e)                    after IDC DR dispatch, represented by the first and the second
+                                                                              terms in (12).
+     Here, according to (5), λ, ψ, π̄ , π are related to IDC DR                                
+  bids, generating unit offers, load bids, Lagrange multipliers                  Bsum = LMPT KL D + KI β 1
+  of IDC load regulation constraints, generation constraints, and                                               
+  load constraints. In comparison, λ, ψ, π̄ , π are only related to                      − ILMPT KL D + KI β 1 − τPR + τNR
+  cG , cL , μ̄G , μG , μ̄L , μL in LMP. This indicates that IDC DR                                    T              T
+  dispatch has an impact on ILMP.                                                             + cPR τPR + cNR τNR > 0                    (12)
+     Eqs. (6)-(7) are derived according to (4) and (5c)-(5d).
+                                                                                 Bsum = (LMP − ILMP)T KL D + (LMP − ILMP)T KI β 1
+  Eq. (8) is derived according to (6)-(7). Then, (9) is obtained                                  
+  considering cPR , cNR > 0. It means that only one scenario                            + ILMPT KI τPR − τNR
+  can happen in a certain IDC in one time slot, i.e., τitPR ≥ 0,                               T          T
+  or τitNR > 0.                                                                         − cPR τPR + cNR τNR > 0                (13)
+                                                   T
+    cPR − 1./α T1 · κ + μ̄R − μR − μPR = KI ILMP                (6)              Here, (12) can be rewritten as (13) according to Fig. 3,
+                                                      T                      where the net benefit is the difference between blue and red
+    cNR + 1./α T1 · κ − μ̄R + μR − μNR = − KI ILMP (7)                        blocks. Specifically, assume that loads exist only in Busm and
+     cPR + cNR − μPR − μNR = 0                                         (8)    Busn, and an ISC owns two IDCs at these two buses. Consider
+                                                                              an IOPF solution with a τitPR dispatch in IDCi at Busm and
+     μ   PR
+              +μ   NR
+                        >0                                             (9)
+                                                                              a τjtNR dispatch in IDCj at Busn. We observe the two following
+     Consider a τitPR >0 dispatch in IDCi at Busm, and a τjtNR                cases, without any benefit redistribution, in Fig. 3. 1) Other
+  dispatch in IDCj at Busn for workload balancing, where α1i =                customers’ net benefit is equal to the reduced energy purchase
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3062                                                                                  IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+
+                                                                               higher energy purchase costs to ISC. That is, the net benefit
+                                                                               to ISC, i.e., (D-C)+(F-E-G) in Fig. 3, may be negative. This
+                                                                               case requires a benefit redistribution among ISC and other
+                                                                               customers to encourage IDC DR in LMP markets.
+
+                                                                                       VI. B ENEFIT R EDISTRIBUTION M ECHANISM
+                                                                                  A VCG-based market mechanism, where a participant’s profit
+                                                                               is the economic value that the participant brings to the market,
+                                                                               could guarantee incentive-compatibility between social welfare
+                                                                               and individual participant’s benefit [26]. The contribution factor
+                                                                               theory, commonly applied to financial sectors, where allocation
+                                                                               is based on cost-saving contribution ratio, can fairly accurately
+  Fig. 3. Illustration of IDC DR economic effect on ISC and other customers.
+                                                                               allocate the DR cost among participants [15]. Therefore, the
+                                                                               proposed benefit redistribution mechanism is based on the VCG
+                                                                               mechanism, which applies the contribution factor theory for
+  price weighted by load, i.e., B-A, corresponding to the first                incentive compatibility and fairness.
+  term in (13). 2) The ISC’s net benefit includes three items,                    The proposed benefit redistribution mechanism includes two
+  which are caused by change in energy purchase prices, change                 parts: IDC DR compensation and cost allocation, which are
+  in loads, and load migration cost, respectively. The first item              stated as (15) and (16), respectively, with an adjustable coef-
+  is equal to the reduced energy purchase price weighted by                    ficient γ which is limited by (17). Here, the key is to set γ ,
+  original load, i.e., D-C, which corresponds to the second term               which determines the benefit redistribution and guarantees
+  in (13). The second item is equal to the energy purchase price               a non-negative net benefit to all loads. The contribution vec-
+  weighted by transferred load, i.e., F-E, which corresponds to                tor rB can be defined according to preferences, which can be
+  the third term in (13). The third item is equal to the load                  defined as (LMP − ILMP)·∗ [KL D + KI (β 1 − τPR + τNR )];
+  migration cost weighted by transferred load, i.e., Block G if the            then the energy purchase price rEP would have a simple math-
+  bidding price is the truthful regulation cost, which corresponds             ematical representation stated as ILMP + γ (LMP-ILMP).
+  to the fourth term in (13). That is, IDC DR activation increases              rDR =γ · 1T rB                                 (15)
+                                                                                                                    
+  social welfare and is economically viable when B+D+F-A-C-
+                                                                                r =ILMP+r
+                                                                                  EP
+                                                                                                 r /1 r ·/ K D+K β 1 −τ +τ
+                                                                                                 DRB T B       L    I      PR NR
+  E-G>0. Otherwise, it is not cost effective to activate IDC DR.                                         
+     Eq. (14) holds according to (6)-(7) and the complementary                    =ILMP+γ ·rB ·/ KL D+KI β 1 −τPR +τNR         (16)
+  slackness condition in the Karush–Kuhn–Tucker (KKT) con-                                                       T
+  ditions applied to (3) (see the Appendix). The first equality                 Bsum −(LMP−ILMP)T KL D ≤ γ rB
+  sign in (14) holds by multiplying (6) and (7) respectively in                                       
+  τPR and τNR , and then summing up those two equations. The                         × KL D./ KL D+KI β 1 −τPR +τNR
+  second equality sign in (14) holds according to the comple-                                 T           T
+  mentary slackness condition. The inequality sign in (14) holds                  ≤ Bsum + cPR τPR + cNR τNR
+  as {μ̄R , μR , α 2 , β 2 , β 3 } ≥ 0 according to their definition. It                                     
+                                                                                     − LMPT KI β 1 +ILMPT KI β 1 −τPR +τNR     (17)
+  implies that if the changed IDC load gets paid by ILMP,
+  that payment will cover the IDC’s migration cost. That is,                      The benefit redistribution mechanism, i.e., (15)-(17), can be
+  F-E-G≥0 satisfies when the IDC DR dispatch is activated.                     further explained in Fig. 4. Specifically, assume that loads exist
+                                   T         T                              only in Busm and Busn, and an ISC owns two IDCs at the
+      ILMPT KI τ PR − τNR − cPR τPR + cNR τNR                                  two buses. Consider an IOPF solution with a τitPR dispatch in
+                                                                               IDCi at Busm and a τjtNR dispatch in IDCj at Busn, where rB is
+                      T  PR          T
+        = −1./α T1 · κ     τ − τNR + μ̄R    τPR − τNR                          defined as (LMP − ILMP)∗ [KL D + KI (β 1 − τPR + τNR )]. In
+                 T                                                           Fig. 4, before any benefit redistribution, the other customers’
+          − μR        τPR − τNR                                                net benefit is B-A, and the ISC’s net benefit is D1+D2+F-C-
+                    T            T                                           E1-E2-G. rB is equal to the reduced energy purchase price
+          − μPR τPR + μNR τNR                                                  weighted by final load before benefit redistribution, corre-
+                   T          T
+                                                                               sponding to B+D1 at Busm and –(A+C+E2) at Busn. The first
+        = 0 + μ̄R β2 + μR α2 β3 − 0 ≥ 0             (14)                       sub-step in the benefit redistribution is the IDC DR cost com-
+                                                                               pensation as stated in (15), where rDR is equal to the sum of
+     However, DR dispatch could lead to uneven changes in                      rB weighted by γ , corresponding to γ (B+D1–A-C-E2). The
+  ILMPs, i.e., ILMPs would be lower at some load buses than                    second sub-step is the DR cost allocation as stated in (16),
+  before while higher at others [15]. For IDC DR, as a spa-                    where the second term is the per unit cost of DR allocation
+  tial load migration, this feature would significantly increase               and rB /1T rB is the DR cost allocation factor according to the
+  the risk of encountering a higher cost per unit of load at                   contribution vector theory [15]. Here, rDR = H1+H2-I1-I2 is
+  the bus with negative load migration, which may introduce                    satisfied. Then, after benefit redistribution, energy purchase
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                          3063
+
+                                                                                                                   
+                                                                                           = LMPT KI β 1 −ILMPT KI β 1 −τPR +τNR
+                                                                                                    T                
+                                                                                             + γ rB     KL D./ KL D+KI β 1 −τPR +τNR
+                                                                                                     T          T
+                                                                                             − cPR τPR + cNR τNR                     (19)
+
+                                                                                             1T BOC +BISC =Bsum                                   (20)
+                                                                                     The proof of incentive-compatibility of the aforementioned
+                                                                                  mechanism to ISC and other customers is straightforward
+                                                                                  because the ISC’s and other customers’ net benefit is a pro-
+                                                                                  portion of the total load’s net benefit, which is proportional to
+                                                                                  the increased social welfare. Hence, social welfare is endo-
+                                                                                  genized into the ISC’s optimization objective. This can be
+                                                                                  viewed as revising the benefit after a redistribution that recov-
+                                                                                  ers a negative budget imbalance in a VCG-based market
+                                                                                  mechanism [26]. That is, the proposed IDC DR mechanism is
+                                                                                  incentive-compatible between social welfare and the ISC’s net
+  Fig. 4. Illustration of the benefit redistribution. Here, D and E are divided
+  into two parts for simplification.                                              benefit. In addition, using this strategy, a submission which is
+                                                                                  higher or lower than its true load migration cost will not have
+                                                                                  an impact on the ISC’s DR compensation and cost allocation
+  price is changed from ILMP to rEP , the net benefit to other                    when γ is not binding to its lower bound. Accordingly, the DR
+  customers is changed to B-H1-A+I1, and the ISC’s net benefit                    compensation and cost allocation depend on the contribution
+  is changed to D1+D2+F-C-E1-E2-G+H1-I1. That is, H1-                             to the total load cost reduction.
+  I1 benefit is transferred from other customers to ISC through                      Furthermore, the ISO’s payoff is presented in (21) after the
+  benefit redistribution. Here, γ , limited by (17), determines the               benefit redistribution which applies the proposed mechanism.
+  size of H1-I1, and guarantees B-H1-A+I1≥0 and D1+D2+F-                          The payoff is composed of the customers’ revenues from their
+  C-E1-E2-G+H1-I1≥0. The mathematical proof of the concept                        energy procurement, the payment to generators for their energy
+  is given as follows.                                                            supplies, and payment to ISC for implementing DR. According
+     The other customers’ net benefit is presented in (18), which                 to (5), the ISO’s payoff is independent of γ , and the market
+  is equal the final reduced energy purchase price weighted by                    is always revenue adequate as offset ≤ 0.
+  load, corresponding to B-H1-A+I1 in Fig. 4. It can be con-                                     T           
+  cluded that their net benefit increases when γ takes a smaller                   BISO = rEP       KL D+KI β 1 −τPR +τNR −ILMPT KG P
+                                                                                                                               
+  value. The ISC’s net benefit is presented in (19), which
+                                                                                           −rDR =−ILMPT KG P−KL D−KI β 1 −τPR +τNR
+  is composed of the reduced energy purchase cost, the DR
+  compensation, and the load migration cost, corresponding                             = −ψ · offset+π̄ T · PLmax +π T · PLmax ≥ 0                (21)
+  to D1-H2+D2+F-C-E1-E2+I2, H1+H2-I1-I2, and G, respec-
+                                                                                     Accordingly, the proposed benefit redistribution mechanism
+  tively. It can be devised that the ISC’s net benefit increases
+                                                                                  offers five advantages: 1) The ISO’s payoff is always non-
+  when γ takes a larger value. According to the γ limit, we
+                                                                                  negative thus the market is revenue adequate, which is not
+  reach the conclusion that if γ takes its maximum value,
+                                                                                  impacted by benefit redistributions. 2) The non-negative net
+  the net benefit to other loads is transferred to ISC, which
+                                                                                  benefits are guaranteed to ISC and other customers, and the
+  is an absolute VCG mechanism, and 1T BOC takes its min-
+                                                                                  total load’s net benefit is not impacted by benefit redistri-
+  imum value, i.e., zero. If γ takes its minimum value, then
+                                                                                  butions. 3) The social welfare and the ISC’s net benefit are
+  Bsum is transferred to other loads, and BISC has its mini-
+                                                                                  incentive compatible because the ISC’s net benefit is a pro-
+  mum value, i.e., zero. In addition, it can be proved that the
+                                                                                  portion of the increased social welfare. 4) The selection of rB
+  total net benefit to all loads is fixed through (20), which
+                                                                                  is flexible, and the benefit redistribution between ISC and other
+  is derived according to (13), (18)-(19). It indicates that the
+                                                                                  market participants is made flexible by adjusting γ , highlight-
+  benefit redistribution does not impact the total load’s net
+                                                                                  ing the flexibility of the proposed mechanism. 5) The proposed
+  benefit.
+                                                                                  mechanism, which includes IDC DR compensation and cost
+                            T
+   1T BOC = LMP−rEP KL D=(LMP−ILMP)T KL D                                         allocation, is considered the expansion of the existing DR
+                                                                                  implementation mechanism. Accordingly, the proposed mech-
+                        T                  
+               − γ rB       KL D./ KL D+KI β 1 −τPR +τNR                          anism is compatible with existing market mechanisms and can
+                                                                                  facilitate the implementation of IDC DR in electricity markets.
+                                                                         (18)        However, the proposed benefit reallocation can introduce an
+                              T 
+      BISC = LMPT KI β 1 − rEP KI β 1 −τPR +τNR                                   additional problem because no single mechanism is considered
+                                                                                  to be capable of achieving individual rationality, efficiency,
+                                T        T                                      and budget-balance at the same time for general valuation
+                + rDR −      cPR τPR + cNR τNR
+                                                                                  functions [26]. That is, deviations from true price signals are
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3064                                                                                  IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+
+  introduced which are associated with the ISC’s incentive,
+  where the bigger γ , the more incentive is for IDC DR, and
+  the more distant rEP is placed to ILMP. Thus, the selection
+  of γ should follow certain principles to achieve the balance
+  between individual rationality and efficiency. For example, if
+  we follow the general principle of “the less intervention, the
+  better”, the proposed benefit redistribution mechanism can be
+  activated only if the ISC’s net benefit is negative, and γ is
+  set to make the net benefit equal to zero, which is similar to
+  a make-whole payment.
+
+                          VII. C ASE S TUDIES
+  A. Illustration of ISC Net Benefit for IDC DR
+     Here, we demonstrate the incentive compatibility between
+  social welfare and the ISC’s net benefit with proposed IDC
+  DR mechanism. Assume that only Busm and Busn have loads
+  in the system, where two IDCs owned by the same ISC are
+  connected to Bus m and Bus n, respectively. Assume that ISC
+  participates in DR and τitPR = τjtNR = 1 MW in all three DR
+  mechanisms.
+     Fig. 5(a) shows that when ISC regulates IDC load indi-
+  vidually, such as in response to LMPs, the total load’s net
+  benefit is $0.1 while the ISC net benefit is $-0.4. Here, the
+  total load’s net benefit is B+D+F-A-C-E-G, the ISC’s net
+  benefit is D+F-C-E-G, the net benefit to other customers is
+  B-A. The increased cost to ISC (i.e., C+E+G) exceeds the
+  reduced energy purchase cost (i.e., D+F) due to changed cost
+  per unit of load at the bus with negative load migration. It
+  implies that ISC may obtain negative net benefit for DR even
+  if total load’s net benefit is positive, indicating the incen-
+  tive incompatibility between social welfare and the ISC’s net
+  benefit.
+     Fig. 5(b) shows that when DR is based on ISO’s dispatch,
+  ISC is compensated with its bidding price, and DR cost is
+  allocated based on contribution factor theory, the total load’s
+  net benefit is $0.1 while the ISC net benefit is $-0.5. Here, the
+  total load’s net benefit is B+D+F+I1+I2-A-C-E-H1-H2-G,
+  the ISC’s net benefit is D+F+I2-C-E-H2-G+(H1+H2-I1-I2),
+  the net benefit to other customers is B+I1-A-H1, where the DR
+  compensation equals to H1+H2-I1-I2 = G = $0.4. The ISC’s
+  net benefit after DR compensation decreases by $0.1 compared                Fig. 5. The ISC’s benefit for IDC DR: (a) DR individually; (b) DR based
+  with that of no DR compensation (i.e., D+F-C-E-G). It implies               on the ISO’s dispatch, compensated with bidding price, and allocated DR
+                                                                              cost based on contribution factor theory; (c) DR based on the ISO’s dispatch,
+  that existing DR compensation mechanisms, may not be proper                 compensated and allocated DR cost based on proposed benefit redistribution
+  for IDC DR, which cannot guarantee the ISC’s net benefit, and               mechanism, where rB is set as that in Section VI and γ=0.5.
+  may further harm the ISC’s net benefit.
+     Fig. 5(c) shows that when DR is based on the ISO’s dis-
+  patch, and DR compensation and cost allocation are based on
+  the proposed benefit redistribution mechanism, the total load’s             respectively. This is because the ISC’s cost is reduced after
+  net benefit is $0.1 and the ISC’s net benefit is $0. Here, the              the DR cost allocation (i.e., reduced by I2-H2), which offsets
+  total load’s net benefit is B+D+F-A-C-E-G, the ISC’s net ben-               the increased cost due to changes in ILMPs (i.e., increased by
+  efit is D+F-C-E-G+(H1-I1), net benefit to other customers is                C+E+G-D-F) and the negative DR compensation. It implies
+  B-H1-A+I1. It implies that the ISC’s net benefit could be guar-             the uniqueness of spatially-coupled DR.
+  anteed under the proposed IDC DR mechanism. Interestingly,                     Accordingly, for spatially-coupled DR, the risk that the bus
+  although the DR compensation (i.e., H1+H2-I1-I2 = $-1.6) is                 with negative load migration has an increased cost per unit
+  negative here, the ISC’s net benefit is increased by $0.4 and               of load, is mitigated in DR mechanisms to guarantee the DR
+  $0.5 as compared with that of no DR compensation shown                      providers’ net benefit and achieve incentive compatibility, such
+  in Fig. 5(a) and the positive DR compensation in Fig. 5(b),                 as the one proposed in this article.
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                            3065
+
+
+                                                                                                              TABLE I
+                                                                                                  P OWER S YSTEM O PERATION C OSTS
+
+
+
+
+  Fig. 6. Power system operation cost for different IDC load migration costs.
+
+
+
+
+  B. IEEE 24-Bus System
+     The effectiveness of the proposed IDC DR’s implemen-
+  tation framework is validated by a modified IEEE 24-bus
+  reliability test system [27], which includes three geographi-
+  cally distributed IDCs owned by the same ISC and connected
+  to Bus2, Bus6, and Bus22, respectively. The total load is                     Fig. 7. Comparison of price levels: (a) IDC DR bidding price is 0.1$/MW;
+                                                                                (b) IDC DR bidding price is 5$/MW.
+  2,850 MW [27], where the required power demand for pro-
+  cessing the 50% of the maximum computing workload is                                                       TABLE II
+  considered the effective IDC load; the additional load changes                                      IDC DR D ISPATCH R ESULTS
+  are distributed among other loads in proportion to their original
+  values. Here, the proportion of IDC load is 9.6%. The gener-
+  ation costs are the same as those in [27] and the generation
+  costs of hydro units are 0. The system loss is assumed 0 and
+  other loads are assumed fixed. The three IDCs share the same
+  parameters: [nEi , nAi , nC  i , ni ] = [150000, 5000, 2500, 500000],
+                                    S
+
+  [ei , ei , ei , ei , ei ] = [0.19, 0.18, 0.24, 0.1, 0.2] (×10−3 MW),
+     E   A    C    I    P
+
+  eOi = 5MW, b1i = 0.5, b2i = 5MW, b3i =                    1.4◦ C/kW,
+                                                         ◦     nF
+  ui = 20requests/s, v = 0.1s, qIi = qO         it = 21 C,     s=1 fst =
+  0.75×107 requests/s. τitB is set as that in Section III. rB is set               Table II shows that the power demand of IDC2 is trans-
+  as that in Section VI, where the maximum value of γ is 1.                     ferred to IDC3 when the IDC DR dispatch is activated, which
+  The simulations are performed in MATLAB environment and                       indicates that IDC3 is the most cost-effective IDC in terms
+  YALMIP toolbox, with one hour as simulation time resolution.                  of workload processing. The dispatched loads are 55MW,
+     Power system operation costs for different IDC load migra-                 14MW, and zero when bidding prices are 0.1$/MW, 5$/MW,
+  tion costs are shown in Fig. 6. The critical IDC load’s                       and 100$/MW, respectively, which indicates that the higher
+  migration cost is 7.8$/MW, below which the power system                       the bid, the lower the dispatched DR will be. That is, a lower
+  operation cost is increased with the increase in the IDC load                 bid improves the possibility of the IDC DR dispatch.
+  migration cost, while above which the power system operation                     In Table III, Bsum >0 when the IDC DR dispatch is acti-
+  cost is not changed. It implies that a lower IDC load migration               vated. This implies that the IDC DR dispatch is cost-effective
+  cost could bring about more financial benefits. It also implies               and validates the proposed IDC DR activation strategy. Here,
+  that the IDC DR dispatch will not increase the social welfare                 Bsum is the same for different γ when other parameters are
+  and will not be activated when IDC load’s migration cost is                   not changed, indicating that the proposed benefit redistribu-
+  above 7.8$/MW. Three different IDC DR bidding prices are                      tion mechanism does not have an impact on the total load’s
+  considered as examples for more analyses as follows.                          net benefit. In addition, the ISO’s payoff is independent of γ ,
+     In Table I, the total cost of power system operation is                    and the market is always revenue adequate. This implies that
+  decreased by 10% and 3% when the IDC DR bidding price                         the benefit redistribution mechanism does not have an impact
+  is 0.1$/MW and 5$/MW, respectively. The IDC DR dispatch                       on the market revenue adequacy. Table III also shows that the
+  is not activated and there is no reduction in the total cost,                 ISO’s settlement surplus is decreased by 99% and 36% when
+  when bidding price is 100$/MW. This implies that the IDC                      the IDC DR bidding prices are 0.1$/MW and 5$/MW, respec-
+  DR dispatch could increase the social welfare.                                tively. This implies that IDC DR can alleviate any network
+     Fig. 7 shows that the price peak has been curbed after the                 congestions effectively, which is further validated by ILMP
+  IDC DR dispatch, particularly in Fig. 7 (a), which implies that               curves as shown in Fig. 7. Table III also shows that payments
+  the IDC DR has an impact on ILMPs. Here, the bigger the                       to other customers and ISC are reduced after the IDC DR dis-
+  γ is, the more benefit is transferred from other customers to                 patch, which indicates that market participants’ net benefits are
+  ISC, but the distant rEP will be longer to ILMP, as shown in                  guaranteed. This implies the incentive compatibility between
+  Fig. 7.                                                                       social welfare and the ISC’s net benefit.
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3066                                                                                  IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+
+                                 TABLE III
+                    B ENEFITS TO M ARKET PARTICIPANTS                         achieving the desired goals. The second is related to interac-
+                                                                              tions of system operators and ISCs under market mechanisms.
+                                                                              A novel pricing mechanism was designed in [10], considering
+                                                                              the IDC’s spatial load couplings so that aggregators can guide
+                                                                              IDC’s load regulations to balance electricity loads. However,
+                                                                              the retail market mechanism might not be suitable for the
+                                                                              implementation in wholesale markets because it is often con-
+                                                                              sidered as being incompatible with existing LMP-based market
+                                                                              mechanisms. While in wholesale electricity markets, there is
+                                                                              a lack of appropriate IDC DR mechanisms designed for flexi-
+                                                                              ble loads with spatial load regulation potentials. Accordingly,
+                                                                              the IDC DR bids in related studies are without spatial coupling
+                                                                              characteristics [28], [29], where significant positive impacts of
+                                                                              IDC DR on power systems are limited. Our paper has proposed
+                                                                              an incentive-compatible DR mechanism that engages spatially-
+                                                                              coupled DR options in LMP-based electricity markets. The
+                                TABLE IV                                      proposed approach can fill the DR gap for spatially-coupled
+                            ISC’ S N ET B ENEFIT
+                                                                              IDCs, i.e., an appropriate IDC DR mechanism in wholesale
+                                                                              markets. This approach is compatible with existing widely-
+                                                                              applied market mechanisms which makes full use of spatial
+                                                                              regulation potentials of IDC loads.
+
+
+                                                                              B. Applicability of ILMP
+                                                                                 The proposed ILMP method is a forward-looking theoret-
+     Table IV shows ISC’s net benefit for different true migra-               ical research considering the significant energy consumptions
+  tion costs and bidding prices. When the true migration cost is              and the fast expansions of IDCs. With the rapidly increasing
+  0.1$/MW, a truthful submission is the best strategy for maxi-               penetrations of distributed generation inspired by the smart
+  mizing the net benefit, and the net benefit is reduced with an              grid concept, many researchers believe that it is possible and
+  increase in bidding price. When true migration cost is 5$/MW,               necessary to extend the LMP concept, the dominant pric-
+  a low submission is the best strategy for maximizing the net                ing methodology in the whole-sale transmission level power
+  benefit, and the net benefit is reduced with an increase in bid-            markets, to the smaller level distribution systems [30], [31].
+  ding price. When the true migration cost is 100$/MW, it is the              Also, multiple IDCs, owned by different ISCs but connected
+  best strategy for maximizing the net benefit, which is reduced              to the same bus, could be aggregated with appropriate load
+  with a reduction in bidding price. That is, depending on power              modeling technologies and cooperation mechanisms. In this
+  system operation status, one strategy might be better or worse              way, multiple single IDCs, whose size may be small, could
+  than the other. This implies that the dominant bidding strategy             be aggregated to a much bigger IDC. In other words, multiple
+  does not exist for the ISC’s maximum net benefit.                           VPNs, whose size might be small, could be aggregated to
+     In addition, as shown in the last column, a submission                   a much bigger VPN. This aggregation is possible as the
+  higher than the true load migration cost might introduce the                VPN-based IDC load model proposed in [7] is scalable and
+  risk of reducing the net benefit as a non-activation of IDC DR              privacy-aware. Therefore, the proposed ILMP method has
+  could result. As shown in the last line, a submission lower than            a significant potential for applicability considering the increase
+  the true load migration cost might initiate the risk of negative            in the size of IDC loads, as compared with the size of
+  or reduced net benefit, because the lower bid could result in an            power network, where any changes in IDC loads could have
+  uneconomic IDC DR activation, where the ISC’s DR compen-                    a significant impact on power system ILMPs.
+  sation might not cover its true migration cost. Thus, a truthful
+  submission of load migration cost is a good choice for the ISC
+                                                                              C. System Loss and Other Considerations in ILMP
+  to achieve a guaranteed positive net benefit with zero risk as
+  compared to other strategies.                                                  The proposed IOPF model illustrates the impact of IDC DR
+                                                                              dispatch on ILMPs. Here, ILMP components will depend on
+                                                                              the location of the reference bus because it is assumed that
+                           VIII. D ISCUSSION
+                                                                              system losses are balanced at the reference bus in the loss
+  A. Comparisons With Other Works Related to IDC DR                           linearization. However, the ILMP solution would be indepen-
+     Existing studies on the IDC DR include two categories [8].               dent of the choice of reference bus by introducing the loss
+  The first is related to power system perspectives, which                    distribution factor, where system losses are balanced at other
+  refers to the IDCs’ economy dispatch [7]. The study analyzed                bus levels [32]. In addition, the DR strategy at other loads
+  the impact of spatially-coupled IDC DR on power system                      could be included in the calculation of ILMPs by adding the
+  expansions, while market mechanisms were not considered in                  corresponding constraints in the implementation methods [15].
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                          3067
+
+
+
+  D. Calculation of IDC’s True Load Migration Cost                            benefit redistribution mechanism is a complementation, rather
+     As reviewed in [8], the IDC’s true load migration cost                   than a replacement, to existing DR mechanisms for encourag-
+  includes the bandwidth cost representing communication                      ing IDC DR. It will not affect the current participating loads
+  links [33], [34], extra energy cost representing optical fiber              (including ISCs and other loads) in existing DR programs. In
+  interfaces and efficiency differences among IDCs [5], and                   addition, an ISC faces risks of negative benefit without any
+  extra delay cost representing distances among respective                    extra compensation. Therefore, the ISC may not be willing
+  loads [35]. Queueing delay and startup costs of servers result-             to participate in DR programs. In this way, the net benefits
+  ing from a dynamical control of servers are also included                   of ISC and other loads (brought by the IDC DR) are zero.
+  because a dynamic control of the server status is unavoid-                  In comparison, with the proposed redistribution mechanism,
+  able when migrating IDC loads [5], [35]. Considering that the               the ISC will have no risk of negative benefit and be willing
+  electricity used by geo-distributed IDCs might be below dis-                to participate in DR programs. In this way, both net bene-
+  tinct carbon emission levels, such as the electricity generated             fit to the ISC and other loads are non-negative. That is, the
+  by traditional and renewable generators, the cost of the envi-              net benefit to other loads will also increase or at least not
+  ronmental impact can also be attributed to the load migration               decrease with the proposed redistribution mechanism. Namely,
+  cost. Therefore, the true load migration cost of a certain IDC              it will not negatively affect the current participating loads
+  depends on which IDC the load is transferred to (referring                  when ISCs participate in DR programs under the proposed
+  to down-regulation cost) or which IDC the load is trans-                    mechanism. Thus, the other loads would be willing to par-
+  ferred from (referring to up-regulation cost), which is unknown             ticipate in the redistribution mechanism because they benefit
+  before performing any dispatch. One of the calculation meth-                from the mechanism.
+  ods of the IDC’s true load migration cost is based on the use
+  of an estimated value [36], which includes the average value                                         IX. C ONCLUSION
+  of down-regulation cost to all other IDCs or up-regulation cost                This article proposed an incentive-compatible DR method
+  from all other IDCs. Generally, an IDC, which has a higher                  for spatially-coupled IDCs in LMP-based electricity markets.
+  efficiency, i.e., smaller α1i , will have a higher down-regulation          The conclusions are drawn as follows: (1) IDC DR can be
+  cost and a lower up-regulation cost.                                        implemented successfully to lower the power system operation
+                                                                              cost and increase social welfare. In our case, the total cost of
+  E. ISC’s Bidding Strategy of IDC Load Migration Cost                        power system operation is decreased by 10%, where the IDC
+     Analogous to taxation, the proposed extra benefit redistri-              load is 9.6% of the total load. (2) The proposed IDC DR mech-
+  bution mechanism aims to achieve certain fairness but might                 anism is efficient which can be implemented in LMP-based
+  also skew the market from a complete competitive behav-                     electricity markets. More specifically, 1) The IDC DR dispatch
+  ior and drive ISC to strategic biddings for maximizing the                  is activated only if it is cost-effective. 2) The network con-
+  BISC [15]. The ISC’s optimal bidding strategy for maximiz-                  gestions are alleviated effectively after the IDC DR dispatch.
+  ing BISC depends on all other parameters and constraints in                 3) The net benefits to ISC and other customers are always
+  (3), indicating that the dominant strategy for ISC’s bidding                guaranteed, where a truthful submission of the load migration
+  does not exist [37]. Particularly, if γ always takes its maxi-              cost is a good choice for ISC to achieve a guaranteed posi-
+  mum value, the net benefit to other loads is transferred to ISC,            tive net benefit with zero risk as compared to other strategies.
+  which is an absolute VCG mechanism. However, the feature of                 4) The extra benefit redistribution mechanism does not have
+  truthful participation in the VCG payment scheme is still not               an impact on the total load’s net benefit and the ISO’s payoff,
+  applicable here. This is due to the fact that the economic value            where the total load’s net benefit is fixed and the market is
+  that the ISC brings to the electricity market is defined as the             always revenue adequate. 5) The balance between encouraging
+  reduced cost to all loads, rather than the increased social wel-            IDC DR and providing true price signals is obtained by setting
+  fare which is measured by the change in the objective function              adjustable coefficients in the proposed benefit redistribution
+  (3a). In this case, the increased social welfare is much smaller            mechanism according to specific scenarios. 6) The proposed
+  than the reduced payment which might not cover the ISC’s                    mechanism is compatible with existing DR mechanisms in
+  increased electricity purchase cost due to changed ILMPs.                   LMP-based electricity markets, where the IDC DR activation
+  Therefore, the optimal solution for maximizing social welfare,              strategy, DR compensation, and cost allocation, are the expan-
+  i.e., truthful participation, might not be the optimal solution             sion of NBT, VCG mechanism, and contribution factor theory,
+  for maximizing BISC (or Bsum ). The truthful participation, as              respectively.
+  the ISC’s dominant strategy, will be an interesting extension                  In our future work, the IDC DR dispatch and its corre-
+  of the proposed work which can provide a valuable direction                 sponding compensation will be further discussed considering
+  in practice.                                                                the reserve capacity in electricity markets.
+
+                                                                                                            A PPENDIX
+  F. Impact of Benefit Redistribution Mechanism on Other
+  Loads                                                                         The Lagrange function of (3) is formulated as (22).
+                                                                                      T          T      T
+     Benefit redistribution is a common practice in electricity               F = cG P − cL D + cI β 1
+  markets, which occurs when ISO compensates an entity with
+  a lost opportunity cost and allocates this cost to all entities for                        T        T
+                                                                                    +     cPR τPR + cNR τNR
+  market revenue adequacy/budget-balance [15]. The proposed
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  3068                                                                                   IEEE TRANSACTIONS ON SMART GRID, VOL. 12, NO. 4, JULY 2021
+
+                  
+         + λ 0 − 1T KG P − KL D − KI                                                                        R EFERENCES
+                         
+                                                                                [1] J. Li, Z. Li, K. Ren, and X. Liu, “Towards optimal electric demand
+                       × β 1 − τPR + τNR − L − Ploss                               management for Internet data centers,” IEEE Trans. Smart Grid, vol. 3,
+                                                                                   no. 1, pp. 183–192, Mar. 2012.
+         + ψ 0 − Ploss − LFT                                                    [2] R. Danilak, Why Energy Is a Big and Rapidly Growing Problem for
+                                                                                    Data Centers, Forbes, Jersey City, NJ, USA, 2017.
+                      G                                                      [3] What 5G Will Mean to the Data Center Industry. Accessed: Nov. 27,
+                      K P − KL D−       
+                   ×                              − offset                          2019. [Online]. Available: https://datacenterfrontier.com/what-5g-will-
+                      KI β 1 − τPR + τNR − L                                       mean-to-the-data-center-industry/
+                                                                             [4] M. Ghamkhari, A. Wierman, and H. Mohsenian-Rad, “Energy portfolio
+         + π̄ T SF KG P − KL D − KI β 1 − τPR + τNR                                 optimization of data centers,” IEEE Trans. Smart Grid, vol. 8, no. 4,
+                                                                                    pp. 1898–1910, Jul. 2017.
+                    − L − PLmax                                                [5] Z. Chen, L. Wu, and Z. Li, “Electric demand response management for
+                                                                                 distributed large-scale Internet data centers,” IEEE Trans. Smart Grid,
+         + π T −SF KG P − KL D − KI β 1 − τPR + τNR                                 vol. 5, no. 2, pp. 651–661, Mar. 2014.
+                                                                                [6] M. Chen, C. Gao, M. Shahidehpour, Z. Li, S. Chen, and D. Li, “Internet
+                                                                                    data center load modeling for demand response considering the coupling
+                       − L − PLmax                                                 of multiple regulation methods,” IEEE Trans. Smart Grid, early access,
+               T                T                                              Dec. 29, 2020, doi: 10.1109/TSG.2020.3048032.
+         + μG      Pmin − P + μ̄G    P − Pmax                                   [7] M. Chen et al., “Aggregated model of data network for the provision of
+               T                                                                 demand response in generation and transmission expansion planning,”
+                                   T                                              IEEE Trans. Smart Grid, vol. 12, no. 1, pp. 512–523, Jan. 2021.
+         + μL      Dmin − D + μ̄L     D − Dmax                                  [8] M. Chen, C. Gao, M. Song, S. Chen, D. Li, and Q. Liu, “Internet
+                                                                                 data centers participating in demand response: A comprehensive review,”
+         + κ 0 − 1T τPR − τNR ./α1                                                  Renew. Sustain. Energy Rev., vol. 117, no. 2, 2020, Art. no. 109466.
+               T                             T                              [9] Y. Liu, S. Lei, and Y. Hou, “Restoration of power distribution systems
+         + μR     −α2 β 3 − τPR − τNR + μ̄R                                         with multiple data centers as critical loads,” IEEE Trans. Smart Grid,
+                                                                                   vol. 10, no. 5, pp. 5294–5307, Sep. 2019.
+                                                                               [10] H. Wang, J. Huang, X. Lin, and H. Mohsenian-Rad, “Proactive demand
+         × τPR − τNR − β 2                                                          response for data centers: A win-win solution,” IEEE Trans. Smart Grid,
+                T                T                                              vol. 7, no. 3, pp. 1584–1596, May 2016.
+         + μPR      0 − τPR + μNR      0 − τNR                          (22)   [11] M. H. Amini et al., “Demand response in future power networks:
+                                                                                    Panorama and state-of-the-art,” in Studies in Systems, Decision and
+                                                                                    Control, vol. 186. Cham, Switzerland: Springer, 2019, pp. 167–191.
+     The complementary slackness condition in the KKT condi-                   [12] Q. Zhou, M. Shahidehpour, A. Paaso, S. Bahramirad, A. Alabdulwahab,
+  tions applied to (3) is formulated as (23).                                       and A. Abusorrah, “Distributed control and communication strategies in
+                                                                                    networked microgrids,” IEEE Commun. Surveys Tuts., vol. 22, no. 4,
+                                                                                  pp. 2586–2633, 4th Quart., 2020.
+     1T KG P−KL D−KI β 1 −τPR +τNR −Ploss=0    (23a)                           [13] Q. Zhou, Z. Tian, M. Shahidehpour, X. Liu, A. Alabdulwahab, and
+                G                                                                 A. Abusorrah, “Optimal consensus-based distributed control strategy
+                 K P−KL D−        −offset=0                                       for coordinated operation of networked microgrids,” IEEE Trans. Power
+     Ploss−LFT                                 (23b)
+                 KI β 1 −τPR +τNR                                                   Syst., vol. 35, no. 3, pp. 2452–2462, May 2020.
+                                                                            [14] Q. Zhou, M. Shahidehpour, A. Alabdulwahab, and A. Abusorrah,
+     π̄ T SF KG P−KL D−KI β 1 −τPR +τNR −PLmax =0                                   “A cyber-attack resilient distributed control strategy in islanded
+                                                                                    microgrids,” IEEE Trans. Smart Grid, vol. 11, no. 5, pp. 3690–3701,
+                                                                       (23c)        Sep. 2020.
+                                                                            [15] B. Li, X. Wang, M. Shahidehpour, C. Jiang, and Z. Li, “Optimal DR
+     π −SF KG P−KL D−KI β 1 −τPR +τNR
+         T
+                                                          −PL    max
+                                                                        =0          activation strategy for risk aversion considering hourly loads and loca-
+                                                                                    tional prices,” IEEE Trans. Smart Grid, vol. 10, no. 6, pp. 6203–6213,
+                                                                       (23d)
+             T
+                                                                                    Nov. 2019.
+         μG     Pmin −P =0                                             (23e)   [16] F. Li, “Continuous locational marginal pricing (CLMP),” IEEE Trans.
+                                                                                    Power Syst., vol. 22, no. 4, pp. 1638–1646, Nov. 2007.
+            T                                                               [17] A. I. Negash, T. W. Haring, and D. S. Kirschen, “Allocating the cost
+       μ̄G      P−Pmax =0                                              (23f)        of demand response compensation in wholesale energy markets,” IEEE
+           T
+                                                                                    Trans. Power Syst., vol. 30, no. 3, pp. 1528–1535, May 2015.
+       μL       Dmin −D =0                                             (23g)   [18] M. Al-Fares, A. Loukissas, and A. Vahdat, “A scalable, commodity
+                                                                                    data center network architecture,” ACM SIGCOMM Comput. Commun.
+           T                                                                     Rev., vol. 38, no. 4, p. 63, 2008.
+       μ̄L      D−Dmax =0                                              (23h)   [19] Y. Guo, H. Li, and M. Pan, “Colocation data center demand response
+                                                                                  using Nash bargaining theory,” IEEE Trans. Smart Grid, vol. 9, no. 5,
+     1T τPR −τNR ./α 1 =0                                              (23i)        pp. 4017–4026, Sep. 2018.
+           T                                                                [20] L. Rao, X. Liu, L. Xie, and Z. Pang, “Hedging against uncertainty:
+                                                                                    A tale of Internet data center operations under smart grid environment,”
+       μR       −α 2 β 3 − τPR −τNR =0                                 (23j)        IEEE Trans. Smart Grid, vol. 2, no. 3, pp. 555–563, Sep. 2011.
+           T                                                                 [21] M. Song, C. Gao, H. Yan, and J. Yang, “Thermal battery modeling of
+       μ̄R      τPR −τNR −β 2 =0                                       (23k)        inverter air conditioning for demand response,” IEEE Trans. Smart Grid,
+             T
+                                                                                    vol. 9, no. 6, pp. 5522–5534, Nov. 2018.
+                                                                               [22] X. Fang, B. M. Hodge, E. Du, C. Kang, and F. Li, “Introducing
+       μPR       0−τPR =0                                              (23l)        uncertainty components in locational marginal prices for pricing wind
+              T                                                                   power and load uncertainties,” IEEE Trans. Power Syst., vol. 34, no. 3,
+       μNR       0−τNR =0                                           (23m)           pp. 2013–2024, May 2019.
+                                                                              [23] F. Li and R. Bo, “DCOP-based LMP simulation: Algorithm, comparison
+       π̄, π , μG , μ̄G , μL , μ̄L , μR , μ̄R , μPR , μNR ≥ 0.         (23n)        with ACOPF, and sensitivity,” IEEE Trans. Power Syst., vol. 22, no. 4,
+                                                                                    pp. 1475–1485, Nov. 2007.
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+  CHEN et al.: INCENTIVE-COMPATIBLE DR FOR SPATIALLY COUPLED IDCS IN ELECTRICITY MARKETS                                                                       3069
+
+
+
+  [24] H. Ye, Y. Ge, M. Shahidehpour, and Z. Li, “Uncertainty marginal price,                                 Ciwei Gao (Member, IEEE) received the M.Eng.
+       transmission reserve, and day-ahead market clearing with robust unit                                   degree in electrical engineering from Wuhan
+       commitment,” IEEE Trans. Power Syst., vol. 32, no. 3, pp. 1782–1795,                                   University, Wuhan, China, in 2002, and the Ph.D.
+       May 2017.                                                                                              degree in electrical engineering from Shanghai Jiao
+  [25] W. W. Hogan, “Demand response compensation, net benefits and cost                                      Tong University, China, and Polytecnico di Torino,
+       allocation: Comments,” Electr. J., vol. 23, no. 9, pp. 19–24, 2010.                                    Italy, in 2006. He is a Professor with the School
+  [26] L. Exizidis, J. Kazempour, A. Papakonstantinou, P. Pinson, Z. De Grève,                                of Electrical Engineering, Southeast University,
+       and F. Vallée, “Incentive-compatibility in a two-stage stochastic electric-                            China. His research interests include electricity mar-
+       ity market with high wind power penetration,” IEEE Trans. Power Syst.,                                 ket, demand-side management, and power system
+       vol. 34, no. 4, pp. 2846–2858, Jul. 2019.                                                              planning.
+  [27] Probability Methods Subcommittee, “IEEE reliability test system,” IEEE
+       Trans. Power App. Syst, vol. PAS-98, no. 6, pp. 2047–2054, Nov. 1979.
+  [28] S. Li, M. Brocanelli, W. Zhang, and X. Wang, “Integrated power
+       management of data centers and electric vehicles for energy and reg-
+       ulation market participation,” IEEE Trans. Smart Grid, vol. 5, no. 5,
+       pp. 2283–2294, Sep. 2014.
+  [29] Y. Zhang, Y. Wang, and X. Wang, “Electricity bill capping for cloud-
+       scale data centers that impact the power markets,” in Proc. Int. Conf.
+       Parallel Process., 2012, pp. 440–449.
+  [30] H. Yuan, F. Li, Y. Wei, and J. Zhu, “Novel linearized power flow and lin-
+       earized OPF models for active distribution networks with application in
+       distribution LMP,” IEEE Trans. Smart Grid, vol. 9, no. 1, pp. 438–448,
+       Jan. 2018.                                                                                              Mohammad         Shahidehpour       (Life    Fellow,
+  [31] S. Xia, S. Bu, C. Wan, X. Lu, K. W. Chan, and B. Zhou, “A fully                                         IEEE) received the Honorary Doctorate degree
+       distributed hierarchical control framework for coordinated operation of                                 from the Polytechnic University of Bucharest,
+       ders in active distribution power networks,” IEEE Trans. Power Syst.,                                   Bucharest, Romania, in 2009. He is the Bodine
+       vol. 34, no. 6, pp. 5184–5197, Nov. 2019.                                                               Chair Professor and the Director of the Robert
+  [32] E. Litvinov, T. Zheng, G. Rosenwald, and P. Shamsollahi, “Marginal                                      W. Galvin Center for Electricity Innovation, Illinois
+       loss modeling in LMP calculation,” IEEE Trans. Power Syst., vol. 19,                                    Institute of Technology. He is a Fellow of the
+       no. 2, pp. 880–888, May 2004.                                                                           American Association for the Advancement of
+  [33] Y. Guo, Y. Gong, Y. Fang, P. P. Khargonekar, and X. Geng, “Energy                                       Science and the National Academy of Inventors, a
+       and network aware workload management for sustainable data centers                                      Laureate of Khwarizmi International Award, and an
+       with thermal storage,” IEEE Trans. Parallel Distrib. Syst., vol. 25, no. 8,                             Elected Member of the U.S. National Academy of
+       pp. 2030–2042, Aug. 2014.                                                     Engineering. He is listed as a Highly Cited Researcher on the Web of Science
+  [34] N. H. Tran, D. H. Tran, S. Ren, Z. Han, E.-N. Huh, and C. S. Hong,            (ranked in the top 1% by citations demonstrating significant influence among
+       “How geo-distributed data centers do demand response: A game-                 his peers).
+       theoretic approach,” IEEE Trans. Smart Grid, vol. 7, no. 2, pp. 937–947,
+       Mar. 2016.
+  [35] A. Wierman, Z. Liu, L. L. H. Andrew, M. Lin, and S. Low, “Greening
+       geographical load balancing,” IEEE/ACM Trans. Netw., vol. 23, no. 2,
+       pp. 657–671, Apr. 2015.
+  [36] X. Lu, F. Kong, X. Liu, J. Yin, Q. Xiang, and H. Yu, “Bulk sav-
+       ings for bulk transfers: Minimizing the energy-cost for geo-distributed
+       data centers,” IEEE Trans. Cloud Comput., vol. 8, no. 1, pp. 73–85,
+       Jan.–Mar. 2020.
+  [37] Strategic Dominance. Accessed: Sep. 10, 2020. [Online]. Available:
+       https://en.wikipedia.org/wiki/Strategic_dominance
+                                                                                                               Zuyi Li (Senior Member, IEEE) received the B.S.
+                                                                                                               degree in electrical engineering from Shanghai
+                                                                                                               Jiao Tong University, Shanghai, China, in 1995,
+                                                                                                               the M.S. degree in electrical engineering from
+                            Min      Chen       (Graduate    Student    Member,
+                                                                                                               Tsinghua University, China, in 1998, and the Ph.D.
+                            IEEE) received the B.S. degree from the Nanjing
+                                                                                                               degree in electrical engineering from the Illinois
+                            University of Science and Technology, China, in
+                                                                                                               Institute of Technology, Chicago, in 2002. He is cur-
+                            2016. She is currently pursuing the Ph.D. degree
+                                                                                                               rently a Professor with the Electrical and Computer
+                            in electrical engineering with Southeast University,
+                                                                                                               Engineering Department and the Associate Director
+                            China. She is a Visiting Scholar with the Robert
+                                                                                                               of the Robert W. Galvin Center for Electricity
+                            W. Galvin Center for Electricity Innovation, Illinois
+                                                                                                               Innovation, Illinois Institute of Technology. His
+                            Institute of Technology, Chicago, IL, USA. Her
+                                                                                     research interests include economic and secure operations of electric power
+                            research interests include data center load modeling
+                                                                                     systems, cyber security in smart grids, renewable energy integration, and
+                            and demand-side management.
+                                                                                     power system protection.
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on May 25,2025 at 09:15:55 UTC from IEEE Xplore. Restrictions apply.
+

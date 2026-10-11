@@ -1,0 +1,16 @@
+{
+  "status": "research_settings_not_observed_market_prices",
+  "DR_down_price_CNY_MWh": 200.0,
+  "DR_up_price_CNY_MWh": 0.0,
+  "DR_paid_periods": [40,41,42,43,44,45,46,47],
+  "DR_pool_cap_fraction_of_mean_baseline": 0.1,
+  "DR_price_boundary_CNY_MWh": [0,50,200,1000,3500],
+  "risk_limit_tasks": 0.0,
+  "notes": [
+    "Two-hour 10:00-12:00 event is an illustrative research window, not claimed daily dispatch frequency.",
+    "200 CNY/MWh is a research compensation scenario, not inferred from the 3500 CNY/MWh policy ceiling.",
+    "3500 CNY/MWh is a high-compensation boundary informed by a scoped subsidy ceiling, not universal IDC eligibility.",
+    "DR upward rebound is unpaid; physical up/down pool capacity limits apply in all periods.",
+    "Initial zero CVaR limit is a conservative calibration setting; sensitivity must explore nonzero limits."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "buses": 14,
+  "lines": 20,
+  "ptdf_error_MW": 2.886579864025407e-15,
+  "nodal_error_MW": 3.2751579226442118e-15,
+  "slack_bus": 1,
+  "topology_source": "PYPOWER case14 (MATPOWER/UW data)",
+  "source_notes": "Original line ratings are unspecified placeholders; finite research limits must be calibrated explicitly.",
+  "conventional_reserve_rule": "manuscript eq81: regional procurement, no invented conventional import variable"
+}

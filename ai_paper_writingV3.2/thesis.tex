@@ -1,0 +1,21 @@
+% !TeX TXS-program:compile = txs:///latexmk/{}[-pdf -synctex=1 -interaction=nonstopmode -silent -outdir=Temp %.tex]
+\documentclass[journal]{IEEEtran}
+\input{src/Before}
+%\input{Done}
+
+% 基于数据中心空间可转移负荷的虚拟输电服务设计 Design of Virtual Power Transmission Service Based on Space-Transferable Load in Data Centers
+
+\section{引言}
+随着数据中心能耗的快速增长，数据中心与电力系统的协同优化成为研究热点。在能源互联网背景下，数据中心能耗模型的建立对于实现算力与电力的深度融合具有重要意义\cite{ding2022datacentermodeling}。本文针对高比例可再生能源电网中跨区域备用资源共享面临的输电阻塞和成本高昂问题，提出了基于数据中心空间可转移负荷的虚拟备用服务设计方法。
+
+\section{数据中心能耗模型}
+数据中心作为数字经济的核心基础设施，其能耗特性对电网运行具有重要影响。根据相关研究\cite{ding2022datacentermodeling}，数据中心能耗模型需要考虑服务器功耗、冷却系统能耗以及网络设备能耗等多个方面。本文在已有研究基础上，进一步考虑了数据中心空间可转移负荷的特性。
+
+\section{结论}
+本文提出的基于数据中心空间可转移负荷的虚拟备用服务设计方法，为数据中心参与电力系统备用服务提供了系统性解决方案。通过建立数据中心迁移能力评估模型和跨区域机组-数据中心联合备用容量优化模型，实现了算力与电力的深度融合。
+
+\section{参考文献}
+\bibliographystyle{IEEEtran}
+\bibliography{src/references}
+
+\end{document}

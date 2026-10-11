@@ -1,0 +1,20 @@
+{
+  "source": "refs/备用润色论文专用/11_cai_2023_optimization_model.pdf-d1388633-98aa-477c-962d-397c4e082bc5/full.md",
+  "source_sha256": "91cc21afc7cc7033ad408d841b339a8206c0e23c38d0fbf07199d9179273fdaf",
+  "source_tables": [
+    "A1",
+    "A2"
+  ],
+  "source_units": 23,
+  "candidate_units": 8,
+  "total_candidate_capacity_MW": 998.8,
+  "fixed_across_scenarios": true,
+  "status": "NOT_FINAL_CALIBRATION",
+  "remaining": [
+    "Verify extracted values against publication PDF before final citation",
+    "Initialize feasible dispatch for the modified load/network; do not copy incompatible original initial outputs",
+    "Calibrate finite line limits and reserve requirement before main comparisons",
+    "Equal energy block widths are research settings, not provided by extracted A2 prices"
+  ],
+  "note": "No claim that the source 3xIEEE39 experiment is reproduced; topology and selected resources are modified."
+}

@@ -1,0 +1,1331 @@
+                     This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                                content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                1
+
+
+
+
+      Distributed Economic Dispatch in Power
+    Networks Incorporating Data Center Flexibility
+Athanasios Tsiligkaridis, Member, IEEE, Panagiotis Andrianesis, Member, IEEE, Ayse K. Coskun, Senior
+Member, IEEE, Michael C. Caramanis, Senior Member, IEEE, and Ioannis Ch. Paschalidis, Fellow, IEEE
+
+      Abstract—We consider Data Centers (DCs) as flexible loads that can alter their power consumption to alleviate congestion in the
+      electric power network. We model DCs using a queuing-theoretic view and we form a Quality of Service (QoS)-based cost function that
+      signifies how well a DC can carry out its workload given an amount of active servers. We integrate DCs in a centralized economic
+      dispatch problem that determines, apart from power generation, DC workload shifting and server utilization, while respecting
+      transmission line constraints. We further present a tractable decentralized formulation obtained via Lagrangian decomposition, which
+      we solve using a dual gradient ascent algorithm. Experimental results on a standard power network explore the system-wide benefits
+      of DC flexibility in “coupled” data and power networks, emphasizing on the trade-offs between the DC location, QoS, and efficiency.
+
+      Index Terms—Data centers, flexibility, economic dispatch, Lagrangian decomposition.
+
+                                                                                              ✦
+
+
+
+1    I NTRODUCTION                                                                                increased to the range of 220 to 320TWh, and it is expected
+                                                                                                  to grow further [13]. However, DCs can also serve as
+
+T    HE amount of data in the world has been increasing at
+     an exponential rate [1] and is predicted to grow to more
+than 180ZB by 2025, as compared to 61.2ZB in 2020 [2]. This
+                                                                                                  flexible loads in the power network that can alleviate net-
+                                                                                                  work congestion, which is becoming more frequent due to
+                                                                                                  the increased penetration of intermittent renewable energy
+growth can be attributed to a myriad of factors, such as the                                      sources (e.g., solar, wind). DCs can offer the much needed
+digitization of many parts of the economy [3], the shift to                                       flexibility [14], [15], by shifting workload over time and
+remote work due to the Covid pandemic [4], the advent of                                          space, e.g., by delaying their computing jobs and transfer-
+internet-connected devices [5], technological advancements                                        ring jobs between each other (provided they are governed
+in developing countries, and society’s increased interest in                                      by a common entity). The tech giant Google has recently
+artificial intelligence [6]. In the data-driven world, Data Cen-                                  implemented DC workload shifting in time — non-urgent
+ters (DCs) have emerged as important entities for handling,                                       workloads are delayed to times when renewable energy is
+storing, stockpiling, and processing data / user-submitted                                        present [16] — and has also proposed workload shifting
+(computationally demanding) jobs [7], and providing cloud                                         over space [17] — where DCs can transfer jobs based on
+computing services [8]. With the advancement of cloud com-                                        the availability of renewable energy.
+puting, DCs have evolved from physical infrastructures to
+                                                                                                      The focus of this paper is on the interaction of DCs
+virtual entities that service workload by harnessing cloud-
+                                                                                                  with power networks and the ability of DCs to serve as
+based resources [9]. The global DC market is predicted to
+                                                                                                  flexible loads through alteration of their workloads that
+grow at compound annual rates of over 2% and increase by
+                                                                                                  can alleviate network congestion in an economic dispatch
+$615.96B from 2020 to 2025 [10]; DC market revenues of over
+                                                                                                  problem. Since DCs can transfer workload between each
+$69B are expected by 2024, in the US alone [11].
+                                                                                                  other, controlling both DC and generator outputs via some
+    The proliferation of data render DCs more and more
+                                                                                                  demand response mechanism that respects power genera-
+prevalent as heavy power consumers [12]. Globally, DCs
+                                                                                                  tion and network constraints, while also accounting for DC
+consumed around 200TWh in 2015; in 2021, this amount
+                                                                                                  Quality of Service (QoS) can achieve system-wide benefits.
+                                                                                                  From the DC perspective, we aim to explore the benefits of
+Research was partially supported by the DOE under grants DE-EE0009696
+and DE-AR-0001282, by the NSF under grants CCF-2200052, DMS-                                      their incorporation in an economic dispatch problem, and
+1664644, and IIS-1914792, by the ONR under grant N00014-19-1-2571, by                             demonstrate that they can achieve significant cost savings
+France 2030 under grants ANR-22-PETA-0004 and ANR-22-PETA-0009 in                                 for the entire system (data and power networks), enabling
+the frameworks of the AI-NRGY and FlexTASE projects, and by the Boston
+University Hariri Institute for Computing and Computational Science &                             the IT sector to contribute to societal sustainability efforts.
+Engineering.                                                                                          The main contributions of this paper are:
+A. Tsiligkaridis, A.K. Coskun, and I.C. Paschalidis are with the Department of
+Electrical and Computer Engineering, Boston University, Boston, MA 02215,                              •      We model DCs leveraging results from queuing the-
+e-mail: {atsili, acoskun, yannisp}@bu.edu.
+P. Andrianesis is with the PERSEE Center, Mines Paris - PSL Uni-                                              ory and form QoS-based cost functions, for which
+versity, Sophia Antipolis 06904, France, and the Systems Engineer-                                            we provide convexity guarantees under certain con-
+ing Division, Boston University, Boston, MA 02215, e-mail: panagio-                                           ditions.
+tis.andrianesis@minesparis.psl.eu.                                                                     •      We introduce a novel centralized economic dispatch
+M.C. Caramanis is with the Department of Mechanical Engineering and the
+Division of Systems Engineering, Boston University, Boston, MA 02215, e-                                      problem with full network representation, which in-
+mail: mcaraman@bu.edu.                                                                                        volves DCs as flexible loads with QoS considerations,
+
+          Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                     © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                        but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                             2
+
+        and solves for both DC and generator outputs.                                          allocation that exploits both virtual machines and energy
+    •   We provide a decentralized version of the economic                                     migrations between green compute nodes. In order to avoid
+        dispatch problem employing Lagrangian decomposi-                                       server over-provisioning, Ahmed et al. [29] introduce a
+        tion and a primal-dual algorithm, which can cater for                                  reliability index that quantifies the probability of insufficient
+        both the power network constraints, and, most im-                                      spare servers due to failures, while balancing between QoS
+        portantly, the DC workload shifting, in a distributed                                  and energy consumption.
+        manner that scales for the “coupled” data and power                                        Early DC demand response works suggest combining
+        networks.                                                                              workload scheduling and local power generation to mitigate
+    •   We present experimental results that provide useful                                    load peaks and reduce energy costs [30], and compare the
+        insights on the system-wide benefits from leveraging                                   potential of DCs with large-scale storage [31], presenting a
+        DC flexibility in the economic dispatch problem,                                       prediction-based pricing design of DC demand response.
+        highlighting the trade-offs between the DC locations,                                  Chen et al. [32] propose a pricing mechanism based on
+        their efficiencies, and QoS costs.                                                     parameterized supply function bidding for the provision of
+                                                                                               emergency demand response from multi-tenant colocation
+   The remainder of this paper is organized as follows.
+                                                                                               DCs. Niu et al. [33] use coalitional game theory along with
+Section 2 reviews related work, and Section 3 presents the
+                                                                                               a fair payoff allocation to model the cooperation of DC
+proposed DC model. Section 4 introduces the centralized
+                                                                                               aggregation that mitigates their demand response capacity.
+economic dispatch problem, whereas Section 5 provides a
+                                                                                               Real-time pricing for DC demand response and a game-
+decentralized formulation and solution algorithm. Section 6
+                                                                                               theoretic model are employed by Bahrami et al. [34], along
+presents experimental results and discusses the key insights.
+                                                                                               with a distributed algorithm that guarantees convergence to
+Lastly, Section 7 concludes and provides future research
+                                                                                               a stable outcome. Chen et al. [35] provide a comprehensive
+directions.
+                                                                                               survey on several aspects of demand response in internet
+                                                                                               DCs. An optimal bidding strategy is proposed by Fu et al.
+2   R ELATED W ORK                                                                             [36], which combines DC demand response while taking
+Sustainable/green DCs [18] aim at reducing their carbon                                        advantage of DC waste heat, as well as various forms of
+footprint by leveraging their workload scheduling flexibility                                  distributed energy resources. Prior work in the area has
+to reduce their energy consumption and/or increase the us-                                     explored the provision of regulation service reserve along
+age of renewable energy [19]. Dou et al. [20] propose an on-                                   with adaptive policies and QoS assurances [37], [38], and
+line workload scheduling algorithm to trade-off electricity                                    has focused on price-based models for demand response,
+cost and performance of delay tolerant workloads. Hogade                                       proposing a framework where DCs interact with an ag-
+et al. [21] study the energy minimization problem for geo-                                     gregator via some price incentive [39], [40], but has not
+distributed DCs and propose a set of workload management                                       considered the joint optimization of DCs in a power net-
+techniques that account for detailed DC cooling power, co-                                     work architecture. In this work, our attention shifts to the
+location interference, renewable energy, and electricity costs.                                integration of DCs in an economic dispatch problem with
+Lin et al. [22] estimate cloud DC power consumption —                                          full network representation.
+key for energy-aware scheduling — employing an artificial                                          There are a few works that consider the colocation of
+neural network, to enhance adaptability to the changes and                                     DCs with renewable generation and their interaction with
+fluctuation of different workloads. Zhou et al. [23] optimize                                  the power network. Wang et al. [41] propose that the optimal
+DCs with deferrable computation requests — represented                                         placement of a new DC should consider — in addition to
+by a queuing model — and controllable air conditioning to                                      capital and operational costs — the cost of transmission
+reduce total operation costs that consider time-varying elec-                                  system losses, as well as constraints for avoiding line over-
+tricity prices and server degradation. DC energy efficiency                                    loading and voltage variations. Interestingly, it is shown that
+improvement is also explored via the hybridization of two                                      the colocation of DC and wind generation may not reduce
+effective approaches [24]: (i) combined cooling, heating, and                                  overall costs; hence, the impact of location on the costs of
+power, and (ii) waste heat reuse systems. Aiming at reduc-                                     both DCs and the grid should be jointly considered. Similar
+ing the carbon footprint of cloud DCs by mitigating brown                                      findings are obtained by Kim et al. [42]. Economic dispatch
+energy usage and maximizing renewable energy usage,                                            principles are used in a DC uninterrupted power supply
+while ensuring the QoS of workloads, Xu et al. [25] propose                                    control strategy [43] to leverage DC flexibility aiming at
+a self-adaptive approach with a brownout-based algorithm                                       DC operation cost minimization. Recent DC research has
+for interactive workloads and a deferring algorithm for                                        also focused on space-time load shifting in a setting of
+batch workloads. Assuming no grid connection, de Nardin                                        geographically-distributed DCs. Zhang et al. [44] model the
+et al. [26] explore a clean — renewable only — DC archi-                                       ability for shifting computing loads to capture flexibility us-
+tecture and evaluate scheduling and power capping online                                       ing the concept of virtual links in electricity market clearing
+heuristics that can handle fluctuating power profiles while                                    processes. Niu et al. [45] formulate a stochastic economic
+accounting for job QoS. Considering virtualized networked                                      dispatch problem — solved with Benders decomposition —
+DCs, Zhou et al. [27] propose an adaptive algorithm that                                       as a means of incorporating geo-distributed DCs to assist in
+minimizes energy consumption by computational resources                                        renewable integration, through geographical transferring of
+as well as virtual machine configuration and communica-                                        workload via the internet, while considering a QoS require-
+tion and storage resources, while meeting agreed user QoS                                      ment as a bound on the jobs’ average delay. DC flexibility is
+requirements. Exploring mini DC, da Silva et al. [28] pro-                                     also harvested using machine learning models that predict
+pose an optimization approach for energy-efficient resource                                    energy consumption and server temperatures, integrated
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                         This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                                    content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                     3
+
+                           TABLE 1: Main Notation                                                     3.1      Preliminaries
+    Symbol           Description                                                                      The main notation used throughout the paper is listed in
+    DC               Data Center
+    QoS              Quality of Service                                                               Table 1. Vectors are represented using bold font (i.e., v ), E
+    I                Set of I DCs, indexed by i, j                                                    is used to denote the expectation operation, P represents
+    G                Set of G generators, indexed by g                                                probability, and 1{a>b} is the indicator function that takes
+    D                Set of D inflexible loads, index by d
+                                                                                                      the value 1 if the condition a > b is satisfied or 0 otherwise.
+    B                Set of B buses, indexed by b(·)
+    K                Set of K lines, indexed by k                                                         Consider a discrete stochastic process X = {X1 , X2 , ...}.
+    µA i , σAi       Arrival process statistics for DC i                                              The Moment Generating Function (MGF), MXm (θ), of some
+    µH i , σH i      Service process statistics for DC i                                              random variable Xm , with m = 1, 2, ..., and some real
+    µB j , σB j      Per server statistics for departures from DC j
+    CiQoS            QoS-based cost function for DC i
+                                                                                                      parameter θ, is defined as follows:
+    ρ1,i , ρ2,i      QoS cost coefficients for DC i
+    θi               QoS-related parameter for DC i                                                                                    MXm (θ) = E[eθXm ].                                          (1)
+    βi               Power consumption rate of active server at DC i
+    Ni→j             Amount of servers at DC j used by DC i (vector ni )
+    Njactive         Amount of active servers at DC j                                                 Let Sn denote
+                                                                                                                Pn the n-th partial sum of random variables Xm ,
+    Ni
+      active
+                     Active server capacity limit for DC i                                            i.e., Sn = m=1 Xm , and define Λn (θ) = n1 log E[eθSn ]. Let
+    C 2w , κ2w       Cost/scalar used to prevent 2-way transfer of jobs                               ΛX (θ) denote the limiting log-MGF of X , implying, with
+    cg               Cost of generator g                                                              some abuse of notation, that the partial sum process Sn
+    Pg               Power produced by generator g (vector p)                                         maps to a discrete stochastic process X , with:
+    P g, P g         Min/max capacity limits of generator g
+    Pd               Power used by inflexible load d
+                                                                                                                                                       1       Pn
+    ab,k             Shift factor of bus b, line k                                                                                                       log E eθ m=1 Xm .
+                                                                                                                                                                        
+                                                                                                            ΛX (θ)≜ lim Λn (θ) = lim                                                                (2)
+    Fk               Capacity limit of line k.                                                                             n→∞                     n→∞ n
+    λ, ν, ζ          Dual variables
+                                                                                                          We make the following assumption, though it can be
+                                                                                                      relaxed to include stochastic processes with appropriate
+within a power system scheduling framework for potential                                              mixing conditions:
+demand shifting based on (system) carbon intensity [46].                                              Assumption A. The random variables Xm , m = 1, 2, . . . , are
+The potential activation of DC temporal, spatial and in-                                              independent and identically distributed (iid), and Gaussian with
+tegrated energy flexibility is approached via a centralized                                           parameters µX (mean) and σX (standard deviation).
+electricity–heat coordinated operation problem [47], which
+is decomposed into a bilevel model with an incentivized                                               Lemma 1. If Assumption A holds, the limiting log-MGF of X ,
+profit-sharing mechanism. Zhang et al. [48] present a mixed                                           ΛX (θ), is given by:
+integer programming model for DC scheduling and tempo-
+ral flexibility that results in reduced peak demand charges                                                                                       1 2 2
+                                                                                                                                   ΛX (θ) = µX θ + σX θ .                                           (3)
+carbon emissions.                                                                                                                                 2
+    Arguably, the use of distributed algorithms [49] is indis-
+                                                                                                      Proof. From (2), the limit of the log-MGF is given by:
+pensable for “coupled” data and power networks, whereas
+DC QoS modeling and integration in an economic dispatch                                                                                                 n
+problem is key to properly schedule and inherently price                                                                                      1       h Y      i
+                                                                                                                          ΛX (θ) = lim          log E      eθXm .
+DC flexibility. To the best of our knowledge, prior work                                                                                  n→∞ n
+                                                                                                                                                       m=1
+has not considered QoS-based cost function modeling and
+integration in an economic dispatch problem, which jointly
+                                                                                                                          n        n
+optimizes DC flexibility and power network assets. This                                                                 h Y     i  Y
+work leverages queuing theory to form a DC QoS cost func-                                             Since Xm is iid, E    eθXm =   E[eθXm ] = E[eθX ]n ,
+                                                                                                                                        m=1                     m=1
+tion, and integrates this function in a distributed economic
+dispatch problem, that effectively discovers system-wide
+                                                                                                      and, hence, the limit ΛX (θ) becomes:
+efficient allocations for both DCs and the power network
+assets.                                                                                                                                       1
+                                                                                                                     ΛX (θ) = lim                 n log E[eθX ] = log E[eθX ]
+                                                                                                                                    n→∞ n
+                                                                                                                                = log MX (θ).                                                       (4)
+3      DATA C ENTER M ODEL                                                                            If X is Gaussian, the MGF in (1) is given by [50, Example
+                                                                                                      10.16]:
+In this section, we present preliminary material on stochastic
+processes (in Subsection 3.1) that is relevant for the DC QoS                                                                                       1 2 2
+                                                                                                                                                          
+modeling (in Subsection 3.2), and the DC service process                                                                           MX (θ) = e µX θ+ 2 σX θ .                                        (5)
+scaling (in Subsection 3.3). We further present our main
+analytical results under a normal distribution that is em-                                            By substituting (5) into (4), we get (3).
+ployed in this paper (in Subsection 3.4), which we extend
+to a Poisson distribution (in Subsection 3.5) to showcase the                                           We next present the DC QoS modeling, which allows
+wider applicability of our queuing theory-based approach.                                             workload shifting from one DC to another.
+
+               Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                         © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                            but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                              4
+
+3.2   Data Center QoS Modeling                                                                 QoS as θi grows. Examples of valid cost functions include
+We model each DC as a G/G/1 queuing system, where jobs                                         scaled exponential or negative logarithmic functions.1 In
+arrive with inter-arrival times following a general (arbitrary)                                this work, we define the QoS cost function for DC i as:
+distribution and are serviced by a (different) general dis-                                                              Ci (θi (ni )) ≜ ρ1,i e−ρ2,i θi (ni ) ,                              (8)
+tribution. This model considers the DC as a pooled (single
+server) resource consisting of all active servers at the DC and                                where θi (ni ) expresses the dependence of the QoS pa-
+maintains generality in terms of the considered probability                                    rameter on the workload shifting, and ρ1,i and ρ2,i are
+distribution.                                                                                  empirically defined DC cost coefficients — see e.g., our prior
+    Let I ≡ {1, . . . , I} denote the set of DCs that are indexed                              work [40] where a similar cost function structure was used.
+by i, j , where I is the number of DCs,. Unless otherwise                                         The following proposition elaborates on the convexity of
+mentioned, i ∈ I , j ∈ I . We prefer to use index i for the                                    the QoS function.
+(from) DC that shifts the workload and index j for the (to)
+                                                                                               Proposition 1. If θi (ni ) is concave in Ni→j , the QoS cost
+DC that receives the workload. We represent the workload
+                                                                                               function Ci (θi (ni )) given by (8), is convex in Ni→j , ∀j .
+shifting from DC i to DC j through a shared server quantity
+Ni→j , which denotes the amount of servers belonging to                                        Proof. We first show that function Ci (θi ) is convex and non-
+(and are physically located at) DC j that are being used by                                    increasing in θi . The first derivative is:
+DC i. We view the idea of workload shifting between DCs
+                                                                                                                      ∂Ci (θi )
+through the lens of server sharing, which occurs when i ̸= j .                                                                  = −ρ1,i ρ2,i e−ρ2,i θi ≤ 0,
+We define ni to describe all local and foreign (i.e., shared)                                                          ∂θi
+servers being used by DC i, i.e., ni ≜ (Ni→j ; ∀j). We also                                    and hence C is a non-increasing function. The second deriva-
+define Njactive to describe the amount of active servers at DC                                 tive is:
+j , which can be determined as Njactive = i Ni→j , i.e., the
+                                               P
+                                                                                                                       ∂ 2 Ci (θi )
+sum of all servers that are physically located at DC j and                                                                          = ρ1,i ρ22,i e−ρ2,i θi ≥ 0,
+                                                                                                                           ∂θi2
+are being used by DC i, ∀i; said differently, all of the active
+servers physically located at DC j that are either used by                                     and hence C is a convex function. Since Ci (θj (ni )) is a
+itself (DC j ) or by other DCs (DC i ̸= j ).                                                   composition of two functions, the outer of which, Ci (θi ),
+    Let Aj denote a discrete stochastic process that de-                                       is convex and non-increasing, and the inner of which, θi (ni ),
+scribes the arrival process at DC j . Specifically, we have                                    is assumed to be concave, the composition, Ci (θi (ni )), is a
+{Aj,1 , Aj,2 , ...}, where Aj,t is a random variable represent-                                convex function [52].
+ing the number of jobs that arrive at DC j during time
+slot t. Let Hj denote a discrete stochastic process that                                       3.3      DC Service Process Scaling
+describes the service process of DC j . Specifically, we have
+{Hj,1 , Hj,2 , ...}, where Hj,t is a random variable represent-                                So far, we considered the DC as a pooled resource (single
+ing the (per DC) maximum number of departing jobs from                                         server). However, the DC service process can be modeled
+DC j during time slot t.                                                                       using the per server statistics, scaled according to the
+    For DC i, we define an individual QoS constraint using                                     amount of active servers at the DC. Assuming that the
+the aforementioned per DC arrival and service processes, Ai                                    number of jobs serviced per server and per unit of time
+and Hi , respectively. Qualitatively, QoS represents the effec-                                is constant, on average, the DC service process, H , can be
+tiveness of a DC in completing jobs. The QoS is modeled                                        determined by linearly scaling the per server statistics with
+using the probability that the queue length L in the system                                    the amount of active servers.
+exceeds or equals some value U . We want this probability                                          Let Bj denote a discrete stochastic process that describes
+to be as small as possible. By applying [51, Theorem 6.1.1],                                   the number of jobs that are serviced by each server of DC j .
+we can approximate this probability as:                                                        Specifically, we have {Bj,1 , Bj,2 , ...}, where Bj,t is a random
+                                                                                               variable representing the maximum number of departing
+                         P[L ≥ U ] ∼ e−θi U ,                                         (6)      jobs from each server of DC j during time slot t.
+                                                                                                   For the rest of this paper, and since we do not consider
+where θi > 0 is a scalar that depends on the arrival and                                       workload shifting over time in this work, we can focus on
+service distributions, defined as the positive root to the                                     a specific time slot and de-clutter the notation by removing
+following equation:                                                                            subscript t. Hence, we can also refer to Aj , Hj , and Bj as
+                    ΛAi (θi ) + ΛHi (−θi ) = 0,                                       (7)      random variables. To avoid confusion, we reiterate that Aj
+                                                                                               and Hj are defined per DC j , whereas Bj is defined per
+where the limiting log-MGFs ΛAi (·) and ΛHi (·) are given                                      server of DC j . Random variable Hj can thus be considered
+by (2) for processes Ai and Hi .                                                               as a scaled random variable, with Hj = Njactive Bj .
+    We then proceed to define a QoS cost function for DC i,                                        In what follows, we assume that the queuing system
+using the QoS parameter θi , also providing the intuition for                                  that describes the DC experiences Gaussian arrival and de-
+our selection. Naturally, we endeavor to make P[L ≥ U ]                                        parture processes, noting, however, that other distributions
+small. This requires a large θi . Hence, we use this QoS
+parameter to design the cost function for DC i such that                                          1. We acknowledge that the exact DC QoS cost structure and
+it yields a small cost for a large θi , and vice versa. Therefore,                             parametrization is a research topic in itself, which is outside the scope
+                                                                                               of this paper. Nevertheless, we note that our setup is general and allows
+a convex, non-increasing cost function for DC i, Ci (θi ), seems                               employing any convex and non-increasing (in θi ) cost function that can
+as a natural fit, which can be interpreted as providing better                                 be empirically parameterized.
+
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                5
+
+                                                                                               3.4      Data Center QoS Results under Assumption A
+                                                                                               The QoS parameter θi is given by the following Proposition.
+                                                                                               Proposition 2. If Assumption A holds for discrete stochastic
+                                                                                               processes A, B , and H , the QoS parameter θi is a function of ni
+                                                                                               given by:
+                                                                                                                           P                    !
+                                                                                                                             j µBj Ni→j − µAi
+                                                                                                            θi (ni ) = 2 P 2                 2     .        (11)
+                                                                                                                             j σBj Ni→j + σAi
+
+                                                                                               Proof. If Assumption A holds for processes A, B , and H ,
+                                                                                               using (3) of Lemma 1, (7) becomes:
+
+                                                                                                                                 1 2      2
+                                                                                                                 (µAi − µHi )θi + (σA  + σH   )θi2 = 0.                                      (12)
+                                                                                                                                 2   i      i
+
+
+
+                                                                                               From [51], we know that θi > 0, hence (12) becomes:
+Fig. 1: Visualization of DC server partitioning and per DC
+service process statistics (mean departure parameter, DC 1).                                                           
+                                                                                                                          µHi − µAi
+                                                                                                                                    
+                                                                                                                θi = 2     2 + σ2     .                                                      (13)
+                                                                                                                          σH i   Ai
+
+can be chosen, since the G/G/1 queue model allows for                                          Using (9) and (10), (13) yields (11).
+a general distribution. Our choice allows us to derive the
+statistics per server and DC, which describe the arrival and                                       The non-negativity of θi implies that DC i, which we
+departure/service processes. Specifically, let µAi and σAi                                     model as a queuing system, has the ability to service its
+denote the mean and standard deviation of random variable                                      incoming jobs and does not experience an input buildup
+Ai for DC i. Also, let µBj and σBj denote the mean and                                         where incoming jobs cannot be carried out by the servers
+standard deviation of random variable Bj , for each server                                     that DC i uses. By looking at the structure of θi in (11) and
+of DC j . The service process statistics of the scaled random                                  using (9), we see that µHi ≥ µAi must be satisfied to obtain
+                                 2
+variable Hi , µHi (mean) and σH    i
+                                     (variance), for DC i, are                                 a non-negative θi . The preceding inequality signifies that
+given by:                                                                                      the mean amount of departing jobs from DC i must exceed
+                                   X                                                           or equal the mean amount of arriving jobs at DC i. If the
+                       µHi =             µBj Ni→j ,                                   (9)      preceding inequality is reversed, i.e., µHi ≤ µAi , a queue
+                                   X
+                                     j                                                         buildup occurs and θi can become negative. For the rest
+                       σH2 i =           σB2 j Ni→j ,                               (10)       of this paper, we assume that the non-negativity condition
+                                     j                                                         for θi (ni ), θi (ni ) > 0, is always satisfied. To guarantee the
+                                                                                               non-negativity, a lower bound on the amount of servers that
+i.e., the sum (over j ) of the per server statistics of DC j , µBj                             DC i uses, ni = (Ni→j ; ∀j), could be explicitly imposed.
+         2                                                                                     However, we do not explicitly include this constraint in
+and σB     j
+             , scaled by the amount of servers at DC j that are
+used by DC i, Ni→j .                                                                           our forthcoming formulations, as it is implicitly satisfied
+     In Fig. 1, we explain the concept with an example of 3                                    because of our QoS cost function, which induces ni , ∀i,
+DCs. Each DC i has a a certain per server mean departure                                       to be large so as to avoid high cost penalties for low QoS,
+parameter (µBi ) and a certain partition of idle (yellow) and                                  thus discouraging small amounts of active servers. Larger
+active local servers (green, red, blue). The active server                                     amounts of active servers result in more jobs being serviced
+partition reflects the amount of servers that are used by                                      and, in turn, smaller QoS penalty costs.
+itself as well or by other DCs (N1→i , N2→i , N3→i ). For                                          The function θi (ni ) in (11) is concave under the condition
+illustration, we show how µH1 , the (per DC) mean number                                       discussed in the following Lemma:
+of jobs departing from DC 1, is formed — see (9). DC 1 uses
+                                                                                               Lemma 2. The QoS parameter θi (ni ) is concave in Ni→j if the
+some of its local servers, N1→1 , with each server carrying
+                                                                                               following condition holds:
+out a mean amount of µB1 jobs, as well as (foreign) servers
+that are located at DC 2 and 3 (N1→2 and N1→3 ), with each                                                                                          2µBj
+server carrying out a mean amount of µB2 and µB3 jobs,                                                                              θi (ni ) ≤        2 .                                    (14)
+                                                                                                                                                     σB
+respectively. Thus, the aggregate (per DC) service rate for                                                                                            j
+
+DC 1, i.e., the mean amount of DC 1 serviced jobs, µH1 , is
+                                                                                               Proof. For concavity, we check the second derivative of
+given by the sum of the servers used by DC 1 (see the green
+                                                                                               θi (ni ) w.r.t. Ni→j . For notational simplicity, we use index
+partitions in Fig. 1) weighted by the mean amount of jobs
+                                                                                               j ′ in the summations of parameter θi (ni ) in (11), and drop
+per server that refers to the physical location of the server.
+                                                                                               the dependence on ni as follows:
+A similar depiction can be made for the aggregate (per DC)
+service rates of DC 2 (see red partitions) and 3 (see blue
+                                                                                                                       P
+                                                                                                                         j ′ ∈I µBj ′ Ni→j ′ − µAi
+partition), as well as for the aggregate (per DC) variance,                                                     θi = 2 P         2              2 .       (15)
+σH2 i , for i = 1, 2, 3, shown in (10).                                                                                  j ′ ∈I σBj ′ Ni→j ′ + σAi
+
+
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                   This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                                 content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                6
+                                                                                                                                                    γ                                         γ
+We further simplify by denoting the numerator and denom-                                         The above inequality [ α+γ
+                                                                                                                        β+δ                    ≤                           α
+                                                                                                                                                    δ ] is equivalent to [ β              ≤   δ ],
+inator in (15) as Y and Z , respectively, i.e., θi = 2 YZ , with                                 and we get:
+                      X                                                                                 P                                                   
+                  Y =      µBj′ Ni→j ′ − µAi ,                 (16)                                                 j ′ ∈I\{j} µBj ′ Ni→j ′ − µAi                     µBj Ni→j
+                            j ′ ∈I                                                                            P                                              ≤       2 N     .
+                                                                                                                                2              2                      σB
+                                                                                                                    j ′ ∈I\{j} σBj ′ Ni→j ′ + σAi
+                            X                                                                                                                                           j  i→j
+                                      2              2
+                    Z=               σB j′
+                                           Ni→j ′ + σA i
+                                                         ,                             (17)
+                            j ′ ∈I                                                               By simplifying the rhs, we have:
+                                                                                                             P
+and take the partial derivatives w.r.t. Ni→j . Since                                                           j ′ ∈I\{j} µBj ′ Ni→j ′ − µAi  µB
+                                                                                                             P             2              2  ≤ 2j .
+            ∂Y                                       ∂Z      2                                                 j ′ ∈I\{j} σBj ′ Ni→j ′ + σAi  σBj
+                 = µBj                    and             = σB   ,
+           ∂Ni→j                                    ∂Ni→j      j
+                                                                                                 The above condition for concavity of θi (ni ) in Ni→j , where
+the first derivative of θi w.r.t. Ni→j is given by                                               ni = (Ni→j ; ∀j ∈ I), does not depend on the value of Ni→j
+                                                                                                 itself, but on all other Ni→j ′ , where j ′ ∈ I\{j}.
+                                                            2
+                  ∂θi      µBj · Z − σBj · Y
+                       =2·                   .                                         (18)         The following Proposition elaborates on the convexity of
+                 ∂Ni→j            Z2                                                             the QoS cost function.
+For simplicity, we denote the numerator in (18) by W , i.e.,                                     Proposition 4. Under the condition of Lemma 2, the QoS cost
+                                        2                                                        function Ci (θi (ni )) given by (8), where θi (ni ) is given by
+                         W = µBj · Z − σB   · Y.                                       (19)
+                                          j
+                                                                                                 Proposition 2, is convex in Ni→j , ∀j .
+The second derivative of θi w.r.t. Ni→j is given by                                              Proof. This result is obtained directly applying Proposition 1
+                         ∂W
+                             · Z 2 − W · 2 · Z · σB
+                                                  2                                              and using Lemma 2 for the concavity of θi (ni ) in Ni→j .
+           ∂ 2 θi       ∂N                          j
+               2     = 2 i→j                          .                                (20)          Considering DCs of the same type (i.e., with same per
+          ∂Ni→j                     Z4
+                                                                                                 server departure process statistics), the following Proposi-
+                                                  ∂W
+Since the partial derivative of W w.r.t. Ni→j is ∂Ni→j
+                                                       = 0,                                      tion proves that the QoS cost function is always convex.
+(20) becomes
+                                                                                                 Proposition 5. If all DCs have the same per server departure
+                                                                                                                               2       2
+                           ∂ 2 θi      2 W
+                                                                                                 statistics, µBi = µBj and σB    i
+                                                                                                                                   = σB  j
+                                                                                                                                           ∀i, j, the QoS cost function
+                               2  = −4σB      .                                        (21)      Ci (θi (ni )) given by (8), where θi (ni ) is given by (11), is convex
+                          ∂Ni→j          j
+                                           Z3
+                                                                                                 in Ni→j , ∀j .
+                                      2
+                          ∂ θi
+Concavity of θi requires ∂N  2  ≤ 0, and hence the condition                                     Proof. If all DCs have the same per server departure statis-
+                            i→j
+W ≥ 0, since Z > 0. By replacing W from (19), the condition                                      tics, µB = µBi = µBj and σB    2
+                                                                                                                                   = σB 2
+                                                                                                                                            = σB2
+                                                                                                                                                    ∀i ∈ I, j ∈ I,
+                                    2                                                                                                     i       j
+for concavity of θi is µBj · Z − σB   j
+                                        · Y ≥ 0, which can                                       we see that the first derivative of θi (ni ) becomes:
+                             µB
+be rewritten as YZ ≤ σ2 j . Since θi = 2 YZ , we see that the
+                               Bj                                                                                  ∂θ(ni )       µB σ 2 + µAi σB 2
+
+preceding inequality implies a condition on θi (in addition                                                                = 2 2 P Ai              2 )2 .
+                                                                                                                   ∂Ni→j      (σB j ′ ∈I Ni→j ′ + σA
+to the condition θi ≥ 0); thus, θi is convex in Ni→j if:                                                                                            i
+
+                                                                                                 Next, we compute the second derivative of θi (ni ) and we
+                                                2µBj                                             see that it satisfies the concavity condition for any positive
+                             θi (ni ) ≤           2 .
+                                                 σBj                                             values of µB and σB   2
+                                                                                                                         :
+                                                                                                                                2         2          2
+                                                                                                               ∂ 2 θ(ni )    −4σB (µB σA      + µAi σB )
+                                                                                                                                                       3 ≤ 0.
+                                                                                                                                            i
+                                                                                                                     2    =
+                                                                                                               ∂Ni→j
+                                                                                                                            
+                                                                                                                              2                     2
+                                                                                                                                P
+   Interestingly, the following Proposition elaborates on the                                                                σB   j ′ ∈I Ni→j ′ + σAi
+aforementioned concavity condition:
+Proposition 3. The condition for concavity of θi (ni ) in Ni→j
+shown in (14) does not depend on the value of Ni→j .
+                                                                                                 3.5      DC QoS Results under the Poisson Distribution
+Proof. Given the expression for θi (ni ) in (11) and the QoS
+                                                                                                 As already noted, we presented the results for the normal
+parameter concavity result presented in (14), we want to
+                                                                                                 distribution (Gaussian); however, other distributions can be
+show that the condition in (14) does not depend on Ni→j
+                                                                                                 similarly chosen. In this respect, and although it is beyond
+itself. Substitute (11) into (14) and get:
+                                                                                                 the scope of this paper, we extend our analysis and provide
+                                                                                                 results for the Poisson distribution to showcase the applica-
+                 P
+                    j ′ µBj ′ Ni→j ′ − µAi  µB
+                 P       2              2  ≤ 2j ,                                                bility of our queuing theory-based approach.
+                    j ′ σBj ′ Ni→j + σAi
+                                   ′        σ Bj
+                                                                                                     Let ξAi denote the arrival rate for DC i, and ξBj denote
+break the sums into index sets j ′ ∈ I\{j} and {j}, and                                          the per server departure rate for DC j — where we use a
+incorporate Ni→j into the rhs to obtain:                                                         different symbol (ξ ) to avoid confusion with the Gaussian
+  P                                                                                            processes. Similarly to (9), the scaled parameter ξHi that
+      ′
+     j ∈I\{j} µB  j′
+                     Ni→j ′ − µA  i
+                                      + µBj Ni→j  µB Ni→j                                        refers to the service process rate of DC i is given by
+  P                                            ≤ 2j      .                                                                 X
+      ′
+                2
+              σ Ni→j ′ + σ      2        2
+                                      + σ Ni→j    σBj Ni→j                                                             ξHi =     ξBj Ni→j .               (22)
+      j ∈I\{j}    Bj ′                    Ai           Bj
+                                                                                                                                              j
+
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                   © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                          but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                7
+
+Naturally, the illustration in Fig. 1, replacing µ by ξ , applies                              minimization of (24) will drive C 2w to zero, with one of
+straightforwardly to (22).                                                                     Ni→j or Nj→i going to (26) to zero.
+                                                                                                  The constraints of the centralized problem are listed
+Proposition 6. If the random variables A, B , and H , follow the
+                                                                                               below. Dual variables are shown in parentheses.
+Poisson distribution, the QoS parameter θi (ni ) is given by:
+                                  X                                                               The power balance constraint takes the form:
+                 θi (ni ) = ξAi −    ξBj Ni→j .               (23)                                 X      X         X          X
+                                            j
+                                                                                                       βi    Nj→i +        Pd −    Pg = 0, → (λ)    (27)
+                                                                                                        i           j                     d              g
+Proof. From [51, Eq. 2.62], we have
+                                                                                           where βi is the power consumption rate of an active server
+                     ξAi                              ξHi                                      at DC i, and Pd is the inflexible load d that must be serviced.
+ ΛAi (θi ) = log                , ΛHi (θi ) = log               .
+                   ξA i − θ i                       ξHi − θ i                                      The transmission line constraints are:
+Applying (7), similarly to [51, Eq. 2.63], which refers to an                                      −F k ≤
+                                                                                                           X
+                                                                                                              ab(g),k Pg −
+                                                                                                                            X
+                                                                                                                                ab(d),k Pd
+M/M/1 queue, we get:                                                                                                g                         d
+                                                                                                              X                   X
+                       ξAi
+                             ·
+                                ξHi
+                                       = 1,                                                              −         ab(i),k βi          Nj→i ≤ F k , ∀k, → (νk− , νk+ )                       (28)
+                     ξAi − θi ξHi + θi                                                                         i                   j
+
+which yields θi = 0 or θi = ξAi − ξHi . Taking the positive                                    where F k is the maximum flow limit of line k .
+root and using (22), we get (23).                                                                Each DC has the following active server capacity limit:
+    Since we will not further employ the Poisson distribution                                                X            active
+                                                                                                                 Nj→i ≤ N i      , ∀i, → (ζi )       (29)
+in this work, we leave to the interested reader the (arguably
+                                                                                                                        j
+straightforward) proof of the QoS cost function convexity.
+                                                                                                               active
+                                                                                               where N i    is the maximum amount of active servers in
+4   C ENTRALIZED P ROBLEM F ORMULATION                                                         DC i.
+                                                                                                 All generators are subject to bound constraints:
+In this section, we formulate a centralized economic dis-
+patch optimization problem, with a full network represen-                                                                        P g ≤ Pg ≤ P g ,            ∀g,                             (30)
+tation, and enriched with DCs.
+    We consider a system with B buses (nodes), K trans-                                        where P g and P g represent minimum and maximum capac-
+mission lines, G generators, and D inflexible loads. Let B                                     ity limits for generator g .
+denote the set of buses, indexed by b, with B = {1, . . . , B}                                     Summarizing (24)–(30), the centralized economic dis-
+and K denote the set of lines, with K = {1, . . . , K}. Let ab,k                               patch problem, which solves for the DC output Ni→j , ∀i, j ,
+denote the fraction of power injected in bus b that flows over                                 and the generator output Pg , ∀g , with n referring to ni , ∀i,
+line k , a.k.a. shift factor. Let G = {1, . . . , G} denote the set                            and p referring to Pg , ∀g , is formulated as follows:
+of generators, indexed by g , and D = {1, . . . , D} denote the                                    Centralized Economic Dispatch problem:
+set of inflexible loads, indexed by d. Let b(i), b(g), and b(d),                                                                           P                 !
+                                                                                                                                            j µBj Ni→j −µAi
+denote the bus at which DC i, generator g , and load d is                                                                        −2ρ2,i    P    2        2
+                                                                                                                                             j σB Ni→j +σA
+                                                                                                                   X                                                       X
+located, respectively. In what follows, and unless otherwise                                            min             ρ1,i e                    j        i           +         c g Pg
+                                                                                                         n,p
+mentioned, b ∈ B , k ∈ K, g ∈ G , and d ∈ D.                                                                       i                                                         g
+    We aim to minimize the total system cost, which includes
+                                                                                                                                   X
+                                                                                                                   + κ2w                       Ni→j Nj→i ,
+the total QoS costs (for all DCs), the total power generation                                                               (i,j)∈I 2 ∩i̸=j
+costs, and a penalty cost related to DC job transfer:
+                                                                                                            s.t.: (27) − (30),                                                               (31)
+                           X QoS            X
+  Total System Cost =          Ci (ni ) +         cg Pg + C 2w , (24)
+                                                                                               with Ni→j ≥ 0, ∀i, j , and Pg ≥ 0, ∀g .
+                               i                         g
+                                                                                                   Notably, the centralized economic dispatch problem in
+where Pg is the output of generator g , with cost cg , and                                     (31) has a convex objective function (under the Assumptions
+CiQoS (ni ) is given by (8) and (11) as follows:                                               of Lemma 2 or Proposition 5) and linear constraints. The
+                                                                                               sum of the QoS cost functions in the objective (first term)
+          CiQoS (ni ) = Ci (θi (ni )) = ρ1,i e−ρ2,i θi (ni )                                   is not separable for each DC due to the potential server
+                                                P                      !
+                                                 j µBj Ni→j −µAi
+                                   −2ρ2,i       P    2        2
+                                                                                               sharing between DCs, whereas the sum of generation costs
+                                                  j σB Ni→j +σA
+                       = ρ1,i e                        j        i          .        (25)       (second term) is separable for each generator. The two-
+                                                                                               way DC cost (third term) is not separable as it considers
+In order to prevent two-way transfer of jobs between DCs,                                      servers belonging to multiple DCs. The power balance
+we amend the QoS cost in the objective function (24) with a                                    constraint (27) and transmission constraints (28) couple DC
+penalty cost:                                                                                  and generator variables. The DC active server capacity limit
+                          X                                                                    (29) couples variables for each DC; the generator limits (30)
+             C 2w = κ2w           Ni→j Nj→i ,          (26)
+                                                                                               are generator-specific constraints.
+                              (i,j)∈I 2 ∩i̸=j
+                                                                                                   Using the dual variables of the economic dispatch prob-
+where κ2w is a large scalar. Note that C 2w is convex in                                       lem, we determine the Locational Marginal Prices (LMPs),
+Ni→j thus preserving the convexity in (24), whereas the                                        which represent the marginal cost of serving an additional
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                      This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                                          content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                    8
+
+unit of load at a given location in the power network. For                                                     with P representing the generator capacity limits, i.e., Pg =
+bus b, the LMP is defined as:                                                                                  [P g , P g ], ∀g . Note that the dual function (each infimum) is
+              LMPb = λ −
+                           X
+                               ab,k (νk+ − νk− ).      (32)                                                    separable in the DC and generator variables.
+                                              k
+                                                                                                                   To solve the decentralized problem, we propose a gra-
+                                                                                                               dient algorithm that iteratively computes estimates of the
+When there is no network congestion, i.e., all line flow
+                                                                                                               primal and dual variables, which are approximate solutions
+constraints are not binding, their dual variables will be zero
+                                                                                                               to (31) and (34). The qualitative procedure is as follows:
+and all LMPs will be equal across all buses. The equality of
+all LMPs signifies that power can flow unimpeded through                                                             1)     Compute primal variable estimates using gradient
+the network and the cost of serving an additional unit of                                                                   descent steps that minimize the Lagrangian (33) for
+load is the same at every bus.                                                                                              a given set of dual variables.
+    Next, we transform the centralized economic dispatch                                                             2)     Compute dual variable estimates using gradient
+optimization problem into a decentralized problem that can                                                                  ascent that moves in the direction of maximizing
+be solved using Lagrangian decomposition and a primal-                                                                      the dual function (35) given the primal variables.
+dual algorithm.                                                                                                      3)     Repeat 1) and 2) until convergence.
+
+5 D ECENTRALIZED P ROBLEM F ORMULATION AND                                                                          Problem (34) can be loosely interpreted, similarly to
+P ROPOSED S OLUTION A PPROACH                                                                                  [40], considering an aggregator that sends price signals via
+                                                                                                               optimization of a social cost metric and a set of DCs that
+In this section, we sketch the proposed solution approach
+                                                                                                               respond to these prices by collectively determining their
+using the Lagrangian and dual functions (in Subsection 5.1),
+                                                                                                               server allocations. Specifically, the first inner infimum prob-
+we derive the closed form gradients (in Subsection 5.2), and
+                                                                                                               lem over the responses n in (35) can be viewed as a local
+we describe the primal-dual algorithm (in Subsection 5.3).
+                                                                                                               DC optimization for the server responses where generator
+5.1 Sketch of the Proposed Solution Approach                                                                   output and multipliers (i.e., prices) are fixed. Similarly, the
+                                                                                                               second inner infimum over the generator output p in (35)
+Using (31), we form the Lagrangian dualizing the power
+                                                                                                               can be viewed as a local generator optimization for the
+balance constraint (27), the transmission line constraints
+                                                                                                               generator output where server responses and multipliers
+(28), and the DC active server capacity limit (29), as follows:
+                    X QoS          X                                                                           (i.e., prices) are fixed.
+ L(n, p, λ, ν, ζ) =    Ci (ni ) +      cg Pg + C 2w
+                            i                                  g
+                        hX    X      X      X i                                                               5.2        Gradient Closed Form Expressions
+                      +λ   βi   Nj→i +  Pd −  Pg
+                                                                                                                   For the gradient descent steps in primal variables, n and
+                                i                 j                        d                   g
+                            X                    X                                X                           p, we derive the following closed form expressions from
+                      +         νk− −                     ab(g),k Pg +                      ab(d),k Pd         (33).
+                            k                         g                             d                              For the gradient ∂N∂L
+                                                                                                                                       i→j
+                                                                                                                                           , we have:
+                                                  X                     X                                  
+                                          +                ab(i),k βi               Nj→i − F k
+                                                                                                                           ∂L     ∂CiQoS (ni )
+                                                      i                        j                                                =              + κ2w Nj→i 1{i̸=j}
+                            X         X                                   X                                              ∂Ni→j    ∂Ni→j
+                      +         νk+                   ab(g),k Pg −                  ab(d),k Pd                                              LMPb(i)
+                            k                 g                                d                                                 z         }|               {
+                                                                                                                                      X
+                                                                                                                                        ab(i),k (νk+ − νk− )] +ζi 1{i=j} ,
+                                                                                                           
+                                                                                                                            + βi [λ −                                                            (36)
+                                                  X                     X
+                                          −                ab(i),k βi               Nj→i − F k
+                                                      i                        j                                                      k∈K
+                        X X          active
+                                             
+                      +  ζi  Nj→i − N i        ,                                                       (33)    where
+                            i             j                                                                                     ∂CiQoS (ni )   ∂CiQoS (ni ) ∂θi (ni )
+                                                                                                                                             =             ·          .                          (37)
+where n = {ni ; ∀i}, p = {Pg ; ∀g}, ν = {νk− , νk+ ; ∀k}, ζ =                                                                    ∂Ni→j          ∂θi (ni )    ∂Ni→j
+{ζi ; ∀i}, The dual problem is given as follows:
+                                                                                                               Using (25), we get:
+                                max               q(λ, ν, ζ),                                          (34)
+                            λ∈R,ν,ζ≥0                                                                                             ∂CiQoS (ni )
+where q(λ, ν, ζ) is the dual function given by:                                                                                                = −ρ2,i CiQoS (ni ).                              (38)
+                                                                                                                                   ∂θi (ni )
+ q(λ, ν, ζ) = inf L(n, p, λ, ν, ζ)                                                                             whereas using (15)–(18), we get:
+             n≥0,p∈P
+         hX
+                                                                                                                                         2
+                                    X X
+  = inf      CiQoS (ni ) + C 2w + λ  βi Nj→i +                                                                   ∂θi (ni )             σB  j
+                                                                                                                                                      h 2µ
+                                                                                                                                                           Bj
+                                                                                                                                                                        i
+       n≥0
+              i                                                i        j
+                                                                                                                           =P        2             2      2   − θi (ni ) . (39)
+  X                   X                       X                      X              X                  i         ∂Ni→j       j ′ ∈I σB ′ Ni→j ′ + σAi
+                                                                                                                                            j
+                                                                                                                                                         σBj
+       (νk− − νk+ )         ab(i),k βi                    Nj→i +               ζi            Nj→i
+                                                                                                                                      ∂L
+   k                    i                         j                    i                j                            For the gradient ∂Pg
+                                                                                                                                          , we have:
+             hX                           X                            X                           i
+  + inf           (cg − λ)Pg +                    (νk+ − νk− )                     ab(g),k Pg                                                             LMPb(g)
+       p∈P
+              g                                                                                                               ∂L
+                                                                       g∈G
+                                                                                                                                         z           }|               {
+                                              k                                                                                               X
+        X           Xh                   X                 i                                                                    = cg − [λ −     ab(g),k (νk+ − νk− )] .                        (40)
+  +λ         Pd +            (νk− − νk+ )   ab(d),k Pd − F k , (35)                                                           ∂Pg             k∈K
+         d             k                                   d
+
+
+         Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                      © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                          but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                                 9
+
+    For the gradient ascent steps in dual variables, λ, ν , and                                Algorithm 1 Proposed Primal-Dual Algorithm
+ζ , we derive the following closed form expressions from                                         1: Input: α (step size), Φ (primal iterations), Tmax (maxi-
+(35).                                                                                               mum number of primal-dual iterations), Emin (threshold
+                     ∂q
+    For the gradient ∂λ , we have:                                                                  for maximum dual norm), n|0 , p|0 , λ|0 , ν|0 , ζ|0 (initial
+                                     Power balance                                                  estimates of primal and dual variables).
+         ∂q                                                                                      2: Output: n, p, λ, ν , ζ (primal and dual variables).
+              zX    X        }|          X {
+                             X
+            =    βi     Nj→i +      Pd −     Pg .                                   (41)         3: Set τ = 0.
+         ∂λ i∈I     j∈I         d∈D      g∈G
+                                                                                                 4: While ϵ > Emin and τ ≤ Tmax , do:
+                   ∂q       ∂q                                                                   5: Primal Updates:
+For the gradients ∂ν − and      , we have:
+                           ∂ν +
+                        k              k                                                         6:   For ϕ = 1...Φ, do: Using (36)–(40), derive
+             ∂q                 ∂q                                                                                  "                         #+
+                 = −Fk − F k ,      = Fk − F k ,                                    (42)                                            ∂L
+            ∂νk−               ∂νk+                                                                    Ni→j |τ +1 = Ni→j |τ − α                  , ∀i, j, (45a)
+                                                                                                                                  ∂Ni→j ϕ,τ
+where                                                                                                             "                  #
+                                    Flow along line k
+                                                                                                                             ∂L
+                                                                                                       Pg |τ +1 = Pg |τ − α             , ∀g.             (45b)
+                  zX                        }|
+                                            X                          {                                                     ∂Pg ϕ,τ
+           Fk =         ab(g),k Pg −               ab(d),k Pd                                                                                              Pg
+
+                  g∈G                       d∈D                                                  7:  end
+                                                                                                 8: Dual Updates: Using (41)–(44), derive
+                                    X                   X
+                                −          ab(i),k βi         Nj→i .                (43)
+                                    i∈I                 j∈I                                                                               ∂q
+                                                                                                                       λ|τ +1 = λ|τ + α        ,                                             (46a)
+                 ∂q
+For the gradient ∂ζ  , we have:                                                                                                           ∂λ τ
+                   i                                                                                                               "                  #+
+                                                                                                                         −            −        ∂q
+                              Active servers                                                                           νk |τ +1 = νk |τ + α −            , ∀k,                               (46b)
+                    ∂q
+                          zX }| {
+                                      active
+                                                                                                                                              ∂νk τ
+                        =     Nj→i −N i      .                                      (44)                                                             #+
+                    ∂ζi
+                                                                                                                                   "
+                          j∈I                                                                                                                  ∂q
+                                                                                                                       νk+ |τ +1 = νk+ |τ + α +          , ∀k,                               (46c)
+5.3   Primal-Dual Algorithm Description                                                                                                       ∂νk τ
+                                                                                                                                  "               #+
+Let α denote a stepsize, which can be selected individually                                                                                 ∂q
+for each variable update, using common stepsize rules.                                                                 ζi |τ +1 = ζi |τ + α          , ∀i.                                   (46d)
+                                                                                                                                            ∂ζi τ
+Let Φ denote the number of gradient descent iterations
+to obtain primal variable estimates, indexed by ϕ. Let τ                                                                                              −              −               +
+                                                                                                 9: ϵ = max({||λ|τ +1 − λ|τ ||22 , ||νk |τ +1 − νk |τ ||22 , ||νk |τ +1 −
+denote the iteration counter of the primal-dual algorithm,                                           νk+ |τ ||22 , ||ζi |τ +1 − ζi |τ ||22 }), τ ← τ + 1.
+with Tmax being the maximum number of iterations. Let
+Emin be a threshold used as a termination condition. Let
+w|τ denote the evaluation of some quantity w at iter-
+ation τ ; similarly w|ϕ,τ is evaluated at the ϕ-th (inner)
+iteration of iteration τ . Let also [w]+ = max{0, w}, and
+[w]Pg = min{max{w, P g }, P g }.
+    Algorithm 1 details the proposed primal-dual algorithm.
+The primal updates (45) — see lines 5 to 7 — are executed Φ
+times, using the gradient expressions in (36)–(40). We note
+that each computation within (inner) primal update itera-
+tion ϕ in both (45a) and (45b) can be performed in parallel.
+The dual updates (46) — see line 8 — are then executed once,
+given the primal variable estimates obtained earlier, and can
+be also executed in parallel. The algorithm terminates (see
+line 4) when the maximum number of iterations Tmax is
+reached or the maximum norm ϵ (computed in line 9 as the
+squared Euclidean norm of the dual variable differences in
+adjacent iterations) is below the threshold Emin .
+
+                                                                                                              Fig. 2: Depiction of the 5-bus PJM system.
+6     N UMERICAL E XPERIMENTS
+In this section, we demonstrate our approach on a standard
+power network from the literature and quantify the system-
+wide benefits from the incorporation of DC flexibility in                                          In what follows, we present results for a Base Case with
+the economic dispatch problem. We compare two settings:                                        identical DCs (in Subsection 6.1), we explore variants for
+No Sharing (NS), in which the DCs cannot share server                                          different QoS and efficiency parameters (in Subsection 6.2),
+resources, and With Sharing (WS), in which DCs can share                                       and we validate the performance of our approach for a
+server resources.                                                                              higher number of DCs (in Subsection 6.3).
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                    This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                               content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                               10
+
+TABLE 2: Generator and network parameters, 5-bus system.
+    Generator             G1            G2              G3         G4          G5
+  Cost ($/MWh)            14             15             30         40           10
+  Capacity (MW)           40            170            520         200         600
+   Shift Factors:                                    Bus
+       Line                A              B              C          D            E
+        AB               0.1939       -0.4759        -0.3490        0        0.15954
+        AD               0.4376        0.2583         0.1895        0         0.3600
+        AE               0.3685        0.2176         0.1595        0        -0.5195
+        BC               0.1939        0.5241        -0.3490        0         0.1595
+        CD               0.1939        0.5241         0.6510        0         0.1595
+        DE              -0.3685       -0.2176        -0.1595        0        -0.4805
+
+
+
+6.1   Base Case
+In this subsection, we describe the Base Case power network
+and the DC allocation and parameters (in Subsection 6.1.1),
+we present the computational setup (in Subsection 6.1.2),                                        Fig. 3: Convergence illustration of Algorithm 1, Base Case,
+and we discuss the Base Case results (in Subsection 6.1.3).                                      WS setting.
+
+6.1.1 Input Data                                                                                      TABLE 3: LMP, generator and DC outputs; Base Case.
+The Base Case employs the 5-bus PJM system displayed in
+                                                                                                                                                 No Sharing (NS)
+Fig. 2 [53]. The system includes 5 buses (labeled as A, B, C,                                             Bus                        A          B          C         D         E
+D, and E), 6 transmission lines (labeled as AB, BC, CD, DE,                                          LMP ($/MWh)                   16.98      26.38        30     39.94        10
+AE, and AD), 5 generators (labeled as G1, G2, G3, G4, and                                               Generator                   G1         G2         G3       G4         G5
+G5), and 3 inflexible loads (labeled as L1, L2, and L3) located                                       Gen. (MWh)                     40        170      492.77       0      543.75
+                                                                                                    Tot. Gen. (MWh)              1,246.52         Tot. Gen. Cost ($)        23,300
+at buses B, C, and D, with values 300, 300, and 400MW,                                                                                  Avg. Gen. Cost ($/MWh)               18.69
+respectively. Transmission lines DE and AB have capacity                                                                           DC1        DC2        DC3            Total
+limits of 240 and 400MW, respectively. Generator costs and                                           Active Servers                48.60      38.61      36.05         123.26
+                                                                                                    DC Load (MWh)                  97.20      77.22      72.10         246.52
+capacities, as well as shift factors, are shown in Table 2.                                           DC Cost ($)                2,627.5     3,050.5 3,194.7           8,872.7
+   In the Base Case, we allocated 3 DCs, labeled as DC1,                                                                                        With Sharing (WS)
+DC2, and DC3, at buses A, B, and C, respectively, with                                                    Bus                        A          B          C         D         E
+identical characteristics. Specifically, ∀i, DC i has QoS cost                                       LMP ($/MWh)                     30         30         30       30         30
+                                                                                                        Generator                   G1         G2         G3       G4         G5
+coefficients ρ1,i = 7, 500 and ρ2,i = 0.002, arrival and                                              Gen. (MWh)                     40        170       406.3       0        600
+                                                    2
+departure quantities (per hour) µAi = 100, σA         i
+                                                        = 0.5,                                      Tot. Gen. (MWh)               1,216.3         Tot. Gen. Cost ($)        21,299
+                 2                                                                                                                      Avg. Gen. Cost ($/MWh)               17.51
+µBi = 10, and σBi = 0.02, active server power consumption
+                                               active                                                DC To / From                  DC1        DC2        DC3            Total
+rate βi = 2, and capacity limit N i                     = 300.                                           DC1                       36.05      32.92      34.29         102.48
+                                                                                                         DC2                          0        3.13       0.16           4.14
+6.1.2 Computational Setup                                                                                DC3                          0          0        1.60           1.53
+                                                                                                     Used Servers                  36.05      36.05      36.05         108.15
+We implemented Algorithm 1 in Matlab R2024a and ran it                                              DC Load (MWh)                 204.96       8.28       3.06         216.30
+on an i9 processor at 2.4 GHz with 64 GB RAM. Algorithm                                               DC Cost ($)                 3,194.7    3,194.7 3,194.7           9,584.1
+1 parameters were set as follows: α = 0.05, Φ = 100,
+Emin = 10−7 , and Tmax = 10, 000. Initial values of primal
+variables were set to zero. Initial values of dual variables                                     resources, i.e., in the NS setting, line DE reaches its limit
+were randomly selected between 0 and 1.                                                          of 240MW, which prevents the full dispatch of the cheapest
+    In Fig. 3, we demonstrate the execution of Algorithm 1,                                      generator G5 (note that G5, with c5 = $10/MWh produces
+for the Base Case, WS setting. We present the value of the                                       543.75MWh instead of at full capacity, i.e., 600MWh). LMPs
+maximum norm ϵ (stopping criterion) per iteration whose                                          are different at each bus ranging from $10 to $39.94/MWh,
+threshold (Emin ) is reached in about 150 iterations. We also                                    hence, DCs effectively see a different price at each location,
+show the Frobenius norms (between adjacent iterations)                                           i.e., DC1, DC2, and DC3 see a price of $16.98, $26.38,
+for DC and generator outputs, which, upon convergence,                                           and $30/MWh, respectively. Since all DCs have identical
+reach values in the order of 10−7 and 10−5 , respectively.                                       characteristics, DC1 that sees the lowest price has more
+Furthermore, we present the L1 norm (between adjacent                                            active servers (48.6), followed by DC2 (38.61) and then by
+iterations) for the total cost difference, which reaches values                                  DC3 (36.05).
+in the order of 10−3 . Computational time for this admittedly                                         In Fig. 4, we visualize the DC QoS cost function and
+small example was in the order of milliseconds (msec). We                                        scaled derivative (w.r.t. Ni→j ) for the Base Case, NS setting
+further elaborate on the computational performance of our                                        (DCs have the same cost function parameters, hence the
+approach in Subsection 6.3.                                                                      single curve). Derivative scaling is performed with β1i to
+                                                                                                 account for the energy consumed (in MWh). Indeed, the
+6.1.3 Base Case Results (Identical DCs)                                                          magnitudes of the QoS cost scaled derivative at the optimal
+   In Table 3, we present the Base Case outputs for LMPs,                                        amount of servers match the LMP values at the buses where
+generators and DCs. When the DCs do not share server                                             each respective DC is located at. This is expected since LMPs
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                    © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                       but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                   This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                              content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                              11
+
+                                                                                                TABLE 4: LMP, generator and DC outputs; higher DC QoS
+                                                                                                cost coefficient (ρ1 = 15, 000).
+                                                                                                                                                No Sharing (NS)
+                                                                                                         Bus                        A          B          C         D          E
+                                                                                                    LMP ($/MWh)                   16.99      26.42      30.04      40          10
+                                                                                                       Generator                   G1         G2         G3       G4          G5
+                                                                                                     Gen. (MWh)                     40        170        520     30.41 591.30
+                                                                                                   Tot. Gen. (MWh)              1,351.70         Tot. Gen. Cost ($)         25,839
+                                                                                                                                       Avg. Gen. Cost ($/MWh)                19.09
+                                                                                                                                  DC1        DC2        DC3            Total
+                                                                                                    Active Servers                68.88      55.23      51.74          175.85
+                                                                                                   DC Load (MWh)                 137.76     110.46     103.48          351.70
+                                                                                                     DC Cost ($)                4,278.7     4,857.8 5,054.2           14,190.7
+                                                                                                                                              With Sharing (WS)
+                                                                                                         Bus                        A          B          C         D          E
+                                                                                                    LMP ($/MWh)                     30         30         30       30          30
+                                                                                                       Generator                   G1         G2         G3       G4          G5
+                                                                                                     Gen. (MWh)                     40        170      500.64       0         600
+                                                                                                   Tot. Gen. (MWh)              1,310.64         Tot. Gen. Cost ($)         24,129
+Fig. 4: DC QoS cost function and scaled derivative, Base                                                                               Avg. Gen. Cost ($/MWh)                18.41
+Case, NS setting.                                                                                   DC To / From                  DC1        DC2        DC3            Total
+                                                                                                        DC1                       51.76         0       42.25          118.61
+                                                                                                        DC2                        0.01      51.77       0.38           32.83
+                                                                                                        DC3                          0          0        9.14            3.87
+represent marginal costs of delivering electricity at a given                                       Used Servers                  51.77      51.77      51.77          155.31
+location.2                                                                                         DC Load (MWh)                 237.22      65.66       7.74          310.64
+    When DCs can share resources, i.e., in the WS setting,                                           DC Cost ($)                 5,052.2    5,052.2 5,052.2           15,156.6
+we observe that line DE congestion is relieved and LMPs
+are equal to $30/MWh at all buses (G3 is the marginal unit).
+The cheapest generator G5 is now dispatched at full capacity                                    the NS setting, line DE is congested and the most expensive
+producing 600MWh. In addition, the total generation in                                          generator G4 is dispatched; LMPs at buses A, B, and C
+the WS setting is about 30MWh less than that of the NS                                          are similar to the Base Case. In the WS setting, the total
+setting, due to the smaller amount of active servers in                                         generation drops by about 40MWh, congestion is relieved
+the WS setting. Additionally, server sharing results in the                                     (all LMPs become equal), and the total amount of active
+average generation cost decreasing from $18.69/MWh to                                           servers drops (compared to the NS setting). The larger DC
+$17.51/MWh. Note that the total amount of active servers                                        cost (by $965.9), in the WS setting, is more than offset by
+when DCs share resources is equal in each DC. Since all DCs                                     the lower generation cost (by $1, 721), thus resulting in an
+see the same price and they have identical characteristics,                                     overall cost decrease equal to $755.1, which is lower than
+this outcome is expected. The congestion relief in line DE is                                   that of the Base Case (due to the higher amount of servers).
+achieved by using more active servers in DC1, indicating                                        6.2.2 One DC with Higher Efficiency
+the favorable location of DC1 under the specific system
+                                                                                                     Next, we present variants that alter the Base Case DC
+conditions. In turn, this allows for the cheapest generator
+                                                                                                efficiencies in Tables 5 and 6. Efficiency is defined based on
+G5 to be dispatched at full capacity. The larger DC cost
+                                                                                                the value of the power consumption rate of an active server,
+(by $711.4) is more than offset by the lower generation cost
+                                                                                                βi . Each Table presents DC outputs for variants where a
+(by $2, 001), resulting in an overall cost decrease equal to
+                                                                                                single DC is set to be the most efficient; it is segmented into
+$1, 289.6.
+                                                                                                three sub-Tables each denoting in the first column the DC
+6.2 Base Case Variants
+                                                                                                that becomes the most efficient (gets assigned the smallest
+In this subsection, we present and discuss results for Base                                     βi ). Conceptually, a smaller βi denotes more efficient servers
+Case variants with identical DCs but higher QoS cost (Sub-                                      at DC i, and, in turn, more active servers at DC i can be used
+section 6.2.1), one DC with higher efficiency (Subsection                                       to carry out workload.
+6.2.2), and one DC (namely DC1) exhibiting both higher                                               Table 5 presents a variant with the most efficient DC
+efficiency and QoS cost (Subsection 6.2.3).                                                     having β = 1. As an example, when DC1 is the most
+                                                                                                efficient, it has more active servers than DC2 and DC3 in
+6.2.1 Identical DCs with Higher QoS Cost
+                                                                                                the NS setting, whereas all jobs are sent to DC1 in the WS
+    In Table 4, we present the results for a Base Case                                          setting — see the zero active server quantities. Comparing
+variant with a higher QoS cost coefficient for all DCs,                                         the WS to the NS setting, the total amount of active servers
+ρ1,i = 15, 000, ∀i. Higher QoS cost coefficients result in                                      is increased, the total DC load is reduced, and both the
+more active servers (175.85 vs. 123.26, and 155.31 vs.                                          total DC and generation costs are reduced. The same trends
+108.15, for the NS and WS settings, respectively) compared                                      appear in variants where DC2 or DC3 are the most efficient.
+to the results in Table 3, in order to keep QoS costs low. More                                 Notably, however, line DE remains congested under all
+active servers result in higher DC loads (by about 105.18                                       variants, although there is some generator re-dispatching
+and 94.34MWh, for the NS and WS settings, respectively). In                                     in favor of the cheapest generator G5. Furthermore, we note
+                                                                                                that the location of the most efficient DC does matter. In
+  2. For clarity, set the derivative in (36) equal to zero and discard the
+2-way transfer terms (zero) and ζi (also zero since the active server                           the NS setting, we observe more active servers when DC1
+capacity limit is not binding), to obtain the aforementioned equality.                          (at bus A) is the most efficient, followed by DC2 (at bus
+
+         Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                   © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                      but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                    This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                               content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                               12
+
+   TABLE 5: DC outputs; one DC with efficiency β = 1.                                                TABLE 6: DC outputs; one DC with efficiency, β = 1.5.
+                                              No Sharing (NS)                                                                                         No Sharing (NS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Active servers           68.91     38.61      36.05                  143.57                         Active servers               55.26    38.61      36.05                   130.92
+           DC Load (MWh)             68.91     77.22       72.1                  218.23                        DC Load (MWh)                 84.39    77.22       72.1                   233.71
+ Effic.    Tot. DC Cost ($)         8,384.1   Tot. Gen. Cost ($)                 22,850            Effic.      Tot. DC Cost ($)             8,647.3   Tot. Gen. Cost ($)                 23,113
+ DC1                                         With Sharing (WS)                                     DC1                                               With Sharing (WS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Used servers             68.34     68.34      68.34                  205.02                         Used servers                 45.56    45.56      45.56                  136.68
+            Active servers          205.02       0          0                    205.02                         Active servers              136.68      0          0                    136.68
+           DC Load (MWh)            205.02       0          0                    205.02                        DC Load (MWh)                205.02      0          0                    205.02
+           Tot. DC Cost ($)         6,446.1 Tot. Gen. Cost ($)                   20,961                        Tot. DC Cost ($)             8,211.9 Tot. Gen. Cost ($)                  20,961
+                                     Tot. Benefit of Sharing ($)                  3,827                                                      Tot. Benefit of Sharing ($)                2,587.4
+                                              No Sharing (NS)                                                                                         No Sharing (NS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Active servers           48.60     55.26      36.05                  139.91                         Active servers               48.60    44.90      36.05                   129.55
+           DC Load (MWh)              97.2     55.26       72.1                  224.56                        DC Load (MWh)                  97.2    67.36       72.1                   236.65
+ Effic.    Tot. DC Cost ($)         8,250.2 Tot. Gen. Cost ($)                   22,751            Effic.      Tot. DC Cost ($)              8,585    Tot. Gen. Cost ($)                 22,751
+ DC2                                         With Sharing (WS)                                     DC2                                               With Sharing (WS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Used servers             55.26     55.26      55.26                 165.78                          Used servers                 44.06    44.06      44.06                   132.18
+            Active servers             0      165.78        0                   165.78                          Active servers               94.71    37.47        0                     132.18
+           DC Load (MWh)               0      165.78        0                   165.78                         DC Load (MWh)                189.42    56.20        0                     245.62
+           Tot. DC Cost ($)         7,283.4 Tot. Gen. Cost ($)                  21,854                         Tot. DC Cost ($)              8,391    Tot. Gen. Cost ($)                 22,178
+                                     Tot. Benefit of Sharing ($)                1,863.8                                                      Tot. Benefit of Sharing ($)                  767
+                                              No Sharing (NS)                                                                                         No Sharing (NS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Active servers           48.60     38.61      51.77                  138.98                         Active servers               48.60    38.61      42.00                   129.21
+           DC Load (MWh)              97.2     77.22      51.77                   226.2                        DC Load (MWh)                  97.2    77.22      63.00                   237.42
+ Effic.    Tot. DC Cost ($)         8,204.1 Tot. Gen. Cost ($)                   22,721            Effic.      Tot. DC Cost ($)             8,563.6 Tot. Gen. Cost ($)                   23,057
+ DC3                                         With Sharing (WS)                                     DC3                                               With Sharing (WS)
+                                     DC1       DC2        DC3                    Total                                                       DC1      DC2        DC3                     Total
+            Used servers             51.77     51.77      51.77                 155.31                          Used servers                 42.00    42.00      42.00                   126.00
+            Active servers             0         0       155.31                 155.31                          Active servers              102.51      0        23.49                   126.00
+           DC Load (MWh)               0         0       155.31                 155.31                         DC Load (MWh)                205.02      0        35.22                   240.24
+           Tot. DC Cost ($)         7,578.3 Tot. Gen. Cost ($)                  22,140                         Tot. DC Cost ($)             8,656.8 Tot. Gen. Cost ($)                   22,017
+                                     Tot. Benefit of Sharing ($)                1,206.8                                                      Tot. Benefit of Sharing ($)                  946.8
+
+                                                                                                 TABLE 7: LMP, generation and DC outputs; DC1 higher
+B), followed by DC3 (at bus C), with respective benefits of                                      efficiency and QoS cost coefficient (β1 = 1, ρ1,1 = 37, 500).
+sharing (in the WS setting), $3, 827, $1, 863.8, and $1, 206.8.
+                                                                                                                                                No Sharing (NS)
+    Table 6 presents a variant with the most efficient DC                                                  Bus                        A         B          C     D        E
+having β = 1.5, i.e., it is less efficient compared to Table                                           LMP ($/MWh)                   16.98   26.38         30   39.94 10
+5. Similarly to Table 5, more jobs are directed to the most                                                                          DC1      DC2        DC3       Total
+                                                                                                       Active Servers               151.40   38.61       36.05    226.06
+efficient DC, however, the amount of active servers is re-                                            DC Load (MWh)                 151.40   77.22        72.1    300.72
+duced — though still higher than the Base Case (see Table 3).                                         Tot. DC Cost ($)             13,792.3  Tot. Gen. Cost ($)   24,251
+Comparing the WS to the NS setting, we still observe that all                                                                                 With Sharing (WS)
+jobs are sent to DC1 when this is the most efficient, however,                                             Bus                        A         B          C     D        E
+                                                                                                       LMP ($/MWh)                    30       30          30    30      30
+DC1 still receives most of the jobs even when DC2 or DC3                                                                             DC1      DC2        DC3       Total
+are most efficient. Apparently, the location of DC1 plays an                                           Used Servers                 114.78   51.77       51.77    218.33
+important role in terms of reducing the overall cost, when                                             Active Servers               218.33      0           0     218.33
+the difference in efficiency is smaller, highlighting the trade-                                      DC Load (MWh)                 218.33      0           0     218.33
+                                                                                                      Tot. DC Cost ($)             13,426.1 Tot. Gen. Cost ($)    21,360
+off between the DC location and efficiency. Sharing leads to                                                                        Tot. Benefit of Sharing ($)   3,257.2
+a larger amount of active servers when either DC1 or DC2
+are most efficient, and to smaller DC load only when DC1
+is most efficient. However, the lower generation cost in all                                     surprisingly, due to the higher DC load at bus A (as a result
+variants results in a positive monetary benefit (higher when                                     of the higher QoS cost of DC1) congestion is relieved —
+DC1 is most efficient), although congestion is not relieved                                      see LMPs — illustrating the much involved impact on the
+(but still re-dispatching reduces the generation cost).                                          network flows.
+6.2.3 One DC with Higher Efficiency and Higher QoS Cost                                          6.3 Extensions
+    Lastly, we present in Table 7 a variant with DC1 having                                      In what follows, we present additional experiments that aim
+higher efficiency, β1 = 1, whereas β2 = β3 = 2, but                                              at validating the proposed algorithm for a higher number of
+also a higher QoS cost coefficient ρ1,1 = 37, 500, whereas                                       DCs with different characteristics and locations.
+ρ1,2 = ρ1,3 = 7, 500. Essentially, this compares to Table 5                                          In this respect, we increased the DCs at each location
+with DC1 most efficient, but with higher QoS cost, which                                         by a factor of 10, i.e., 30 DCs in total, and by a factor
+in turn results in an increase of its active servers (in the NS                                  of 100, i.e., 300 DCs in total. To keep the costs scaled, we
+setting, 151.40 vs. 68.91). In the WS setting, DC2 and DC3                                       decreased the QoS cost function parameter ρ1 and efficiency
+send their entire workload to the most efficient DC1, and,                                       parameter β by the same factors. We further randomly
+
+          Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                    © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                       but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                  This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                             content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                             13
+
+TABLE 8: Results for a Higher Number of DCs at 3 locations.                                    TABLE 9: Results for a Higher Number of DCs at 5 locations.
+ Total Number of DCs                   30                            300                         Total Number of DCs                           50                             500
+   Sampling Margin             10%          50%               10%          50%                     Sampling Margin                     10%          50%               10%           50%
+   No Sharing (NS)                                                                                 No Sharing (NS)
+       Iterations             5,189          5,349            8,605        8.794                       Iterations                     2,408          2,155            2,419        2,331
+ Time per Iter. (msec)         0.4            0.5              19.4         20.2                 Time per Iter. (msec)                 0.4            0.4              13.5         13.0
+   Tot. Gen. Cost ($)        23,338         23,220           23,318       23,176                   Tot. Gen. Cost ($)                24,776         24,790           24,767       24,738
+    Tot. DC Cost ($)          9,015         10,094            8,848        9,138                    Tot. DC Cost ($)                 18,861         20,522           18,723       19,181
+  With Sharing (WS)                                                                               With Sharing (WS)
+       Iterations             5,152          5,734           10,000       10,000                       Iterations                     5,713          3,435           10,000       10,000
+ Time per Iter. (msec)         25.2           28.4            551.6        520.6                 Time per Iter. (msec)                 76.7           62.4           1165.1       1123.9
+   Tot. Gen. Cost ($)        21,302         21,020           21,340       21,225                   Tot. Gen. Cost ($)                24,710         24,381           24,710       24,359
+    Tot. DC Cost ($)          8,759          6,226            8,771        6,046                    Tot. DC Cost ($)                 15,293         10,215           15,462       10,676
+ Benefit of Sharing ($)       2,292          6,069            2,055        5,043                 Benefit of Sharing ($)               3,633         10,716            3,318        8,884
+
+
+
+selected parameters µA , µB , and ρ1 by sampling within a
+10% and 50% margin around the nominal values of the Base
+Case, and we reduced the threshold Emin to 10−5 . For the
+300 DCs, WS setting, we reduced the stepsize α to 0.005, and
+the number of primal update iterations Φ to 20. The results
+are shown in Table 8.
+    Iterations (τ ) have now increased in the thousands. For
+the NS setting, computational times per iteration τ are still
+minimal (around half a msec) for 30 DCs, whereas they
+increase to about 20 msecs for 300 DCs. Note that the
+time consuming part of the algorithm per iteration τ refers
+to the primal updates, which are executed multiple times
+(Φ = 100) compared to the dual updates that are executed
+only once. An increase from 30 to 300 DCs increases the pri-
+mal variables in (45a) by a factor of 10, whereas the gradient                                 Fig. 5: Convergence illustration of Algorithm 1, 50 DCs, 50%
+expressions also involve the computations of larger sums                                       margin, WS setting.
+over DCs (also by a factor of 10, which in turn affects the
+time per variable update). For the WS setting, computational
+times have now increased to about 28 msecs for 30 DCs and                                      the number of DCs (whereas the impact on performance
+to about 550 msecs for 300 DCs. We note, in a parenthesis,                                     from our experimentation with different random seeds was
+that we further experimented with different random seeds                                       negligible). However, parallelization can still drastically re-
+and the variations we observed were negligible. Compared                                       duce the computational time. For illustration purposes, we
+to the NS setting, the WS setting increases the number of                                      present the convergence of Algorithm 1 for 50 DCs, 50%
+DC primal variables by a factor that equals to the number                                      margin, WS setting in Fig. 5. The results show that when the
+of DCs, but executes 5 times less primal update iterations                                     maximum norm ϵ reaches the 10−5 threshold, the L1 norm
+(because Φ = 20 instead of 100). Note, however, that the                                       of the total cost difference is already in low values, in the
+variable updates are amenable to parallelization. Updating                                     order of 10−2 .
+DC primal variables in parallel would reduce the computa-
+tional time of each iteration ϕ by a factor equal to the square
+of the number of DCs. For example, the computational                                           7      C ONCLUSION
+times for 300 DCs could be reduced by at least four orders                                     In this work, we proposed a DC model based on queuing
+of magnitude. Hence, running an algorithm in parallel for                                      theory and a convex QoS-based cost function. We pre-
+10,000 iterations (which in this case reached a value of the                                   sented a novel centralized economic dispatch formulation
+maximum norm ϵ in the order of 10−4 ) would converge in                                        involving DCs as flexible loads, whose solution yields opti-
+less than 1 sec.                                                                               mal generator and DC workload outputs, while respecting
+    In Table 9, we present results considering 10 and 100                                      transmission constraints. We then showcased a distributed
+DCs in all 5 bus locations, i.e., in total 50 and 500 DCs,                                     approach to solving the economic dispatch problem using
+respectively. The setup and parameters for 50 and 500 DCs                                      a Lagrangian decomposition and a dual gradient ascent
+are selected similarly to the aforementioned for 30 and 300                                    algorithm. Finally, we presented experimental results and
+DCs, respectively. In addition, we reduced the limit of line                                   demonstrated the system-wide benefits from incorporating
+AB from 400MW to 200MW to increase congestion (which                                           DC flexibility in an economic dispatch problem.
+now also appears in line AB). Although DC sharing does not                                         Our results highlighted the trade-offs between DC loca-
+eliminate congestion (only line DE congestion is relieved for                                  tion, QoS, and efficiency. Indeed, the location of a DC should
+the 50 DCs, WS setting), the benefit of sharing is roughly                                     be viewed in the context of “dynamic” power network
+proportional to the number of DCs (compared to the results                                     conditions. Congestion depends on the location of loads
+in Table 8). Computational times are in the same order of                                      and generation, and the intermittent nature of renewable
+magnitude and somewhat increased due to the increase in                                        energy creates “unsystematic” congestion and “dynamic”
+
+        Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                  © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                     but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                   This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                              content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                              14
+
+conditions, which may render one location more favorable                                        [22] W. Lin, G. Wu, X. Wang, and K. Li, “An artificial neural network
+at a certain time, and another location at another time.                                             approach to power consumption model construction for servers in
+                                                                                                     cloud data centers,” IEEE Trans. Sustain. Comput., vol. 5, no. 3, pp.
+Hence, it is imperative to consider the power network                                                329–340, July 2020.
+constraints in an economic dispatch problem, and harvest                                        [23] B. Zou, H. Zhang, G. Chen, and Y. Song, “Optimal power schedul-
+the DC flexibility to shift workload over space given the                                            ing of data centers with deferrable computation requests,” in Proc.
+specific conditions at each time period, to ensure system-                                           IEEE 5th Conf. Energy Internet and Energy Syst. Integration (EI2),
+                                                                                                     Oct. 2021, pp. 721–726.
+wide efficient and “greener” allocations. Arguably, our re-                                     [24] J. Wan, J. Zhou, and X. Gui, “Sustainability analysis of green data
+sults provided useful insights on the “coupled” data and                                             centers with cchp and waste heat reuse systems,” IEEE Trans.
+power networks.                                                                                      Sustain. Comput., vol. 6, no. 1, pp. 155–167, Jan 2021.
+    Future work is directed to fewer assumptions about the                                      [25] M. Xu, A. N. Toosi, and R. Buyya, “A self-adaptive approach
+                                                                                                     for managing applications and harnessing renewable energy for
+DC models, such as no prior knowledge about the DC cost                                              sustainable cloud computing,” IEEE Trans. Sustain. Comput., vol. 6,
+function model and/or coefficients, and learning methods                                             no. 4, pp. 544–558, Oct. 2021.
+employing network interaction to estimate DC cost function                                      [26] I. F. de Nardin, P. Stolf, and S. Caux, “Evaluation of heuristics to
+structure and parameters in the spirit of our prior work [40].                                       manage a data center under power constraints,” in Proc. IEEE 13th
+                                                                                                     Intl. Green Sustain. Comput. Conf. (IGSC), Oct. 2022, pp. 1–8.
+Shifting DC workload over time, thus considering the DC                                         [27] Z. Zhou, K. Li, J. Abawajy, M. Shojafar, M. Chowdhury, F. Li, and
+storage-like capabilities in the economic dispatch problem,                                          K. Li, “An adaptive energy-aware stochastic task execution algo-
+is another interesting direction for further research, which                                         rithm in virtualized networked datacenters,” IEEE Trans. Sustain.
+will also benefit greatly from distributed approaches.                                               Comput., vol. 7, no. 2, pp. 371–385, Apr. 2022.
+                                                                                                [28] M. D. M. da Silva, A. Gamatié, G. Sassatelli, M. Poss, and
+                                                                                                     M. Robert, “Optimization of data and energy migrations in mini
+                                                                                                     data centers for carbon-neutral computing,” IEEE Trans. Sustain.
+R EFERENCES                                                                                          Comput., vol. 8, no. 1, pp. 68–81, Jan 2023.
+                                                                                                [29] K. M. U. Ahmed, M. H. J. Bollen, and M. Alvarez, “A stochastic
+[1]  A. Holst, “Volume of data/information created, captured, copied,                                approach to determine the optimal number of servers for reliable
+     and consumed worldwide from 2010 to 2025,” Statista.                                            and energy efficient operation of data centers,” IEEE Trans. Sustain.
+                                                                                                     Comput., vol. 8, no. 2, pp. 153–164, Apr. 2023.
+[2] C. Petrov, “25+ impressive big data statistics for 2022,” Tech Jury.
+[3] D. Reinsel, J. Gantz, and J. Rydning, “The digitization of the world                        [30] Z. Liu, A. Wierman, Y. Chen, B. Razon, and N. Chen, “Data center
+     - from edge to core,” Nov. 2018, iDC White Paper - #US44413318.                                 demand response: Avoiding the coincident peak via workload
+                                                                                                     shifting and local generation,” Perform. Eval., vol. 70, no. 10, 2013.
+[4] G. Levanon, “Remote work: The biggest legacy of Covid-19,”
+     Forbes.                                                                                    [31] Z. Liu, I. Liu, S. Low, and A. Wierman, “Pricing data center
+[5] A. Jay, “Number of internet of things (iot) connected devices                                    demand response,” in Proc. ACM Intl. Conf. Measurement Modeling
+     worldwide 2022/2023: Breakdowns, growth & predictions,” Fi-                                     Computer Syst. (SIGMETRICS), Austin, TX, USA, June 2014.
+     nances Online.                                                                             [32] N. Chen, X. Ren, S. Ren, and A. Wierman, “Greening multi-tenant
+[6] “IDC forecasts improved growth for global AI market in 2021,”                                    data center demand response,” Perform. Eval., vol. 43, no. 2, 2015.
+     International Data Corporation (IDC).                                                      [33] L. Niu and Y. Guo, “Enabling reliable data center demand re-
+[7] “Data center infrastructure design,” 2022, whitepaper from FS.                                   sponse via aggregation,” in 7th Intl. Conf. Future Energy Syst. -
+[8] S. U. Khan and A. Y. Zomaya, Handbook on Data Centers. Springer,                                 ACM e-Energy ’16, Waterloo, Ontario, Canada, June 2016.
+     2015.                                                                                      [34] S. Bahrami, V. W. S. Wong, and J. Huang, “Data center demand
+[9] A. Velimirovic, “What is a virtual data center (VDC)?” Phoenix-                                  response in deregulated electricity markets,” IEEE Trans. Smart
+     NAP, July 2021.                                                                                 Grid, vol. 10, no. 3, pp. 2820–2832, May 2019.
+[10] “Data center market by component and geography - forecast and                              [35] M. Chen, C. Gao, M. Song, S. Chen, D. Li, and Q. Liu, “Internet
+     analysis 2022-2026,” Feb. 2022, technavio; 120 page report.                                     data centers participating in demand response: A comprehensive
+[11] S. Gray, “The data center industry is booming,” Grayway, Apr.                                   review,” Renew. Sustain. Energy Rev., vol. 117, p. 109466, 2020.
+     2020.                                                                                      [36] C. Fu, J. Wang, G. Li, M. Zhou, X. Wang, and Z. Liu, “Optimal
+[12] H. Rong, H. Zhang, S. Xiao, C. Li, and C. Hu, “Optimizing energy                                bidding strategy for energy hub incorporating data center flexibil-
+     consumption for data centers,” Renew. Sustain. Energy Rev., vol. 58,                            ity,” in Proc. Power Syst. Green Energy Conf. (PSGEC), Aug 2021, pp.
+     pp. 674–691, 2016.                                                                              139–144.
+[13] G. Kamiya, “Data centres and data transmission networks,” Inter-                           [37] A. Pahlevan, M. Zapater, A. K. Coskun, and D. Atienza,
+     national Energy Agency, Sep. 2022.                                                              “Ecogreen: Electricity cost optimization for green datacenters in
+[14] R. E. Brown et al., “Report to congress on server and data center                               emerging power markets,” IEEE Trans. Sustain. Comput., vol. 6,
+     energy efficiency: Public law 109-431,” Aug. 2007.                                              no. 2, pp. 289–305, Apr. 2021.
+[15] G. Ghatikar, V. Ganti, N. Matson, and M. A. Piette, “Demand                                [38] Y. Zhang, D. C. Wilson, I. C. Paschalidis, and A. K. Coskun, “HPC
+     response opportunities and enabling technologies for data centers:                              data center participation in demand response: An adaptive policy
+     Findings from field studies,” Aug. 2012.                                                        with QoS assurance,” IEEE Trans. Sustain. Comput., vol. 7, no. 1,
+[16] D. Leprince-Ringuet, “Green tech: Google shifts data center work-                               pp. 157–171, Jan. 2022.
+     loads to follow the sun - and the wind,” ZDNet.                                            [39] A. Tsiligkaridis, I. C. Paschalidis, and A. Coskun, “Data center
+[17] Y. Sverdlik, “Google to shift workloads between data centers to                                 demand response pricing using inverse optimization,” in Proc.
+     follow clean energy,” Data Center Knowledge.                                                    10th IntL. Conf. Future Energy Syst. - ACM e-Energy ’19, Phoenix,
+[18] Z. Cao, X. Zhou, X. Wu, Z. Zhu, T. Liu, J. Neng, and Y. Wen, “Data                              AZ, USA, June 2019.
+     center sustainability: Revisits and outlooks,” IEEE Transactions on                        [40] ——, “Coordinated demand response by data centers using in-
+     Sustainable Computing, vol. 9, no. 3, pp. 236–248, 2024.                                        verse optimization,” in Proc. IEEE Intl. Conf. Comm., Control, Com-
+[19] W. E. Gnibga, A. Blavette, and A.-C. Orgerie, “Renewable energy                                 put. Technologies Smart Grids (SmartGridComm 2020), Nov. 2020.
+     in data centers: The dilemma of electrical grid dependency and au-                         [41] X. Wang, D. K. Chandrashekhara, M. Haque, I. Goiri, R. Bianchini,
+     tonomy costs,” IEEE Transactions on Sustainable Computing, vol. 9,                              and T. Nguyen, “Grid-aware placement of datacenters and wind
+     no. 3, pp. 315–328, 2024.                                                                       farms,” in Proc. 6th Intl. Green Sustain. Comput. Conf. (IGSC), Dec
+[20] H. Dou, Y. Qi, W. Wei, and H. Song, “Carbon-aware electricity cost                              2015, pp. 1–8.
+     minimization for sustainable data centers,” IEEE Trans. Sustain.                           [42] K. Kim, F. Yang, V. M. Zavala, and A. A. Chien, “Data centers
+     Comput., vol. 2, no. 2, pp. 211–223, Apr. 2017.                                                 as dispatchable loads to harness stranded power,” IEEE Trans.
+[21] N. Hogade, S. Pasricha, H. J. Siegel, A. A. Maciejewski, M. A.                                  Sustain. Energy, vol. 8, no. 1, pp. 208–218, Jan. 2017.
+     Oxley, and E. Jonardi, “Minimizing energy costs for geographi-                             [43] H. Ma, D. W. Gao, B. Wang, and D. Liu, “Control strategy of UPS
+     cally distributed heterogeneous data centers,” IEEE Trans. Sustain.                             for data center based on economic dispatch,” in Proc. IEEE/PES
+     Comput., vol. 3, no. 4, pp. 318–331, Oct. 2018.                                                 Transm. Distrib. Conf. Expo. (T&D), 2018, pp. 1–6.
+
+
+         Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                   © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                      but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+                    This article has been accepted for publication in IEEE Transactions on Sustainable Computing. This is the author's version which has not been fully edited and
+                                               content may change prior to final publication. Citation information: DOI 10.1109/TSUSC.2025.3538817
+
+
+                                                                                                                                                                                               15
+
+[44] W. Zhang, L. A. Roald, A. A. Chien, J. R. Birge, and V. M. Zavala,
+     “Flexibility from networks of data centers: A market clearing
+     formulation with virtual links,” Electr. Power Syst. Res., vol. 189,
+     2020.
+[45] T. Niu, B. Hu, K. Xie, C. Pan, H. Jin, and C. Li, “Spacial co-
+     ordination between data centers and power system considering
+     uncertainties of both source and load sides,” Int. J. Electr. Power
+     Energy Syst., vol. 124, p. 106358, 2021.
+[46] M. S. Misaghian, G. Tardioli, A. G. Cabrera, I. Salerno, D. Flynn,
+     and R. Kerrigan, “Assessment of carbon-aware flexibility mea-
+     sures from data centres using machine learning,” IEEE Trans. Ind.
+     Appl., vol. 59, no. 1, pp. 70–80, Jan 2023.
+[47] Z. Wu, L. Chen, J. Wang, M. Zhou, G. Li, and Q. Xia, “Incentivizing
+     the spatiotemporal flexibility of data centers toward power system
+     coordination,” IEEE Trans. Netw. Sci. Eng., vol. 10, no. 3, pp. 1766–
+     1778, May 2023.
+[48] W. Zhang, L. Roald, and V. Zavala, “Exploring the impacts of
+     power grid signals on data center operations using a receding-
+     horizon scheduling model,” IEEE Transactions on Sustainable Com-
+     puting, vol. 8, no. 2, pp. 245–256, 2023.
+[49] D. K. Molzahn et al., “A survey of distributed optimization and
+     control algorithms for electric power systems,” IEEE Trans. Smart
+     Grid, vol. 8, no. 6, pp. 2941–2962, 2017.
+[50] C. M. Grinstead and L. Snell, Introduction to Probability, 2nd edition.
+     American Mathematical Society, 2003.
+[51] I. C. Paschalidis, “Large deviations in high speed communication
+     networks,” Ph.D. dissertation, MIT, 1996.
+[52] S. Boyd and L. Vandenberghe, Convex Optimization. Cambridge
+     University Press, 2004.
+[53] F. Li and R. Bo, “Small test systems for power system economic
+     studies,” in IEEE PES General Meeting, Minneapolis, 2010.
+
+
+
+
+         Authorized licensed use limited to: BOSTON UNIVERSITY. Downloaded on May 23,2025 at 20:56:06 UTC from IEEE Xplore. Restrictions apply.
+                    © 2025 IEEE. All rights reserved, including rights for text and data mining and training of artificial intelligence and similar technologies. Personal use is permitted,
+                                       but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+

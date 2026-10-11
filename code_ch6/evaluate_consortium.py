@@ -1,0 +1,57 @@
+"""Traceable member settlement from priced SCED output CSVs."""
+import argparse,json
+import pandas as pd
+from .common import RESULTS,Progress,write_csv,sha256
+from .economics import empirical_cvar,evaluate_members,allocate_revenue
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True);args=parser.parse_args();tag=args.scenario
+    status=json.loads((RESULTS/f'{tag}_status.json').read_text())
+    if not status.get('exports_complete') or status.get('SCED_status')!=2:
+        raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
+    for suffix in ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses']:
+        if sha256(RESULTS/f'{tag}_{suffix}.csv')!=status.get('export_sha256',{}).get(suffix):
+            raise RuntimeError(f'Stale or modified SCED export: {suffix}')
+    if sha256(RESULTS/'DCO_offer_candidates.csv')!=status.get('offer_sha256'):
+        raise RuntimeError('Offer inputs changed after this run')
+    reserve=pd.read_csv(RESULTS/f'{tag}_reserve.csv');prices=pd.read_csv(RESULTS/f'{tag}_prices.csv')
+    awards=pd.read_csv(RESULTS/f'{tag}_awards.csv');dispatch=pd.read_csv(RESULTS/f'{tag}_dispatch.csv')
+    loss=pd.read_csv(RESULTS/f'{tag}_deadline_losses.csv');cs=pd.read_csv(RESULTS/'centers.csv')
+    baseline=pd.read_csv(RESULTS/'task_samples.csv');baseline=baseline[baseline.t==0]
+    dr=pd.read_csv(RESULTS/'DR_pool_metrics.csv').set_index('consortium')
+    gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
+    try:migration=pd.read_csv(RESULTS/f'{tag}_migration.csv')
+    except pd.errors.EmptyDataError:migration=pd.DataFrame(columns=['source','normalized_tasks'])
+    members=[];periods=[];progress=Progress(3,f'{tag}成员经济核算')
+    for consortium,group in cs.groupby('consortium'):
+        names=set(group.center);gids=[g['name'] for g in gens if g['consortium']==consortium]
+        actual=loss[(loss.center.isin(names)) & (loss['sample']!=0)].groupby('sample').loss_tasks.sum()
+        base=baseline[(baseline.center.isin(names)) & (baseline['sample']!=0)].groupby('sample').baseline_deadline_loss_tasks.sum()
+        risk=.00005*(empirical_cvar(actual)-empirical_cvar(base))
+        migrated=migration[migration.source.isin(names)].normalized_tasks.sum()*100000.
+        migration_cost=migrated*.0015
+        rows=[]
+        for t in range(96):
+            quantity=reserve[(reserve.consortium==consortium)&(reserve.t==t)].quantity_MW.sum()
+            price=prices[(prices.region==3)&(prices.t==t)&(prices.direction=='up')].price_CNY_MWh.iloc[0]
+            revenue=quantity*price*.25
+            selected=awards[(awards.consortium==consortium)&(awards.t==t)]
+            dco=(selected.quantity_MW*selected.price*.25).sum()
+            go=sum(dispatch[(dispatch.generator==g['name'])&(dispatch.t==t)].paired.sum()*g['reserve_up_price']*.25 for g in gens if g['name'] in gids)
+            dco_income,go_income=allocate_revenue(revenue,dco,go)
+            rows.append((revenue,dco,go))
+            periods.append(dict(scenario=tag,consortium=consortium,t=t,quantity_MW=quantity,
+                clearing_price_CNY_MWh=price,revenue_CNY=revenue,DCO_bid_cost_CNY=dco,GO_bid_cost_CNY=go,
+                DCO_income_CNY=dco_income,GO_income_CNY=go_income))
+        result=evaluate_members(rows,migration_cost,risk,dr.loc[consortium].income_nominal_CNY)
+        if abs(result['DCO_income']+result['GO_income']-result['consortium_revenue'])>1e-5:raise AssertionError('Revenue allocation does not conserve income')
+        members.append(dict(scenario=tag,consortium=consortium,**result,migration_cost_CNY=migration_cost,
+            incremental_risk_cost_CNY=risk,DR_outside_option_CNY=dr.loc[consortium].income_nominal_CNY,
+            caveat='Planned full performance; GO cost uses bid proxy; not observed realized profit'))
+        progress.step(consortium)
+    write_csv(RESULTS/f'{tag}_member_economics.csv',members)
+    write_csv(RESULTS/f'{tag}_period_settlement.csv',periods)
+
+
+if __name__=='__main__':main()

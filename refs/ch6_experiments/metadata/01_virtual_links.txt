@@ -1,0 +1,560 @@
+                                               Flexibility from Networks of Data Centers:
+                                            A Market Clearing Formulation with Virtual Links
+                                                        Weiqi Zhang∗ , Line A. Roald∗ , Andrew A. Chien†‡ , John R. Birge† and Victor M. Zavala∗
+                                                        ∗ University of Wisconsin-Madison, Madison, WI, USA, † University of Chicago, Chicago, IL, USA,
+                                                                                    ‡ Argonne National Laboratory, Lemont, IL, USA
+
+
+
+                                              Abstract—Data centers owned and operated by large compa-          be shifted geographically over long distances (within and
+                                           nies have a high power consumption and this is expected to           beyond the boundaries of independent system operators (ISOs)
+                                           increase in the future. However, the ability to shift computing      managing the power grid). This enables space-time shifting
+
+
+
+
+arXiv:1910.05443v1 [eess.SY] 11 Oct 2019
+                                           loads geographically and in time can provide flexibility to the
+                                           power grid. We introduce the concept of virtual links to capture     flexibility of the associated power loads.
+                                           space-time load flexibility provided by geographically-distributed      Previous research has looked into various ways to harness
+                                           data centers in market clearing procedures. We show that the         space-time flexibility from data centers via demand response
+                                           virtual link abstraction fits well into existing market clearing
+                                                                                                                programs. Data centers are able to provide temporal flexibility
+                                           frameworks and can help analyze and establish market design
+                                           properties. This is demonstrated using illustrative case studies.    (i.e., as a storage device) [5]. In low-to-medium power density
+                                                                                                                data centers, this can be achieved using pre-cooling strategies
+                                             Index Terms—data centers, space-time flexibility, markets          [6]. In more efficient data centers, strategies to shift loads
+                                                                                                                include server idling, load migration, shutdown and idling
+                                                                 I. I NTRODUCTION                               of servers and storage clusters, and cooling relative to load
+                                              Information and computing technologies are the fastest            reduction [7], [8]. Research has also focused on using load
+                                           growing uses of electric power (accounting for 8% in 2016            shifting and demand response in data centers to enable incor-
+                                           and projected at 13% by 2027), implying that the dynamics            poration of renewable energy sources. Strategies include power
+                                           and spatial layouts of computing loads will increasingly             cappings to match demand and renewable energy supply [9],
+                                           affect power grid operations. At the same time, computing            shifting loads to reduce peak demand in the face of uncertainty
+                                           infrastructures are undergoing major structural changes. First,      [10], and geographical redistribution to facilitate renewable
+                                           enterprise and government computing functions are being              adoption [11], [12]. The effectiveness of shifting computing
+                                           consolidated into fewer and larger scale facilities, to support      loads to minimize cost has been demonstrated in [13], [8],
+                                           efficient and reliable processing of time-sensitive workloads        [14], considering shifts between multiple electricity markets
+                                           like search services as well as large-scale workloads that           [13] and cooperation between data centers [14].
+                                           run more effectively on large shared computing facilities [1].          While the potential of harnessing flexibility of data centers
+                                           This centralization benefits from economies of scale, such as        in power grid operations is promising, gathering such flexi-
+                                           increased utilization and energy efficiency, but concentrates        bility can be challenging due to the complex nature of data
+                                           power loads in a smaller number of locations. According to           center workloads [15]. Therefore, it is necessary to analyze
+                                           the Natural Resources Defense Council [2], U.S. data centers         how electricity market designs can influence and incentivize
+                                           in 2013 consumed 90 TWh (the output of 34 power plants with          provision of flexibility. The use of online auctioning models
+                                           capacities of 500 MW) which is projected to grow to 140 TWh          to study incentives needed to harness spatial and temporal
+                                           by 2020 (an increase of 55%). To give some perspective on            flexibility from data centers has been studied in [16], [17].
+                                           the magnitude of data center loads, we note that large data          A Nash bargaining formulation is employed to analyze inter-
+                                           centers are in the order of 100 MW, with potentially several         actions between data centers and load serving entities [18] and
+                                           nearby locations. It has been recently reported that training a      between data centers and tenants [19].
+                                           single machine learning (ML) model can consume as much as               In this work, we propose market clearing models that
+                                           500 MWh and ML models are documented as growing in size              capture space-time flexibility provided by load shifting and mi-
+                                           at as rates as high as 10x per year [3].                             gration in data centers. Shifting can be achieved by a company
+                                              Second, emergence of “hyperscalars” (e.g., Amazon,                owning a set of geographically distributed data centers, which
+                                           Google, Facebook, Microsoft, Alibaba, Tencent) that provide          allows management of where and when to satisfy the loads.
+                                           consumer internet and cloud computing services to billions of        Specifically, the company can choose to shift the workload to
+                                           users has lead to the emergence of networks of data centers.         servers at another location or to delay the workload to later
+                                           These networks are managed and controlled collectively (typi-        times. We note that previous work has studied models and
+                                           cally via network operation centers (NOCs)). The consumption         mechanisms for the provision of load flexibility from a data
+                                           of these collections are already large, for example, Google’s        center perspective. Limited studies have analyzed load shifting
+                                           collection consumed 26 TWh in 2017, and is growing fast              mechanisms and models from a systems-wide perspective
+                                           [4]. Across these networks, computing tasks can be modulated         (ISO perspective). For instance, recent work has revealed that
+                                           at multiple timescales (from milliseconds to hours) and can          shiftable loads can help absorb stranded power and control
+power flows in the network [20], [21]. Here, we study the               entity e(j) ∈ E and we define the set of of loads owned by
+load shifting problem from a coordinated market clearing                entity e as De ⊆ D. Note that the notion of set of loads can
+perspective and present formulations that accommodate space-            be generalized to include both data center and non-datacenter
+time shifting flexibility. We take the perspective of an ISO,           loads. Each link l ∈ L has an associated receiving (end) node
+which seeks to clear the market by using demand and supply              rec(l), sending (source) node snd(l), physical (bidirectional)
+bidding information in a coordinated manner. Recent examples            power flow fl ∈ R, maximum capacity f¯l , and bidding
+[22], [23], [24], [25], [26] seek to analyze how changes                cost αlf . We use Linn to denote the set of lines with flow
+in market design (i.e., in the bidding process and clearing             that enter node n and Lout n   to denote the set of lines with
+formulation) can influence dispatch and price behavior and              flow leaving node n. We define the market clearing prices
+can benefit ISO operations and market participants.                     (locational marginal prices-LMPs) at node n as πn ∈ R.
+   The main contributions of this paper are as follows: We                 Based on the setting described, a basic market clearing
+introduce the notion of virtual links, which are (non-physical)         formulation (solved by the ISO) takes the form:
+pathways that shift loads in space (by reallocating computing                             X            X p         X f
+loads to other geographical location) and time (by delaying                 max      φ :=     αjd dj −     αi pi −    αl |fl |    (1a)
+                                                                         (d,p,f )∈C
+a computing load). The network of virtual links acts as an                                        j∈D               i∈G              l∈L
+                                                                                            X              X                X              X
+additional infrastructure layer on top of the existing trans-            s.t.                      fl +           pi =              fl +          dj , n ∈ N
+mission grid. We show that this paradigm is intuitive and                                  l∈Lin
+                                                                                              n
+                                                                                                           i∈Gn            l∈Lout
+                                                                                                                              n            j∈Dn
+compatible with existing market clearing procedures (in which                                                                                             (1b)
+flexibility is provided by a physical transmission network and                             fl = Bl (θsnd(l) − θrec(l) ),            l∈L                   (1c)
+generator dynamics). The proposed framework also reveals
+which information should be provided by data centers in the             where C = {(d, p, f )|0 ≤ pi ≤ p̄i , 0 ≤ dj ≤ d¯j , |fl | ≤ f¯l }
+bidding process and provides insights into conditions that will         denotes capacity constraints of generators, loads, and flows.
+incentivize data centers to provide flexibility. We also show           The objective function (1a) is the social welfare, which seeks
+that virtual links provide a convenient framework to establish          to maximize value of the total load served while minimizing
+pricing and social welfare properties and to analyze complex            operating costs associated with generation and physical trans-
+space-time behavior. Specifically, by means of case studies, we         mission. Constraints (1b) enforce power conservation at each
+demonstrate that data center flexibility leads to higher social         node. Equations (1c) denote DC flow constraints, where θn is
+welfare and to higher total loads delivered to data centers.            the voltage angle at node n and Bl is the susceptance of line l.
+Moreover, we also demonstrate that virtual links lead to local          Note that the proposed model is different from standard DC-
+marginal prices (LMPs) that tend to become more spatially               OPF formulations in that it explicitly considers transmission
+and temporally homogeneous because virtual links help relieve           cost terms in the social welfare. This is done in order to
+transmission network congestion and generator ramping limits.           highlight how load shifting can be remunerated by the market.
+   The paper first presents the market clearing setting in                 A solution of the clearing problem can also be found by
+Section II. We start from the traditional setting without any           solving the Lagrangian dual problem,
+virtual links, and then introduce both spatial and temporal
+shifts. Section III then demonstrates the benefits on different                                    max        min          L(d, p, f )                        (2)
+                                                                                                       π    (d,p,f )∈F
+case studies, while Section IV summarizes and concludes.
+                                                                        where the partial Lagrange function is given by
+               II. M ARKET C LEARING S ETTING                                           X p         X f           X
+   The market setting presented here builds on formulations               L(d, p, f ) =     αi pi +    αl |fl | −    αjd dj
+                                                                                                 i∈G              l∈L                j∈D
+presented in [24], [23], but is adapted to capture space-time                                                                                           
+load shifting flexibility. This first part of the section discusses a               X              X              X              X              X
+baseline setting where no load shifts are captured in the market                −         πn              fl +          pi −            fl −          dj 
+clearing procedure (shifts are introduced in Section II-A).                         n∈N          l∈Lin
+                                                                                                    n
+                                                                                                                  i∈Gn          l∈Lout
+                                                                                                                                   n            j∈Dn
+   We begin by considering a time-independent network (of                   =
+                                                                                    X
+                                                                                          φj +
+                                                                                                 X
+                                                                                                       φi +
+                                                                                                              X
+                                                                                                                    φ` .                                      (3)
+the physical electric grid) with a set of geographical nodes
+                                                                                    j∈D          i∈G          `∈L
+N = {n0 , n1 , ..., nN }, suppliers G, loads (data centers) D, and
+physical transmission lines L. We also consider a set of entities       Here, the feasible set F includes the set C and the set
+or stakeholders that own (or operate) loads E. Each generator           of feasible injections induced by the DC constraints [24].
+i ∈ G is connected to node n(i) ∈ N , has a total flow pi ∈             This indicates that the clearing problem finds dual variables
+R+ , maximum supply capacity p̄i ∈ R+ , and bidding cost                (LMPs) πn for the balance constraints that maximize the profit
+αis ∈ R+ . For convenience, we define the set of generators             functions for generators φi := (πn(i) − αis )pi , loads φj :=
+connected to node n as Gn = {i ∈ G|n(i) = n}.                           (αjd − πn(j) )dj , and transmission lines φl := (|∆πl | − αlf )|fl |
+   Each load j ∈ D is connected to node n(j) ∈ N , has a                (where ∆πl := πrec(l) − πsnd(l) are the nodal price differences)
+served load dj ∈ R+ , requested load d¯j ∈ R+ , and bidding             [27]. Intuitively, these profit functions evaluate how much
+value αjd ∈ R+ . The served loads refer to the outcome of the           welfare each stakeholder gains (or loses if negative) from the
+market clearing. We define the set of loads connected to node           market clearing outcome (in addition to their individual bids).
+n as Dn ⊆ D. Each load has an associated owning/operating               If the set F accepts zero as a feasible clearing solution (all
+                                                                      thus dˆn(j) = j∈Dn dj . On the other hand, if a portion of the
+                                                                                    P
+clearing quantities are zero), one can establish that the profits
+of all players is non-zero [27], [24], [23]. From the above           load is shifted then this will be physically absorbed at another
+formulation we can also see that a bid for a transmission line        node. The power conservation equation is thus modified as:
+can be interpreted as an operating cost. This observation will            X          X           X
+be relevant when exploring properties of virtual load shifting.                 fl +      pi =         fl + dˆn
+                                                                          l∈Lin
+                                                                             n
+                                                                                     i∈Gn           l∈Lout
+                                                                                                       n
+A. Market Clearing with Spatial Shifts                                                    X               X              X              X
+                                                                                     =            fl +           dj +           δv −            δv .
+   We now introduce the concept of virtual links to capture                              l∈Lout          j∈Dn              in
+                                                                                                                        v∈Vn              out
+                                                                                                                                       v∈Vn
+                                                                                            n
+spatial load shifting flexibility provided by data centers. Con-
+sider that an entity e operating a set of data centers De at             Virtual links allow the ISO to shift loads between nodes
+nodes Ne offers flexibility to the ISO by allowing to shift           to overcome physical constraints associated with generation
+part of a load dj , j ∈ De from the base node n(j) (which             and transmission. Moreover, we will see that virtual links
+we refer to as the hub node) to a set of alternate nodes              provide alternative pathways that can be exploited to increase
+Ne . As mentioned in the introduction, this event can be by           economic efficiency and to mitigate price volatility. We also
+methods such as computing load migration, where part of the           observe that adding virtual links is mathematically equivalent
+computing loads at one cluster is migrated to another cluster.        to the introduction of transmission lines with the exception
+The shifted computing load is received at the source cluster,         that the flows do not have to adhere to Kirchoff’s laws. Note
+but executed at the destination cluster. This hence shifts the        also that, by definition, if an entity e does not own/operate
+demand of electricity from one cluster to the other. Since the        multiple loads (i.e., the sets De and Ne are singletons) then
+load shifting requires at least two data centers at different         it cannot offer spatial shifting flexibility. Furthermore, entities
+locations, this type of flexibility can be offered by entities that   that choose to shift power across the network may incur a cost
+own and operate multiple data centers at different geographical       due to increased latency. This provides motivation for thinking
+locations (e.g., a computational task and associated power load       of data centers owned by one entity as a network with edges
+can be executed at different locations). We assume that each          represented by virtual links. Based on these observations it
+data center consumes the same amount of energy for a given            does make sense to assume that virtual links are offered as
+computing task.                                                       products in the market clearing framework. Accordingly, we
+   To capture load shifting flexibility in the market clearing, we    consider the formulation:
+use virtual links as non-physical pathways to quantify this kind                     X            X p          X f             X
+of load shifting capability between pairs of clusters located at           max           αjd dj −     αi pi −       αl |fl | −   αvδ |δv |
+different nodes, in units of electric power consumed by the            (d,p,f,δ)∈C
+                                                                                     j∈D              i∈G               l∈L             v∈V
+shifted jobs. In this way, we can think of data centers owned                         X             X              X
+                                                                       s.t.                  fl +          pi +            δv
+by on entity as an extra layer of transmission network that does                                                     out
+                                                                                     l∈Lin          i∈Gn          v∈Vn
+not have to adhere to Kirchoff’s laws. We will show later that                          n
+                                                                                                  X              X              X
+the alternative way of transmission provided by data center                                  =            fl +         dj +           δv , n ∈ N
+flexibility helps clear more loads and reduce electricity price                                  l∈Lout
+                                                                                                    n            j∈D             in
+                                                                                                                              v∈Vn
+volatility by overcoming physical constraints.                                       fl = Bl (θsnd(l) − θrec(l) ),         l∈L
+   We define a set of virtual links for the load requesting entity
+e ∈ Ed as Ve . Each link v ∈ Ve has capacity to send a portion        where C = {(d, p, f, δ)|0 ≤ pi ≤ p̄i , 0 ≤ dj ≤ d¯j , 0 ≤ dˆn ≤
+of the served load dj (denoted as δv ∈ R) from node n(j)              dmax   , |fl | ≤ f¯l }. The formulation can also impose maximum
+                                                                        n
+to node n(j 0 ) with n(j), n(j 0 ) ∈ Ne (i.e., snd(v) = n(j) and      allowable shifts between nodes of the form δ l ≤ δl ≤ δ̄l .
+rec(v) = n(j 0 )). To avoid degeneracy, we assume that load           These constraints can help capture technical limitations of data
+cannot be sent and received at the same node (no virtual link         centers or asymmetries in allowable shifts (e.g., virtual flows
+v exists with snd(v) = n(j) and rec(v) = n(j)). A virtual link        can only move in one direction).
+provides a non-physical pathway for the shifted load δv (in the
+                                                                         One can directly use duality concepts (similar to eq. (2)-
+sense that the link does not carry power). As a computing task
+                                                                      (3)) to show that the above formulation maximizes the profit
+is shifted to a data center at another node, its associated load
+                                                                      functions for generators, loads, and transmission links (as in
+is physically cleared at the destination node. Thus, the total
+                                                                      a standard clearing formulation) and also for virtual links
+load that is (physically) absorbed at node n is given by:
+                                                                      φv := (|∆πv | − αvδ )|δv |, where ∆πv := πrec(v) − πsnd(v) , and
+                                                                      αvδ is the cost associated with shifting a load. We thus have
+                     X           X            X
+              dˆn =       di +        δv −         δv
+                   j∈Dn           in
+                               v∈Vn           out
+                                           v∈Vn
+                                                                      that virtual shifting capacity provides an additional revenue
+                                                                      stream to market participants. This also offers mechanism to
+and the total load absorbed at node n(j) needs to satisfy the         hedge against bidding risk because offering the opportunity to
+constraint 0 ≤ dˆn(j) ≤ dmaxn   , where dmax
+                                           n   is the capacity        shift loads will more likely result in more load being served
+of the data center at node n. Here, Vnin , Vnout are the sets         (i.e., the ISO can reconfigure loads to maximize total load
+of virtual links that enter and leave node n, respectively. If        served), compared to the case in which an entity requires
+δv = 0 for all virtual flows v entering and leaving the node          load at different nodes but does not offer the opportunity to
+n(j), the original load dj is served at the hub node n(j) and         reconfigure them. This behavior is illustrated in Figure 1.
+B. Market Clearing with Temporal Shifts                               e requests loads dj,t at hub nodes (n(j), t) ∈ N × T but
+   Although the concept of virtual links naturally arises from        also offers the possibility to shift the loads to a set of space-
+the way spatial load shifting is achieved, we can generalize this     time nodes Ne × T . We define the set of virtual links Ve ,
+concept to represent temporal flexibility. Through methods like       where each link v sends a virtual flow δv ∈ R (fraction
+idling servers, data centers are able to pause the computing          of the load dj,t ) from the space-time hub node (n(j), t) to
+jobs when a demand response event starts and restart them             another space-time node (n(j 0 ), t0 ); in other words, we have
+afterwards [7]. Therefore, we can use a virtual link that             that snd(v) = (n(j), t) and rec(v) = (n(j 0 ), t0 ). As before,
+branches out from one time point to another in the future to          to avoid degeneracy, we assume that load cannot be sent and
+represent the workload delay within a data center. Similar to         received at the same space-time node (no virtual link v exists
+the case of spatial flexibility, the virtual link quantifies how      with snd(v) = (n(j), t) and rec(v) = (n(j), t)). The total load
+much workload is delayed in units of energy consumed, but             served at space-time location (n, t) is given by:
+with a different assumption that no load is dropped due to time
+                                                                                          X            X            X
+                                                                                  dˆn,t =      dj,t +        δv −         δv
+delays. We use a cost term in the objective function to capture                               j∈Dn               in               out
+                                                                                                                               v∈Vn,t
+                                                                                                              v∈Vn,t
+decrease in quality of service caused by workload delay.
+   We now show how virtual flows can be used capture                  The market clearing formulation takes the form:
+temporal load shifting flexibility. For simplicity, we consider                   XX
+                                                                                            d
+                                                                                                       XX p
+                                                                         max               αj,t dj,t −       αi,t pi,t
+a single spatial location and define the lexicographic set            (d,p,f,δ)∈C
+                                                                                      t∈T j∈D                    t∈T i∈G
+T := {t1 , ..., tT } to represent a sequence of locations (nodes)                                               XX                           X
+                                                                                                                             f
+in time. The interpretation of time points as nodes will become                                             −               αl,t |fl,t | −         αvδ |δv |
+relevant when capturing space-time behavior. Now consider                                                       t∈T l∈L                      v∈V
+that the entity e requests loads dj , j ∈ De to be delivered
+                                                                              X               X                 X
+                                                                      s.t.           fl,t +          pi,t +            δv
+at times tj ∈ T and thus these nodes are interpreted as the                  l∈Lin            i∈Gn               out
+                                                                                                              v∈Vn,t
+                                                                                n
+hub nodes. If the loads cannot be met at the hub nodes, the                          X               X                X
+data center offers flexibility to shift a fraction of these loads              =            fl,t +          dj,t +            δv , (n, t) ∈ N × T
+to other available times, which is captured in the node set                        l∈Lout
+                                                                                      n              j∈Dn               in
+                                                                                                                     v∈Vn,t
+Te ⊆ T . As before, this is done by using virtual links Ve that              fl,t = Bl (θsnd(l),t − θrec(l),t ),                   (l, t) ∈ L × T
+connect the hub nodes to the set of available nodes Te . This
+behavior is illustrated in Figure 2.                                  where C = {(d, p, f, δ) | 0 ≤ pi,t ≤ p̄i,t , 0 ≤ dj,t ≤ d¯j,t , 0 ≤
+   We observe that virtual flows can also be used to capture          dˆn,t ≤ dmax              ¯                          ¯
+                                                                                n,t , |fl,t | ≤ fl,t , |pi,t+1 − pi,t | ≤ ∆pi }. The latter
+storage dynamics. To illustrate this, we assume that the firm         constraint in C captures the ramping constraints for generators,
+requests loads dt at nodes t ∈ T and define the set of virtual        which may create time congestion (analogous to transmission
+links Ve := {v1 , ..., vT −1 } with element vl constructed such       congestion in the spatial domain). We will see that temporal
+that snd(vl ) = tl and rec(vl ) = tl+1 for l = 0, ..., T − 1. We      virtual shifts allow us to alleviate congestion generated from
+note that load balances at the time nodes can be written as:          ramping constraints while spatial shifts alleviate congestion
+                                                                      generated from transmission constraints.
+                 δt = δt−1 + ut , t = t1 , ..., tT
+                                                                                            III. C ASE S TUDIES
+with δt1 = ut1 , δT = 0 and ut := dt − dˆt . In other words, the         In this section we demonstrate various benefits of using
+virtual flows δt act as storage that carries over unmet demand        virtual links. We present small case studies to illustrate the key
+ut over future times. Imposing constraints on virtual flows           results and a large study to show that the results are scalable.
+allow us to control the load carry-over and the bidding cost
+for the virtual flows can be used to capture the fact that a shift    A. Spatial Shifts in a 3-Bus Network
+might become increasingly expensive as one moves forward in              We consider a network with three spatial nodes and one
+time (e.g., delaying a computation load becomes increasingly          time node (i.e., we assume there is no temporal virtual shift).
+expensive as the delay increases). The storage interpretation         Each node contains one supply and one data center and each
+assumes that carry over only occurs forward in time but we            pair of nodes contains one physical transmission line and one
+note that virtual flows can be used for arbitrary shifts in time to   spatial virtual link. We assume that a single entity operates
+allow for strategic reallocation during the clearing procedure.       the three data centers. The generation capacities are set to p̄ =
+                                                                      {50, 30, 50}, load capacities to d¯ = {40, 45, 40}, transmission
+C. Market Clearing with Spatio-Temporal Shifts                        capacity to f¯ = {5, 10, 10}, generation bidding costs to αg =
+   The virtual flows in time and space can be combined                {10, 20, 10}, load bidding prices to αd = {40, 30, 40}, and
+to enable a straightforward generalization to capture spatio-         transmission costs for the links to αf = {2, 2, 2}. For each
+temporal shifting flexibility that facilitates analysis and inter-    transmission line l, we set Bl = 0.5. The system is designed
+pretation of clearing formulations. We define a set of spatial        in a way that nodes n1 and n3 have excess in supply while
+nodes N and a set of temporal nodes as T . In a standard              n2 has an excess in load. The system has three virtual links
+clearing formulation, the supply, load, and transmission flows        V = {(1, 2), (1, 3), (2, 3)} available to shift load. We solve
+at time t ∈ T are defined as pi,t , dj,t , and fl,t . In a            the market clearing problem under six different scenarios that
+market setting that captures space-time flexibility, an entity        account for increasing levels of spatial flexibility.
+                                TABLE I: Results for three-bus network with temporal shifting flexibility
+           Scenario     δ̄ (MWh)      αδv ($/MWh)     φ ($)   π ($/MWh)       d (MWh)         p (MWh)         f (MWh)        δ (MWh)
+              1           [0,0,0]           3         2920     [10,30,18]    [40,42.5,40]    [42.5,30,50]    [5,-2.5,-7.5]     [0,0,0]
+              2           [5,0,0]           3         2980     [10,20,13]     [40,45,40]    [47.5,27.5,45]   [5,-2.5,-7.5]     [-5,0,0]
+              3          [15,0,0]           3        2997.5   [17,20,16.5]    [40,45,40]      [50,25,50]     [5,-2.5,-7.5]   [-7.5,0,0]
+              4         [15,0,15]           3         3000     [17,20,17]     [40,45,40]      [50,25,50]       [5,0,-5]        [-5,0,5]
+              5       [100,100,100]         3         3000     [17,20,17]     [40,45,40]      [50,25,50]       [5,0,-5]        [-5,0,5]
+              6         [15,0,15]           1         3030     [19,20,19]     [40,45,40]      [50,25,50]        [0,0,0]      [-10,0,10]
+              7         [15,0,15]           0         3050     [20,20,20]     [40,45,40]      [50,25,50]        [0,0,0]      [-10,0,10]
+
+
+
+                                                                        bounded by transmission costs [27]. The virtual shift cost can
+                                                                        be understood as the minimum incentive the market should
+                                                                        provide to compensate for the cost of the spatial shift. We also
+                                                                        observe that in scenario 7, with zero shifting costs, the nodal
+                                                                        prices can be made fully homogeneous as shifting capacity is
+                                                                        increased.
+                                                                        B. Temporal Flexibility in a One-Bus Network
+Fig. 1: The clearing outcome of 3-bus case study scenarios 1 (left)        We now consider a one-node network with one supplier
+and 4 (right). The black dashed lines denote loads, black solid lines   and one data center that offers temporal flexibility over a
+supplies or power transmission (if between two nodes). Grey dashed      time horizon of five points. The virtual links are defined
+curves denote virtual links.                                            to create a storage-like system: at each time node the data
+                                                                        center receives loads that are shifted from the previous time
+                                                                        and any unserved load is carried over. As boundary con-
+   The scenarios and results are summarized in Table I. Part            ditions we have that, at t = t1 , the data center receives
+of the results is illustrated in 1. Here, δ̄ and αvδ denote the         no shifted loads while, at t = t5 , the data center cannot
+maximum shifting capacity and bidding cost for all virtual              shift any load to the next time. Within the time window,
+links. Scenario 1 corresponds to the case in which no spatial           the load capacity and bid costs of loads and supplies change
+flexibility is available from data centers. Scenarios 2 to 5            with time. The system thus have T = 5 time nodes and
+gradually increase shifting capacities. In scenarios 6 and 7 we         T − 1 virtual links V := {(1, 2), (2, 3), (3, 4), (4, 5)}. The
+use the same shift capacities as scenario 4 but we decrease the         generation capacities are set to p̄ = {50, 50, 50, 50, 50}, load
+shifting cost to show interplay with transmission costs.                capacities to d¯ = {70, 20, 70, 40, 40}, generation bidding
+   The results show that the social welfare increases as data           costs to αg = {10, 20, 10, 15, 20}, and load bidding prices to
+centers offer more capacity to shift loads, due to an increase          αd = {30, 60, 40, 50, 45}. We fix the bidding cost for virtual
+in the amount of load served and the more efficient use of              links as αδ = {3, 3, 3, 3}. For ramp limits, we set ∆p¯ = 20.
+generation. Interestingly, in scenarios 3 and 4, transmission
+flows decrease as more load is served (even though the bid
+cost of physical transmission is lower than that of virtual
+links). This is because physical transmission line flows are
+limited by the line constraints and the Kirchoff laws, but
+can be overcome using virtual links. Scenario 6 shows that,
+when the shift cost is lower than the transmission cost, no
+physical transmission is used at all and instead loads are
+reconfigured using virtual shifts to obtain the highest social
+welfare. This illustrates how virtual shifting can provide an           Fig. 2: The clearing outcome of 5-time case study scenarios 1 (left)
+                                                                        and 3 (right). Only the first 3 time points are shown. The black dashed
+economic alternative to transmission and that this can create           lines denote loads, black solid lines supplies or power transmission
+incentives for the provision of load flexibility by data centers.       (if between two nodes). Grey dashed curves denote virtual links.
+   Table I also shows that the nodal prices become more
+homogeneous across the network as the system gains more                    The problem setup follows the sketch in Figure 2. We
+spatial shifting flexibility. For scenarios 1 to 4, the range of        use seven scenarios of different temporal shift capacities to
+the prices shrinks as the data centers provide more shifting            demonstrate important properties, presented in Table II. The
+capacity. We also observe that the nodal price distribution             results are analogous to those observed in the spatial shifting
+exhibits convergence as flexibility increases. Specifically, sce-       case (this highlights how virtual links facilitate treating space-
+narios 4 and 5 show that, once the prices converge, additional          time dimensions in a unified framework). Specifically, the
+shifting flexibility does not fully homogenize prices. This is          social welfare and the total amount of delivered loads increase
+related to another observation that, at the limiting solution,          with increasing shift capacity. The price variance over the time
+the price difference between nodes is the cost of spatial shift.        nodes becomes narrower as shifting capacity is offered. In
+This result can be established from duality and is analogous            the limit of high shifting capacity, prices converge and the
+to the well-known result that nodal price differences are               differences between nodes are bounded by the shifting cost.
+                                                     TABLE II: Results for one-bus network with temporal shifting flexibility.
+                   Scenario                     δ̄ (MWh)                                       φ ($)            π ($/MWh)              d (MWh)            p (MWh)           δ (MWh)
+                      1                          [0,0,0,0]                                     5200          [30,-30,40,15,20]      [40,20,40,40,40]   [40,20,40,40,40]      [0,0,0,0]
+                      2                         [10,0,0,0]                                     5770           [30,0,40,15,20]       [60,20,50,40,40]   [50,30,50,40,40]     [10,0,0,0]
+                      3                         [21,0,0,0]                                     5840          [23,20,40,15,20]       [70,20,50,40,40]   [50,40,50,40,40]     [20,0,0,0]
+                      4                        [21,20,0,0]                                     5840          [23,20,40,15,20]       [70,20,50,40,40]   [50,40,50,40,40]     [20,0,0,0]
+                      5                        [21,0,21,0]                                     6060          [23,20,40,37,20]       [70,20,60,40,40]   [50,40,50,50,40]    [20,0,10,0]
+                      6                       [21,0,21,10]                                     6200          [23,20,26,23,20]       [70,20,70,40,40]   [50,40,50,50,50]   [20,0,20,10]
+                      7                    [100,100,100,100]                                   6200          [23,20,26,23,20]       [70,20,70,40,40]   [50,40,50,50,50]   [20,0,20,10]
+
+
+                        26                                                                                                       to 4f, at each time point the price range shrinks. Moreover, we
+                             25                     24                                                                           have found that the social welfare increases by 100% (from
+                                                                                          15
+             29
+                                                                   23                                                            $5,209 to $11,217) by incorporating virtual links.
+                                                22
+                   27
+                                  21                          20
+                                                                                 18                                                 From Figure 4 we observe clustering behavior for the space-
+             30                                                                                         14                       time prices. For example, in the case without virtual links,
+                             11                                             19
+                                                     10
+                                       9
+                                                                                                                                 the prices of nodes 10, 17, 20 remain at the same level,
+                  28                                                             16
+                                                              17                           12                                    while the price of nodes 2 is noticeably lower throughout
+                             8                  6
+                                                                        4                          13
+                                                                                                                                 the entire time window. When virtual links are added the
+                                   7
+                                                          2                           3
+                                                                                                                                 prices become more homogeneous and follow a similar trend.
+                                            5                           1                                                        We note that this homogenization behavior is not limited to
+Fig. 3: Schematic of IEEE 30-bus system showing transmission links                                                               cluster of nodes that are close to each other geographically.
+(solid) and spatial virtual links (dotted). Nods are either attached to                                                          For instance, nodes 21 and 30 have an associated data center
+loads (square) or not (circle). Only a fraction of spatial virtual links                                                         and therefore are connected by a spatial virtual link. Due
+are shown for clarity.
+                                                                                                                                 to the added shifting flexibility, they also exhibit the price
+                                                                                                                                 homogenization, even though they are far apart. This illustrates
+                                                                                                                                 how virtual links can help overcome geographical barriers
+This illustrates how properties induced by spatial and temporal
+                                                                                                                                 associated with transmission network topology.
+virtual links are analogous. We note that scenario 1 has a
+                                                                                                                                    In this study we also observed the emergence of negative
+negative LMP caused by the ramping limit, which is relieved in
+                                                                                                                                 prices. For the case without data center flexibility, node 3 has
+later scenarios by virtual links. Another interesting observation
+                                                                                                                                 negative prices at time 2 and 3. In the cases of negative prices,
+(also shown in figure 2) is that for scenarios 1 to 3, even if only
+                                                                                                                                 electricity flows from node 1 to node 3, and from node 3 to
+a virtual link between t1 and t2 is added, the amount of load
+                                                                                                                                 node 4. This is caused by transmission constraints. When the
+cleared at t3 increases. These show how temporal flexibility
+                                                                                                                                 system incorporates virtual shifting, space-time price volatility
+is able to relieve ramping constraints. A district property of
+                                                                                                                                 reduces and negative prices disappear.
+the temporal shifts used here, however, is that their effect on
+the price gaps is unidirectional. In particular, due to the fact                                                                             IV. C ONCLUSIONS AND F UTURE W ORK
+that loads can only be shifted forward in time, temporal shifts                                                                     We presented the concept of virtual links as a way to capture
+of loads can take advantage of a potentially lower price in the                                                                  space-time load shifting flexibility of data centers in market
+future for more revenue, but not vice versa. This property is                                                                    clearing. We show that virtual links are mathematically equiv-
+illustrated in scenarios 3 and 4, where additional flexibility in                                                                alent to transmission links, which facilitate the analysis and
+link v = (2, 3) does not change the solution since the price at                                                                  interpretation of the clearing quantities and prices. Moreover,
+node 2 is higher than that at node 3.                                                                                            we show that virtual links can be used to capture space time
+                                                                                                                                 behavior in a systematic manner. Case studies show that virtual
+C. Space-Time Flexibility in IEEE 30-Bus Network                                                                                 shifts lead to higher social welfare, higher load served, and
+   We now consider the provision of space-time flexibility over                                                                  mitigation of space-time price volatility. Our results also high-
+the IEEE 30-bus power distribution network. For simplicity,                                                                      light that virtual links provide an additional source of revenue
+we consider a time window of three nodes. Here, we impose                                                                        for data centers and thus create incentives to provide flexibility.
+an upper bound for the spatial and temporal shits of at most 10                                                                  Also, the result is consistent with previous observation that
+units of power. A schematic of the network with spatial virtual                                                                  flexibility limits incentives for market manipulation between
+links is shown in 3. The optimization problem is solved with                                                                     transmission and energy markets [28].
+and without the data center flexibility.
+                                                                                                                                                   ACKNOWLEDGEMENTS
+   Figure 4 shows the space-time price distributions. For the
+                                                                                                                                   We acknowledge support from the U.S. NSF under award
+case without virtual links, the heat maps (Figures 4a to 4e)
+                                                                                                                                 1832208. The fourth author acknowledges support from the
+show a high level of spatial and temporal price volatility.
+                                                                                                                                 University of Chicago Booth School of Business.
+Specifically, we can observe multiple congestion nodes (nodes
+with prices greater than or equal to 40) and several nodes                                                                                                   R EFERENCES
+with low prices and the price range increases at certain times.
+                                                                                                                                  [1] L. A. Barroso, U. Hölzle, and P. Ranganathan, “The datacenter as a
+This spatial and temporal price volatility is relieved with the                                                                       computer: Designing warehouse-scale machines,” Synthesis Lectures on
+addition of virtual shifts. Specifically, as shown in Figures 4b                                                                      Computer Architecture, vol. 13, no. 3, pp. i–189, 2018.
+               26                                                                                          26                                                                                         26
+
+
+                    25                    24                                                                    25                    24                                                                   25                    24
+                                                                                15                                                                                          15                                                                                         15
+                                                         23                                                                                          23                                                                                         23
+     29                                                                                          29                                                                                         29
+                                      22                                                                                          22                                                                                         22
+          27                                                           18                             27                                                           18                            27                                                           18
+     30
+                         21                         20
+                                                                                                 30
+                                                                                                                     21                         20
+                                                                                                                                                                                            30
+                                                                                                                                                                                                                21                         20                                          60
+                                                                                           14                                                                                          14                                                                                         14
+                    11                                            19                                            11                                            19                                           11                                            19
+                                           10                                                                                          10                                                                                         10
+                              9                                        16                                                 9                                        16                                                9                                        16
+          28                                                                                          28                                                                                         28
+                                                    17                           12                                                             17                           12                                                            17                           12
+
+                    8                 6
+                                                              4                       13                        8                 6
+                                                                                                                                                          4                       13                       8                 6
+                                                                                                                                                                                                                                                     4                       13        40
+                          7                                                                                           7                                                                                          7
+                                                2                           3                                                               2                           3                                                              2                           3
+                                  5                           1                                                               5                           1                                                              5                           1
+
+
+   (a) t = 1, σ = 9.67$, MAD = 5.67$                                                            (c) t = 2, σ = 14.6$, MAD = 7.83$                                                           (e) t = 3, σ = 10.7$, MAD = 5.12$
+                                                                                                                                                                                                                                                                                       20
+               26                                                                                          26                                                                                         26
+
+
+                    25                    24                                                                    25                    24                                                                   25                    24
+                                                                                15                                                                                          15                                                                                         15
+                                                         23                                                                                          23                                                                                         23
+     29                                                                                          29                                                                                         29
+                                      22                                                                                          22                                                                                         22
+          27
+                         21                                            18                             27
+                                                                                                                     21                                            18                            27
+                                                                                                                                                                                                                21                                            18
+                                                                                                                                                                                                                                                                                       0
+                                                    20                                                                                          20                                                                                         20
+     30                                                                                    14    30                                                                                    14   30                                                                                    14
+                    11                                            19                                            11                                            19                                           11                                            19
+                                           10                                                                                          10                                                                                         10                                                   -10
+                              9                                        16                                                 9                                        16                                                9                                        16
+          28                                                                                          28                                                                                         28
+                                                    17                           12                                                             17                           12                                                            17                           12
+
+                    8                 6                                                                         8                 6                                                                        8                 6
+                                                                                                                                                                                                                                                                                       -20
+                                                              4                       13                                                                  4                       13                                                                 4                       13
+                          7                                                                                           7                                                                                          7
+                                                2                           3                                                               2                           3                                                              2                           3
+                                  5                           1                                                               5                           1                                                              5                           1
+
+
+   (b) t = 1, σ = 4.43$, MAD = 0.82$                                                            (d) t = 2, σ = 5.59$, MAD = 1.73$                                                           (f) t = 3, σ = 4.09$, MAD = 1.52$
+Fig. 4: Space-time prices for IEEE 30-bus system without (top row) and with (bottom row) virtual links. The LMP value of each node is
+denoted by its color. The variance (σ) and mean absolute deviation (MAD) values of LMP at each time point are shown in the subtitles.
+
+
+ [2] P. Delforge and J. Whitney, “Data center efficiency assessment-scaling                                                                                         [16] R. Zhou, Z. Li, and C. Wu, “An online emergency demand response
+     up energy efficiency across the data center industry: Evaluating key                                                                                                mechanism for cloud computing,” ACM Trans. Model. Perform. Eval.
+     drivers and barriers,” Natural Resources Defense Council, 2014.                                                                                                     Comput. Syst., vol. 3, no. 1, pp. 5:1–5:25, Feb. 2018.
+ [3] D. Amodei and D. Hernandez, “Ai and compute,” May 2018. [Online].                                                                                              [17] Q. Sun, S. Ren, C. Wu, and Z. Li, “An online incentive mechanism for
+     Available: https://openai.com/blog/ai-and-compute/                                                                                                                  emergency demand response in geo-distributed colocation data centers,”
+ [4] E. Dreyfuss, “How google keeps its power-hungry operations carbon                                                                                                   in Proc. of the 7th Int. Conf. on Future Energy Systems. ACM, 2016.
+     neutral,” Dec 2018. [Online]. Available: https://www.wired.com/story/                                                                                          [18] X. Cao, J. Zhang, and H. V. Poor, “Data center demand response with
+     how-google-keeps-power-hungry-operations-carbon-neutral/                                                                                                            on-site renewable generation: A bargaining approach,” IEEE/ACM Trans.
+ [5] Z. Liu, I. Liu, S. Low, and A. Wierman, “Pricing data center demand                                                                                                 Netw., vol. 26, no. 6, pp. 2707–2720, 2018.
+     response,” ACM SIGMETRICS Performance Evaluation Review, vol. 42,                                                                                              [19] Y. Guo, H. Li, and M. Pan, “Colocation data center demand response
+     no. 1, pp. 111–123, 2014.                                                                                                                                           using nash bargaining theory,” IEEE Trans. Smart Grid, vol. 9, no. 5,
+                                                                                                                                                                         pp. 4017–4026, 2017.
+ [6] M. Lukawski, J. W. Tester, M. C. Moore, P. Krol, and C. L. Anderson,
+                                                                                                                                                                    [20] K. Kim, F. Yang, V. M. Zavala, and A. A. Chien, “Data centers as
+     “Demand response for reducing coincident peak loads in data centers,”
+                                                                                                                                                                         dispatchable loads to harness stranded power,” IEEE Trans. Sustain.
+     in Proc. of the 52nd Hawaii Int. Conf. on System Sciences, 2019.
+                                                                                                                                                                         Energy, vol. 8, no. 1, pp. 208–218, 2016.
+ [7] G. Ghatikar, V. Ganti, N. Matson, and M. A. Piette, “Demand response                                                                                           [21] F. Yang and A. A. Chien, “Zccloud: Exploring wasted green power for
+     opportunities and enabling technologies for data centers: Findings from                                                                                             high-performance computing,” in 2016 IEEE International Parallel and
+     field studies,” Aug 2012.                                                                                                                                           Distributed Processing Symposium, May 2016, pp. 1051–1060.
+ [8] J. Li, Z. Bao, and Z. Li, “Modeling demand response capability by                                                                                              [22] P. R. Gribik, D. Chatterjee, N. Navid, and L. Zhang, “Dealing with
+     internet data centers processing batch computing jobs,” IEEE Trans.                                                                                                 uncertainty in dispatching and pricing in power markets,” 2011 IEEE
+     Smart Grid, vol. 6, no. 2, pp. 737–747, 2014.                                                                                                                       Power and Energy Society General Meeting, pp. 1–6, 2011.
+ [9] D. Gmach, J. Rolia, C. Bash, Y. Chen, T. Christian, A. Shah, R. Sharma,                                                                                        [23] V. M. Zavala, K. Kim, M. Anitescu, and J. Birge, “A stochastic elec-
+     and Z. Wang, “Capacity planning and power management to exploit                                                                                                     tricity market clearing formulation with consistent pricing properties,”
+     sustainable energy,” in 2010 International Conference on Network and                                                                                                Operations Research, vol. 65, no. 3, pp. 557–576, 2017.
+     Service Management. IEEE, 2010, pp. 96–103.                                                                                                                    [24] G. Pritchard, G. Zakeri, and A. Philpott, “A single-settlement, energy-
+[10] Z. Liu, A. Wierman, Y. Chen, B. Razon, and N. Chen, “Data center                                                                                                    only electric power market for unpredictable and intermittent partici-
+     demand response: Avoiding the coincident peak via workload shifting                                                                                                 pants,” Operations Research, vol. 58, no. 4-part-2, pp. 1210–1219, 2010.
+     and local generation,” Performance Evaluation, vol. 70, no. 10, pp. 770–                                                                                       [25] M. Carrion and J. Arroyo, “A computationally efficient mixed-integer
+     791, 2013.                                                                                                                                                          linear formulation for the thermal unit commitment problem,” IEEE
+[11] H. Wang and Z. Ye, “Renewable energy-aware demand response for                                                                                                      Trans. Power Syst., vol. 21, no. 3, pp. 1371–1378, 2006.
+     distributed data centers in smart grid,” in 2016 IEEE Green Energy and                                                                                         [26] F. Bouffard, F. D. Galiana, and A. J. Conejo, “Market-clearing with
+     Systems Conference (IGSEC). IEEE, 2016, pp. 1–8.                                                                                                                    stochastic security-part i: formulation,” IEEE Trans. Power Syst., vol. 20,
+[12] Z. Liu, M. Lin, A. Wierman, S. H. Low, and L. L. Andrew, “Geograph-                                                                                                 no. 4, pp. 1818–1826, 2005.
+     ical load balancing with renewables,” ACM SIGMETRICS Performance                                                                                               [27] A. M. Sampat, Y. Hu, M. Sharara, H. Aguirre-Villegas, G. Ruiz-
+     Evaluation Review, vol. 39, no. 3, pp. 62–66, 2011.                                                                                                                 Mercado, R. A. Larson, and V. M. Zavala, “Coordinated management
+[13] L. Rao, X. Liu, L. Xie, and W. Liu, “Minimizing electricity cost:                                                                                                   of organic waste and derived products,” Comput. Chem. Eng., 2019.
+     optimization of distributed internet data centers in a multi-electricity-                                                                                      [28] J. R. Birge, A. Hortacsu, and M. Pavlin, “Inverse optimization for the
+     market environment,” in 2010 Proc. IEEE INFOCOM, 2010, pp. 1–9.                                                                                                     recovery of market structure from market outcomes: An application to
+                                                                                                                                                                         the miso electricity market,” Operations Research, vol. 65, pp. 837–855,
+[14] L. Rao, X. Liu, M. D. Ilic, and J. Liu, “Distributed coordination of in-
+                                                                                                                                                                         Jun 2017.
+     ternet data centers under multiregional electricity markets,” Proceedings
+     of the IEEE, vol. 100, no. 1, pp. 269–282, 2011.
+[15] A. Wierman, Z. Liu, I. Liu, and H. Mohsenian-Rad, “Opportunities and
+     challenges for data center demand response,” in International Green
+     Computing Conference. IEEE, 2014, pp. 1–10.
+

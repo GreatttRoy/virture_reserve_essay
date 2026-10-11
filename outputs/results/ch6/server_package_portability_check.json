@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "Extracted package imports and full scenario input loading in isolated temporary directory; not a server solver/license test",
+  "offers": 284,
+  "centers": 12
+}

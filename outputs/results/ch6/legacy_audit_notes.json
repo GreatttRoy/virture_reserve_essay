@@ -1,0 +1,9 @@
+{
+  "basis": "Exact code/ calls; unchanged legacy parameters, not revised model validation",
+  "issues": [
+    "Income minus bid includes the profit markup as a cost; also report income minus the DCO+GO component costs.",
+    "Old code has no explicit dt factor; do not silently re-label old values as 15-minute settlement.",
+    "Revenue-distribution lookups use cumulative awarded capacity; audit alignment with original tier location before reusing.",
+    "Original scenario 3 changes traditional capacity as well as the consortium population."
+  ]
+}

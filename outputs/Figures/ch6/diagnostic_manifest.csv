@@ -1,0 +1,5 @@
+﻿figure,source_csv,source_sha256,question,status
+diagnostic_inputs.png,dc_curve_reconstruction.csv,08165b836dd246f8e2821ca3b5fe1d2ad6b4956d4fe62382ce48db2176d3a0b1,What input shapes and uncertainty bounds enter the model?,preparation_only
+diagnostic_inputs.png,wind_box.csv,e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1,What input shapes and uncertainty bounds enter the model?,preparation_only
+diagnostic_legacy_profit.png,legacy_profit_audit.csv,13575b6c2c288e491eb51c93b4e74ad0b985a91341d5f09f29d4523a1b07241c,How much does including the bid markup change reported balances?,preparation_only
+diagnostic_zero_migration.png,zero_migration_counterexample.csv,50f33c0d8d3f078e4b7640e069b39c419b247389127cc62dffc45a89728f1455,Do the existing local relations exclude reserve with zero migration? No.,preparation_only
