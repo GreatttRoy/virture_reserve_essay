@@ -1,0 +1,5 @@
+﻿group,figure,total,audited_complete,infeasible,partial
+bandwidth,server_scan_bandwidth_partial,6,3,0,True
+availability,server_scan_availability_partial,6,1,0,True
+markup,server_scan_markup_partial,5,1,0,True
+joint,server_scan_joint_partial,9,2,0,True

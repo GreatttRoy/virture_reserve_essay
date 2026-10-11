@@ -198,3 +198,23 @@ python -u -m code_ch6.run_scan_batch --jobs 2 --threads-per-job 4
 可先用`--group bandwidth`或`--group availability`小组运行；再运行`--group all`会跳过已核验点。两个进程不要同时运行同一组或同一run-id。服务器并行2个工况共最多8个求解线程，实际内存消耗应在启动后监控；不足时用`--jobs 1`。终端可看到聚合进度，详细阶段和Gurobi原生日志见`outputs/logs/ch6/<run-id>_terminal.log`与`<run-id>.log`。批次结果为`outputs/results/ch6/server_batch_all_report.json`，状态`complete`或`infeasible`才算结束；`error_stage_*`或`incomplete_solve`必须检查日志，不能补成零值。服务器完成后将结果提交/同步回共享仓库，助手再基于真实CSV统一绘图和解释。
 
 任务负载、迁移成本、截止时间、CVaR阈值、成员集合与物理停机**未进入这批可运行工况**。它们需要重建任务样本/DR机会成本/报价或修改物理模型，不能用旧报价替代；须随后单独实现并校验。`prepare_scan_manifest.py`的60候选行是研究计划，不表示60项已可运行。成员利润空间也尚不能仅以外生加成替代完整参与激励分析。新批次运行不等于第六章目标完成。
+
+## 14. 服务器结果收集与状态感知绘图
+
+本地未新增大规模求解。`code_ch6/collect_scan_metrics.py`从各工况状态、导出CSV、独立审计和成员核算提取中标能量、SCED采购目标、**实际中标成员**DCO相对DR收益及GO报价成本代理利润；待求解、不可行不填零。未中标成员的DR外部收益不混入已中标成员合计。`code_ch6/plot_scan_metrics.py`可生成带宽、目的端备用可用量、外生加成三组量价对照图及带宽×可用量热图，输入清单逐文件记录按LF换行规范化后的SHA256，避免Git换行转换使清单失效。完整结果图默认拒绝包含待求解工况；`--allow-partial`只能生成文件名带`_partial`的诊断图，不能直接用于论文结论。需求扫描仍用`plot_demand_scan.py`，若服务器完成3.25倍需求点会自动纳入，未核验结果会阻止绘图。
+
+服务器全部求解和审计结束后，在仓库根目录运行以下轻量后处理；每个工况和每张图都有总数/已完成数进度：
+
+```bash
+python -u -m code_ch6.collect_scan_metrics --group all
+python -u -m code_ch6.plot_scan_metrics --group all
+python -u -m code_ch6.plot_demand_scan
+```
+
+若批次中有不可行工况，绘图会标明“不可行”；若仍有待求解/未核验工况，第二条命令会拒绝正式成图。排查时可加`--allow-partial`生成诊断图，但需在论文图表中与正式图分开。最终各组CSV在`outputs/results/ch6/server_scan_*_metrics.csv`，图及来源哈希在`outputs/Figures/ch6/server_scan_*`。GO数值仍是**报价成本代理**而非真实利润。
+
+`code_ch6/analyze_incentives.py`另以逐时结算CSV计算固定联合体总收入下的双边参与边界：DCO至少获得DR外部收益加迁移/风险成本，GO至少获得其备用报价成本代理。既有3倍、3.5倍、3.55倍需求点的结果在`incentive_feasibility_bounds.csv`。3.5倍点CRVRC-1的代理分配剩余空间约363.01元、CRVRC-2缺口约3022.69元；3.55倍点分别为正483.80元和负2634.91元。因此CRVRC-2当前总收入下不能仅靠改变内部分配同时改善两方参与激励。该结论不涉及真实增发成本、额外补偿或策略报价。服务器新工况完成后可指定多个run-id分析（会覆盖该输出CSV），例如：
+
+```bash
+python -u -m code_ch6.analyze_incentives --run-id server_demand_3p25 --run-id server_markup_0p5
+```

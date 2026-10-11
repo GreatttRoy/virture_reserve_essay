@@ -16,6 +16,8 @@ def main():
              ('diag_demand3p5_fixed', 3.5), ('diag_demand3p55_fixed', 3.55),
              ('diag_demand3p625_fixed', 3.625), ('diag_demand3p75_fixed', 3.75),
              ('diag_demand4_fixed', 4)]
+    if (RESULTS/'server_demand_3p25_status.json').exists():
+        cases.insert(4,('server_demand_3p25',3.25))
     rows = []
     sources = []
     for tag, factor in cases:
@@ -38,7 +40,7 @@ def main():
         rows.append({'run_id': tag, 'demand_factor': factor,
                      'source_up_reserve_MW': 35 * factor,
                      'virtual_reserve_MWh': award, 'state': state})
-    progress.step('九个已计算点与可行性核对')
+    progress.step(f'{len(cases)}个已计算点与可行性核对')
     output = RESULTS / 'demand_scan_metrics.csv'
     write_csv(output, rows)
     output.write_bytes(output.read_bytes().replace(b'\r\n', b'\n'))
@@ -62,9 +64,10 @@ def main():
             for panel in axes:
                 panel.axvline(x,color='#be5a38',linestyle=':',linewidth=1.1,alpha=.6)
                 panel.scatter(x, 0, marker='x', s=65, color='#be5a38',zorder=4)
-    ax.set(xlim=(27,148),ylim=(-5,62),title='全部离散点',ylabel='联合体虚拟备用中标量 / MWh')
+    top=max(62,max((row['virtual_reserve_MWh']*1.25 for row in rows if row['state']=='feasible'),default=0))
+    ax.set(xlim=(27,148),ylim=(-5,top),title='全部离散点',ylabel='联合体虚拟备用中标量 / MWh')
     ax.set_xticks([35,70,87.5,105,122.5,140])
-    zoom.set(xlim=(100,143),ylim=(-5,62),title='高需求区局部放大')
+    zoom.set(xlim=(100,143),ylim=(-5,top),title='高需求区局部放大')
     zoom.set_xticks([105,122.5,126.875,140])
     zoom.tick_params(axis='x',labelrotation=35)
     for panel in axes:

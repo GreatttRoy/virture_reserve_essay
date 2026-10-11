@@ -2,7 +2,9 @@
 
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
-**通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；全部五个需求点已同口径重算。
+**通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。
+
+**服务器敏感性图：**`server_scan_*_partial.png`仅是绘图程序检查图，灰色或“待求解”表示缺少经过核验的工况，不能据此解释单调性或写入正文。完整批次完成后运行`code_ch6.collect_scan_metrics`与`code_ch6.plot_scan_metrics`，正式图不会带`_partial`后缀；其`*_manifest.csv`列出输入文件SHA256。`server_scan_figure_index.csv`分别记录可行、不可行和待补的工况数量。
 
 ## 先核对论文中已写的三组观察
 
@@ -10,6 +12,7 @@
 2. **区域3正备用需求离散诊断。** 先看 `outputs/Figures/ch6/demand_scan.png`：35、70、87.5 MW为零中标，105 MW为10 MWh，122.5/124.25 MW分别为45/48.5 MWh；126.875、131.25、140 MW不可行。点之间未求解，不可插值。逐点见对应`status.json`、`reserve.csv`和`independent_audit.json`。三倍需求看 `outputs/Figures/ch6/diag_demand3_bw1_fixed_market_diagnostic.png`，然后核对`diag_demand3_bw1_fixed_member_economics.csv`：DCO净收入1034.69元，低于对应DR外部选择3624.37元；GO报价成本代理利润约9.89元。3.5倍点CRVRC-2首次取得9 MWh，3.55倍点为12.5 MWh；两点DCO收益仍低于DR，3.55倍点CRVRC-2 GO报价成本代理利润为负。不能称该代理数为实际利润。
 3. **高需求不可行。** 看 `diag_demand3p625_fixed_status.json`、`diag_demand3p75_fixed_status.json`和`diag_demand4_fixed_status.json`：SCUC状态3、零可行解。本机IIS诊断文件较大，未随本次结果提交；物理原因尚未独立确认。将其标为不可行工况；禁止在成本曲线中填零。
 4. **固定105 MW需求的带宽对照。** 看 `outputs/Figures/ch6/bandwidth_scan.png` 与 `bandwidth_scan_metrics.csv`：0.02倍、0.1倍、1倍带宽分别中标2.35、10、10 MWh；相对1倍的采购目标差额为579.74、188.02、0元。三点均使用修正后通信约束并通过各自的`independent_audit.json`。该差额不是社会真实资源成本。
+5. **双方参与边界。** 看`outputs/results/ch6/incentive_feasibility_bounds.csv`，并对照三组`member_economics.csv`与`period_settlement.csv`。3.5倍需求点CRVRC-1在固定总收入、GO报价成本代理下尚有约363.01元分配空间，CRVRC-2缺约3022.69元；3.55倍点分别为正483.80元和负2634.91元。正值只表示另一种分配可能存在，不表示现行分配已满足DCO的DR外部选择；负值表示仅重分配固定收入不能使双边代理条件同时成立。GO真实成本尚待复算。
 
 ## 审阅输入与模型的关键文件
 

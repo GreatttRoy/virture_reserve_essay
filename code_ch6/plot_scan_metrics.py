@@ -1,0 +1,172 @@
+"""CSV-driven, status-aware scientific figures for server sensitivity scans."""
+import argparse
+import hashlib
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from .collect_scan_metrics import collect,save_metrics
+from .common import FIGURES, Progress, RESULTS, write_csv
+from .run_scan_batch import cases
+
+
+AXES = {
+    'bandwidth': ('bandwidth_factor','迁移带宽系数','带宽变化能否增加可交付备用？',105),
+    'availability': ('destination_reserve_factor','目的端机组备用可用量系数','接收侧备用能力能否支撑空间迁移？',105),
+    'markup': ('markup_factor','统一外生报价加成系数','报价加成如何影响联合体中标？',122.5),
+}
+COLORS = ['#19647e','#d98731','#755c9d']
+
+
+def setup_font():
+    plt.rcParams['font.sans-serif'] = ['Arial Unicode MS','PingFang SC','DejaVu Sans']
+    plt.rcParams['axes.unicode_minus'] = False
+
+
+def require_complete(rows, allow_partial):
+    conflicts = [row['run_id'] for row in rows if row['state'] == 'conflict']
+    if conflicts:
+        raise RuntimeError(f'Input/offer provenance conflict, refusing even a partial figure: {conflicts}')
+    incomplete = [row for row in rows if row['state'] not in ('complete','infeasible')]
+    if incomplete and not allow_partial:
+        raise RuntimeError(f'{len(incomplete)} cases have no audited outcome; use --allow-partial only for diagnostics')
+    return bool(incomplete)
+
+
+def record_sources(group, rows, name):
+    metric_path=save_metrics(group,rows)
+    sources=[metric_path]
+    for case in cases(group):
+        tag=case['run_id']
+        status=RESULTS/f'{tag}_status.json'
+        if status.exists():sources.append(status)
+        if any(row['run_id']==tag and row['state']=='complete' for row in rows):
+            sources.extend(RESULTS/f'{tag}_{suffix}' for suffix in
+                           ['reserve.csv','awards.csv','prices.csv','member_economics.csv','independent_audit.json'])
+    manifest=[dict(path=str(path.relative_to(RESULTS.parents[2])),
+                   sha256_lf=hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest())
+              for path in sources]
+    manifest_path=FIGURES/f'{name}_manifest.csv'
+    write_csv(manifest_path,manifest)
+    manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n',b'\n'))
+
+
+def plot_axis(group, allow_partial):
+    field,label,question,demand = AXES[group]
+    rows = sorted(collect(group),key=lambda row:row[field])
+    partial = require_complete(rows,allow_partial)
+    anchors = [row for row in rows if row[field] == 1 and row['state'] == 'complete']
+    if len(anchors) != 1:
+        raise RuntimeError(f'{group}: audited factor-one anchor required')
+    anchor = anchors[0]['SCED_objective_CNY']
+    setup_font()
+    fig,axes = plt.subplots(1,2,figsize=(11,4.8),gridspec_kw={'width_ratios':[1.1,1]})
+    x = np.arange(len(rows))
+    bottom = np.zeros(len(rows))
+    for i in (1,2,3):
+        values = np.array([row.get(f'CRVRC_{i}_MWh',0.) if row['state']=='complete' else 0.
+                           for row in rows])
+        axes[0].bar(x,values,bottom=bottom,color=COLORS[i-1],label=f'CRVRC-{i}')
+        bottom += values
+    for j,row in enumerate(rows):
+        if row['state'] == 'complete':
+            axes[0].annotate(f'{bottom[j]:.2f}',(j,bottom[j]),xytext=(0,4),
+                             textcoords='offset points',ha='center',fontsize=9)
+        else:
+            marker = '×' if row['state']=='infeasible' else '…'
+            axes[0].text(j,.03,marker,ha='center',va='bottom',fontsize=17,color='#a84a34')
+    axes[0].set(title='虚拟备用中标量与成员构成',ylabel='中标能量 / MWh',
+                ylim=(0,max(1,max(bottom)*1.22)))
+    axes[0].legend(frameon=False,fontsize=9)
+    deltas = [row.get('SCED_objective_CNY',np.nan)-anchor for row in rows]
+    for j,(row,value) in enumerate(zip(rows,deltas)):
+        if row['state'] == 'complete':
+            axes[1].scatter(j,value,s=75,color='#19647e',zorder=3)
+            axes[1].annotate(f'{value:+.1f}',(j,value),xytext=(0,8),
+                             textcoords='offset points',ha='center',fontsize=9)
+        else:
+            marker = '不可行' if row['state']=='infeasible' else '待求解'
+            axes[1].text(j,0,marker,ha='center',va='bottom',rotation=45,fontsize=8,color='#a84a34')
+    axes[1].axhline(0,color='#6c7880',lw=1)
+    finite = np.array([v for v in deltas if np.isfinite(v)])
+    scale=max(1.,float(np.max(abs(finite))))
+    axes[1].set(ylim=(-1.2*scale,1.4*scale),title='相对1倍系数的采购目标差额',
+                ylabel='SCED目标差额 / 元')
+    for ax in axes:
+        ax.set_xticks(x,[f'{row[field]:g}' for row in rows])
+        ax.set_xlabel(label)
+        ax.grid(axis='y',color='#dbe3e9',zorder=0)
+        ax.set_axisbelow(True)
+        ax.spines[['top','right']].set_visible(False)
+    fig.suptitle(f'{question}  区域3正备用需求固定{demand:g} MW'+('（部分结果）' if partial else ''),fontsize=13)
+    fig.text(.06,.012,'仅比较离散工况；×为不可行，…为未核验；差额是采购目标而非真实资源成本。',
+             fontsize=9,color='#465765')
+    fig.tight_layout(rect=(0,.06,1,.93))
+    FIGURES.mkdir(parents=True,exist_ok=True)
+    name=f'server_scan_{group}'+('_partial' if partial else '')
+    fig.savefig(FIGURES/f'{name}.png',dpi=180)
+    fig.savefig(FIGURES/f'{name}.pdf')
+    plt.close(fig)
+    record_sources(group,rows,name)
+    return name,len(rows),sum(row['state']=='complete' for row in rows),sum(row['state']=='infeasible' for row in rows)
+
+
+def plot_joint(allow_partial):
+    rows=collect('joint')
+    partial=require_complete(rows,allow_partial)
+    setup_font()
+    bs=sorted(set(row['bandwidth_factor'] for row in rows))
+    av=sorted(set(row['destination_reserve_factor'] for row in rows))
+    matrix=np.full((len(av),len(bs)),np.nan)
+    states={}
+    for row in rows:
+        i=av.index(row['destination_reserve_factor']);j=bs.index(row['bandwidth_factor'])
+        states[i,j]=row['state']
+        if row['state']=='complete':matrix[i,j]=row['virtual_reserve_MWh']
+    fig,ax=plt.subplots(figsize=(6.6,5.5))
+    cmap=plt.cm.YlGnBu.copy();cmap.set_bad('#e7ebef')
+    image=ax.imshow(np.ma.masked_invalid(matrix),cmap=cmap,vmin=0,
+                    vmax=max(1.,float(np.nanmax(matrix))))
+    for (i,j),state in states.items():
+        if state=='complete': label=f'{matrix[i,j]:.2f} MWh'
+        elif state=='infeasible':label='不可行'
+        else:label='待求解'
+        color='white' if np.isfinite(matrix[i,j]) and matrix[i,j]>.55*np.nanmax(matrix) else '#263b47'
+        ax.text(j,i,label,ha='center',va='center',fontsize=10,color=color)
+    ax.set_xticks(range(len(bs)),[f'{x:g}' for x in bs])
+    ax.set_yticks(range(len(av)),[f'{x:g}' for x in av])
+    ax.set(xlabel='迁移带宽系数',ylabel='目的端机组备用可用量系数',
+           title='带宽与接收侧可用量共同作用'+('（部分结果）' if partial else ''))
+    fig.colorbar(image,ax=ax,label='联合体虚拟备用中标量 / MWh')
+    fig.text(.08,.015,'区域3正备用需求固定105 MW；灰色单元无可比中标数值。',fontsize=9,color='#465765')
+    fig.tight_layout(rect=(0,.05,1,1))
+    FIGURES.mkdir(parents=True,exist_ok=True)
+    name='server_scan_joint'+('_partial' if partial else '')
+    fig.savefig(FIGURES/f'{name}.png',dpi=180)
+    fig.savefig(FIGURES/f'{name}.pdf')
+    plt.close(fig)
+    record_sources('joint',rows,name)
+    return name,len(rows),sum(row['state']=='complete' for row in rows),sum(row['state']=='infeasible' for row in rows)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--group',choices=[*AXES,'joint','all'],default='all')
+    parser.add_argument('--allow-partial',action='store_true')
+    args=parser.parse_args()
+    groups=[*AXES,'joint'] if args.group=='all' else [args.group]
+    progress=Progress(len(groups),'服务器敏感性图表')
+    records=[]
+    for group in groups:
+        name,total,complete,infeasible=(plot_joint(args.allow_partial) if group=='joint'
+                                        else plot_axis(group,args.allow_partial))
+        records.append(dict(group=group,figure=name,total=total,audited_complete=complete,
+                            infeasible=infeasible,partial=name.endswith('_partial')))
+        progress.step(f'{group}: {complete}/{total} 已审计可行、{infeasible} 不可行，图 {name}')
+    index=RESULTS/'server_scan_figure_index.csv'
+    write_csv(index,records)
+    index.write_bytes(index.read_bytes().replace(b'\r\n',b'\n'))
+
+
+if __name__=='__main__':
+    main()
