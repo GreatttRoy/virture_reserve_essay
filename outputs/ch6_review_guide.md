@@ -26,6 +26,8 @@
 
 **CVaR 绝对限额与 DR 外部选择。** 看 `outputs/results/ch6/risk_limit_cases.csv` 与 `risk_limit_cases_provenance.json`：总体 0、36,600、73,200、146,400、292,800 个任务的限额来自固定 14,640,000 个名义任务，池限额按任务量比例分配；CVaR 置信水平为 0.9。先看 `risk_dr_outside_option_summary.csv`，再核对五档 `risk_*_DR_pool_status.json` 和 `risk_*_DR_pool_metrics.csv` 的状态、输入哈希与每池实际限额。五档 DR 收入在数值精度内相同，这不是联合体风险敏感性结果。逐档 DCO 报价、联合出清、实际截止损失和市场费用仍待求解与审计。
 
+**零/单联合体同口径基准。** 先看 `outputs/results/ch6/membership_baseline_metrics.csv`：`members_none` 和 `members_C1` 均为最优 SCUC/SCED，中标量均为零；采购目标名义差 2.38 元，合成求解间隙覆盖零。再查两组 `*_status.json`、`*_independent_audit.json`、`*_reserve.csv`、`*_awards.csv`；审计中的 `max_inactive_center_service_error_tasks` 应接近零，核对停用中心未凭自由时间转移影响对照。`membership_baseline_manifest.csv` 列出两组来源哈希。此处仅完成零与 CRVRC-1 单成员两点，不能代替全部八种成员组合。
+
 ## 审阅输入与模型的关键文件
 
 | 审阅问题 | 人工应打开的文件 | 应核对的内容 |

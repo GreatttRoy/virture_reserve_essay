@@ -1,5 +1,5 @@
 """One budgeted full consortium SCUC/SCED run with transparent diagnostics."""
-import argparse,time,json,re
+import argparse,time,json,re,math
 import gurobipy as gp
 from gurobipy import GRB
 from .experiment_inputs import consortium_inputs
@@ -11,6 +11,7 @@ from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
 from .task_load_case import task_samples_for_factor
 from .deadline_case import task_samples_for_deadline
 from .risk_case import risk_limits_for_fraction
+from .membership import select_active_consortia
 
 
 def main():
@@ -18,13 +19,23 @@ def main():
     parser.add_argument('--changes-json',help='JSON object of supported sensitivity factors relative to chosen scenario')
     parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
+    parser.add_argument('--time-limit',type=float,help='Bound this local SCUC attempt in seconds')
     parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
     if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
+    if args.time_limit is not None and (not math.isfinite(args.time_limit) or args.time_limit<=0):
+        parser.error('--time-limit must be finite and positive')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
+    active_members=changes.get('active_consortia')
+    if active_members is not None and (not isinstance(active_members,list) or
+            any(not isinstance(x,str) for x in active_members)):
+        parser.error('active_consortia must be a list of consortium names')
+    if active_members is not None:
+        changes['active_consortia']=sorted(active_members)
+        active_members=changes['active_consortia']
     if sum(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))>1:
         parser.error('Combined task-load, deadline and CVaR changes need a separately prepared joint case')
     if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')) and args.scenario!='S3':
@@ -75,23 +86,26 @@ def main():
                 or not dr_path.is_file()
                 or provenance.get('dr_metrics_sha256')!=sha256(dr_path)):
             parser.error('Case offers or their task/DR provenance changed; regenerate offers')
-    if args.validate_only:
-        print(f'VALIDATED: scenario={args.scenario}, task={task_path.name}, DR={dr_path.name}, offer={offer_path.name}',flush=True)
-        return
-    LOGS.mkdir(parents=True,exist_ok=True)
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
-    write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
-    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
+    data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
         task_samples_path=task_path,deadline=deadline),
-        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period','risk_limit_fraction'}})
+        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period','risk_limit_fraction','active_consortia'}})
     if global_risk_limit is not None:
         data['risk_limit_tasks']=global_risk_limit
+    if active_members is not None:
+        data=select_active_consortia(data,active_members)
+    if args.validate_only:
+        print(f'VALIDATED: scenario={args.scenario}, active={sorted(data["consortia"])}, task={task_path.name}, DR={dr_path.name}, offer={offer_path.name}',flush=True)
+        return
+    LOGS.mkdir(parents=True,exist_ok=True)
+    write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
+    progress=Progress(4,tag)
     effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
     progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,
     # where a MIP-only callback cannot provide a continuous visible status.
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
-        m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=args.threads or cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
+        m.Params.TimeLimit=args.time_limit or cfg['single_solve_seconds'];m.Params.Threads=args.threads or cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
         m.Params.FeasibilityTol=1e-9
         m.Params.LogFile=str(LOGS/f'{tag}.log')
         result=build_joint(m,data,s);m.update()
@@ -101,7 +115,10 @@ def main():
             if where==GRB.Callback.MIP and time.monotonic()-last[0]>15:
                 print(f'[{tag}] 用时 {model.cbGet(GRB.Callback.RUNTIME):.1f}s，界 {model.cbGet(GRB.Callback.MIP_OBJBND):.7g}，目标 {model.cbGet(GRB.Callback.MIP_OBJBST):.7g}',flush=True);last[0]=time.monotonic()
         m.optimize(callback)
-        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
+        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,
+                    active_consortia=data.get('active_consortia',sorted(data['consortia'])),
+                    bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
+                    time_limit_s=m.Params.TimeLimit,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
                     offer_file=offer_path.name,offer_sha256=sha256(offer_path),
                     task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
@@ -147,11 +164,13 @@ def main():
         export=Progress(9,f'{tag} SCED结果写入')
         write_csv(RESULTS/f'{tag}_migration.csv',audit_arrivals(result['communication'],variable_value=value))
         export.step('SCED迁移到达区间独立复核')
-        write_csv(RESULTS/f'{tag}_reserve.csv',[dict(consortium=mname,t=t,quantity_MW=value(expr)*s.power_MW) for (mname,t),expr in result['reserve'].items()])
+        write_csv(RESULTS/f'{tag}_reserve.csv',[dict(consortium=mname,t=t,quantity_MW=value(expr)*s.power_MW) for (mname,t),expr in result['reserve'].items()],
+                  fields=['consortium','t','quantity_MW'])
         export.step('联合体备用中标量')
         write_csv(RESULTS/f'{tag}_prices.csv',[dict(region=a,t=t,direction=direction,price_CNY_MWh=s.marginal_price(lp.getConstrByName(f'reserve_{direction}_{a}_{t}').Pi)) for a in [1,2,3] for t in range(96) for direction in ['up','down']])
         export.step('恢复单位后的备用价格')
-        write_csv(RESULTS/f'{tag}_awards.csv',[dict(offer=j,**data['dc_offers'][j],quantity_MW=lp.getVarByName(v.VarName).X*s.power_MW) for j,v in result['awards'].items()])
+        write_csv(RESULTS/f'{tag}_awards.csv',[dict(offer=j,**data['dc_offers'][j],quantity_MW=lp.getVarByName(v.VarName).X*s.power_MW) for j,v in result['awards'].items()],
+                  fields=['offer','consortium','source','destination','t','capacity_MW','price','quantity_MW'])
         export.step('逐档中标及报价')
         write_csv(RESULTS/f'{tag}_dispatch.csv',[dict(generator=g.name,t=t,**{k:lp.getVarByName(result['uc'][k][g.name,t].VarName).X*s.power_MW for k in ['power','up','down','paired']}) for g in data['generators'] for t in range(96)])
         export.step('机组出力和直接/配套备用')
@@ -175,7 +194,8 @@ def main():
         export.step('全样本两状态机组调整与风电分担，供物理及真实成本复核')
         write_csv(RESULTS/f'{tag}_attribution.csv',[dict(source=key[0],destination=key[1],
             departure=key[2],arrival=key[3],service_period=key[-2],sample=key[-1],
-            assigned_tasks=value(expr)*s.tasks) for key,expr in result['attribution'].items()])
+            assigned_tasks=value(expr)*s.tasks) for key,expr in result['attribution'].items()],
+            fields=['source','destination','departure','arrival','service_period','sample','assigned_tasks'])
         export.step('迁移任务与源端服务时段容量归属')
         status['export_sha256']={suffix:sha256(RESULTS/f'{tag}_{suffix}.csv') for suffix in
             ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses','recourse','attribution']}

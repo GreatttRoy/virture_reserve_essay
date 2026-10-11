@@ -59,6 +59,8 @@
 
 `python -m code_ch6.summarize_risk_dr` 从五档已保存的 DR 状态、CSV 和限额清单核验哈希及限额，再生成 `outputs/results/ch6/risk_dr_outside_option_summary.csv` 供人工逐池复核；不启动求解。
 
+`python -m code_ch6.verify_membership_inputs` 检查三个联合体的八种成员集合：未入选中心保留且固定无迁移样本基线，未入选机组保留常规电能量与直接备用资格，虚拟报价和迁移链路按成员删去。已用 `python -m code_ch6.run_consortium --scenario S3 --run-id members_none --changes-json '{"active_consortia":[]}' --time-limit 90` 与 `--run-id members_C1 --changes-json '{"active_consortia":["CRVRC-1"]}'` 完成零/单成员同口径基准；两组均通过成员结算与独立CSV审计。`python -m code_ch6.summarize_membership_baseline` 输出 `membership_baseline_metrics.csv` 及哈希清单。两组虚拟备用均未中标，2.38元采购目标差额在求解间隙内；其他成员组合及高需求对照仍待完成。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh

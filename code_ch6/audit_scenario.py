@@ -36,7 +36,7 @@ def main():
     tol=1e-4
     assert not r.duplicated(['consortium','t']).any() and not a.duplicated('offer').any()
     aa=a.groupby(['consortium','t']).quantity_MW.sum()
-    award_err=max(abs(row.quantity_MW-aa.get((row.consortium,row.t),0)) for row in r.itertuples())
+    award_err=max((abs(row.quantity_MW-aa.get((row.consortium,row.t),0)) for row in r.itertuples()),default=0.)
     if award_err>tol:raise AssertionError(f'Award/reserve mismatch {award_err}')
     progress.step('逐档中标与联合体备用量一致')
     batch=m.set_index(['source','destination','departure','arrival']).normalized_tasks.mul(100000) if not m.empty else pd.Series(dtype=float)
@@ -49,6 +49,16 @@ def main():
     j=q.merge(base,on=['center','sample','t'],validate='one_to_one')
     if len(j)!=len(q):raise AssertionError('Missing baseline service rows')
     j['source_shift_tasks']=j.baseline_rate_tasks_per_h*.25-j.processed_tasks
+    active=set(status.get('active_consortia',cs.consortium.unique()))
+    inactive=set(cs.consortium)-active
+    fixed_centers=set(cs[cs.consortium.isin(inactive)].center)
+    fixed=j[j.center.isin(fixed_centers)]
+    nonmember_service_err=(float((fixed.baseline_rate_tasks_per_h*.25-fixed.processed_tasks).abs().max())
+                           if len(fixed) else 0.)
+    nonmember_power_err=(float((fixed.baseline_power_MW-fixed.power_MW).abs().max())
+                         if len(fixed) else 0.)
+    if max(nonmember_service_err,nonmember_power_err)>tol:
+        raise AssertionError('Inactive center deviated from fixed no-migration baseline')
     attr=x.groupby(['source','service_period','sample']).assigned_tasks.sum()
     src=cs[cs.role=='source']
     support_err=max((row.source_shift_tasks-attr.get((row.center,row.t,row.sample),0) for row in j[j.center.isin(src.center)&j.t.between(40,47)].itertuples()),default=0)
@@ -73,7 +83,8 @@ def main():
     settlement=RESULTS/f'{tag}_period_settlement.csv';balance_err=None
     if settlement.exists():
         f=pd.read_csv(settlement)
-        balance_err=float((f.revenue_CNY-f.DCO_income_CNY-f.GO_income_CNY).abs().max())
+        balance_err=(float((f.revenue_CNY-f.DCO_income_CNY-f.GO_income_CNY).abs().max())
+                     if len(f) else 0.)
         if balance_err>1e-5:raise AssertionError(f'Settlement imbalance {balance_err}')
     migration_cost_err=None
     member_path=RESULTS/f'{tag}_member_economics.csv'
@@ -89,6 +100,8 @@ def main():
     progress.step('报价来源哈希及迁移成本因子一致')
     out=dict(status='PASS',run_id=tag,scope='CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof',
              max_award_error_MW=float(award_err),max_batch_reuse_tasks=float(batch_err),max_unsupported_source_shift_tasks=float(support_err),
+             max_inactive_center_service_error_tasks=float(nonmember_service_err),
+             max_inactive_center_power_error_MW=float(nonmember_power_err),
              max_source_delivery_deficit_MW=float(service_err),max_destination_pairing_deficit_MW=float(pair_err),max_settlement_imbalance_CNY=balance_err,
              max_migration_cost_error_CNY=migration_cost_err)
     write_json(RESULTS/f'{tag}_independent_audit.json',out)

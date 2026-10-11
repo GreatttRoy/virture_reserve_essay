@@ -1,0 +1,42 @@
+{
+  "scenario": "S3",
+  "run_id": "members_none",
+  "sensitivity_changes": {
+    "active_consortia": []
+  },
+  "active_consortia": [],
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 2,
+  "time_limit_s": 90.0,
+  "SCUC_runtime_s": 19.38666582107544,
+  "variables": 142869,
+  "constraints": 480897,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "exports_complete": true,
+  "objective_CNY": 3468994.9073015223,
+  "gap": 3.363175952888319e-06,
+  "SCED_runtime_s": 5.825008869171143,
+  "SCED_objective_CNY": 3468994.9073015233,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.0167869030938164e-13,
+  "SCED_bound_violation": 1.8596235662471372e-15,
+  "export_sha256": {
+    "migration": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "reserve": "7765a31d66a0c87d87d6c3f8dfbac07bc4f2227cbe156d121742d2648fc96cb7",
+    "prices": "7958de74d353cf535991dd35607976712e95a91df9b2efdae42eb4abee91fea4",
+    "awards": "8ef4512d657981257423eb7965fa44752f8d458bfb6d390698da936a2d33b514",
+    "dispatch": "3e998af399487c78f26130634f021699a94befc05d4bc2bf3c5af3d6890a9ff3",
+    "task_trajectory": "9401733cd395e2d3bb3b16f1fb0d858f62cf64501147518230b908a744a3d0a6",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "e6e9ba3d5a09e7f41937bec990dc549ac568c25c56ba17dd0d29f67b8de7331e",
+    "attribution": "12d6e0d980d6487fcb4543922a71b5cd61d484e2ea3a60dfcddd8fc7259600c1"
+  }
+}

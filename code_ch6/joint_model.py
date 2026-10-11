@@ -41,6 +41,14 @@ def build_joint(model, data, scales):
         raise ValueError('Rebuild the same-workload baseline for the shorter deadline before solving')
     base_service={k:scales.service(v) for k,v in data['baseline_rate_tasks_h'].items()}
     base_power={k:scales.power_from_service(v,centers[k[0]]['alpha_MWh_per_task'])+centers[k[0]]['fixed_power_MW']/S for k,v in base_service.items()}
+    # Non-member centers retain their sampled no-migration service, so they do
+    # not contribute unpriced temporal flexibility in a membership ablation.
+    for u in data.get('fixed_centers',()):
+        if u not in centers:raise ValueError(f'Unknown fixed center: {u}')
+        for t in range(T):
+            for e in E:
+                model.addConstr(task['service'][u,t,e]==base_service[u,t,e],
+                                name=f'fixed_nonmember_service_{u}_{t}_{e}')
     delivery={u:sorted({t for block in data['delivery_windows'][m] for t in block}) for m,members in cons.items() for u in members['source']}
     alloc,_=add_attribution(model,com['migration'],delivery,E,com['migration'],base_service,
                            task['service'],arrival_period={b:b[3] for b in com['migration']})

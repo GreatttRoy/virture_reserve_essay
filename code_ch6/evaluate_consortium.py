@@ -13,7 +13,7 @@ def main():
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
         raise RuntimeError('Requested scenario and run-id do not match result provenance')
-    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction'}
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction','active_consortia'}
     if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
@@ -42,8 +42,10 @@ def main():
     gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
     try:migration=pd.read_csv(RESULTS/f'{tag}_migration.csv')
     except pd.errors.EmptyDataError:migration=pd.DataFrame(columns=['source','normalized_tasks'])
-    members=[];periods=[];progress=Progress(3,f'{tag}成员经济核算')
-    for consortium,group in cs.groupby('consortium'):
+    active=set(status.get('active_consortia',cs.consortium.unique()))
+    if not active<=set(cs.consortium):raise RuntimeError('Unknown active consortium in result status')
+    members=[];periods=[];progress=Progress(len(active),f'{tag}成员经济核算')
+    for consortium,group in cs[cs.consortium.isin(active)].groupby('consortium'):
         names=set(group.center);gids=[g['name'] for g in gens if g['consortium']==consortium]
         actual=loss[(loss.center.isin(names)) & (loss['sample']!=0)].groupby('sample').loss_tasks.sum()
         base=baseline[(baseline.center.isin(names)) & (baseline['sample']!=0)].groupby('sample').baseline_deadline_loss_tasks.sum()
@@ -69,8 +71,14 @@ def main():
             incremental_risk_cost_CNY=risk,DR_outside_option_CNY=dr.loc[consortium].income_nominal_CNY,
             caveat='Planned full performance; GO cost uses bid proxy; not observed realized profit'))
         progress.step(consortium)
-    write_csv(RESULTS/f'{tag}_member_economics.csv',members)
-    write_csv(RESULTS/f'{tag}_period_settlement.csv',periods)
+    member_fields=['scenario','consortium','consortium_revenue','DCO_income','GO_income',
+                   'DCO_net_before_opportunity','DCO_increment_over_DR',
+                   'GO_profit_using_bid_cost_proxy','combined_profit_before_DR',
+                   'migration_cost_CNY','incremental_risk_cost_CNY','DR_outside_option_CNY','caveat']
+    period_fields=['scenario','consortium','t','quantity_MW','clearing_price_CNY_MWh',
+                   'revenue_CNY','DCO_bid_cost_CNY','GO_bid_cost_CNY','DCO_income_CNY','GO_income_CNY']
+    write_csv(RESULTS/f'{tag}_member_economics.csv',members,fields=member_fields)
+    write_csv(RESULTS/f'{tag}_period_settlement.csv',periods,fields=period_fields)
 
 
 if __name__=='__main__':main()
