@@ -1,0 +1,5 @@
+﻿row_type,name,down_MWh,up_MWh,income_CNY,network_procurement_delta_CNY,caveat
+DR_pool,CRVRC-1,18.121859500058275,18.121859500058275,3624.371900011655,nan,Pool optimum fixed before network check
+DR_pool,CRVRC-2,19.59038950047037,19.590389500470366,3918.077900094074,nan,Pool optimum fixed before network check
+DR_pool,CRVRC-3,18.425555500824174,18.425555500824174,3685.111100164835,nan,Pool optimum fixed before network check
+network_comparison,S1_fixed_DR_minus_S0,56.13780450135282,56.13780450135282,11227.560900270564,7317.407898331527,S0 and S1 MIP procurement objectives; external DR payment is separate

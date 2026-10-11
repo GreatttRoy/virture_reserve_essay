@@ -47,6 +47,8 @@
 
 `python -m code_ch6.calibrate_baseline --dr` 固定三个资源池的最优DR轨迹，以S0相同初始出力、风电盒、线路和备用需求进行网络校核。当前通过，并保存固定整数SCED价格。系统采购目标不包括外部DR补偿，比较系统成本和支付时必须单列DR补偿，不能混用。
 
+`python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh

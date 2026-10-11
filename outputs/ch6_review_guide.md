@@ -8,6 +8,7 @@
 
 ## 先核对论文中已写的三组观察
 
+0. **S0 与固定 DR 轨迹的 S1 网络校核。** 看 `outputs/Figures/ch6/S0_S1_DR_network_check.png` 和同名 PDF；核对 `outputs/results/ch6/S0_S1_DR_network_metrics.csv` 与 `baseline_calibration_status.json`、`DR_network_status.json`、`DR_pool_metrics.csv`、`DR_pool_trajectory.csv`。两组均为 96 时段、21 样本的最优状态；名义样本下调与回补各 56.14 MWh，DR 补偿合计 11,227.56 元，网络采购目标比 S0 高 7,317.41 元。该图将两种费用分别展示；不能相加为社会净成本，亦不能把固定外部 DR 轨迹的网络校核写成统一市场内生 S1。图表来源及 SHA256 见 `outputs/Figures/ch6/S0_S1_DR_network_check_manifest.csv`。
 1. **S2 与 S3 为零中标。** 看 `outputs/Figures/ch6/baseline_bandwidth_fixed_outcome.png`；再看 `outputs/results/ch6/diag_baseline_bw0p1_fixed_reserve.csv` 与 `diag_demand1_fixed_reserve.csv` 中三个联合体的逐时中标量是否全为零。核对 `diag_baseline_bw0p1_fixed_status.json`、`diag_demand1_fixed_status.json` 的SCUC/SCED状态、gap和目标值。论文只写“此参数下带宽变化未使联合体中标”，不写带宽没有价值。
 2. **区域3正备用需求离散诊断。** 先看 `outputs/Figures/ch6/demand_scan.png`：35、70、87.5 MW为零中标，105 MW为10 MWh，122.5/124.25 MW分别为45/48.5 MWh；126.875、131.25、140 MW不可行。点之间未求解，不可插值。逐点见对应`status.json`、`reserve.csv`和`independent_audit.json`。三倍需求看 `outputs/Figures/ch6/diag_demand3_bw1_fixed_market_diagnostic.png`，然后核对`diag_demand3_bw1_fixed_member_economics.csv`：DCO净收入1034.69元，低于对应DR外部选择3624.37元；GO报价成本代理利润约9.89元。3.5倍点CRVRC-2首次取得9 MWh，3.55倍点为12.5 MWh；两点DCO收益仍低于DR，3.55倍点CRVRC-2 GO报价成本代理利润为负。不能称该代理数为实际利润。
 3. **高需求不可行。** 看 `diag_demand3p625_fixed_status.json`、`diag_demand3p75_fixed_status.json`和`diag_demand4_fixed_status.json`：SCUC状态3、零可行解。本机IIS诊断文件较大，未随本次结果提交；物理原因尚未独立确认。将其标为不可行工况；禁止在成本曲线中填零。
