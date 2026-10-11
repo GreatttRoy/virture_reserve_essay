@@ -15,6 +15,13 @@
   "required_generation_drop_MW": -0.23622974962643184,
   "generous_downward_transition_bound_MW": 350.0,
   "fixed_baseline_transition_ruled_out": false,
+  "total_generator_pmax_MW": 998.8,
+  "peak_nominal_net_load_MW": 838.6652915227093,
+  "peak_nominal_net_load_period": 42,
+  "total_regional_up_requirement_MW": 45.0,
+  "peak_fixed_baseline_headroom_deficit_MW": -115.1347084772907,
+  "fixed_baseline_headroom_ruled_out": false,
+  "headroom_bound_scope": "Necessary aggregate Pmax bound with fixed no-migration load and nominal wind; not an infeasibility proof for movable-load joint model",
   "transition_bound_scope": "Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods 94 to 95",
   "task_samples_sha256": "172cb289500dc5fdbf676f9736ba7384f3eec220bfc44923a5e91038bb7a4c49",
   "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
@@ -23,14 +30,14 @@
       "stage": "nominal_96period_UC",
       "solver_status": 2,
       "solutions": 3,
-      "runtime_s": 0.3209710121154785,
+      "runtime_s": 0.3318459987640381,
       "objective_CNY": 4337261.610649215
     },
     {
       "stage": "fixed_baseline_robust_network",
       "solver_status": 2,
       "solutions": 2,
-      "runtime_s": 13.426162004470825,
+      "runtime_s": 10.343210220336914,
       "objective_CNY": 4525231.203238851
     }
   ]

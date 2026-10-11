@@ -43,6 +43,12 @@ def main():
     wind_after = sum(forecast.get((n, t1), 0) for n in regions) * s.power_MW
     required_generation_drop = (load_before - wind_before) - (load_after - wind_after)
     possible_generation_drop_bound = sum(max(g.ramp_down_MW_h * s.dt_h, g.pmin) for g in gens)
+    total_pmax = sum(g.pmax for g in gens)
+    regional_up_requirement = 35 * args.reserve_demand_factor + 10
+    peak_net_load, peak_period = max(
+        (sum(loads[n, t, 0, "0"] - forecast.get((n, t), 0) for n in regions) * s.power_MW, t)
+        for t in range(96))
+    fixed_baseline_headroom_deficit = peak_net_load + regional_up_requirement - total_pmax
     progress.step(f"{t0}→{t1}时段所需降出力 {required_generation_drop:.2f} MW，逐台宽松上界 {possible_generation_drop_bound:.2f} MW")
     rows = []
     with gp.Env(params={"OutputFlag": 0}) as env, gp.Model(tag, env=env) as m:
@@ -97,6 +103,13 @@ def main():
         required_generation_drop_MW=required_generation_drop,
         generous_downward_transition_bound_MW=possible_generation_drop_bound,
         fixed_baseline_transition_ruled_out=bool(required_generation_drop > possible_generation_drop_bound + 1e-7),
+        total_generator_pmax_MW=total_pmax,
+        peak_nominal_net_load_MW=peak_net_load,
+        peak_nominal_net_load_period=peak_period,
+        total_regional_up_requirement_MW=regional_up_requirement,
+        peak_fixed_baseline_headroom_deficit_MW=fixed_baseline_headroom_deficit,
+        fixed_baseline_headroom_ruled_out=bool(fixed_baseline_headroom_deficit > 1e-7),
+        headroom_bound_scope="Necessary aggregate Pmax bound with fixed no-migration load and nominal wind; not an infeasibility proof for movable-load joint model",
         transition_bound_scope=f"Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods {t0} to {t1}",
         task_samples_sha256=sha256(task_path), calibrated_generators_sha256=sha256(saved),
         stages=rows))

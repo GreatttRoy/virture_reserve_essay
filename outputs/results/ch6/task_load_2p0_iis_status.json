@@ -1,0 +1,34 @@
+{
+  "scenario": "S3",
+  "run_id": "task_load_2p0_iis",
+  "input_case_id": "task_load_2p0",
+  "sensitivity_changes": {
+    "task_load_factor": 2.0,
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 3,
+  "sol_count": 0,
+  "time_limit_s": 60.0,
+  "SCUC_runtime_s": 1.601222038269043,
+  "variables": 147525,
+  "constraints": 467883,
+  "offer_file": "task_load_2p0_DCO_offer_candidates.csv",
+  "offer_sha256": "222c7c0268afcba130f6727ed2ad302b4704d29e64ff6f7aae9c7943b1941929",
+  "task_samples_file": "task_load_inputs/task_samples_load_2p0.csv",
+  "task_samples_sha256": "1ac1a8dfb5fd65bc6b3555aaebf9915e5398f4a1e662d410ea93254e5b772ea7",
+  "dr_metrics_file": "task_load_2p0_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "bc4ed79e02abfb0fc9bd67a7cda9d5eceb807dd596a076ec0e289f5c2b6206da",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": null,
+  "mip_start_sha256": null,
+  "exports_complete": false,
+  "next_action": "DIAGNOSE_INFEASIBILITY"
+}
