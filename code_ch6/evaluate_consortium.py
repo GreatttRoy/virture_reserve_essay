@@ -21,7 +21,8 @@ def main():
         if not exported_csv_matches(RESULTS/f'{tag}_{suffix}.csv',status.get('export_sha256',{}).get(suffix)):
             raise RuntimeError(f'Stale or modified SCED export: {suffix}')
     offer_file=status.get('offer_file','DCO_offer_candidates.csv')
-    if offer_file not in {'DCO_offer_candidates.csv',f'{tag}_DCO_offer_candidates.csv'}:
+    input_case=status.get('input_case_id',tag)
+    if offer_file not in {'DCO_offer_candidates.csv',f'{input_case}_DCO_offer_candidates.csv'}:
         raise RuntimeError('Unexpected offer file in result provenance')
     if sha256(RESULTS/offer_file)!=status.get('offer_sha256'):
         raise RuntimeError('Offer inputs changed after this run')

@@ -1,0 +1,8 @@
+{
+  "source": "outputs/logs/ch6/task_load_1p5_incumbent.sol",
+  "source_sha256": "af06496d671cdbe5ce425dcee719334f8c9237c27a65430818360cd935733030",
+  "output": "outputs/logs/ch6/task_load_1p5_integer_only.sol",
+  "output_sha256": "6faea1c334132828817df11f86adc8edf22d09b6797101e6bb44a1b34511322a",
+  "binary_entries": 2328,
+  "meaning": "Candidate integer start only; Gurobi must validate feasibility in each changed case"
+}

@@ -1,4 +1,4 @@
-"""Locate whether early-deadline infeasibility appears before full consortium coupling."""
+"""Locate fixed-baseline UC conflicts before full consortium coupling."""
 import argparse
 import json
 
@@ -15,18 +15,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--deadline-period", type=int, default=63)
     parser.add_argument("--baseline-task", action="store_true", help="Use the original deadline-95 sample as a control")
+    parser.add_argument("--task-load-factor", type=float, choices=(.5, 1., 1.5, 2.),
+                        help="Use a prepared task-load sample at deadline 95")
     parser.add_argument("--reserve-demand-factor", type=float, default=1.)
     parser.add_argument("--time-limit", type=float, default=90.)
     args = parser.parse_args()
     if args.deadline_period not in (63, 71, 79, 87, 95) or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
         parser.error("Use a prepared deadline period and positive bounds")
-    task_path = RESULTS / ("task_samples.csv" if args.baseline_task else
+    if args.task_load_factor is not None and (args.baseline_task or args.deadline_period != 95):
+        parser.error("Task-load diagnostics require deadline 95 and no --baseline-task")
+    load_tag = f"{args.task_load_factor:.1f}".replace(".", "p") if args.task_load_factor is not None else None
+    task_path = RESULTS / (f"task_load_inputs/task_samples_load_{load_tag}.csv" if load_tag else
+                           "task_samples.csv" if args.baseline_task else
                            f"deadline_inputs/task_samples_deadline_{args.deadline_period}.csv")
     s, _, regions, ptdf, limits, loads, forecast, errors, samples = inputs(task_path)
     saved = RESULTS / "calibrated_generator_candidates.json"
     gens = [Generator(**{**item, "energy_segments": tuple(tuple(x) for x in item["energy_segments"])})
             for item in json.loads(saved.read_text(encoding="utf-8"))]
-    tag = f'{"baseline" if args.baseline_task else f"deadline{args.deadline_period}"}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
+    case_tag = f"taskload{load_tag}" if load_tag else "baseline" if args.baseline_task else f"deadline{args.deadline_period}"
+    tag = f'{case_tag}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
     progress = Progress(4, f"{tag}分层网络诊断")
     t0, t1 = ((94, 95) if args.deadline_period == 95 else
               (args.deadline_period, args.deadline_period + 1))
@@ -79,6 +86,7 @@ def main():
             progress.step("名义跨时段模型未得可行解，鲁棒阶段未启动")
     write_json(RESULTS / f"{tag}_diagnostic.json", dict(
         status="DIAGNOSTIC_ONLY", deadline_period=95 if args.baseline_task else args.deadline_period,
+        task_load_factor=args.task_load_factor,
         reserve_demand_factor=args.reserve_demand_factor,
         scope="Fixed no-migration task baseline; separates nominal UC from wind-box/sample-network feasibility",
         transition_periods=[t0, t1],

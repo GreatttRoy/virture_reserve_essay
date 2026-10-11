@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "0d9e6e601b939463868d92a6dd8b7272c027bf8aa85b2df5422938ea45898513",
+  "csv_sha256": "e94b2d2525900891c65571ab466030c4909803de18f8b72722104d59554d8282",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
@@ -10,7 +10,7 @@
     "Figures/ch6/risk_five_case_market.png": "9915e90178d947ff2435b8c7dda5288fa84123795a456ebc91684b7c1fc013c9",
     "Figures/ch6/server_scan_availability.png": "8410b767873bbd3e5a83d6d0fb21b97ccb8059e3acd5d535269b55914e90b777",
     "Figures/ch6/server_scan_markup.png": "adbe8f2e1880acc6801d7f5238af2f54b660ea431949be532c7f87b4c850ec90",
-    "Figures/ch6/task_load_dr_boundary.png": "c58109185c17e5bbe825ea2c747fe4f150c420f45ceaea8a4e94c0a225c0d3f8",
+    "Figures/ch6/task_load_market_status.png": "888844a89338936cc69a886f7212df8aa9cb15c31b80eb4cfcdfabde6af53d5c",
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
@@ -80,6 +80,9 @@
     "results/ch6/server_markup_1p5_status.json": "a2441bf496cab3400f06ee6b8d0e9ce2511616c5364e4fe210b0230df7f4625f",
     "results/ch6/server_markup_2_independent_audit.json": "6b73a2cb5c6bb3661b94ea628c9f96974a5e21043f6f0a91b62ac977846194c1",
     "results/ch6/server_markup_2_status.json": "cbd292e41a76bb6d5e1a101ca7e2ba34adfd0b61da2687e2ad1c23d1dc563b3a",
-    "results/ch6/task_load_0p5_status.json": "3ea39f899eecffd3c68807fb3bbe1699287eb678946e51cc7cc265f63fcc82f7"
+    "results/ch6/task_load_0p5_from1p5_status.json": "ab417a4496e5be1ea62cb68683e45f0a49c62e2d2b54783b1af088042778294b",
+    "results/ch6/task_load_1p5_independent_audit.json": "441d6cbead750746b7c2b322d052ae80acc250100951257d6bf782c477ff2ae8",
+    "results/ch6/task_load_1p5_status.json": "d3f150834d28bbc02c66bed4ba80c48aef8e21542baa5e3113629d8d63c89884",
+    "results/ch6/task_load_2p0_status.json": "d8b3f96b24468b75610c2fc4ebed3d61c1e002e20d8c51f139a8b0342ee6ca6e"
   }
 }

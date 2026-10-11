@@ -18,9 +18,10 @@ DIMENSIONS = [
          figure="server_scan_availability.png", conclusion="五档配套申报上限市场结果；不等于物理停运",
          remains="物理机组停运工况仍未求解"),
     dict(name="任务负载", key="task_load",
-         runs="task_load_0p5", figure="task_load_dr_boundary.png",
-         conclusion="六档输入、四档DR；0.5和1.5倍报价已重估，0.5倍SCUC限时无解",
-         remains="可行档位的联合SCUC/SCED市场扫描"),
+         runs="task_load_0p5_from1p5 diag_demand3p5_fixed task_load_1p5 task_load_2p0",
+         figure="task_load_market_status.png",
+         conclusion="基准和1.5倍市场点经审计；0.5倍限时无整数解，2倍联合模型不可行",
+         remains="0.5倍整数可行性、2倍不可行成因及其他可比较档位"),
     dict(name="迁移成本（双端传输能耗）", key="migration_cost",
          runs="migration_energy_0p5 diag_demand3p5_fixed migration_energy_2",
          figure="migration_energy_scan.png", conclusion="三个离散能耗档位完成市场及成员审计",
@@ -89,7 +90,7 @@ def main():
           "| 维度 | 达阈值市场点 | 限时有界点 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---|"]
     for row in rows:
         md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
-    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`，并检查图题只描述已计算的离散点。任务负载、截止时间和CVaR尚未形成完整市场敏感性结论。", ""])
+    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`，并检查图题只描述已计算的离散点。任务负载已有两个经审计市场点，但尚不能形成完整趋势；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
     (RESULTS.parent.parent / "ch6_experiment_coverage.md").write_text("\n".join(md), encoding="utf-8")
     sources = sorted(set(sources))
     write_json(RESULTS / "chapter6_nine_dimension_coverage_manifest.json", dict(

@@ -10,7 +10,8 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     offer_file=status.get('offer_file','DCO_offer_candidates.csv')
-    if offer_file not in {'DCO_offer_candidates.csv',f'{tag}_DCO_offer_candidates.csv'}:
+    input_case=status.get('input_case_id',tag)
+    if offer_file not in {'DCO_offer_candidates.csv',f'{input_case}_DCO_offer_candidates.csv'}:
         raise RuntimeError('Unexpected offer provenance path')
     if sha256(RESULTS/offer_file)!=status.get('offer_sha256'):
         raise RuntimeError('Offer input hash mismatch')

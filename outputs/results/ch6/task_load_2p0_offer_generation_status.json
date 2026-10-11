@@ -1,0 +1,18 @@
+{
+  "run_id": "task_load_2p0",
+  "status": "COMPLETE",
+  "migration_energy_factor": 1.0,
+  "offers": 288,
+  "attempts": 288,
+  "offer_sha256": "222c7c0268afcba130f6727ed2ad302b4704d29e64ff6f7aae9c7943b1941929",
+  "task_load_factor": 2.0,
+  "deadline_period": null,
+  "risk_limit_fraction": null,
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "task_samples_file": "task_load_inputs/task_samples_load_2p0.csv",
+  "task_samples_sha256": "1ac1a8dfb5fd65bc6b3555aaebf9915e5398f4a1e662d410ea93254e5b772ea7",
+  "centers_sha256": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+  "dr_metrics_file": "task_load_2p0_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "bc4ed79e02abfb0fc9bd67a7cda9d5eceb807dd596a076ec0e289f5c2b6206da"
+}

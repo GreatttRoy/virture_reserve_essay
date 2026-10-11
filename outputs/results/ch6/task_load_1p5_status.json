@@ -1,0 +1,52 @@
+{
+  "scenario": "S3",
+  "run_id": "task_load_1p5",
+  "input_case_id": "task_load_1p5",
+  "sensitivity_changes": {
+    "task_load_factor": 1.5,
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 2,
+  "time_limit_s": 180.0,
+  "SCUC_runtime_s": 83.57304286956787,
+  "variables": 147525,
+  "constraints": 467883,
+  "offer_file": "task_load_1p5_DCO_offer_candidates.csv",
+  "offer_sha256": "36b5b8aee88974a776668479afb97b096a039c124f180e0b1478322398c2f1ad",
+  "task_samples_file": "task_load_inputs/task_samples_load_1p5.csv",
+  "task_samples_sha256": "172cb289500dc5fdbf676f9736ba7384f3eec220bfc44923a5e91038bb7a4c49",
+  "dr_metrics_file": "task_load_1p5_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "2a691568b527ec2abda7c062cf8cc051694d4a9c8781464ba30433ca375d129c",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/diag_demand3p5_fixed_integer_only.sol",
+  "mip_start_sha256": "6faea1c334132828817df11f86adc8edf22d09b6797101e6bb44a1b34511322a",
+  "exports_complete": true,
+  "objective_CNY": 4938096.2108663265,
+  "gap": 0.0004216901320139401,
+  "result_quality": "MIP_GAP_TARGET_MET",
+  "SCED_runtime_s": 91.48697400093079,
+  "SCED_objective_CNY": 4938096.2108663265,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 1.1615153283628388e-12,
+  "SCED_bound_violation": 1.1102230246251565e-16,
+  "export_sha256": {
+    "migration": "ab25b106da3741a95385ee576c0998ebd5974291e70137c0fc9bc4ea01dae1fd",
+    "reserve": "3eddee43fe8854619bf2b9b82ac96a8e63402a18bc9ee75ac66ba3712da42904",
+    "prices": "b7ac1f9b50e2e1406badde069e7f0780cd29b8a9671200bfeaa445e80a44b091",
+    "awards": "efd1f7378c18bbb89f0da00e92c9e30fc711ace7d05d4996e4ab135a32584dc0",
+    "dispatch": "215ca83d9cdef9d50373a5f2d871b51a4d72aaf693bf11d09e6674cb3bfe0712",
+    "task_trajectory": "3485fb02c4f67055f5869ebf1f271edf0c1194e0d1b8e004a7984546e359af0b",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "3b08f1ee18f42b0e15d1a0a7828a4d57465448e1f89125e15ed4720463bb2a82",
+    "attribution": "bcc9e66e48b91bd85689b48b86325bd9fe5bd98814ef326c1a6622d59045ddfd"
+  }
+}

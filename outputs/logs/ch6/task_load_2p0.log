@@ -1,0 +1,41 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 06:43:18 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/task_load_2p0.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Read solution from file outputs/logs/ch6/diag_demand3p5_fixed_integer_only.sol
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  180
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147525 columns and 7557421 nonzeros (Min)
+Model fingerprint: 0xc0654e47
+Model has 6720 linear objective coefficients
+Variable types: 145197 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 3e+02]
+
+User MIP start did not produce a new incumbent solution
+
+Presolve removed 55171 rows and 36031 columns
+Presolve time: 1.50s
+
+Explored 0 nodes (0 simplex iterations) in 3.40 seconds (2.62 work units)
+Thread count was 1 (of 10 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+User-callback calls 857, time in user-callback 0.00 sec
