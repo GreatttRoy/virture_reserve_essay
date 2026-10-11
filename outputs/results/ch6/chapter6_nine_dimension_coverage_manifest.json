@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "c04e1adf2c78bdc06cf6132be1bb9d3ffe6163d00734be0d103d20858f88ee94",
+  "csv_sha256": "51d949d3c3b22967335f5554827e00ebbf6ba3867a397cd7861f9deb81cfc23b",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
@@ -14,6 +14,7 @@
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
+    "results/ch6/deadline_87_status.json": "94dded080ade003fde2ca5a73282ff9ae751a3a2ae68764ef88d0ce749752f11",
     "results/ch6/deadline_95_independent_audit.json": "f3d161740999a9e16954500d36ed9b7f48ecff3cabe023d0eb4e05ef348f3cca",
     "results/ch6/deadline_95_status.json": "21d465d7ea677356a90e300811a2df9e45704e6d47dea207bd3a035a47ab42a0",
     "results/ch6/diag_demand1_fixed_independent_audit.json": "820f1a6172112ce2de515d6cae814e4d88c9f5a5c28a69aec635b62ea690b923",
