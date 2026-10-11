@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Independent nominal power balance, PTDF line limits, generator reserve/ramp and objective; does not prove all wind-box recourse vertices",
+  "run_id": "S1_eventonly_120s",
+  "periods": 96,
+  "buses": 14,
+  "lines": 20,
+  "generators": 8,
+  "reserve_demand_factor": 1.0,
+  "observed": {
+    "balance_error_MW": 2.4513724383723456e-13,
+    "max_nominal_line_flow_MW": 109.2,
+    "line_limit_violation_MW": 1.7763568394002505e-14,
+    "capacity_violation_MW": 1.4210854715202004e-14,
+    "individual_reserve_violation_MW": 0.0,
+    "nominal_ramp_violation_MW": 1.4210854715202004e-14,
+    "regional_reserve_shortfall_MW": 7.105427357601002e-15,
+    "objective_rebuild_error_CNY": 4.0046870708465576e-08
+  },
+  "objective_components_CNY": {
+    "energy": 3140878.351363243,
+    "startup": 1160.0,
+    "no_load": 0.0,
+    "reserve": 317638.577222603,
+    "DR_compensation": 1419.248745512647,
+    "total_rebuilt": 3461096.1773313587
+  },
+  "input_sha256": {
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+  },
+  "export_sha256": {
+    "S1_eventonly_120s_dispatch.csv": "5aca39b5eb68b549a6f488c6b4bb6b53f8797f56a3b502d331a2c08fea07e798",
+    "S1_eventonly_120s_DR_trajectory.csv": "69b156ccfd0ebf62e7c1b9dbfdbbe74e9b1591496c5f9f6cfc2a77690b7c7c9d",
+    "S1_eventonly_120s_status.json": "64e14c12112655d5ec100b64d3e5d579769056a30874bf20eb85570e9d82bb17",
+    "S1_eventonly_120s_independent_audit.json": "df573ecec2089800ea7bdf712bbc5fdac30cf599b566db701ea8677bb21c3aab"
+  }
+}

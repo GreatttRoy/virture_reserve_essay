@@ -51,6 +51,8 @@
 
 在 3.5 倍区域3正备用需求下的同条件 S1 使用 `python -m code_ch6.run_s1_joint_dr --run-id S1_d3p5_barrier --reserve-demand-factor 3.5 --time-limit 90 --threads 4 --lp-method 1 --sced-method 2 --sced-time-limit 90`。该工况已达SCUC 0.1%阈值，屏障法固定整数SCED最优；`audit_s1_joint_dr --run-id S1_d3p5_barrier` 的独立审计为PASS。`python -m code_ch6.plot_s1_s3_high_demand` 从三组状态、审计和最优性界生成同需求比较图；S1最优性区间跨过S3目标，不能判定DR与联合体孰优。前一次双单纯形SCED限时未解的 `S1_d3p5_eventonly` 仅保留状态及日志。审计脚本若发现当前源码哈希与旧运行不一致，会从Git历史检索与状态所载SHA256完全相同的版本；这是历史来源核验，不修改原始求解状态。
 
+`python -m code_ch6.audit_s1_network_nominal --run-id S1_eventonly_120s` 与 `--run-id S1_d3p5_barrier` 进一步从导出的 CSV 独立重建 96 时段名义功率平衡、PTDF 线路潮流、机组爬坡和区域备用，并按分段成本、启机、备用、DR 补偿重算 SCED 目标。两档均为 PASS，目标误差小于 10⁻⁷ 元。该脚本只核对名义状态，不证明全部风电盒极点的可行性。
+
 `python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。`python -m code_ch6.audit_dr_network` 对 24,192 条中心—时段—样本轨迹独立复算任务守恒、处理上限、功率恒等式、容量和名义补偿，并核对 S0/固定 DR 网络校核的 7/9 个输入哈希；结果为 `S0_S1_DR_independent_audit.json`。该审计没有独立重建电网鲁棒约束，网络可行性仍由最优求解状态支持。
 
 `python -m code_ch6.prepare_task_load_scan` 在保持任务单位电耗、处理上限和 96 时段截止不变的条件下，按 0.5、1、1.5、2、3、4 倍重建各中心的单批任务样本及无迁移基线，逐中心检查任务守恒与处理上限。`outputs/results/ch6/task_load_inputs/` 为输入候选文件，`task_load_input_scan_metrics.csv` 记录截止损失和哈希，`task_load_dr_capacity_bounds.csv` 给出各资源池、样本的无迁移处理能力下界。3、4 倍下部分样本超过无迁移处理上限，因此零风险阈值下的 DR 外部选择不可行；这不能单独推断联合体模型不可行。每个档位须分别重新优化 DR 外部选择与 DCO 报价，不能复用基准报价出清。
