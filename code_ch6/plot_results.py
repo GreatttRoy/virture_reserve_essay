@@ -1,46 +1,84 @@
-import hashlib, json
+"""CSV-driven Chapter 6 comparison; reports zero effects when observed."""
+import argparse,json,os
 from pathlib import Path
-import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+from .common import RESULTS,FIGURES,Progress,sha256,write_csv,exported_csv_matches
 
-ROOT = Path(__file__).resolve().parents[1]
-R = ROOT/'outputs/results/ch6'; F = ROOT/'outputs/figures/ch6'
-F.mkdir(parents=True, exist_ok=True)
-plt.rcParams.update({'figure.dpi':160,'font.size':9,'axes.spines.top':False,'axes.spines.right':False})
-manifest=[]
-def save(fig,name,sources):
-    p=F/f'{name}.png'; fig.savefig(p,bbox_inches='tight'); plt.close(fig)
-    manifest.append({'figure':p.name,'sources':';'.join(sources),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
 
-dispatch=pd.read_csv(R/'S3_dispatch.csv'); prices=pd.read_csv(R/'S3_prices.csv')
-awards=pd.read_csv(R/'S3_awards.csv'); traj=pd.read_csv(R/'S3_task_trajectory.csv')
-econ=pd.read_csv(R/'S3_member_economics.csv')
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--results',type=Path,default=RESULTS);parser.add_argument('--figures',type=Path,default=FIGURES)
+    a=parser.parse_args();a.figures.mkdir(parents=True,exist_ok=True)
+    os.environ.setdefault('MPLCONFIGDIR',str(a.figures/'.mplconfig'))
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    import numpy as np
+    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+    progress=Progress(3,'S2/S3正式结果核验与绘图')
+    rows=[];manifest=[];series={}
+    baseline=json.loads((a.results/'baseline_calibration_status.json').read_text())
+    base=float(baseline['objective_CNY'])
+    for tag in ['S2','S3']:
+        status=json.loads((a.results/f'{tag}_status.json').read_text())
+        if status.get('solver_status')!=2 or 'SCED_objective_CNY' not in status:raise ValueError(f'{tag}: no completed SCUC/SCED')
+        inputs=[f'{tag}_status.json',f'{tag}_reserve.csv',f'{tag}_awards.csv',f'{tag}_prices.csv']
+        for name in inputs[1:]:
+            if name[:-4].split('_',1)[1] in status.get('export_sha256',{}):
+                suffix=name[len(tag)+1:-4]
+                if not exported_csv_matches(a.results/name,status['export_sha256'][suffix]):raise ValueError(f'{tag}: export hash mismatch {name}')
+        reserve,awards,prices=[pd.read_csv(a.results/name) for name in inputs[1:]]
+        if reserve.duplicated(['consortium','t']).any() or awards.duplicated('offer').any():raise ValueError(f'{tag}: duplicate result keys')
+        if not np.isfinite(reserve.quantity_MW).all():raise ValueError(f'{tag}: invalid reserve')
+        by_award=awards.groupby(['consortium','t']).quantity_MW.sum()
+        if any(abs(r.quantity_MW-by_award.get((r.consortium,r.t),0))>1e-6 for r in reserve.itertuples()):raise ValueError(f'{tag}: award/reserve mismatch')
+        event=prices[(prices.region==3)&(prices.direction=='up')&prices.t.between(40,47)]
+        bids=awards[awards.t.between(40,47)]
+        if len(event)!=8 or bids.empty:raise ValueError(f'{tag}: missing event prices or bids')
+        volume=float(reserve.quantity_MW.sum()*.25)
+        objective=float(status['SCED_objective_CNY'])
+        rows.append(dict(scenario=tag,bandwidth_factor=status['bandwidth_factor'],
+                         system_objective_CNY=objective,delta_from_fixed_baseline_CNY=objective-base,
+                         virtual_reserve_MWh=volume,source_event_price_min_CNY_MWh=event.price_CNY_MWh.min(),
+                         source_event_price_max_CNY_MWh=event.price_CNY_MWh.max(),
+                         DCO_bid_min_CNY_MWh=bids.price.min(),DCO_bid_max_CNY_MWh=bids.price.max(),
+                         caveat='DCO bid excludes GO pairing and markup; objective is procurement model, not verified social cost'))
+        series[tag]=dict(reserve=reserve,awards=awards,prices=prices)
+        manifest.extend(dict(figure='S2_S3_outcome.png',source_file=name,sha256=sha256(a.results/name),question='Does wider bandwidth yield virtual reserve or change the modeled procurement objective?') for name in inputs)
+    write_csv(a.results/'S2_S3_plot_metrics.csv',rows)
+    metric_path=a.results/'S2_S3_plot_metrics.csv'
+    metric_path.write_bytes(metric_path.read_bytes().replace(b'\r\n',b'\n'))
+    progress.step('输入完整性、容量守恒及图表指标')
+    fig,axes=plt.subplots(1,3,figsize=(14,4.3),layout='constrained')
+    tags=['S2','S3'];colors=['#397d99','#d08139'];x=np.arange(2)
+    volumes=[r['virtual_reserve_MWh'] for r in rows]
+    bars=axes[0].bar(x,volumes,color=colors,width=.55)
+    axes[0].bar_label(bars,fmt='%.2f',padding=4)
+    axes[0].set(xticks=x,xticklabels=['S2\n0.1× bandwidth','S3\n1× bandwidth'],ylabel='Awarded virtual reserve (MWh)',title='(a) Did bandwidth increase awards?')
+    if max(volumes)<1e-8:axes[0].set_ylim(0,1)
+    delta=[r['delta_from_fixed_baseline_CNY'] for r in rows]
+    axes[1].axis('off')
+    axes[1].set_title('(b) Is the cost difference resolved?')
+    axes[1].text(.02,.82,f'S0 fixed-load calibration: {base:,.2f} CNY',transform=axes[1].transAxes)
+    for i,tag in enumerate(tags):
+        gap=float(json.loads((a.results/f'{tag}_status.json').read_text())['gap'])
+        axes[1].text(.02,.65-i*.18,f'{tag}: {delta[i]:+.3f} CNY vs S0',transform=axes[1].transAxes,color=colors[i])
+        axes[1].text(.02,.57-i*.18,f'MIP gap bound ≈ {gap*rows[i]["system_objective_CNY"]:.1f} CNY',transform=axes[1].transAxes,fontsize=9)
+    axes[1].text(.02,.12,'Differences are smaller than solve gaps.\nNo defensible cost reduction claim.',transform=axes[1].transAxes,fontsize=10,weight='bold')
+    for tag,color in zip(tags,colors):
+        p=series[tag]['prices'];p=p[(p.region==3)&(p.direction=='up')&p.t.between(40,47)].sort_values('t')
+        axes[2].plot(p.t*.25,p.price_CNY_MWh,label=tag+' clearing',color=color,lw=2)
+        bids=series[tag]['awards'];bids=bids[bids.t.between(40,47)]
+        axes[2].hlines([bids.price.min(),bids.price.max()],10,11.75,colors=color,linestyles=':',lw=1)
+    axes[2].set(xlabel='Hour',ylabel='CNY/MWh',title='(c) Service-hour clearing vs DCO bids')
+    axes[2].legend(fontsize=8)
+    axes[2].text(.02,.95,'Dotted: DCO bid range; excludes GO and markup',transform=axes[2].transAxes,va='top',fontsize=8)
+    fig.suptitle('Current S2/S3: no virtual reserve clears; bandwidth effect is not established',fontsize=13)
+    for ext in ['png','pdf']:fig.savefig(a.figures/f'S2_S3_outcome.{ext}',dpi=180)
+    plt.close(fig);progress.step('PNG/PDF结果图')
+    write_csv(a.figures/'S2_S3_figure_manifest.csv',manifest)
+    manifest_path=a.figures/'S2_S3_figure_manifest.csv'
+    manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n',b'\n'))
+    progress.step('CSV来源与哈希清单')
 
-g=dispatch.groupby('t')[['power','up','down']].sum()
-fig,ax=plt.subplots(figsize=(8,3.6)); x=g.index/4
-ax.stackplot(x,g.power,g.up,g.down,labels=['Generation','Up reserve','Down reserve'],alpha=.85)
-ax.set(xlabel='Time (h)',ylabel='MW',title='S3 cleared generation and reserve'); ax.legend(ncol=3,loc='upper right',frameon=False)
-save(fig,'S3_dispatch_reserve',['S3_dispatch.csv'])
 
-p=prices.groupby(['t','direction']).price_CNY_MWh.mean().unstack()
-fig,ax=plt.subplots(figsize=(8,3.6)); ax.plot(p.index/4,p.get('up'),label='Up reserve'); ax.plot(p.index/4,p.get('down'),label='Down reserve')
-ax.set(xlabel='Time (h)',ylabel='CNY/MWh',title='S3 zonal mean reserve prices'); ax.legend(frameon=False)
-save(fig,'S3_reserve_prices',['S3_prices.csv'])
-
-a=awards.groupby('consortium').agg(quantity_MW=('quantity_MW','sum'),price=('price','mean')).sort_values('quantity_MW',ascending=False)
-fig,ax=plt.subplots(figsize=(7,3.6)); bars=ax.bar(a.index,a.quantity_MW,color='#17656a'); ax.set_ylabel('Cleared capacity (MW)'); ax.set_title('S3 consortium awards')
-for b,v in zip(bars,a.price): ax.text(b.get_x()+b.get_width()/2,b.get_height(),f'{v:.1f}',ha='center',va='bottom',fontsize=8)
-ax.set_xlabel('Consortium (labels show mean offer price)'); save(fig,'S3_awards',['S3_awards.csv'])
-
-t=traj.groupby('t').assigned_tasks.sum() if 'assigned_tasks' in traj else traj.groupby('t').size()
-fig,ax=plt.subplots(figsize=(8,3.6)); ax.plot(t.index/4,t.values,color='#b14d35'); ax.fill_between(t.index/4,t.values,alpha=.2,color='#b14d35')
-ax.set(xlabel='Time (h)',ylabel='Assigned tasks',title='S3 task trajectory'); save(fig,'S3_task_trajectory',['S3_task_trajectory.csv'])
-
-fig,ax=plt.subplots(figsize=(8,3.6)); e=econ.set_index('consortium')[['DCO_income','GO_income','combined_profit_before_DR']]
-e.plot.bar(ax=ax); ax.set(xlabel='',ylabel='CNY',title='S3 member and consortium accounting'); ax.legend(frameon=False,ncol=3)
-save(fig,'S3_member_economics',['S3_member_economics.csv'])
-
-pd.DataFrame(manifest).to_csv(F/'S3_figure_manifest.csv',index=False)
-print(json.dumps({'figures':len(manifest),'output':str(F)},ensure_ascii=False))
+if __name__=='__main__':main()

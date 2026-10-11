@@ -1,7 +1,7 @@
 """Traceable member settlement from priced SCED output CSVs."""
 import argparse,json
 import pandas as pd
-from .common import RESULTS,Progress,write_csv,sha256
+from .common import RESULTS,Progress,write_csv,sha256,exported_csv_matches
 from .economics import empirical_cvar,evaluate_members,allocate_revenue
 
 
@@ -11,7 +11,7 @@ def main():
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
     for suffix in ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses']:
-        if sha256(RESULTS/f'{tag}_{suffix}.csv')!=status.get('export_sha256',{}).get(suffix):
+        if not exported_csv_matches(RESULTS/f'{tag}_{suffix}.csv',status.get('export_sha256',{}).get(suffix)):
             raise RuntimeError(f'Stale or modified SCED export: {suffix}')
     if sha256(RESULTS/'DCO_offer_candidates.csv')!=status.get('offer_sha256'):
         raise RuntimeError('Offer inputs changed after this run')

@@ -26,6 +26,22 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def exported_csv_matches(path, recorded_sha256):
+    """Check solver-export bytes or the exact LF normalization performed by Git.
+
+    csv.writer emits CRLF. A Git checkout can normalize each CRLF to LF; the
+    reverse substitution must reconstruct the recorded original byte hash.
+    No whitespace, numeric content or row ordering is otherwise ignored.
+    """
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() == recorded_sha256:
+        return True
+    if b'\r' in raw:
+        return False
+    restored = raw.replace(b'\n', b'\r\n')
+    return hashlib.sha256(restored).hexdigest() == recorded_sha256
+
+
 def write_csv(path, rows, fields=None):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
