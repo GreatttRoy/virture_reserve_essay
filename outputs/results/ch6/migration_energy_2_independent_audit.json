@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "run_id": "migration_energy_2",
+  "scope": "CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof",
+  "max_award_error_MW": 0.0,
+  "max_batch_reuse_tasks": 1.2732925824820995e-11,
+  "max_unsupported_source_shift_tasks": 2.2737367544323206e-11,
+  "max_source_delivery_deficit_MW": 3.197442310920451e-14,
+  "max_destination_pairing_deficit_MW": 3.3715252811816754e-12,
+  "max_settlement_imbalance_CNY": 2.842170943040401e-14,
+  "max_migration_cost_error_CNY": 0.0
+}

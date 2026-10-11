@@ -6,10 +6,10 @@ from .communication import Link
 from .unit_commitment import Generator
 
 
-def consortium_inputs(bandwidth_factor=1.):
+def consortium_inputs(bandwidth_factor=1., offer_path=None):
     cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(RESULTS/'task_samples.csv')
     bus=pd.read_csv(RESULTS/'network_buses.csv');br=pd.read_csv(RESULTS/'network_branches.csv')
-    wind=pd.read_csv(RESULTS/'wind_box.csv');offers=pd.read_csv(RESULTS/'DCO_offer_candidates.csv')
+    wind=pd.read_csv(RESULTS/'wind_box.csv');offers=pd.read_csv(offer_path or RESULTS/'DCO_offer_candidates.csv')
     expected=set(cs.consortium)
     if set(offers.consortium)!=expected:raise ValueError('Offer generation is incomplete')
     gens=[Generator(**{**g,'energy_segments':tuple(tuple(x) for x in g['energy_segments'])}) for g in json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())]

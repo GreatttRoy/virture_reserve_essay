@@ -13,14 +13,17 @@ def main():
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
     if status.get('scenario')!=args.scenario or status.get('run_id',tag)!=tag:
         raise RuntimeError('Requested scenario and run-id do not match result provenance')
-    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor'}
+    unsupported=set(status.get('sensitivity_changes',{}))-{'bandwidth_factor','destination_reserve_factor','reserve_demand_factor','markup_factor','migration_energy_factor'}
     if unsupported:raise RuntimeError(f'Sensitivity requires separate economic recalibration: {sorted(unsupported)}')
     if not status.get('exports_complete') or status.get('SCED_status')!=2:
         raise RuntimeError('Completed optimal SCED exports are required before economic evaluation')
     for suffix in ['migration','reserve','prices','awards','dispatch','task_trajectory','deadline_losses']:
         if not exported_csv_matches(RESULTS/f'{tag}_{suffix}.csv',status.get('export_sha256',{}).get(suffix)):
             raise RuntimeError(f'Stale or modified SCED export: {suffix}')
-    if sha256(RESULTS/'DCO_offer_candidates.csv')!=status.get('offer_sha256'):
+    offer_file=status.get('offer_file','DCO_offer_candidates.csv')
+    if offer_file not in {'DCO_offer_candidates.csv',f'{tag}_DCO_offer_candidates.csv'}:
+        raise RuntimeError('Unexpected offer file in result provenance')
+    if sha256(RESULTS/offer_file)!=status.get('offer_sha256'):
         raise RuntimeError('Offer inputs changed after this run')
     reserve=pd.read_csv(RESULTS/f'{tag}_reserve.csv');prices=pd.read_csv(RESULTS/f'{tag}_prices.csv')
     awards=pd.read_csv(RESULTS/f'{tag}_awards.csv');dispatch=pd.read_csv(RESULTS/f'{tag}_dispatch.csv')
@@ -37,7 +40,7 @@ def main():
         base=baseline[(baseline.center.isin(names)) & (baseline['sample']!=0)].groupby('sample').baseline_deadline_loss_tasks.sum()
         risk=.00005*(empirical_cvar(actual)-empirical_cvar(base))
         migrated=migration[migration.source.isin(names)].normalized_tasks.sum()*100000.
-        migration_cost=migrated*.0015
+        migration_cost=migrated*.0015*float(status.get('sensitivity_changes',{}).get('migration_energy_factor',1.))
         rows=[]
         for t in range(96):
             quantity=reserve[(reserve.consortium==consortium)&(reserve.t==t)].quantity_MW.sum()

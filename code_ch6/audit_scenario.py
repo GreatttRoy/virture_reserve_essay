@@ -2,20 +2,25 @@
 import argparse,json,re
 from pathlib import Path
 import pandas as pd
-from .common import RESULTS,Progress,write_json,exported_csv_matches
+from .common import RESULTS,Progress,write_json,exported_csv_matches,sha256
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--run-id',required=True);args=parser.parse_args();tag=args.run_id
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     status=json.loads((RESULTS/f'{tag}_status.json').read_text())
+    offer_file=status.get('offer_file','DCO_offer_candidates.csv')
+    if offer_file not in {'DCO_offer_candidates.csv',f'{tag}_DCO_offer_candidates.csv'}:
+        raise RuntimeError('Unexpected offer provenance path')
+    if sha256(RESULTS/offer_file)!=status.get('offer_sha256'):
+        raise RuntimeError('Offer input hash mismatch')
     if status.get('solver_status')!=2 or status.get('SCED_status')!=2 or not status.get('exports_complete'):
         raise RuntimeError('Completed SCUC and SCED exports are required')
     required=['reserve','awards','dispatch','task_trajectory','attribution','migration','prices']
     for name in required:
         p=RESULTS/f'{tag}_{name}.csv'
         if not exported_csv_matches(p,status['export_sha256'][name]):raise RuntimeError(f'Export hash mismatch: {name}')
-    progress=Progress(6,f'{tag}独立结果核验')
+    progress=Progress(7,f'{tag}独立结果核验')
     r=pd.read_csv(RESULTS/f'{tag}_reserve.csv');a=pd.read_csv(RESULTS/f'{tag}_awards.csv')
     d=pd.read_csv(RESULTS/f'{tag}_dispatch.csv');q=pd.read_csv(RESULTS/f'{tag}_task_trajectory.csv')
     x=pd.read_csv(RESULTS/f'{tag}_attribution.csv');cs=pd.read_csv(RESULTS/'centers.csv')
@@ -64,9 +69,22 @@ def main():
         f=pd.read_csv(settlement)
         balance_err=float((f.revenue_CNY-f.DCO_income_CNY-f.GO_income_CNY).abs().max())
         if balance_err>1e-5:raise AssertionError(f'Settlement imbalance {balance_err}')
+    migration_cost_err=None
+    member_path=RESULTS/f'{tag}_member_economics.csv'
+    if member_path.exists():
+        members=pd.read_csv(member_path).set_index('consortium')
+        owners=cs.set_index('center').consortium.to_dict()
+        factor=float(status.get('sensitivity_changes',{}).get('migration_energy_factor',1.))
+        totals=(m.assign(consortium=m.source.map(owners)).groupby('consortium').normalized_tasks.sum()
+                if not m.empty else pd.Series(dtype=float))
+        migration_cost_err=max((abs(row.migration_cost_CNY-totals.get(name,0.)*100000.*.0015*factor)
+                                for name,row in members.iterrows()),default=0.)
+        if migration_cost_err>1e-5:raise AssertionError(f'Migration cost factor mismatch {migration_cost_err}')
+    progress.step('报价来源哈希及迁移成本因子一致')
     out=dict(status='PASS',run_id=tag,scope='CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof',
              max_award_error_MW=float(award_err),max_batch_reuse_tasks=float(batch_err),max_unsupported_source_shift_tasks=float(support_err),
-             max_source_delivery_deficit_MW=float(service_err),max_destination_pairing_deficit_MW=float(pair_err),max_settlement_imbalance_CNY=balance_err)
+             max_source_delivery_deficit_MW=float(service_err),max_destination_pairing_deficit_MW=float(pair_err),max_settlement_imbalance_CNY=balance_err,
+             max_migration_cost_error_CNY=migration_cost_err)
     write_json(RESULTS/f'{tag}_independent_audit.json',out)
     progress.step('预算平衡与独立核验记录')
 

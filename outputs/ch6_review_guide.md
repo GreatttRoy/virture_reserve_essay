@@ -4,7 +4,7 @@
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。
 
-**敏感性图：**`server_scan_availability.png`与`server_scan_markup.png`分别是已完成五点的正式图；其余`server_scan_*_partial.png`仍仅是绘图程序检查图，灰色或“待求解”表示缺少经过核验的工况，不能据此解释单调性或写入正文。带宽×配套上限联合对照收敛为2×2，低带宽×低配套上限点 `server_joint_b0p02_a0p02` 在本机运行约6分钟仍无整数可行解，主动中断，状态11、可行解0；不能将该点标零或不可行。`*_manifest.csv`列出图表来源文件SHA256。`server_scan_figure_index.csv`分别记录可行、不可行和待补的工况数量。
+**敏感性图：**`server_scan_availability.png`、`server_scan_markup.png`及`migration_energy_scan.png`是已完成的正式图；其余`server_scan_*_partial.png`仍仅是绘图程序检查图，灰色或“待求解”表示缺少经过核验的工况，不能据此解释单调性或写入正文。带宽×配套上限联合对照收敛为2×2，低带宽×低配套上限点 `server_joint_b0p02_a0p02` 在本机运行约6分钟仍无整数可行解，主动中断，状态11、可行解0；不能将该点标零或不可行。`*_manifest.csv`列出图表来源文件SHA256。`server_scan_figure_index.csv`分别记录可行、不可行和待补的工况数量；迁移能耗图另有`migration_energy_scan_manifest.csv`。
 
 ## 先核对论文中已写的三组观察
 
@@ -15,6 +15,7 @@
 5. **双方参与边界。** 看`outputs/results/ch6/incentive_feasibility_bounds.csv`，并对照三组`member_economics.csv`与`period_settlement.csv`。3.5倍需求点CRVRC-1在固定总收入、GO报价成本代理下尚有约363.01元分配空间，CRVRC-2缺约3022.69元；3.55倍点分别为正483.80元和负2634.91元。正值只表示另一种分配可能存在，不表示现行分配已满足DCO的DR外部选择；负值表示仅重分配固定收入不能使双边代理条件同时成立。GO真实成本尚待复算。
 6. **配套申报上限五点扫描。** 看`outputs/Figures/ch6/server_scan_availability.png`及`outputs/results/ch6/server_scan_availability_metrics.csv`。系数0、0.005、0.02、0.05、1的总中标量分别为0、10、10、10、10 MWh，相对1倍采购目标分别高679.56、260.76、93.02、约0、0元；中间两点成员构成不同。五点均有对应的`independent_audit.json`。该维度仅缩放联合体机组的配套申报上限，不改变区域常规备用上限，更不是物理机组停运。早期 `server_availability_0p02` 将整个接收区的常规备用同步缩小，引致区域1的5 MW备用需求不可满足；该不可行结果不纳入本图。
 7. **外生加成五点扫描。** 看`outputs/Figures/ch6/server_scan_markup.png`及`outputs/results/ch6/server_scan_markup_metrics.csv`。系数0、0.5、1、1.5、2下，CRVRC-1/2均分别中标36/9 MWh，CRVRC-3均未中标；相对1倍采购目标差额为−450、−225、0、+225、+450元。右下角GO利润仅以报价成本为代理，CRVRC-2曲线有正有负，不能当成真实增发利润。左下角DCO相对DR差额五点均小于零。核对各点`member_economics.csv`、`reserve.csv`及`independent_audit.json`。
+8. **迁移能耗费用三点扫描。** 看`outputs/Figures/ch6/migration_energy_scan.png`及`outputs/results/ch6/migration_energy_scan_metrics.csv`。0.5、1、2倍双端传输能耗分别使用独立重算的DCO报价；核对`migration_energy_0p5_offer_generation_status.json`、`migration_energy_2_offer_generation_status.json`的样本、DR和报价哈希，及对应`independent_audit.json`的迁移费用误差。三个点CRVRC-1/2均中标36/9 MWh，采购目标差额依次为−91.50、0、+182.99元；成本上升尚未压缩中标容量。右下角DCO相对DR差额均为负且非单调。该维度只改变模型中的双端传输电耗费用，不等于同时改变截止风险或机会成本。
 
 ## 审阅输入与模型的关键文件
 

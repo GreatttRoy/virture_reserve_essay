@@ -1,9 +1,9 @@
 """Generate externally fixed incremental offers from feasible pool plans."""
-import json,time,itertools
+import argparse,json,time,itertools,math,re
 import pandas as pd
 import gurobipy as gp
 from gurobipy import GRB
-from .common import ROOT,RESULTS,Progress,Budget,write_csv,config
+from .common import ROOT,RESULTS,Progress,Budget,write_csv,write_json,sha256,config
 from .communication import Link,add_communication,audit_arrivals
 from .task_queue import add_task_queues
 from .attribution import add_attribution
@@ -11,19 +11,36 @@ from .scaling import Scales
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--run-id',help='Separate offer prefix for a sensitivity run')
+    parser.add_argument('--migration-energy-factor',type=float,default=1.)
+    args=parser.parse_args()
+    if args.run_id and not re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id):parser.error('Invalid run id')
+    if not math.isfinite(args.migration_energy_factor) or args.migration_energy_factor<0:
+        parser.error('Migration energy factor must be finite and nonnegative')
+    if args.migration_energy_factor!=1. and not args.run_id:
+        parser.error('A changed migration-energy factor requires --run-id')
+    offer_path=RESULTS/(f'{args.run_id}_DCO_offer_candidates.csv' if args.run_id else 'DCO_offer_candidates.csv')
+    attempts_path=RESULTS/(f'{args.run_id}_DCO_offer_attempts.csv' if args.run_id else 'DCO_offer_attempts.csv')
+    if args.run_id:
+        write_json(RESULTS/f'{args.run_id}_offer_generation_status.json',dict(
+            run_id=args.run_id,status='RUNNING',migration_energy_factor=args.migration_energy_factor))
     cfg=config();s=Scales();cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(RESULTS/'task_samples.csv')
     dr=pd.read_csv(RESULTS/'DR_pool_metrics.csv').set_index('consortium')
     periods=list(range(40,48));E=sorted(sp['sample'].unique());out=[];attempts=[];times=[];budget=Budget()
+    total_candidates=sum(3*len(group[group.role=='source'])*len(group[group.role=='destination'])*len(periods)
+                         for _,group in cs.groupby('consortium',sort=True))
+    progress=Progress(total_candidates,f'{args.run_id or "基准"}DCO可行报价')
     # Legacy task-based migration cost is only a synthetic calibration anchor.
     # At 0.6 CNY/kWh and 1 GB/task, 0.0015 CNY/task => 0.00125 kWh/GB per end.
     for consortium,centers in cs.groupby('consortium',sort=True):
         sources=centers[centers.role=='source'].center.tolist();dest=centers[centers.role=='destination'].center.tolist()
         paths=list(itertools.product(sources,dest));names=set(centers.center);sample=sp[sp.center.isin(names)]
         candidates=[(u,v,t) for tier in range(3) for u,v in paths for t in periods]
-        progress=Progress(len(candidates),f'{consortium}可行报价')
         with gp.Env(params={'OutputFlag':0}) as env,gp.Model(f'offers_{consortium}',env=env) as m:
             m.Params.TimeLimit=cfg['single_solve_seconds'];m.Params.Threads=cfg['threads'];m.Params.MIPGap=1e-6
-            links=[Link(u,v,80000.,1.,1000.,.00125,.00125) for u,v in paths]
+            energy=.00125*args.migration_energy_factor
+            links=[Link(u,v,80000.,1.,1000.,energy,energy) for u,v in paths]
             com=add_communication(m,links,[38,39],s)
             center_data={r.center:dict(alpha_MWh_per_task=r.alpha_MWh_per_task,fixed_power_MW=r.fixed_power_MW) for _,r in centers.iterrows()}
             tasks=add_task_queues(m,center_data,96,E,
@@ -48,7 +65,7 @@ def main():
             m.setObjective((migration_cost+risk_cost)/s.money_CNY)
             previous_cost=0.;accepted=[]
             for index,key in enumerate(candidates):
-                budget.check(len(candidates)-index,times)
+                budget.check(total_candidates-len(attempts),times)
                 started=time.monotonic();var=target[key];m.update();old=var.LB
                 var.LB=var.UB=old+2/s.power_MW;m.optimize()
                 duration=time.monotonic()-started;times.append(duration)
@@ -64,7 +81,7 @@ def main():
                     var.LB=var.UB=old
                 else:raise RuntimeError(f'Offer solve interrupted/status {status}; do not treat as infeasible')
                 attempts.append(dict(consortium=consortium,attempt=index+1,source=key[0],destination=key[1],t=key[2],status=status,runtime_s=duration))
-                progress.step(f'{key}, 状态 {status}，已接受 {len(accepted)} 档')
+                progress.step(f'{consortium} {key}, 状态 {status}，本组已接受 {len(accepted)} 档')
             volume=sum(r['capacity_MW']*s.dt_h for r in accepted)
             maximum=0.
             for row in accepted:
@@ -73,9 +90,16 @@ def main():
                 raw=(row['increment_cost_CNY']+opportunity)/(row['capacity_MW']*s.dt_h)
                 maximum=max(maximum,raw,0.)
                 row.update(opportunity_weight=weight,opportunity_CNY=opportunity,raw_price_CNY_MWh=raw,
-                           price=maximum,parameter_basis='research: bandwidth 80000 GB/h, 1 GB/task, 1000 km, 0.00125 kWh/GB/end, 0.6 CNY/kWh, kappa 0.00005 CNY/task, zero risk limit')
+                           price=maximum,parameter_basis=f'research: bandwidth 80000 GB/h, 1 GB/task, 1000 km, {energy:g} kWh/GB/end, 0.6 CNY/kWh, kappa 0.00005 CNY/task, zero risk limit')
             out.extend(accepted)
-            write_csv(RESULTS/'DCO_offer_candidates.csv',out);write_csv(RESULTS/'DCO_offer_attempts.csv',attempts)
+            write_csv(offer_path,out);write_csv(attempts_path,attempts)
+    if args.run_id:
+        write_json(RESULTS/f'{args.run_id}_offer_generation_status.json',dict(
+            run_id=args.run_id,status='COMPLETE',migration_energy_factor=args.migration_energy_factor,
+            offers=len(out),attempts=len(attempts),offer_sha256=sha256(offer_path),
+            task_samples_sha256=sha256(RESULTS/'task_samples.csv'),
+            centers_sha256=sha256(RESULTS/'centers.csv'),
+            dr_metrics_sha256=sha256(RESULTS/'DR_pool_metrics.csv')))
 
 
 if __name__=='__main__':main()

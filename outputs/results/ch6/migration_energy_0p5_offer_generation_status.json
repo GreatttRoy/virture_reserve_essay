@@ -1,0 +1,11 @@
+{
+  "run_id": "migration_energy_0p5",
+  "migration_energy_factor": 0.5,
+  "offers": 284,
+  "attempts": 288,
+  "offer_sha256": "38fae82fd325da94986a726912bb0d1948851649086f6c29f64dbabfed224f75",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "centers_sha256": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "status": "COMPLETE"
+}

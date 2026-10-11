@@ -21,10 +21,26 @@ def main():
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
+    if 'migration_energy_factor' in changes and args.scenario!='S3':
+        parser.error('Migration-energy revaluation is currently prepared for S3 only')
+    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes
+                        else 'DCO_offer_candidates.csv')
+    if 'migration_energy_factor' in changes:
+        prepared=RESULTS/f'{tag}_offer_generation_status.json'
+        if not offer_path.exists() or not prepared.exists():
+            parser.error('Regenerate this case\'s DCO offers before the market solve')
+        provenance=json.loads(prepared.read_text(encoding='utf-8'))
+        if (provenance.get('status')!='COMPLETE'
+                or provenance.get('migration_energy_factor')!=float(changes['migration_energy_factor'])
+                or provenance.get('offer_sha256')!=sha256(offer_path)
+                or provenance.get('task_samples_sha256')!=sha256(RESULTS/'task_samples.csv')
+                or provenance.get('centers_sha256')!=sha256(RESULTS/'centers.csv')
+                or provenance.get('dr_metrics_sha256')!=sha256(RESULTS/'DR_pool_metrics.csv')):
+            parser.error('Case offers or their task/DR provenance changed; regenerate offers')
     LOGS.mkdir(parents=True,exist_ok=True)
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
     write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
-    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor),changes)
+    progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path),changes)
     effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
     progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,
@@ -42,7 +58,7 @@ def main():
         m.optimize(callback)
         status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
-                    offer_sha256=sha256(RESULTS/'DCO_offer_candidates.csv'),exports_complete=False)
+                    offer_file=offer_path.name,offer_sha256=sha256(offer_path),exports_complete=False)
         write_json(RESULTS/f'{tag}_status.json',status)
         progress.step(f'SCUC 状态 {m.Status}，可行解数 {m.SolCount}')
         if not m.SolCount:

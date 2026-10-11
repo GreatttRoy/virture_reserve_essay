@@ -1,7 +1,7 @@
 """Controlled transformations that do not require a new task/DR offer valuation.
 
-Load, deadline, migration cost, risk and membership changes require additional
-preparation and are deliberately rejected rather than silently reusing bids.
+Load, deadline, risk and membership changes require additional preparation.
+Migration-energy changes require a separately regenerated DCO offer file.
 """
 from copy import deepcopy
 from dataclasses import replace
@@ -9,7 +9,7 @@ import math
 
 
 SUPPORTED = {'bandwidth_factor', 'destination_reserve_factor',
-             'reserve_demand_factor', 'markup_factor'}
+             'reserve_demand_factor', 'markup_factor', 'migration_energy_factor'}
 
 
 def transform_inputs(base, changes):
@@ -23,6 +23,11 @@ def transform_inputs(base, changes):
     if 'bandwidth_factor' in factors:
         f = factors['bandwidth_factor']
         data['links'] = [replace(link, bandwidth_GB_h=link.bandwidth_GB_h*f)
+                         for link in data['links']]
+    if 'migration_energy_factor' in factors:
+        f = factors['migration_energy_factor']
+        data['links'] = [replace(link, send_kWh_GB=link.send_kWh_GB*f,
+                               receive_kWh_GB=link.receive_kWh_GB*f)
                          for link in data['links']]
     if 'destination_reserve_factor' in factors:
         f = factors['destination_reserve_factor']

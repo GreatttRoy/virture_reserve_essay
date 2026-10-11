@@ -46,3 +46,15 @@
 `python -m code_ch6.run_dr_baselines` 在实际任务样本上计算三个资源池 DR 最优机会收益，参数见 market_research_settings.json。按词典序先最大名义收入、再最小化无必要调节；结果与全样本功率轨迹已保存。当前是资源池最优解，尚未核验电网可行性，不得直接当作正式 S1。
 
 `python -m code_ch6.calibrate_baseline --dr` 固定三个资源池的最优DR轨迹，以S0相同初始出力、风电盒、线路和备用需求进行网络校核。当前通过，并保存固定整数SCED价格。系统采购目标不包括外部DR补偿，比较系统成本和支付时必须单列DR补偿，不能混用。
+
+迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
+
+```sh
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.generate_dco_offers --run-id migration_energy_0p5 --migration-energy-factor 0.5
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.run_consortium --scenario S3 --run-id migration_energy_0p5 --changes-json '{"reserve_demand_factor":3.5,"migration_energy_factor":0.5}' --threads 4
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.evaluate_consortium --scenario S3 --run-id migration_energy_0p5
+/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_scenario --run-id migration_energy_0p5
+/opt/anaconda3/envs/env_gurobi/bin/python -m code_ch6.plot_migration_energy_scan
+```
+
+每个敏感性点的`*_offer_generation_status.json`记录报价、任务样本、中心和DR输入哈希。出清器要求这些哈希匹配，结算器按同一能耗系数重新核算实际迁移费用；CSV审计再次检查费用因子。`migration_energy_scan_manifest.csv`列出图所依据的全部输入。该扫描只改变模型中的双端传输电耗，不包含机会成本或截止风险的同步缩放。
