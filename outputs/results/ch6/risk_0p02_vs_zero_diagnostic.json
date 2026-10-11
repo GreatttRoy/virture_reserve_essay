@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "comparison": "fixed-integer SCED exports; relaxed SCUC is time-limited feasible",
+  "equal_objective_tolerance_CNY": 0.0001,
+  "same_reserve_tolerance_MWh": 1e-06,
+  "conclusion": "Same procurement objective and reserve energy, but distinct empirical deadline losses; relaxed-case risk outcome is not unique evidence of a market cost effect.",
+  "cases": [
+    {
+      "run_id": "diag_demand3p5_fixed",
+      "SCUC_status": 2,
+      "SCUC_gap": 0.0,
+      "SCED_objective_CNY": 3947647.5462417267,
+      "reserve_MWh": 44.999999999999986,
+      "nominal_loss_tasks": 0.0,
+      "empirical_mean_loss_tasks": 0.0,
+      "empirical_CVaR90_loss_tasks": 0.0,
+      "empirical_nonzero_samples": 0,
+      "DCO_income_CNY": 4152.891616321031,
+      "GO_income_CNY": 7378.992754212548,
+      "status_sha256": "24cba6c4c26f0f7c15dcfab1e287e7c80ce91c031b6461f4f9f24597d2cff9d9",
+      "losses_sha256": "b35ce47ba053d2f2a8273af1e41af6caa6a4400f31fa87a6669ccb13e8560c74",
+      "reserve_sha256": "08dd2ef06466b5f888e8e6ca1ac7bf4c7cea22d82b4f822d181d556224f979f1",
+      "members_sha256": "40b607fda68c3b4a0b097c3e7a146da074238ffb05ca63ed585978967c91f271"
+    },
+    {
+      "run_id": "risk_0p02",
+      "SCUC_status": 9,
+      "SCUC_gap": 0.0013615179145672679,
+      "SCED_objective_CNY": 3947647.5462417295,
+      "reserve_MWh": 44.999999999999986,
+      "nominal_loss_tasks": 0.0,
+      "empirical_mean_loss_tasks": 267350.2980448402,
+      "empirical_CVaR90_loss_tasks": 292800.00000000047,
+      "empirical_nonzero_samples": 20,
+      "DCO_income_CNY": 4755.467245413499,
+      "GO_income_CNY": 6776.417125119696,
+      "status_sha256": "77c8d22c79ea20cb4c90adea8a29909b7542d95b561f6b18cd3615cf4046c810",
+      "losses_sha256": "ff68e961840afda78e2e674f45f1b63ea3ef4844c82ce25524df5655472708bb",
+      "reserve_sha256": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+      "members_sha256": "1b9592f3800ff830b4548a1626970403ab06eac4a1a39a7a30e4e8ae4571bf76"
+    }
+  ]
+}

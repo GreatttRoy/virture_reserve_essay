@@ -1,0 +1,51 @@
+{
+  "scenario": "S3",
+  "run_id": "risk_0p02",
+  "sensitivity_changes": {
+    "risk_limit_fraction": 0.02,
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 9,
+  "sol_count": 1,
+  "time_limit_s": 180.0,
+  "SCUC_runtime_s": 180.1527738571167,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_file": "risk_0p02_DCO_offer_candidates.csv",
+  "offer_sha256": "8f7894afa9d1cbe57c8bad67a2d3f3401575f79f260e05a2648a5e63f0a94704",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "risk_0p02_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "c0299997a4b5504606025357fd9d3e9216dc97ef3364bddf03ed2fdbb7b1eeff",
+  "global_CVaR_limit_tasks": 292800.0,
+  "risk_manifest_sha256": "c6361bb753a19853c1f532ec64a43abf34e5c443e7a75a218f27b9d63eead564",
+  "mip_start_file": "outputs/logs/ch6/diag_demand3p5_fixed_incumbent.sol",
+  "mip_start_sha256": "5ffca0647827f1a2e19c152a1e19aa53ab0524c1f28c3182ab5b1f56831d3541",
+  "exports_complete": true,
+  "objective_CNY": 3947647.5462417286,
+  "gap": 0.0013615179145672679,
+  "result_quality": "BOUNDED_FEASIBLE",
+  "SCED_runtime_s": 77.64138913154602,
+  "SCED_objective_CNY": 3947647.5462417295,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.188316360398403e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "89da709bcf8d592aedab18a34aba47af3894cd75fb3448b552edf72be5f7aff7",
+    "reserve": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+    "prices": "a6a2c7a2df3cd96be0aa3d17e357d9269696750f283d51fa201b3542c3b60925",
+    "awards": "10abaee08a1a1b5dbd316d475d7625207cd9801742ecb7291ef4e93c9fe4d388",
+    "dispatch": "374e7595988c9fe00064eeaa4966cb6b9c75b394a0afc5e81327439944d0d7a8",
+    "task_trajectory": "9cddfa76097d5b00bb174c71b420d8c202ec067a2ea2b6230c2a89f1c122a89e",
+    "deadline_losses": "ff68e961840afda78e2e674f45f1b63ea3ef4844c82ce25524df5655472708bb",
+    "recourse": "ea008cda87278de5b517f61543d90d80a2eb853b6a6703cf767be80b29d15c2b",
+    "attribution": "a075729433441af499765fb24ce233a002523695f5e2417170e26bdbfe3fc13a"
+  }
+}
