@@ -1,0 +1,6 @@
+﻿deadline_period,deadline_hour,file,sha256,centers,samples,rows,nominal_deadline_loss_tasks,nonnominal_deadline_loss_tasks_sum,positive_capacity_bound_pool_samples,max_task_balance_error,max_capacity_error_tasks_h,status
+63,16.0,deadline_inputs/task_samples_deadline_63.csv,fcf74a788302d1a99111e2a475949bdeb1d34049e4e13c815e7a016d23a365dd,12,21,24192,0.0,0.0,0,9.313225746154785e-10,0.0,INPUT_ONLY_REVALUE_DR_AND_DCO_BEFORE_MARKET
+71,18.0,deadline_inputs/task_samples_deadline_71.csv,98c3373a335dd21e5d96c4899ee019e8fd5bfff3c8fec071c4ef23c91eb09fc4,12,21,24192,0.0,0.0,0,1.1641532182693481e-09,0.0,INPUT_ONLY_REVALUE_DR_AND_DCO_BEFORE_MARKET
+79,20.0,deadline_inputs/task_samples_deadline_79.csv,8f3bc54033f2d1ccb7bc7007a90bd81d171f636aaab139d55d4037b3b0a9b76a,12,21,24192,0.0,0.0,0,1.1641532182693481e-09,0.0,INPUT_ONLY_REVALUE_DR_AND_DCO_BEFORE_MARKET
+87,22.0,deadline_inputs/task_samples_deadline_87.csv,331c063ca625b49dae4bc244f8166ec0c41b37540fd230c4efae03e300f40948,12,21,24192,0.0,0.0,0,9.313225746154785e-10,0.0,INPUT_ONLY_REVALUE_DR_AND_DCO_BEFORE_MARKET
+95,24.0,deadline_inputs/task_samples_deadline_95.csv,788e6c17ee2a841b6f6f5f09b5b2553b1a9af83ddb76fafe5465c4af0489fdf3,12,21,24192,2.4610926629975434e-09,5.687979864887893e-08,0,3.026798367500305e-09,0.0,INPUT_ONLY_REVALUE_DR_AND_DCO_BEFORE_MARKET

@@ -9,6 +9,7 @@ from .task_queue import add_task_queues
 from .attribution import add_attribution
 from .scaling import Scales
 from .task_load_case import task_samples_for_factor
+from .deadline_case import task_samples_for_deadline
 
 
 def main():
@@ -16,6 +17,7 @@ def main():
     parser.add_argument('--run-id',help='Separate offer prefix for a sensitivity run')
     parser.add_argument('--migration-energy-factor',type=float,default=1.)
     parser.add_argument('--task-load-factor',type=float,help='Use an audited task-load sample and its revalued DR outside option')
+    parser.add_argument('--deadline-period',type=int,help='Use an audited deadline sample and its revalued DR outside option')
     parser.add_argument('--validate-only',action='store_true',help='Check input provenance without starting offer solves')
     args=parser.parse_args()
     if args.run_id and not re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id):parser.error('Invalid run id')
@@ -25,29 +27,38 @@ def main():
         parser.error('A changed migration-energy factor requires --run-id')
     if args.task_load_factor is not None and not args.run_id:
         parser.error('A task-load case requires --run-id')
-    task_path=task_samples_for_factor(args.task_load_factor) if args.task_load_factor is not None else RESULTS/'task_samples.csv'
-    dr_path=RESULTS/(f'{args.run_id}_DR_pool_metrics.csv' if args.task_load_factor is not None
+    if args.deadline_period is not None and not args.run_id:
+        parser.error('A deadline case requires --run-id')
+    if args.task_load_factor is not None and args.deadline_period is not None:
+        parser.error('Task-load and deadline changes require a separately prepared joint case')
+    task_path=(task_samples_for_factor(args.task_load_factor) if args.task_load_factor is not None
+               else task_samples_for_deadline(args.deadline_period) if args.deadline_period is not None
+               else RESULTS/'task_samples.csv')
+    deadline=args.deadline_period if args.deadline_period is not None else 95
+    dr_path=RESULTS/(f'{args.run_id}_DR_pool_metrics.csv' if args.task_load_factor is not None or args.deadline_period is not None
                      else 'DR_pool_metrics.csv')
-    if args.task_load_factor is not None:
+    if args.task_load_factor is not None or args.deadline_period is not None:
         dr_status_path=RESULTS/f'{args.run_id}_DR_pool_status.json'
         if not dr_status_path.is_file() or not dr_path.is_file():
             parser.error('Run this task-load case DR outside option before DCO offer valuation')
         dr_status=json.loads(dr_status_path.read_text(encoding='utf-8'))
         if (dr_status.get('status')!='COMPLETE'
                 or dr_status.get('task_load_factor')!=args.task_load_factor
+                or dr_status.get('deadline_period')!=args.deadline_period
                 or dr_status.get('task_samples_sha256')!=sha256(task_path)
                 or dr_status.get('metrics_sha256')!=sha256(dr_path)
                 or dr_status.get('centers_sha256')!=sha256(RESULTS/'centers.csv')):
             parser.error('Task-load DR outside option or its source inputs changed')
     if args.validate_only:
-        print(f'VALIDATED: task={task_path.name}, DR={dr_path.name}, load={args.task_load_factor or 1:g}, energy={args.migration_energy_factor:g}',flush=True)
+        print(f'VALIDATED: task={task_path.name}, DR={dr_path.name}, deadline={deadline}, load={args.task_load_factor or 1:g}, energy={args.migration_energy_factor:g}',flush=True)
         return
     offer_path=RESULTS/(f'{args.run_id}_DCO_offer_candidates.csv' if args.run_id else 'DCO_offer_candidates.csv')
     attempts_path=RESULTS/(f'{args.run_id}_DCO_offer_attempts.csv' if args.run_id else 'DCO_offer_attempts.csv')
     if args.run_id:
         write_json(RESULTS/f'{args.run_id}_offer_generation_status.json',dict(
             run_id=args.run_id,status='RUNNING',migration_energy_factor=args.migration_energy_factor,
-            task_load_factor=args.task_load_factor,task_samples_file=str(task_path.relative_to(RESULTS)),
+            task_load_factor=args.task_load_factor,deadline_period=args.deadline_period,
+            task_samples_file=str(task_path.relative_to(RESULTS)),
             dr_metrics_file=str(dr_path.relative_to(RESULTS))))
     cfg=config();s=Scales();cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(task_path)
     dr=pd.read_csv(dr_path).set_index('consortium')
@@ -70,7 +81,7 @@ def main():
             tasks=add_task_queues(m,center_data,96,E,
                 {(r.center,int(r['sample'])):r.batch_tasks/s.tasks for _,r in sample[sample.t==0].iterrows()},
                 {(r.center,t):s.service(r.max_rate_tasks_per_h) for _,r in centers.iterrows() for t in range(96)},
-                com['migration'],s,95,migration_power=com['power'],confidence=.9,risk_limit=0)
+                com['migration'],s,deadline,migration_power=com['power'],confidence=.9,risk_limit=0)
             base={(r.center,int(r.t),int(r['sample'])):s.service(r.baseline_rate_tasks_per_h) for _,r in sample.iterrows()}
             allocations,_=add_attribution(m,com['migration'],{u:periods for u in sources},E,com['migration'],base,tasks['service'],arrival_period={b:b[3] for b in com['migration']})
             target=m.addVars([(u,v,t) for u,v in paths for t in periods],lb=0,ub=0,name='fixed_offer_target')
@@ -114,14 +125,14 @@ def main():
                 raw=(row['increment_cost_CNY']+opportunity)/(row['capacity_MW']*s.dt_h)
                 maximum=max(maximum,raw,0.)
                 row.update(opportunity_weight=weight,opportunity_CNY=opportunity,raw_price_CNY_MWh=raw,
-                           price=maximum,parameter_basis=f'research: bandwidth 80000 GB/h, 1 GB/task, 1000 km, {energy:g} kWh/GB/end, 0.6 CNY/kWh, kappa 0.00005 CNY/task, zero risk limit, task load factor {args.task_load_factor or 1:g}')
+                           price=maximum,parameter_basis=f'research: bandwidth 80000 GB/h, 1 GB/task, 1000 km, {energy:g} kWh/GB/end, 0.6 CNY/kWh, kappa 0.00005 CNY/task, zero risk limit, task load factor {args.task_load_factor or 1:g}, deadline {deadline}')
             out.extend(accepted)
             write_csv(offer_path,out);write_csv(attempts_path,attempts)
     if args.run_id:
         write_json(RESULTS/f'{args.run_id}_offer_generation_status.json',dict(
             run_id=args.run_id,status='COMPLETE',migration_energy_factor=args.migration_energy_factor,
             offers=len(out),attempts=len(attempts),offer_sha256=sha256(offer_path),
-            task_load_factor=args.task_load_factor,
+            task_load_factor=args.task_load_factor,deadline_period=args.deadline_period,
             task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
             centers_sha256=sha256(RESULTS/'centers.csv'),
             dr_metrics_file=str(dr_path.relative_to(RESULTS)),dr_metrics_sha256=sha256(dr_path)))

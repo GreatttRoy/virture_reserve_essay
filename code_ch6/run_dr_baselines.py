@@ -5,6 +5,7 @@ import gurobipy as gp
 from gurobipy import GRB
 from .common import ROOT,RESULTS,LOGS,config,Progress,Budget,write_csv,write_json,sha256
 from .task_load_case import task_samples_for_factor
+from .deadline_case import task_samples_for_deadline
 from .demand_response import build_dr
 from .scaling import Scales
 
@@ -13,20 +14,26 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--run-id',help='Separate prefix for a task-load case')
     parser.add_argument('--task-load-factor',type=float)
+    parser.add_argument('--deadline-period',type=int)
     args=parser.parse_args()
-    if (args.run_id is None)!=(args.task_load_factor is None):
-        parser.error('--run-id and --task-load-factor must be given together')
+    axes=int(args.task_load_factor is not None)+int(args.deadline_period is not None)
+    if (args.run_id is None and axes) or (args.run_id is not None and axes!=1):
+        parser.error('Case --run-id requires exactly one of --task-load-factor or --deadline-period')
     if args.run_id and (not re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id)
                         or args.run_id in {'S0','S1','S2','S3'}):
         parser.error('Invalid task-load run id')
-    sample_path=task_samples_for_factor(args.task_load_factor) if args.run_id else RESULTS/'task_samples.csv'
+    sample_path=(task_samples_for_factor(args.task_load_factor) if args.task_load_factor is not None
+                 else task_samples_for_deadline(args.deadline_period) if args.deadline_period is not None
+                 else RESULTS/'task_samples.csv')
+    deadline=args.deadline_period if args.deadline_period is not None else 95
     prefix=f'{args.run_id}_' if args.run_id else ''
     cfg=config();s=Scales();settings=json.loads((ROOT/'code_ch6/market_research_settings.json').read_text())
     centers=pd.read_csv(RESULTS/'centers.csv')
     samples=pd.read_csv(sample_path);E=sorted(samples['sample'].unique())
     if args.run_id:
         write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='RUNNING',
-            task_load_factor=args.task_load_factor,task_samples_file=str(sample_path.relative_to(RESULTS)),
+            task_load_factor=args.task_load_factor,deadline_period=args.deadline_period,
+            task_samples_file=str(sample_path.relative_to(RESULTS)),
             task_samples_sha256=sha256(sample_path),centers_sha256=sha256(RESULTS/'centers.csv')))
     progress=Progress(3,'三联合体DR外部机会');budget=Budget(cfg['batch_seconds']);times=[];metrics=[];trajectory=[]
     for consortium,cs in centers.groupby('consortium',sort=True):
@@ -40,7 +47,7 @@ def main():
             batch_tasks={(r.center,int(r['sample'])):r.batch_tasks for _,r in sp[sp.t==0].iterrows()},
             capacity_tasks_h={(r.center,t):r.max_rate_tasks_per_h for _,r in cs.iterrows() for t in range(96)},
             baseline_rate_tasks_h={(r.center,int(r.t),int(r['sample'])):r.baseline_rate_tasks_per_h for _,r in sp.iterrows()},
-            deadline=95,confidence=cfg['cvar_confidence'],risk_limit_tasks=settings['risk_limit_tasks'],
+            deadline=deadline,confidence=cfg['cvar_confidence'],risk_limit_tasks=settings['risk_limit_tasks'],
             down_cap_MW={t:cap for t in range(96)},up_cap_MW={t:cap for t in range(96)},
             down_price={(u,t):(settings['DR_down_price_CNY_MWh'] if t in settings['DR_paid_periods'] else 0.) for u in names for t in range(96)},
             up_price={(u,t):settings['DR_up_price_CNY_MWh'] for u in names for t in range(96)})
@@ -64,18 +71,22 @@ def main():
                 write_json(RESULTS/f'{prefix}DR_baseline_failure.json',failure)
                 if args.run_id:
                     write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='FAILED',
-                        task_load_factor=args.task_load_factor,**failure))
+                        task_load_factor=args.task_load_factor,deadline_period=args.deadline_period,**failure))
                 progress.step(f'{consortium} 求解失败，状态 {m.Status}，可行解 {m.SolCount}')
                 raise RuntimeError('DR outside option not solved to required status')
             income=result['revenue'][0].getValue()*s.money_CNY
             metrics.append(dict(consortium=consortium,income_nominal_CNY=income,pool_cap_MW=cap,
                 compensation_CNY_MWh=settings['DR_down_price_CNY_MWh'],event_duration_h=len(settings['DR_paid_periods'])*s.dt_h,
                 runtime_s=m.Runtime,source='research_scenario',status='POOL_OPTIMUM_NETWORK_NOT_YET_CHECKED'))
+            def value(expr):
+                if isinstance(expr,(int,float)):return float(expr)
+                if isinstance(expr,gp.Var):return expr.X
+                return expr.getValue()
             for u in names:
                 for t in range(96):
                     for e in E:
                         trajectory.append(dict(consortium=consortium,center=u,t=t,sample=e,
-                            power_MW=result['tasks']['power'][u,t,e].getValue()*s.power_MW,
+                            power_MW=value(result['tasks']['power'][u,t,e])*s.power_MW,
                             DR_down_MW=result['down'][u,t,e].X*s.power_MW,
                             DR_up_MW=result['up'][u,t,e].X*s.power_MW))
         times.append(time.monotonic()-started);progress.step(f'{consortium} 名义最优收益 {income:.2f} 元')
@@ -87,7 +98,8 @@ def main():
     write_json(RESULTS/f'{prefix}DR_pool_settings.json',settings)
     if args.run_id:
         write_json(RESULTS/f'{prefix}DR_pool_status.json',dict(run_id=args.run_id,status='COMPLETE',
-            task_load_factor=args.task_load_factor,task_samples_file=str(sample_path.relative_to(RESULTS)),
+            task_load_factor=args.task_load_factor,deadline_period=args.deadline_period,
+            task_samples_file=str(sample_path.relative_to(RESULTS)),
             task_samples_sha256=sha256(sample_path),centers_sha256=sha256(RESULTS/'centers.csv'),
             metrics_sha256=sha256(metrics_path),trajectory_sha256=sha256(trajectory_path)))
 

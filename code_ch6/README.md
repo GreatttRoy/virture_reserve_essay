@@ -53,6 +53,8 @@
 
 任务负载档位逐档运行：`python -m code_ch6.run_dr_baselines --run-id task_load_0p5 --task-load-factor 0.5` 先求同样本的 DR 外部收益；`python -m code_ch6.generate_dco_offers --run-id task_load_0p5 --task-load-factor 0.5 --validate-only` 可只检查报价输入，去掉 `--validate-only` 才启动约 288 次候选报价求解；随后 `python -m code_ch6.run_consortium --scenario S3 --run-id task_load_0p5 --changes-json '{"task_load_factor":0.5}' --validate-only` 核验报价与输入哈希，去掉该选项才启动 SCUC/SCED。当前本机已完成 0.5、1、1.5、2 倍的三资源池 DR 求解；3 倍的 CRVRC-1 DR 返回不可行状态 3，4 倍没有启动 DR 求解。`python -m code_ch6.plot_task_load_dr_boundary` 生成仅含 DR 外部收益和处理能力边界的诊断图；它不是联合体市场敏感性结果。
 
+`python -m code_ch6.prepare_deadline_scan` 保持同一批任务量，按截止时段 63、71、79、87、95 重排无迁移基线并核验任务守恒及处理能力。`python -m code_ch6.run_dr_baselines --run-id deadline_63 --deadline-period 63` 使用对应样本和真实截止时段求独立 DR 外部选择；五档均已完成，收入在数值精度内相同。`python -m code_ch6.plot_deadline_dr_diagnostic` 生成任务时序与 DR 收入诊断图。`python -m code_ch6.generate_dco_offers --run-id deadline_63 --deadline-period 63 --validate-only` 只检查报价输入；去掉校验选项后逐档重算报价，再用 `python -m code_ch6.run_consortium --scenario S3 --run-id deadline_63 --changes-json '{"deadline_period":63}' --validate-only` 核验出清输入，去掉校验选项后才启动 SCUC/SCED。当前尚未完成截止时间维度的联合体市场结果。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh

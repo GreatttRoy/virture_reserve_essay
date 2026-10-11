@@ -22,6 +22,8 @@
 
 **任务负载的 DR 诊断图。** 看 `outputs/Figures/ch6/task_load_dr_boundary.png` 和同名 PDF，再核对 `task_load_dr_boundary_metrics.csv`、四档 `task_load_*_DR_pool_status.json` 与 `task_load_dr_capacity_bounds.csv`。左侧为 0.5、1、1.5、2 倍的独立资源池 DR 最优收入，尚未网络校核；右侧为各档处理上限的必要条件。图中 3 倍“不可行”仅指已实际求解的 CRVRC-1 常规 DR；其余池由容量下界判定零风险 DR 不可能完成全部样本。来源哈希见 `task_load_dr_boundary_manifest.csv`。
 
+**截止时间的 DR 诊断图。** 看 `outputs/Figures/ch6/deadline_dr_diagnostic.png` 和同名 PDF；核对 `deadline_input_scan_metrics.csv`、`deadline_dr_capacity_bounds.csv`、五档 `deadline_*_DR_pool_status.json` 与 `deadline_dr_diagnostic_metrics.csv`。所有档位保持同一批任务量，基线处理在截止后为零；五档独立资源池 DR 收入相同，不能据此判断联合体虚拟备用对截止时间不敏感。图表来源哈希见 `deadline_dr_diagnostic_manifest.csv`。逐档 DCO 报价及 SCUC/SCED 尚未执行。
+
 ## 审阅输入与模型的关键文件
 
 | 审阅问题 | 人工应打开的文件 | 应核对的内容 |

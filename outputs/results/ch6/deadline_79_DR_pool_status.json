@@ -1,0 +1,11 @@
+{
+  "run_id": "deadline_79",
+  "status": "COMPLETE",
+  "task_load_factor": null,
+  "deadline_period": 79,
+  "task_samples_file": "deadline_inputs/task_samples_deadline_79.csv",
+  "task_samples_sha256": "8f3bc54033f2d1ccb7bc7007a90bd81d171f636aaab139d55d4037b3b0a9b76a",
+  "centers_sha256": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+  "metrics_sha256": "e9ab9306869ae84bed62eef1a46aca686673a4047b9180d11c114fd7e7aa796a",
+  "trajectory_sha256": "7f31d1f9de266d07d2dcc857ea924416c28518d9baaa57d41c06a8d50fc78a68"
+}

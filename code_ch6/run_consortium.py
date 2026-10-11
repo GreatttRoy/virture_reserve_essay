@@ -9,6 +9,7 @@ from .communication import audit_arrivals
 from .scaling import Scales,fixed_integer_dispatch
 from .common import RESULTS,LOGS,Progress,write_csv,write_json,config,sha256
 from .task_load_case import task_samples_for_factor
+from .deadline_case import task_samples_for_deadline
 
 
 def main():
@@ -23,24 +24,30 @@ def main():
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
-    if ('migration_energy_factor' in changes or 'task_load_factor' in changes) and args.scenario!='S3':
+    if 'task_load_factor' in changes and 'deadline_period' in changes:
+        parser.error('Task-load and deadline changes require a separately prepared joint case')
+    if ('migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes) and args.scenario!='S3':
         parser.error('Case-specific DCO revaluation is currently prepared for S3 only')
     task_path=(task_samples_for_factor(changes['task_load_factor']) if 'task_load_factor' in changes
+               else task_samples_for_deadline(changes['deadline_period']) if 'deadline_period' in changes
                else RESULTS/'task_samples.csv')
-    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if 'task_load_factor' in changes else 'DR_pool_metrics.csv')
-    if 'task_load_factor' in changes:
+    deadline=int(changes.get('deadline_period',95))
+    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if 'task_load_factor' in changes or 'deadline_period' in changes
+                    else 'DR_pool_metrics.csv')
+    if 'task_load_factor' in changes or 'deadline_period' in changes:
         dr_status_path=RESULTS/f'{tag}_DR_pool_status.json'
         if not dr_status_path.is_file() or not dr_path.is_file():
             parser.error('Complete this task-load case DR outside option before market clearing')
         dr_status=json.loads(dr_status_path.read_text(encoding='utf-8'))
         if (dr_status.get('status')!='COMPLETE'
-                or dr_status.get('task_load_factor')!=float(changes['task_load_factor'])
+                or dr_status.get('task_load_factor')!=(float(changes['task_load_factor']) if 'task_load_factor' in changes else None)
+                or dr_status.get('deadline_period')!=(deadline if 'deadline_period' in changes else None)
                 or dr_status.get('task_samples_sha256')!=sha256(task_path)
                 or dr_status.get('metrics_sha256')!=sha256(dr_path)):
             parser.error('Task-load DR outside option or its source inputs changed')
-    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes or 'task_load_factor' in changes
+    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if 'migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes
                         else 'DCO_offer_candidates.csv')
-    if 'migration_energy_factor' in changes or 'task_load_factor' in changes:
+    if 'migration_energy_factor' in changes or 'task_load_factor' in changes or 'deadline_period' in changes:
         prepared=RESULTS/f'{tag}_offer_generation_status.json'
         if not offer_path.exists() or not prepared.exists():
             parser.error('Regenerate this case\'s DCO offers before the market solve')
@@ -48,6 +55,7 @@ def main():
         if (provenance.get('status')!='COMPLETE'
                 or provenance.get('migration_energy_factor')!=float(changes.get('migration_energy_factor',1.))
                 or provenance.get('task_load_factor')!=(float(changes['task_load_factor']) if 'task_load_factor' in changes else None)
+                or provenance.get('deadline_period')!=(deadline if 'deadline_period' in changes else None)
                 or provenance.get('offer_sha256')!=sha256(offer_path)
                 or provenance.get('task_samples_file','task_samples.csv')!=str(task_path.relative_to(RESULTS))
                 or provenance.get('task_samples_sha256')!=sha256(task_path)
@@ -63,7 +71,8 @@ def main():
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
     write_json(RESULTS/f'{tag}_status.json',dict(scenario=args.scenario,stage='RUNNING',exports_complete=False))
     progress=Progress(4,tag);data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
-        task_samples_path=task_path),{k:v for k,v in changes.items() if k!='task_load_factor'})
+        task_samples_path=task_path,deadline=deadline),
+        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period'}})
     effective_bandwidth=factor*float(changes.get('bandwidth_factor',1.))
     progress.step(f'共同输入已读取，实际带宽系数 {effective_bandwidth:g}')
     # Native solver output also covers presolve, root relaxation and SCED,

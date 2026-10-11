@@ -6,7 +6,7 @@ from .communication import Link
 from .unit_commitment import Generator
 
 
-def consortium_inputs(bandwidth_factor=1., offer_path=None, task_samples_path=None):
+def consortium_inputs(bandwidth_factor=1., offer_path=None, task_samples_path=None, deadline=95):
     cs=pd.read_csv(RESULTS/'centers.csv');sp=pd.read_csv(task_samples_path or RESULTS/'task_samples.csv')
     bus=pd.read_csv(RESULTS/'network_buses.csv');br=pd.read_csv(RESULTS/'network_branches.csv')
     wind=pd.read_csv(RESULTS/'wind_box.csv');offers=pd.read_csv(offer_path or RESULTS/'DCO_offer_candidates.csv')
@@ -24,7 +24,7 @@ def consortium_inputs(bandwidth_factor=1., offer_path=None, task_samples_path=No
         batch_tasks={(r.center,int(r['sample'])):r.batch_tasks for _,r in sp[sp.t==0].iterrows()},
         capacity_tasks_h={(r.center,t):r.max_rate_tasks_per_h for _,r in cs.iterrows() for t in range(96)},
         baseline_rate_tasks_h={(r.center,int(r.t),int(r['sample'])):r.baseline_rate_tasks_per_h for _,r in sp.iterrows()},
-        deadline=95,confidence=.9,risk_limit_tasks=0.,delivery_windows={m:[list(range(40,44)),list(range(44,48))] for m in cons},
+        deadline=deadline,confidence=.9,risk_limit_tasks=0.,delivery_windows={m:[list(range(40,44)),list(range(44,48))] for m in cons},
         dc_offers=offers[['consortium','source','destination','t','capacity_MW','price']].to_dict('records'),
         go_offers=[dict(generator=g.name,t=t,capacity_MW=.5*g.pmax,price=g.reserve_up_price) for g in gens if g.consortium for t in range(96)],
         markup={m:10. for m in cons},regions={int(r.bus):int(r.region) for _,r in bus.iterrows()},
