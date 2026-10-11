@@ -28,7 +28,7 @@ def metrics(stem):
     members = pd.read_csv(members_path)
     best_bound = float(status["objective_CNY"])
     log_hash = None
-    if status["solver_status"] == 9:
+    if float(status.get("gap", 0)) > 1e-10:
         log_path = LOGS / f"{stem}.log"
         matches = re.findall(r"Best objective ([0-9.eE+-]+), best bound ([0-9.eE+-]+), gap ([0-9.]+)%",
                              log_path.read_text(encoding="utf-8"))

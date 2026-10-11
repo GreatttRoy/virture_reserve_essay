@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "run_id": "risk_0p01",
+  "scope": "CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof",
+  "max_award_error_MW": 0.0,
+  "max_batch_reuse_tasks": 1.0913936421275139e-11,
+  "max_unsupported_source_shift_tasks": 2.091837814077735e-11,
+  "max_inactive_center_service_error_tasks": 0.0,
+  "max_inactive_center_power_error_MW": 0.0,
+  "max_source_delivery_deficit_MW": 1.5987211554602254e-14,
+  "max_destination_pairing_deficit_MW": 1.3216094885137863e-12,
+  "max_settlement_imbalance_CNY": 1.1368683772161603e-13,
+  "max_migration_cost_error_CNY": 1.4210854715202004e-14
+}
