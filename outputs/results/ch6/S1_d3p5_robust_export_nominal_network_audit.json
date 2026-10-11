@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Independent nominal power balance, PTDF line limits, generator reserve/ramp and objective; does not prove all wind-box recourse vertices",
+  "run_id": "S1_d3p5_robust_export",
+  "periods": 96,
+  "buses": 14,
+  "lines": 20,
+  "generators": 8,
+  "reserve_demand_factor": 3.5,
+  "observed": {
+    "balance_error_MW": 2.4158453015843406e-13,
+    "max_nominal_line_flow_MW": 109.2,
+    "line_limit_violation_MW": 0.0,
+    "capacity_violation_MW": 1.4210854715202004e-14,
+    "individual_reserve_violation_MW": 0.0,
+    "nominal_ramp_violation_MW": 1.4210854715202004e-14,
+    "regional_reserve_shortfall_MW": 0.0,
+    "objective_rebuild_error_CNY": 2.561137080192566e-08
+  },
+  "objective_components_CNY": {
+    "energy": 3144390.5367455846,
+    "startup": 720.0,
+    "no_load": 0.0,
+    "reserve": 805002.0995257567,
+    "DR_compensation": 0.0,
+    "total_rebuilt": 3950112.6362713412
+  },
+  "input_sha256": {
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+  },
+  "export_sha256": {
+    "S1_d3p5_robust_export_dispatch.csv": "a75017ea171856f22b15e024104f691378ffc78f62f7680d7bf2de9a41728330",
+    "S1_d3p5_robust_export_DR_trajectory.csv": "ec413d1fac486c31446e98928828a27937fe9a585bfadac8c8a82a4db7062881",
+    "S1_d3p5_robust_export_status.json": "7b2ef7e42abfbee4691c02a74f5e124895d532fb4a121123c7ca94892b41b1ac",
+    "S1_d3p5_robust_export_independent_audit.json": "3805a8b4e64901a216d9d7c6ed62c41e92a0c728038258c6433d5a0df0a90337"
+  }
+}

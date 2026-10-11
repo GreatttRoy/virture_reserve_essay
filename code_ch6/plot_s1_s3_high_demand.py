@@ -10,7 +10,7 @@ from .common import FIGURES, RESULTS, ROOT, Progress, sha256, write_csv
 def main():
     progress = Progress(5, '3.5倍备用需求下S1与联合体比较图')
     cases = [('仅常规备用', 'members_none_d3p5'),
-             ('内生DR（S1）', 'S1_d3p5_barrier'),
+             ('内生DR（S1）', 'S1_d3p5_robust_export'),
              ('三联合体（S3）', 'diag_demand3p5_fixed')]
     rows = []
     sources = []
@@ -23,6 +23,11 @@ def main():
         if audit['status'] != 'PASS' or status['SCED_status'] != 2 or not status['exports_complete']:
             raise RuntimeError(f'{tag}: missing audited optimal fixed-integer SCED')
         if tag.startswith('S1_'):
+            robust_path = RESULTS / f'{tag}_robust_box_audit.json'
+            robust_audit = json.loads(robust_path.read_text(encoding='utf-8'))
+            if robust_audit.get('status') != 'PASS':
+                raise RuntimeError('S1 wind-box recourse must pass independent audit')
+            sources.append(robust_path)
             if (status['reserve_demand_factor'] != 3.5 or status['region3_up_demand_MW'] != 122.5
                     or status['input_sha256']['task_samples.csv'] != task_digest
                     or audit['reserve_demand_factor'] != 3.5):

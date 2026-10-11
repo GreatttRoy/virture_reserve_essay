@@ -36,12 +36,13 @@ def main():
         parser.error('run-id must start with S1_ and contain only letters, digits, _ or -')
     tag=args.run_id
     reserved=[RESULTS/f'{tag}_{suffix}' for suffix in
-              ('status.json','DR_trajectory.csv','prices.csv','dispatch.csv')]
+              ('status.json','DR_trajectory.csv','prices.csv','dispatch.csv',
+               'robust_recourse.csv')]
     reserved.append(LOGS/f'{tag}.log')
     existing=[str(path) for path in reserved if path.exists()]
     if existing:
         parser.error(f'run-id already has outputs; choose a new --run-id: {existing}')
-    progress=Progress(5,tag)
+    progress=Progress(6,tag)
     settings_path=ROOT/'code_ch6/market_research_settings.json'
     settings=json.loads(settings_path.read_text(encoding='utf-8'))
     centers_path=RESULTS/'centers.csv';samples_path=RESULTS/'task_samples.csv'
@@ -127,7 +128,7 @@ def main():
                 flow=gp.quicksum(ptdf[line,n]*injection[n] for n in regions)
                 m.addConstr(flow>=lo/s.power_MW)
                 m.addConstr(flow<=hi/s.power_MW)
-        add_robust_network(m,gens,uc,96,E,['0'],list(regions),regions,ptdf,
+        robust=add_robust_network(m,gens,uc,96,E,['0'],list(regions),regions,ptdf,
                            {line:(lo/s.power_MW,hi/s.power_MW)
                             for line,(lo,hi) in limits.items()},forecast,errors,loads,s)
         m.setObjective(uc_cost+gp.quicksum(dr['revenue'][0] for dr,_ in dr_models.values()))
@@ -224,12 +225,21 @@ def main():
                  down_MW=dispatch.getVarByName(uc['down'][g.name,t].VarName).X*s.power_MW,
                  on=round(dispatch.getVarByName(uc['on'][g.name,t].VarName).X))
             for g in gens for t in range(96)])
+        progress.step(f'SCED最优；DR补偿{compensation:.2f}元，保存任务、价格与机组调度')
+        robust_rows=[dict(generator=g.name,t=t,sample=e,
+                          wind_participation=dispatch.getVarByName(
+                              robust['mu'][g.name,t].VarName).X,
+                          delta_MW=dispatch.getVarByName(
+                              robust['delta'][g.name,t,e,'0'].VarName).X*s.power_MW)
+                     for g in gens for t in range(96) for e in E]
+        write_csv(RESULTS/f'{tag}_robust_recourse.csv',robust_rows)
+        status['robust_recourse_rows']=len(robust_rows)
         status['exports_complete']=True
         status['export_sha256']={key:sha256(RESULTS/f'{tag}_{key}.csv')
-                                 for key in ('DR_trajectory','prices','dispatch')}
+                                 for key in ('DR_trajectory','prices','dispatch','robust_recourse')}
         write_json(RESULTS/f'{tag}_status.json',status)
         dispatch.dispose()
-        progress.step(f'SCED最优；DR补偿{compensation:.2f}元，保存逐样本轨迹与价格')
+        progress.step(f'保存{len(robust_rows)}条风电分担与样本再调度记录及哈希')
 
 
 if __name__=='__main__':

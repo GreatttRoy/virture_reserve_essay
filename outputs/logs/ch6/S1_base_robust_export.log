@@ -1,0 +1,114 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 07:51:30 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/S1_base_robust_export.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  100
+FeasibilityTol  1e-09
+MIPGap  0.001
+Method  1
+Threads  4
+
+Optimize a model with 316875 rows, 175455 columns and 6091107 nonzeros (Min)
+Model fingerprint: 0xc0a1bc9d
+Model has 6240 linear objective coefficients
+Variable types: 172863 continuous, 2592 integer (2592 binary)
+Coefficient statistics:
+  Matrix range     [7e-05, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [4e-18, 6e+01]
+
+Processing user MIP start: 0 nodes explored in subMIP, total elapsed time 5s
+User MIP start produced solution with objective 346.899 (5.86s)
+User MIP start produced solution with objective 346.899 (5.90s)
+Loaded user MIP start with objective 346.899
+Processed MIP start in 5.90 seconds (15.51 work units)
+
+Presolve removed 180693 rows and 117480 columns (presolve time = 5s)...
+Presolve removed 184931 rows and 120778 columns
+Presolve time: 8.96s
+Presolved: 131944 rows, 54677 columns, 1151204 nonzeros
+Variable types: 53135 continuous, 1542 integer (1542 binary)
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0    4.0111620e+01   4.504619e+04   0.000000e+00     15s
+Warning: Markowitz tolerance tightened to 0.03125
+   21363    2.0902516e+02   1.447712e+07   0.000000e+00     20s
+   43353    2.8689348e+02   5.174333e+05   0.000000e+00     25s
+   63746    3.1608659e+02   1.607216e+08   0.000000e+00     30s
+   81794    3.3087923e+02   4.487545e+06   0.000000e+00     35s
+  108920    3.4466963e+02   2.362636e+05   0.000000e+00     40s
+  125549    3.4561962e+02   0.000000e+00   0.000000e+00     42s
+
+Root relaxation: objective 3.456196e+02, 125549 iterations, 27.22 seconds (60.97 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  345.61962    0  294  346.89925  345.61962  0.37%     -   43s
+*    0     0               0     346.1096177  346.10962  0.00%     -   44s
+
+Cutting planes:
+  Gomory: 9
+  Implied bound: 662
+  MIR: 1670
+  Flow cover: 564
+  RLT: 25
+  Relax-and-lift: 144
+
+Explored 1 nodes (128278 simplex iterations) in 44.89 seconds (99.80 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 346.11 346.899
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 3.461096177331e+02, best bound 3.461096177331e+02, gap 0.0000%
+
+User-callback calls 5299, time in user-callback 0.01 sec
+Set parameter Method to value 1
+Set parameter TimeLimit to value 90
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  90
+FeasibilityTol  1e-09
+MIPGap  0
+Method  1
+Threads  4
+
+Optimize a model with 316875 rows, 175455 columns and 6091107 nonzeros (Min)
+Model fingerprint: 0xd1d5e751
+Model has 6240 linear objective coefficients
+Coefficient statistics:
+  Matrix range     [7e-05, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [4e-18, 6e+01]
+
+Presolve removed 158318 rows and 127489 columns
+Presolve time: 2.29s
+Presolved: 46960 rows, 185232 columns, 2156392 nonzeros
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0      handle free variables                          2s
+   28295    3.6967586e+02   3.467288e+04   0.000000e+00      5s
+   40071    3.4931307e+02   4.859309e+03   0.000000e+00     10s
+
+Extra simplex iterations after uncrush: 1547
+   51168    3.4610962e+02   0.000000e+00   0.000000e+00     13s
+
+Solved in 51168 iterations and 13.23 seconds (38.05 work units)
+Optimal objective  3.461096177e+02
