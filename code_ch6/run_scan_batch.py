@@ -30,24 +30,24 @@ def cases(group='all'):
             ('demand','3p5'):'diag_demand3p5_fixed',
             ('demand','3p55'):'diag_demand3p55_fixed',
             ('demand','3p625'):'diag_demand3p625_fixed',
+            ('availability','0'):'local_goavailability_0',
+            ('availability','0p02'):'local_goavailability_0p02',
             ('availability','1'):'diag_demand3_bw1_fixed',
             ('markup','1'):'diag_demand3p5_fixed',
             ('joint','b0p1_a1'):'diag_demand3_bw0p1_fixed',
-            ('joint','b0p5_a1'):'server_bandwidth_0p5',
-            ('joint','b1_a0p5'):'server_availability_0p5',
+            ('joint','b0p02_a1'):'diag_demand3_bw0p02_fixed',
+            ('joint','b1_a0'):'local_goavailability_0',
+            ('joint','b1_a0p02'):'local_goavailability_0p02',
             ('joint','b1_a1'):'diag_demand3_bw1_fixed',
-            ('joint','b1_a1p5'):'server_availability_1p5',
         }
         tag = prior.get((group,token),f'server_{group}_{token}')
         if tag == 'diag_demand3_bw1_fixed':
             changes = {'reserve_demand_factor':3,'bandwidth_factor':1.0}
-        elif tag == 'diag_demand3_bw0p1_fixed' and group == 'joint':
-            changes = {'reserve_demand_factor':3,'bandwidth_factor':.1}
+        elif tag in {'diag_demand3_bw0p1_fixed','diag_demand3_bw0p02_fixed'} and group == 'joint':
+            changes = {'reserve_demand_factor':3,'bandwidth_factor':changes['bandwidth_factor']}
         elif tag == 'diag_demand3p5_fixed' and group == 'markup':
             changes = {'reserve_demand_factor':3.5}
-        elif tag == 'server_bandwidth_0p5' and group == 'joint':
-            changes = {'reserve_demand_factor':3,'bandwidth_factor':.5}
-        elif tag.startswith('server_availability_') and group == 'joint':
+        elif tag.startswith('local_goavailability_') and group == 'joint':
             changes = {'reserve_demand_factor':3,
                        'destination_reserve_factor':changes['destination_reserve_factor']}
         out.append(dict(group=group, run_id=tag, scenario='S3', changes=changes))
@@ -55,15 +55,17 @@ def cases(group='all'):
     anchor = {'reserve_demand_factor': 3.0}
     for b in [.02, .1, .25, .5, 1, 2]:
         add('bandwidth', str(b).replace('.', 'p'), {**anchor, 'bandwidth_factor': b})
-    for a in [.5, .75, 1, 1.25, 1.5, 2]:
+    # The paired offer uses only ~5 MW of a 91 MW baseline cap; scan near that
+    # boundary rather than increasing a nonbinding cap above the baseline.
+    for a in [0, .005, .02, .05, 1]:
         add('availability', str(a).replace('.', 'p'), {**anchor, 'destination_reserve_factor': a})
     for d in [2.5, 3, 3.25, 3.5, 3.55, 3.625]:
         add('demand', str(d).replace('.', 'p'), {'reserve_demand_factor': d})
     # Markup is an exogenous common bid parameter, not strategic bidding.
     for p in [0, .5, 1, 1.5, 2]:
         add('markup', str(p).replace('.', 'p'), {'reserve_demand_factor': 3.5, 'markup_factor': p})
-    for b in [.1, .5, 1]:
-        for a in [.5, 1, 1.5]:
+    for b in [.02, .1, 1]:
+        for a in [0, .02, 1]:
             add('joint', f'b{str(b).replace(".", "p")}_a{str(a).replace(".", "p")}',
                 {**anchor, 'bandwidth_factor': b, 'destination_reserve_factor': a})
     if group != 'all':

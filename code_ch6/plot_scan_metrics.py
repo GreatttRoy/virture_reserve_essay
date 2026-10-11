@@ -12,7 +12,7 @@ from .run_scan_batch import cases
 
 AXES = {
     'bandwidth': ('bandwidth_factor','迁移带宽系数','带宽变化能否增加可交付备用？',105),
-    'availability': ('destination_reserve_factor','目的端机组备用可用量系数','接收侧备用能力能否支撑空间迁移？',105),
+    'availability': ('destination_reserve_factor','联合体机组配套申报上限系数','配套备用申报量如何影响虚拟备用？',105),
     'markup': ('markup_factor','统一外生报价加成系数','报价加成如何影响联合体中标？',122.5),
 }
 COLORS = ['#19647e','#d98731','#755c9d']
@@ -82,7 +82,8 @@ def plot_axis(group, allow_partial):
     for j,(row,value) in enumerate(zip(rows,deltas)):
         if row['state'] == 'complete':
             axes[1].scatter(j,value,s=75,color='#19647e',zorder=3)
-            axes[1].annotate(f'{value:+.1f}',(j,value),xytext=(0,8),
+            shown = 0. if abs(value) < .05 else value
+            axes[1].annotate(f'{shown:+.1f}',(j,value),xytext=(0,8),
                              textcoords='offset points',ha='center',fontsize=9)
         else:
             marker = '不可行' if row['state']=='infeasible' else '待求解'
@@ -90,7 +91,8 @@ def plot_axis(group, allow_partial):
     axes[1].axhline(0,color='#6c7880',lw=1)
     finite = np.array([v for v in deltas if np.isfinite(v)])
     scale=max(1.,float(np.max(abs(finite))))
-    axes[1].set(ylim=(-1.2*scale,1.4*scale),title='相对1倍系数的采购目标差额',
+    low = -0.08*scale if np.min(finite) >= -1e-4 else -1.2*scale
+    axes[1].set(ylim=(low,1.2*scale),title='相对1倍系数的采购目标差额',
                 ylabel='SCED目标差额 / 元')
     for ax in axes:
         ax.set_xticks(x,[f'{row[field]:g}' for row in rows])
@@ -135,8 +137,8 @@ def plot_joint(allow_partial):
         ax.text(j,i,label,ha='center',va='center',fontsize=10,color=color)
     ax.set_xticks(range(len(bs)),[f'{x:g}' for x in bs])
     ax.set_yticks(range(len(av)),[f'{x:g}' for x in av])
-    ax.set(xlabel='迁移带宽系数',ylabel='目的端机组备用可用量系数',
-           title='带宽与接收侧可用量共同作用'+('（部分结果）' if partial else ''))
+    ax.set(xlabel='迁移带宽系数',ylabel='联合体机组配套申报上限系数',
+           title='带宽与配套申报量共同作用'+('（部分结果）' if partial else ''))
     fig.colorbar(image,ax=ax,label='联合体虚拟备用中标量 / MWh')
     fig.text(.08,.015,'区域3正备用需求固定105 MW；灰色单元无可比中标数值。',fontsize=9,color='#465765')
     fig.tight_layout(rect=(0,.05,1,1))

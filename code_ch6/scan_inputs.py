@@ -26,16 +26,13 @@ def transform_inputs(base, changes):
                          for link in data['links']]
     if 'destination_reserve_factor' in factors:
         f = factors['destination_reserve_factor']
-        destination_regions = {data['regions'][data['centers'][u]['bus']]
-                               for m in data['consortia'].values() for u in m['destination']}
-        data['generators'] = [replace(g, reserve_up_MW=min(g.pmax, g.reserve_up_MW*f))
-                              if g.region in destination_regions else g
-                              for g in data['generators']]
+        # Scale consortium generator offer availability only. Scaling every
+        # generator's direct-up limit in the receiving area makes the area
+        # reserve requirement infeasible before the consortium is tested.
         capacities = {g.name: g.pmax for g in data['generators']}
         for offer in data['go_offers']:
             offer['capacity_MW'] = min(capacities[offer['generator']], offer['capacity_MW']*f)
-        # Physical energy capacity, ramping and common headroom remain unchanged.
-        # This is reserve-offer availability, not a physical generator outage.
+        # Direct reserve, energy capacity, ramping and common headroom remain unchanged.
     if 'reserve_demand_factor' in factors:
         f = factors['reserve_demand_factor']
         # Vary the source area's upward product only; wind box is held fixed.
