@@ -21,6 +21,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--time-limit',type=float,default=180)
     parser.add_argument('--threads',type=int,default=4)
+    parser.add_argument('--lp-method',type=int,choices=(-1,0,1,2,3),default=-1,
+                        help='Gurobi root LP Method; 1 is dual simplex')
     parser.add_argument('--run-id',default='S1_joint_DR')
     args=parser.parse_args()
     if args.time_limit<=0 or args.threads<1:
@@ -58,6 +60,7 @@ def main():
     LOGS.mkdir(parents=True,exist_ok=True)
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
         m.Params.TimeLimit=args.time_limit;m.Params.Threads=args.threads;m.Params.MIPGap=.001
+        m.Params.Method=args.lp_method
         m.Params.FeasibilityTol=1e-9;m.Params.LogFile=str(LOGS/f'{tag}.log')
         uc,uc_cost,_=add_unit_commitment(m,gens,96,s)
         for g in gens:
@@ -83,7 +86,10 @@ def main():
                 baseline_rate_tasks_h={(r.center,int(r.t),int(r['sample'])):r.baseline_rate_tasks_per_h
                                        for _,r in sp.iterrows()},
                 deadline=95,confidence=.9,risk_limit_tasks=settings['risk_limit_tasks'],
-                down_cap_MW={t:cap for t in range(96)},
+                # Only the declared DR event can earn/produce downward response.
+                # Unpaid hours may carry rebound, but cannot provide free cuts.
+                down_cap_MW={t:(cap if t in settings['DR_paid_periods'] else 0.)
+                             for t in range(96)},
                 up_cap_MW={t:cap for t in range(96)},
                 down_price={(u,t):(settings['DR_down_price_CNY_MWh']
                               if t in settings['DR_paid_periods'] else 0.)
@@ -143,7 +149,8 @@ def main():
         m.optimize(callback)
         status=dict(scenario='S1',run_id=tag,scope='Endogenous network-coupled DR procurement',
                     solver_status=m.Status,sol_count=m.SolCount,SCUC_runtime_s=m.Runtime,
-                    time_limit_s=args.time_limit,variables=m.NumVars,constraints=m.NumConstrs,
+                    time_limit_s=args.time_limit,threads=args.threads,lp_method=args.lp_method,
+                    variables=m.NumVars,constraints=m.NumConstrs,
                     input_sha256=provenance,model_source_sha256=source_provenance,
                     exports_complete=False)
         if m.SolCount:

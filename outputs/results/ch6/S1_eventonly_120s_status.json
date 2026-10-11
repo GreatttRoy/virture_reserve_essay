@@ -1,0 +1,49 @@
+{
+  "scenario": "S1",
+  "run_id": "S1_eventonly_120s",
+  "scope": "Endogenous network-coupled DR procurement",
+  "solver_status": 2,
+  "sol_count": 2,
+  "SCUC_runtime_s": 62.63442802429199,
+  "time_limit_s": 120.0,
+  "threads": 4,
+  "lp_method": 1,
+  "variables": 175455,
+  "constraints": 316875,
+  "input_sha256": {
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "task_samples.csv": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "market_research_settings.json": "5354b6016208508ef13372b9868286229940a578887d3ca47c233e6523b8abec",
+    "baseline_calibration_dispatch.csv": "b631e8017b676c3766490c88e652dfd58e75bb7433a69b87668d672485e0b31c"
+  },
+  "model_source_sha256": {
+    "run_s1_joint_dr.py": "d704f54ee6d3ca4679a56126fb349b03b7b1be45fedb56297424080292db6718",
+    "demand_response.py": "cb64f0f6db954370fe4da34a54344b7521e17643a728fc4db0670b396c5d0c47",
+    "task_queue.py": "8bdf9af008572ade2b249fe6d8d4635e0338890fccb3e70efd2e26d7c3ff3b30",
+    "unit_commitment.py": "cf348036a906c0e1fc9ae6895b01f2d5c774aa297e8f809608a3023dc4b014e0",
+    "robust_network.py": "146624e1fae0e608811707b676ada4924bf75a1e8dd19ec671befd70faad4aee",
+    "scaling.py": "bc39ede3bedb7f86a30179f4d347acae83235a134d20a9e6473d287504c58810"
+  },
+  "exports_complete": true,
+  "SCUC_gap": 0.0,
+  "SCUC_objective_CNY": 3461096.177331308,
+  "SCUC_best_bound_CNY": 3461096.177331308,
+  "incumbent_DR_compensation_CNY": 1419.2487455160335,
+  "incumbent_DR_paid_reduction_MWh": 7.096243727580168,
+  "SCED_status": 2,
+  "SCED_runtime_s": 19.797138929367065,
+  "SCED_objective_CNY": 3461096.1773313186,
+  "DR_compensation_CNY": 1419.248745512647,
+  "energy_and_reserve_objective_CNY": 3459676.928585806,
+  "DR_paid_reduction_MWh": 7.096243727563235,
+  "export_sha256": {
+    "DR_trajectory": "69b156ccfd0ebf62e7c1b9dbfdbbe74e9b1591496c5f9f6cfc2a77690b7c7c9d",
+    "prices": "988f6a9d24c8fe2f565ec57910324f24e7607871cdeae8edebc000e985272427",
+    "dispatch": "5aca39b5eb68b549a6f488c6b4bb6b53f8797f56a3b502d331a2c08fea07e798"
+  }
+}

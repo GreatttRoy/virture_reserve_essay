@@ -1,0 +1,12 @@
+﻿kind,name,value_CNY,unit
+system,S0_fixed_load,3468992.5270497343,CNY
+system,S1_energy_reserve,3459676.928585806,CNY
+system,S1_DR_compensation,1419.248745512647,CNY
+system,S1_joint_total,3461096.1773313186,CNY
+difference,S0_minus_S1_joint,7896.349718415644,CNY
+pool,CRVRC-1_endogenous_S1_DR,982.8175000660372,CNY
+pool,CRVRC-1_independent_DR_outside_option,3624.371900011655,CNY
+pool,CRVRC-2_endogenous_S1_DR,262.11769568262406,CNY
+pool,CRVRC-2_independent_DR_outside_option,3918.077900094074,CNY
+pool,CRVRC-3_endogenous_S1_DR,174.31354976398598,CNY
+pool,CRVRC-3_independent_DR_outside_option,3685.111100164835,CNY

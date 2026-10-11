@@ -73,9 +73,10 @@ def main():
     axes[0].legend(frameon=False,fontsize=8)
     names=pools.consortium.tolist();x=np.arange(len(names));w=.36
     axes[1].bar(x-w/2,[down[n] for n in names],width=w,color='#19647e',label='下调')
-    axes[1].bar(x+w/2,[up[n] for n in names],width=w,color='#d98731',label='回补')
-    axes[1].set(title='各资源池下调与回补电量',ylabel='电量 / MWh')
-    axes[1].set_xticks(x,names);axes[1].legend(loc='lower right',frameon=False)
+    axes[1].bar(x+w/2,[up[n] for n in names],width=w,color='#d98731',label='前移/回补')
+    axes[1].set(title='各资源池下调与时移电量',ylabel='电量 / MWh')
+    axes[1].set_xticks(x,names)
+    axes[1].legend(loc='upper center',bbox_to_anchor=(.5,-.12),ncol=2,frameon=False)
     bars=axes[2].bar(names,[income[n] for n in names],color='#19647e')
     for bar in bars:
         axes[2].annotate(f'{bar.get_height():.0f}',(bar.get_x()+bar.get_width()/2,bar.get_height()),
