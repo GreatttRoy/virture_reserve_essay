@@ -1,0 +1,25 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "deadline_period": 63,
+  "reserve_demand_factor": 1.0,
+  "scope": "Fixed no-migration task baseline; separates nominal UC from wind-box/sample-network feasibility",
+  "load_t63_MW": 796.5918016414314,
+  "load_t64_MW": 302.83363615586353,
+  "wind_t63_MW": 10.211192930780562,
+  "wind_t64_MW": 11.022680412371134,
+  "required_generation_drop_MW": 494.5696529671584,
+  "generous_downward_transition_bound_MW": 350.0,
+  "fixed_baseline_transition_ruled_out": true,
+  "transition_bound_scope": "Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods 63 to 64",
+  "task_samples_sha256": "fcf74a788302d1a99111e2a475949bdeb1d34049e4e13c815e7a016d23a365dd",
+  "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+  "stages": [
+    {
+      "stage": "nominal_96period_UC",
+      "solver_status": 3,
+      "solutions": 0,
+      "runtime_s": 0.09511709213256836,
+      "objective_CNY": null
+    }
+  ]
+}

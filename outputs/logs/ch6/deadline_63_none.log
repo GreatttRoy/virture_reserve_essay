@@ -1,0 +1,63 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 05:10:10 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/deadline_63_none.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  90
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 456033 rows, 110613 columns and 5586829 nonzeros (Min)
+Model fingerprint: 0x9ea23b5f
+Model has 6144 linear objective coefficients
+Variable types: 108309 continuous, 2304 integer (2304 binary)
+Coefficient statistics:
+  Matrix range     [7e-05, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 94103 rows and 66907 columns
+Presolve time: 1.61s
+
+Explored 0 nodes (0 simplex iterations) in 2.03 seconds (2.19 work units)
+Thread count was 1 (of 10 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+User-callback calls 529, time in user-callback 0.00 sec
+Set parameter TimeLimit to value 60
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+
+Computing Irreducible Inconsistent Subsystem (IIS)...
+
+           Constraints          |            Bounds           |  Runtime
+      Min       Max     Guess   |   Min       Max     Guess   |
+--------------------------------------------------------------------------
+        0    447873         -         0     79125         -           0s
+        0    447873         -         0     79125         -          60s
+        0    432138         -         0     79125         -          73s
+        0    432138         -         0     79125         -          73s
+
+Non-minimal IIS computed: 432138 constraints, 79125 bounds
+IIS runtime: 72.88 seconds (179.98 work units)

@@ -1,0 +1,8 @@
+{
+  "source": "outputs/logs/ch6/diag_demand3p5_fixed_incumbent.sol",
+  "source_sha256": "5ffca0647827f1a2e19c152a1e19aa53ab0524c1f28c3182ab5b1f56831d3541",
+  "output": "outputs/logs/ch6/diag_demand3p5_fixed_integer_only.sol",
+  "output_sha256": "6faea1c334132828817df11f86adc8edf22d09b6797101e6bb44a1b34511322a",
+  "binary_entries": 2328,
+  "meaning": "Candidate integer start only; Gurobi must validate feasibility in each changed case"
+}

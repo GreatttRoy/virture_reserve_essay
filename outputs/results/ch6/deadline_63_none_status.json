@@ -1,0 +1,31 @@
+{
+  "scenario": "S3",
+  "run_id": "deadline_63_none",
+  "input_case_id": "deadline_63",
+  "sensitivity_changes": {
+    "deadline_period": 63,
+    "reserve_demand_factor": 3.5,
+    "active_consortia": []
+  },
+  "active_consortia": [],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 3,
+  "sol_count": 0,
+  "time_limit_s": 90.0,
+  "SCUC_runtime_s": 2.031599998474121,
+  "variables": 110613,
+  "constraints": 456033,
+  "offer_file": "deadline_63_DCO_offer_candidates.csv",
+  "offer_sha256": "d1afc69d73b4b36c19b090f451d2bb26742dba74fdc27c67662e4ba74a2d90df",
+  "task_samples_file": "deadline_inputs/task_samples_deadline_63.csv",
+  "task_samples_sha256": "fcf74a788302d1a99111e2a475949bdeb1d34049e4e13c815e7a016d23a365dd",
+  "dr_metrics_file": "deadline_63_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "6f009187503d1d42a4132c421fadbc56499d5997fd34955f8e4112b628eab231",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": null,
+  "mip_start_sha256": null,
+  "exports_complete": false,
+  "next_action": "DIAGNOSE_INFEASIBILITY"
+}

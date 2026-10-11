@@ -1,0 +1,93 @@
+"""Locate whether early-deadline infeasibility appears before full consortium coupling."""
+import argparse
+import json
+
+import gurobipy as gp
+from gurobipy import GRB
+
+from .calibrate_baseline import inputs
+from .common import RESULTS, Progress, sha256, write_json
+from .robust_network import add_robust_network
+from .unit_commitment import Generator, add_unit_commitment
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deadline-period", type=int, default=63)
+    parser.add_argument("--baseline-task", action="store_true", help="Use the original deadline-95 sample as a control")
+    parser.add_argument("--reserve-demand-factor", type=float, default=1.)
+    parser.add_argument("--time-limit", type=float, default=90.)
+    args = parser.parse_args()
+    if args.deadline_period != 63 or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
+        parser.error("This diagnostic currently uses the prepared deadline-63 sample and positive bounds")
+    task_path = RESULTS / ("task_samples.csv" if args.baseline_task else
+                           "deadline_inputs/task_samples_deadline_63.csv")
+    s, _, regions, ptdf, limits, loads, forecast, errors, samples = inputs(task_path)
+    saved = RESULTS / "calibrated_generator_candidates.json"
+    gens = [Generator(**{**item, "energy_segments": tuple(tuple(x) for x in item["energy_segments"])})
+            for item in json.loads(saved.read_text(encoding="utf-8"))]
+    tag = f'{"baseline" if args.baseline_task else "deadline63"}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
+    progress = Progress(4, f"{tag}分层网络诊断")
+    load_63 = sum(loads[n, 63, 0, "0"] for n in regions) * s.power_MW
+    load_64 = sum(loads[n, 64, 0, "0"] for n in regions) * s.power_MW
+    wind_63 = sum(forecast.get((n, 63), 0) for n in regions) * s.power_MW
+    wind_64 = sum(forecast.get((n, 64), 0) for n in regions) * s.power_MW
+    required_generation_drop = (load_63 - wind_63) - (load_64 - wind_64)
+    possible_generation_drop_bound = sum(max(g.ramp_down_MW_h * s.dt_h, g.pmin) for g in gens)
+    progress.step(f"63→64时段所需降出力 {required_generation_drop:.2f} MW，逐台宽松上界 {possible_generation_drop_bound:.2f} MW")
+    rows = []
+    with gp.Env(params={"OutputFlag": 0}) as env, gp.Model(tag, env=env) as m:
+        m.Params.TimeLimit = args.time_limit
+        m.Params.Threads = 4
+        m.Params.MIPGap = .001
+        uc, cost, _ = add_unit_commitment(m, gens, 96, s)
+        for g in gens:
+            for t in range(96):
+                uc["paired"][g.name, t].UB = 0
+        progress.step("读取相应截止时段的基线负荷与同一机组初态")
+        for t in range(96):
+            injection = {n: gp.quicksum(uc["power"][g.name, t] for g in gens if g.bus == n)
+                         + forecast.get((n, t), 0) - loads[n, t, 0, "0"] for n in regions}
+            m.addConstr(gp.quicksum(injection.values()) == 0)
+            for a in (1, 2, 3):
+                up_need = 35 * args.reserve_demand_factor if a == 3 else 5
+                m.addConstr(gp.quicksum(uc["up"][g.name, t] for g in gens if g.region == a) >= up_need / s.power_MW)
+                m.addConstr(gp.quicksum(uc["down"][g.name, t] for g in gens if g.region == a) >= 5 / s.power_MW)
+            for line, (lower, upper) in limits.items():
+                flow = gp.quicksum(ptdf[line, n] * injection[n] for n in regions)
+                m.addConstr(flow >= lower / s.power_MW)
+                m.addConstr(flow <= upper / s.power_MW)
+        m.setObjective(cost)
+        m.optimize()
+        rows.append(dict(stage="nominal_96period_UC", solver_status=m.Status,
+                         solutions=m.SolCount, runtime_s=m.Runtime,
+                         objective_CNY=m.ObjVal * s.money_CNY if m.SolCount else None))
+        progress.step(f"96时段名义网络UC状态 {m.Status}、可行解 {m.SolCount}")
+        if m.SolCount:
+            add_robust_network(m, gens, uc, 96, samples, ["0"], list(regions), regions, ptdf,
+                               {line: (lower/s.power_MW, upper/s.power_MW)
+                                for line, (lower, upper) in limits.items()},
+                               forecast, errors, loads, s)
+            m.optimize()
+            rows.append(dict(stage="fixed_baseline_robust_network", solver_status=m.Status,
+                             solutions=m.SolCount, runtime_s=m.Runtime,
+                             objective_CNY=m.ObjVal * s.money_CNY if m.SolCount else None))
+            progress.step(f"加入风电盒与样本网络后状态 {m.Status}、可行解 {m.SolCount}")
+        else:
+            progress.step("名义跨时段模型未得可行解，鲁棒阶段未启动")
+    write_json(RESULTS / f"{tag}_diagnostic.json", dict(
+        status="DIAGNOSTIC_ONLY", deadline_period=95 if args.baseline_task else args.deadline_period,
+        reserve_demand_factor=args.reserve_demand_factor,
+        scope="Fixed no-migration task baseline; separates nominal UC from wind-box/sample-network feasibility",
+        load_t63_MW=load_63, load_t64_MW=load_64,
+        wind_t63_MW=wind_63, wind_t64_MW=wind_64,
+        required_generation_drop_MW=required_generation_drop,
+        generous_downward_transition_bound_MW=possible_generation_drop_bound,
+        fixed_baseline_transition_ruled_out=bool(required_generation_drop > possible_generation_drop_bound + 1e-7),
+        transition_bound_scope="Per-unit max of stay-on 15-min ramp-down and shutdown pmin drop; a necessary bound only for fixed baseline at periods 63 to 64",
+        task_samples_sha256=sha256(task_path), calibrated_generators_sha256=sha256(saved),
+        stages=rows))
+
+
+if __name__ == "__main__":
+    main()

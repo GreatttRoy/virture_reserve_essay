@@ -19,13 +19,16 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--scenario',choices=['S2','S3'],required=True)
     parser.add_argument('--changes-json',help='JSON object of supported sensitivity factors relative to chosen scenario')
     parser.add_argument('--run-id',help='Separate result prefix, required for sensitivity cases')
+    parser.add_argument('--input-case-id',help='Reuse a validated task/DR/offer input case under a distinct output run id')
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
     parser.add_argument('--time-limit',type=float,help='Bound this local SCUC attempt in seconds')
     parser.add_argument('--mip-start',type=Path,help='Existing Gurobi .sol file used only as a candidate MIP start')
     parser.add_argument('--export-time-limited-incumbent',action='store_true',
                         help='If time expires with a feasible MIP solution, export fixed-integer SCED with the MIP gap clearly recorded')
+    parser.add_argument('--skip-iis',action='store_true',help='Skip the time-consuming IIS attempt after a proven-infeasible diagnostic run')
     parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
+    case_id=args.input_case_id or tag
     if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
     if args.time_limit is not None and (not math.isfinite(args.time_limit) or args.time_limit<=0):
         parser.error('--time-limit must be finite and positive')
@@ -34,6 +37,7 @@ def main():
     if args.mip_start is not None and args.mip_start.resolve()==(LOGS/f'{tag}_incumbent.sol').resolve():
         parser.error('--mip-start cannot be the same path as this run\'s incumbent output')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',case_id):parser.error('Invalid input case id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
@@ -53,6 +57,8 @@ def main():
         parser.error('Combined task-load, deadline and CVaR changes need a separately prepared joint case')
     if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')) and args.scenario!='S3':
         parser.error('Case-specific DCO revaluation is currently prepared for S3 only')
+    if args.input_case_id and not any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')):
+        parser.error('--input-case-id requires a case-specific revalued input axis')
     task_path=(task_samples_for_factor(changes['task_load_factor']) if 'task_load_factor' in changes
                else task_samples_for_deadline(changes['deadline_period']) if 'deadline_period' in changes
                else RESULTS/'task_samples.csv')
@@ -61,10 +67,10 @@ def main():
         if 'risk_limit_fraction' in changes else (None,None))
     risk_manifest_sha256=(sha256(RESULTS/'risk_limit_cases.csv')
         if 'risk_limit_fraction' in changes else None)
-    dr_path=RESULTS/(f'{tag}_DR_pool_metrics.csv' if any(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))
+    dr_path=RESULTS/(f'{case_id}_DR_pool_metrics.csv' if any(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))
                     else 'DR_pool_metrics.csv')
     if any(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction')):
-        dr_status_path=RESULTS/f'{tag}_DR_pool_status.json'
+        dr_status_path=RESULTS/f'{case_id}_DR_pool_status.json'
         if not dr_status_path.is_file() or not dr_path.is_file():
             parser.error('Complete this task-load case DR outside option before market clearing')
         dr_status=json.loads(dr_status_path.read_text(encoding='utf-8'))
@@ -77,10 +83,10 @@ def main():
                 or dr_status.get('task_samples_sha256')!=sha256(task_path)
                 or dr_status.get('metrics_sha256')!=sha256(dr_path)):
             parser.error('Task-load DR outside option or its source inputs changed')
-    offer_path=RESULTS/(f'{tag}_DCO_offer_candidates.csv' if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction'))
+    offer_path=RESULTS/(f'{case_id}_DCO_offer_candidates.csv' if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction'))
                         else 'DCO_offer_candidates.csv')
     if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')):
-        prepared=RESULTS/f'{tag}_offer_generation_status.json'
+        prepared=RESULTS/f'{case_id}_offer_generation_status.json'
         if not offer_path.exists() or not prepared.exists():
             parser.error('Regenerate this case\'s DCO offers before the market solve')
         provenance=json.loads(prepared.read_text(encoding='utf-8'))
@@ -131,7 +137,7 @@ def main():
             if where==GRB.Callback.MIP and time.monotonic()-last[0]>15:
                 print(f'[{tag}] 用时 {model.cbGet(GRB.Callback.RUNTIME):.1f}s，界 {model.cbGet(GRB.Callback.MIP_OBJBND):.7g}，目标 {model.cbGet(GRB.Callback.MIP_OBJBST):.7g}',flush=True);last[0]=time.monotonic()
         m.optimize(callback)
-        status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,
+        status=dict(scenario=args.scenario,run_id=tag,input_case_id=case_id,sensitivity_changes=changes,
                     active_consortia=data.get('active_consortia',sorted(data['consortia'])),
                     inactive_center_policy=inactive_policy,
                     bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
@@ -150,8 +156,11 @@ def main():
         if not m.SolCount:
             status['next_action']='DIAGNOSE_INFEASIBILITY' if m.Status==GRB.INFEASIBLE else 'REVIEW_SOLVE_LIMIT_BEFORE_RETRY'
             write_json(RESULTS/f'{tag}_status.json',status)
-            if m.Status==GRB.INFEASIBLE:
+            if m.Status==GRB.INFEASIBLE and not args.skip_iis:
                 m.Params.TimeLimit=60;m.computeIIS();m.write(str(LOGS/f'{tag}.ilp'))
+            elif m.Status==GRB.INFEASIBLE:
+                status['iis_skipped']=True
+                write_json(RESULTS/f'{tag}_status.json',status)
             return
         status.update(objective_CNY=m.ObjVal*s.money_CNY,gap=m.MIPGap)
         try:

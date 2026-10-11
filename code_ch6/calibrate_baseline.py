@@ -10,7 +10,7 @@ from .robust_network import add_robust_network
 from .scaling import Scales,fixed_integer_dispatch
 
 
-def inputs():
+def inputs(task_samples_path=None):
     cfg=config();s=Scales();T=96
     df=pd.read_csv(RESULTS/'generator_candidates.csv').fillna('')
     gens=[]
@@ -29,7 +29,7 @@ def inputs():
     # other branches at 150 MW. Do not overwrite the raw case14 placeholders.
     limits={int(r.line):(-30.,30.) if r.is_region3_cut else (-150.,150.) for _,r in branches.iterrows()}
     centers=pd.read_csv(RESULTS/'centers.csv').set_index('center')
-    samples=pd.read_csv(RESULTS/'task_samples.csv');E=sorted(samples['sample'].unique())
+    samples=pd.read_csv(task_samples_path or RESULTS/'task_samples.csv');E=sorted(samples['sample'].unique())
     loads={(int(r.bus),t,e,'0'):r.original_other_load_MW/s.power_MW for _,r in bus.iterrows() for t in range(T) for e in E}
     for _,r in samples.iterrows():
         c=centers.loc[r.center]
