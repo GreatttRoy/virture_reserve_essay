@@ -49,6 +49,8 @@
 
 `python -m code_ch6.plot_dr_network_check` 从已保存的 S0、固定 DR 网络校核及资源池结果生成 `outputs/Figures/ch6/S0_S1_DR_network_check.png`、PDF、来源哈希清单和 `outputs/results/ch6/S0_S1_DR_network_metrics.csv`。只复绘与复核已有 CSV，不重新求解。图中的采购目标差额与 DR 外部补偿为不同口径，不能合计为社会净成本。
 
+`python -m code_ch6.prepare_task_load_scan` 在保持任务单位电耗、处理上限和 96 时段截止不变的条件下，按 0.5、1、1.5、3、4 倍重建各中心的单批任务样本及无迁移基线，逐中心检查任务守恒与处理上限。`outputs/results/ch6/task_load_inputs/` 为输入候选文件，`task_load_input_scan_metrics.csv` 记录截止损失和哈希。4 倍名义样本已有截止损失，不满足当前联合模型的名义零损失约束；其余点也必须先重新优化对应 DR 外部选择与 DCO 报价，不能直接复用基准报价出清。此步骤未完成任务负载敏感性求解。
+
 迁移能耗费用敏感性须逐点重算DCO可行报价，不能沿用基准报价。以下示例为0.5倍双端传输能耗；2倍点将`0p5`和`0.5`替换为`2`。每次报价生成显示三组各96个候选的进度，随后单工况SCUC/SCED有900秒上限和求解日志。DR没有迁移，外部收益输入保持不变。
 
 ```sh

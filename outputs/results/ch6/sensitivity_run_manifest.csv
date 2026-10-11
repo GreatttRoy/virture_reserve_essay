@@ -15,10 +15,10 @@ reserve_demand_factor_1,one_factor,reserve_demand_factor,1,0,PLANNED_NOT_EXECUTE
 reserve_demand_factor_1.25,one_factor,reserve_demand_factor,1.25,0,PLANNED_NOT_EXECUTED
 reserve_demand_factor_1.5,one_factor,reserve_demand_factor,1.5,0,PLANNED_NOT_EXECUTED
 task_load_factor_0.5,one_factor,task_load_factor,0.5,1,PLANNED_NOT_EXECUTED
-task_load_factor_0.75,one_factor,task_load_factor,0.75,1,PLANNED_NOT_EXECUTED
 task_load_factor_1,one_factor,task_load_factor,1,1,PLANNED_NOT_EXECUTED
-task_load_factor_1.25,one_factor,task_load_factor,1.25,1,PLANNED_NOT_EXECUTED
 task_load_factor_1.5,one_factor,task_load_factor,1.5,1,PLANNED_NOT_EXECUTED
+task_load_factor_3,one_factor,task_load_factor,3,1,PLANNED_NOT_EXECUTED
+task_load_factor_4,one_factor,task_load_factor,4,1,PLANNED_NOT_EXECUTED
 migration_cost_factor_0,one_factor,migration_cost_factor,0,1,PLANNED_NOT_EXECUTED
 migration_cost_factor_0.5,one_factor,migration_cost_factor,0.5,1,PLANNED_NOT_EXECUTED
 migration_cost_factor_1,one_factor,migration_cost_factor,1,1,PLANNED_NOT_EXECUTED

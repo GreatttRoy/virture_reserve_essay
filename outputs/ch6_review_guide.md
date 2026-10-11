@@ -18,6 +18,8 @@
 7. **外生加成五点扫描。** 看`outputs/Figures/ch6/server_scan_markup.png`及`outputs/results/ch6/server_scan_markup_metrics.csv`。系数0、0.5、1、1.5、2下，CRVRC-1/2均分别中标36/9 MWh，CRVRC-3均未中标；相对1倍采购目标差额为−450、−225、0、+225、+450元。右下角GO利润仅以报价成本为代理，CRVRC-2曲线有正有负，不能当成真实增发利润。左下角DCO相对DR差额五点均小于零。核对各点`member_economics.csv`、`reserve.csv`及`independent_audit.json`。
 8. **迁移能耗费用三点扫描。** 看`outputs/Figures/ch6/migration_energy_scan.png`及`outputs/results/ch6/migration_energy_scan_metrics.csv`。0.5、1、2倍双端传输能耗分别使用独立重算的DCO报价；核对`migration_energy_0p5_offer_generation_status.json`、`migration_energy_2_offer_generation_status.json`的样本、DR和报价哈希，及对应`independent_audit.json`的迁移费用误差。三个点CRVRC-1/2均中标36/9 MWh，采购目标差额依次为−91.50、0、+182.99元；成本上升尚未压缩中标容量。右下角DCO相对DR差额均为负且非单调。该维度只改变模型中的双端传输电耗费用，不等于同时改变截止风险或机会成本。
 
+**任务负载待出清输入。** `outputs/results/ch6/task_load_input_scan_metrics.csv` 和 `task_load_input_scan_provenance.json` 对应 `task_load_inputs/` 五组候选样本；目前只验证了按样本放缩初始任务量、重排无迁移基线后的任务守恒及处理上限。4 倍点名义样本尚有 5,808,000 任务未在截止前完成，按现有名义零损失模型不可直接出清。其余点仍需各自重算 DR 外部选择与 DCO 报价后求解；不得把本输入表写成已完成的敏感性结果。
+
 ## 审阅输入与模型的关键文件
 
 | 审阅问题 | 人工应打开的文件 | 应核对的内容 |
