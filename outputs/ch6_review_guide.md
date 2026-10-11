@@ -13,6 +13,7 @@
 ## 先核对论文中已写的三组观察
 
 0. **S0 与固定 DR 轨迹的 S1 网络校核。** 看 `outputs/Figures/ch6/S0_S1_DR_network_check.png` 和同名 PDF；核对 `outputs/results/ch6/S0_S1_DR_network_metrics.csv` 与 `baseline_calibration_status.json`、`DR_network_status.json`、`DR_pool_metrics.csv`、`DR_pool_trajectory.csv`。两组均为 96 时段、21 样本的最优状态；名义样本下调与回补各 56.14 MWh，DR 补偿合计 11,227.56 元，网络采购目标比 S0 高 7,317.41 元。该图将两种费用分别展示；不能相加为社会净成本，亦不能把固定外部 DR 轨迹的网络校核写成统一市场内生 S1。图表来源及 SHA256 见 `outputs/Figures/ch6/S0_S1_DR_network_check_manifest.csv`。新增 `S0_S1_DR_independent_audit.json` 应为 PASS：24,192 条轨迹的任务守恒、中心处理上限、资源池容量、名义补偿和等量回补误差均接近零；两份网络状态文件各列出 7/9 个当前匹配的输入哈希。审计没有独立重建鲁棒网络约束，人工仍须核对两组 Gurobi 最优状态、96 时段和 21 样本，以及图注中的固定轨迹限定。
+   **内生 S1 的限时诊断另行核对。** `outputs/results/ch6/S1_joint_DR_status.json` 与 `outputs/logs/ch6/S1_joint_DR.log` 记录三资源池 DR 与归一化 SCUC、风电盒电网络的联合模型。180 s 时有 2 个整数可行解，最好可行目标 3,468,992.53 元、下界 3,434,000.45 元、间隙 1.0087%，未达 0.1% 阈值；未导出固定整数 SCED、DR 轨迹和价格。日志哈希已写入状态文件。人工应核对 `exports_complete=false`，不得将这组限时可行目标视为正式 S1，亦不得把它与固定轨迹图的 11,227.56 元补偿相加。
 1. **S2 与 S3 为零中标。** 看 `outputs/Figures/ch6/baseline_bandwidth_fixed_outcome.png`；再看 `outputs/results/ch6/diag_baseline_bw0p1_fixed_reserve.csv` 与 `diag_demand1_fixed_reserve.csv` 中三个联合体的逐时中标量是否全为零。核对 `diag_baseline_bw0p1_fixed_status.json`、`diag_demand1_fixed_status.json` 的SCUC/SCED状态、gap和目标值。论文只写“此参数下带宽变化未使联合体中标”，不写带宽没有价值。
 2. **区域3正备用需求离散诊断。** 先看 `outputs/Figures/ch6/demand_scan.png`：35、70、87.5 MW为零中标，105 MW为10 MWh，122.5/124.25 MW分别为45/48.5 MWh；126.875、131.25、140 MW不可行。点之间未求解，不可插值。逐点见对应`status.json`、`reserve.csv`和`independent_audit.json`。三倍需求看 `outputs/Figures/ch6/diag_demand3_bw1_fixed_market_diagnostic.png`，然后核对`diag_demand3_bw1_fixed_member_economics.csv`：DCO净收入1034.69元，低于对应DR外部选择3624.37元；GO报价成本代理利润约9.89元。3.5倍点CRVRC-2首次取得9 MWh，3.55倍点为12.5 MWh；两点DCO收益仍低于DR，3.55倍点CRVRC-2 GO报价成本代理利润为负。不能称该代理数为实际利润。
 3. **高需求不可行。** 看 `diag_demand3p625_fixed_status.json`、`diag_demand3p75_fixed_status.json`和`diag_demand4_fixed_status.json`：SCUC状态3、零可行解。本机IIS诊断文件较大，未随本次结果提交；物理原因尚未独立确认。将其标为不可行工况；禁止在成本曲线中填零。
@@ -58,7 +59,7 @@
 
 九维逐项证据与剩余工作见 `outputs/ch6_experiment_coverage.md`，对应CSV为 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；生成脚本按状态、SCED和独立审计核验，来源哈希见同名前缀 manifest JSON。此表只汇总代表性离散点，不替代每张图的人工视觉检查。
 
-- 高备用需求下八种联合体成员集合已完成同口径出清及审计；仍需补齐基准需求下全部成员集合的对照，以及S1统一市场内生结算。当前S0/S1是网络校准与独立DR资源池收益，不能据此称四场景全部闭环。
+- 高备用需求下八种联合体成员集合已完成同口径出清及审计；仍需补齐基准需求下全部成员集合的对照，以及S1统一市场内生结算。内生 S1 已建模但本机 180 s 只得到 1.0087% 间隙的可行解，没有 SCED；当前 S0/S1 正式证据仍是网络校准与独立 DR 资源池收益，不能据此称四场景全部闭环。
 - 尚未完成的敏感性维度、2×2联合对照的最后一个点及物理机组停运；`sensitivity_run_manifest.csv` 是原计划，不是结果。
 - 四倍需求不可行冲突解释；完整 SCED 对偶价有限差分校核。两倍和三倍需求点已通过导出CSV的逐样本迁移归属、目的端逐时配套与预算平衡独立交叉检查，但仍需独立复算全网鲁棒潮流。
 - GO真实增发成本与市场效率按相同服务质量和资源成本口径复算。当前GO利润为报价成本代理。
