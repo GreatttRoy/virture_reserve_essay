@@ -1,0 +1,18 @@
+{
+  "run_id": "deadline_63",
+  "status": "COMPLETE",
+  "migration_energy_factor": 1.0,
+  "offers": 288,
+  "attempts": 288,
+  "offer_sha256": "d1afc69d73b4b36c19b090f451d2bb26742dba74fdc27c67662e4ba74a2d90df",
+  "task_load_factor": null,
+  "deadline_period": 63,
+  "risk_limit_fraction": null,
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "task_samples_file": "deadline_inputs/task_samples_deadline_63.csv",
+  "task_samples_sha256": "fcf74a788302d1a99111e2a475949bdeb1d34049e4e13c815e7a016d23a365dd",
+  "centers_sha256": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+  "dr_metrics_file": "deadline_63_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "6f009187503d1d42a4132c421fadbc56499d5997fd34955f8e4112b628eab231"
+}

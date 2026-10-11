@@ -26,7 +26,7 @@
 
 **任务负载的 DR 诊断图。** 看 `outputs/Figures/ch6/task_load_dr_boundary.png` 和同名 PDF，再核对 `task_load_dr_boundary_metrics.csv`、四档 `task_load_*_DR_pool_status.json` 与 `task_load_dr_capacity_bounds.csv`。左侧为 0.5、1、1.5、2 倍的独立资源池 DR 最优收入，尚未网络校核；右侧为各档处理上限的必要条件。图中 3 倍“不可行”仅指已实际求解的 CRVRC-1 常规 DR；其余池由容量下界判定零风险 DR 不可能完成全部样本。来源哈希见 `task_load_dr_boundary_manifest.csv`。
 
-**截止时间的 DR 诊断图。** 看 `outputs/Figures/ch6/deadline_dr_diagnostic.png` 和同名 PDF；核对 `deadline_input_scan_metrics.csv`、`deadline_dr_capacity_bounds.csv`、五档 `deadline_*_DR_pool_status.json` 与 `deadline_dr_diagnostic_metrics.csv`。所有档位保持同一批任务量，基线处理在截止后为零；五档独立资源池 DR 收入相同，不能据此判断联合体虚拟备用对截止时间不敏感。图表来源哈希见 `deadline_dr_diagnostic_manifest.csv`。逐档 DCO 报价及 SCUC/SCED 尚未执行。
+**截止时间的 DR 诊断图。** 看 `outputs/Figures/ch6/deadline_dr_diagnostic.png` 和同名 PDF；核对 `deadline_input_scan_metrics.csv`、`deadline_dr_capacity_bounds.csv`、五档 `deadline_*_DR_pool_status.json` 与 `deadline_dr_diagnostic_metrics.csv`。所有档位保持同一批任务量，基线处理在截止后为零；五档独立资源池 DR 收入相同，不能据此判断联合体虚拟备用对截止时间不敏感。图表来源哈希见 `deadline_dr_diagnostic_manifest.csv`。截止时段 63 档已完成 288 次候选报价求解，288 条均可行，三组各 96 条；核对 `deadline_63_DCO_offer_attempts.csv`、`deadline_63_DCO_offer_candidates.csv` 与 `deadline_63_offer_generation_status.json` 的计数和哈希。该档联合出清输入校验通过，但尚未启动 SCUC/SCED；其余截止档位尚未重估报价。可行报价段数量不能替代中标量、价格或风险损失。
 
 **CVaR 绝对限额与 DR 外部选择。** 看 `outputs/results/ch6/risk_limit_cases.csv` 与 `risk_limit_cases_provenance.json`：总体 0、36,600、73,200、146,400、292,800 个任务的限额来自固定 14,640,000 个名义任务，池限额按任务量比例分配；CVaR 置信水平为 0.9。先看 `risk_dr_outside_option_summary.csv`，再核对五档 `risk_*_DR_pool_status.json` 和 `risk_*_DR_pool_metrics.csv` 的状态、输入哈希与每池实际限额。五档 DR 收入在数值精度内相同，这不是联合体风险敏感性结果。逐档 DCO 报价、联合出清、实际截止损失和市场费用仍待求解与审计。
 
