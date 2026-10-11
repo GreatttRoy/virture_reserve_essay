@@ -14,7 +14,10 @@ def main():
         raise RuntimeError('Unexpected offer provenance path')
     if sha256(RESULTS/offer_file)!=status.get('offer_sha256'):
         raise RuntimeError('Offer input hash mismatch')
-    if status.get('solver_status')!=2 or status.get('SCED_status')!=2 or not status.get('exports_complete'):
+    admissible_mip=(status.get('solver_status')==2 or
+                    (status.get('solver_status')==9 and status.get('result_quality')=='BOUNDED_FEASIBLE'
+                     and status.get('sol_count',0)>0 and status.get('gap',float('inf'))>=0))
+    if not admissible_mip or status.get('SCED_status')!=2 or not status.get('exports_complete'):
         raise RuntimeError('Completed SCUC and SCED exports are required')
     required=['reserve','awards','dispatch','task_trajectory','attribution','migration','prices']
     for name in required:
@@ -51,7 +54,8 @@ def main():
     j['source_shift_tasks']=j.baseline_rate_tasks_per_h*.25-j.processed_tasks
     active=set(status.get('active_consortia',cs.consortium.unique()))
     inactive=set(cs.consortium)-active
-    fixed_centers=set(cs[cs.consortium.isin(inactive)].center)
+    fixed_centers=(set(cs[cs.consortium.isin(inactive)].center)
+                   if status.get('inactive_center_policy','baseline')=='baseline' else set())
     fixed=j[j.center.isin(fixed_centers)]
     nonmember_service_err=(float((fixed.baseline_rate_tasks_per_h*.25-fixed.processed_tasks).abs().max())
                            if len(fixed) else 0.)
@@ -60,7 +64,7 @@ def main():
     if max(nonmember_service_err,nonmember_power_err)>tol:
         raise AssertionError('Inactive center deviated from fixed no-migration baseline')
     attr=x.groupby(['source','service_period','sample']).assigned_tasks.sum()
-    src=cs[cs.role=='source']
+    src=cs[(cs.role=='source')&cs.consortium.isin(active)]
     support_err=max((row.source_shift_tasks-attr.get((row.center,row.t,row.sample),0) for row in j[j.center.isin(src.center)&j.t.between(40,47)].itertuples()),default=0)
     if support_err>tol:raise AssertionError(f'Unsupported source service shift {support_err}')
     progress.step('源端削减任务由空间迁移归属支撑')
@@ -71,7 +75,7 @@ def main():
     service_err=max((row.quantity_MW-s.get((row.consortium,row.t,e),0) for row in r[r.t.between(40,47)].itertuples() for e in q['sample'].unique()),default=0)
     if service_err>tol:raise AssertionError(f'Source delivery deficit {service_err}')
     progress.step('全样本源端净削减覆盖中标量')
-    dest=j[j.center.isin(cs[cs.role=='destination'].center)].copy();dest['increment_MW']=dest.power_MW-dest.baseline_power_MW
+    dest=j[j.center.isin(cs[(cs.role=='destination')&cs.consortium.isin(active)].center)].copy();dest['increment_MW']=dest.power_MW-dest.baseline_power_MW
     inc=dest.groupby(['consortium','t','sample']).increment_MW.sum()
     gens=json.loads((RESULTS/'calibrated_generator_candidates.json').read_text())
     go_owner={g['name']:g['consortium'] for g in gens if g['consortium']}

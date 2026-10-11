@@ -1,0 +1,49 @@
+{
+  "scenario": "S3",
+  "run_id": "members_C2_d3p5",
+  "sensitivity_changes": {
+    "active_consortia": [
+      "CRVRC-2"
+    ],
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-2"
+  ],
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 2,
+  "time_limit_s": 90.0,
+  "SCUC_runtime_s": 40.706993103027344,
+  "variables": 144421,
+  "constraints": 476559,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/members_none_d3p5_incumbent.sol",
+  "mip_start_sha256": "89be6439f52052c930a9a3896e97bafd3b7d1bf38b06eb1217ed27f2a76f05df",
+  "exports_complete": true,
+  "objective_CNY": 3951415.280217263,
+  "gap": 0.0009957984431479083,
+  "SCED_runtime_s": 44.252238035202026,
+  "SCED_objective_CNY": 3951415.2802172634,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 4.32764934998886e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "dc49ebeaf3a36b197363733a586117d3a1d6c1006fa33608b55cc32b648256b1",
+    "reserve": "b422a7f57728a33eafa81f0b5e96064b1bc07803e819e3c39b1b7b0160ae44c7",
+    "prices": "30e7dd12123b7f1ccf9c4f297b4a46db6b8fa3e6a2159fd72b8af6435de0a35c",
+    "awards": "70de878ab6aa9cbf816eef3a6f74a79d92d9716982a60e5511a230e7582b29a4",
+    "dispatch": "832816a867561ad002dcd6483775f975109a0fc5da31da5e32272169fc4b3d41",
+    "task_trajectory": "5f69c2b6436f56fe7398b53b52ce99b9c57aeec2fef620920dc0d7da727b5483",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "759bdb3409462e83f474622142fdab09a167be2458ae84cd9f3a60b139fe24df",
+    "attribution": "87c645a6b612074ac41f3e1635569648a077cfb1776725e2172b7a7a437c4c1d"
+  }
+}

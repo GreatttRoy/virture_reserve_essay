@@ -1,0 +1,2 @@
+﻿fixed_run_id,flexible_run_id,fixed_Sced_CNY,flexible_Sced_CNY,observed_fixed_minus_flexible_CNY,conservative_lower_CNY,conservative_upper_CNY,flexible_virtual_reserve_MWh,interpretation
+members_none_d3p5,members_none_flex_d3p5,3952489.210605363,3952489.210605369,-6.05359673500061e-09,-3942.00118743442,3948.164322692901,0.0,SCHEDULING_CONTROL_ONLY

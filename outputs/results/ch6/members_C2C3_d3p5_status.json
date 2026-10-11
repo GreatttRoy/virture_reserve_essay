@@ -1,0 +1,53 @@
+{
+  "scenario": "S3",
+  "run_id": "members_C2C3_d3p5",
+  "sensitivity_changes": {
+    "active_consortia": [
+      "CRVRC-2",
+      "CRVRC-3"
+    ],
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 9,
+  "sol_count": 1,
+  "time_limit_s": 90.0,
+  "SCUC_runtime_s": 90.17614102363586,
+  "variables": 145969,
+  "constraints": 472221,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/members_C2_d3p5_incumbent.sol",
+  "mip_start_sha256": "740f7a54ecffbbe1edfd7d2bc245d0727c1354acc1635440bbf22485e852d826",
+  "exports_complete": true,
+  "objective_CNY": 3951415.280217263,
+  "gap": 0.0019118817904016988,
+  "result_quality": "BOUNDED_FEASIBLE",
+  "SCED_runtime_s": 56.804107904434204,
+  "SCED_objective_CNY": 3951415.2802172634,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 5.045408535409024e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "5c3bb444c02c9e1bb15fae9d7c860187dc783e5cfc197ede66721976ba6202b3",
+    "reserve": "3e580e17c13b488859b3754b6726a68e0698b6b9c5860c229eb35938a550698d",
+    "prices": "02c98463720d9994d23de3f0caea65a2e80456d1920061ba35c389a62a2195e9",
+    "awards": "1b716c2b86f84fa00a3eecea347f5c16b4fd448a19ceac85e99746e60df9206a",
+    "dispatch": "fe4a48d763ac2e269fb89f91ee0d458c97ac85a05957a39f51837b798cab3a5a",
+    "task_trajectory": "6ed3b66cf2db954a801c6860f2188e2b50c68f44db9fd097c3d9465610b54c1b",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "e8481f77f9eb2bc1d17fb536aa306b64a2835436031483655dc7827554cc287e",
+    "attribution": "ea2d0d64cf67df58cb9e1c41a2a7486109853d85a8d7d45e73b900248c03bd75"
+  }
+}

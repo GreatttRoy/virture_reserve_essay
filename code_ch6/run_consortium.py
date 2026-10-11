@@ -22,6 +22,8 @@ def main():
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
     parser.add_argument('--time-limit',type=float,help='Bound this local SCUC attempt in seconds')
     parser.add_argument('--mip-start',type=Path,help='Existing Gurobi .sol file used only as a candidate MIP start')
+    parser.add_argument('--export-time-limited-incumbent',action='store_true',
+                        help='If time expires with a feasible MIP solution, export fixed-integer SCED with the MIP gap clearly recorded')
     parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
     if args.threads is not None and args.threads<1:parser.error('--threads must be positive')
@@ -29,11 +31,18 @@ def main():
         parser.error('--time-limit must be finite and positive')
     if args.mip_start is not None and (not args.mip_start.is_file() or args.mip_start.suffix!='.sol'):
         parser.error('--mip-start must be an existing .sol file')
+    if args.mip_start is not None and args.mip_start.resolve()==(LOGS/f'{tag}_incumbent.sol').resolve():
+        parser.error('--mip-start cannot be the same path as this run\'s incumbent output')
     if not re.fullmatch(r'[A-Za-z0-9_-]+',tag):parser.error('Invalid run id')
     if args.changes_json and (not args.run_id or tag in ['S0','S1','S2','S3']):parser.error('Sensitivity cases need a distinct --run-id')
     changes=json.loads(args.changes_json) if args.changes_json else {}
     if not isinstance(changes,dict):parser.error('Changes must be a JSON object')
     active_members=changes.get('active_consortia')
+    inactive_policy=changes.get('inactive_center_policy','baseline')
+    if inactive_policy not in {'baseline','flexible'}:
+        parser.error('inactive_center_policy must be baseline or flexible')
+    if 'inactive_center_policy' in changes and active_members is None:
+        parser.error('inactive_center_policy requires active_consortia')
     if active_members is not None and (not isinstance(active_members,list) or
             any(not isinstance(x,str) for x in active_members)):
         parser.error('active_consortia must be a list of consortium names')
@@ -93,11 +102,11 @@ def main():
     cfg=config();s=Scales();factor=.1 if args.scenario=='S2' else 1.
     data=transform_inputs(consortium_inputs(factor,offer_path=offer_path,
         task_samples_path=task_path,deadline=deadline),
-        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period','risk_limit_fraction','active_consortia'}})
+        {k:v for k,v in changes.items() if k not in {'task_load_factor','deadline_period','risk_limit_fraction','active_consortia','inactive_center_policy'}})
     if global_risk_limit is not None:
         data['risk_limit_tasks']=global_risk_limit
     if active_members is not None:
-        data=select_active_consortia(data,active_members)
+        data=select_active_consortia(data,active_members,inactive_center_policy=inactive_policy)
     if args.validate_only:
         print(f'VALIDATED: scenario={args.scenario}, active={sorted(data["consortia"])}, task={task_path.name}, DR={dr_path.name}, offer={offer_path.name}',flush=True)
         return
@@ -124,6 +133,7 @@ def main():
         m.optimize(callback)
         status=dict(scenario=args.scenario,run_id=tag,sensitivity_changes=changes,
                     active_consortia=data.get('active_consortia',sorted(data['consortia'])),
+                    inactive_center_policy=inactive_policy,
                     bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
                     time_limit_s=m.Params.TimeLimit,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
@@ -152,9 +162,11 @@ def main():
             raise
         write_csv(RESULTS/f'{tag}_migration.csv',migration_rows)
         m.write(str(LOGS/f'{tag}_incumbent.sol'))
-        if m.Status!=GRB.OPTIMAL:
+        bounded=(m.Status==GRB.TIME_LIMIT and args.export_time_limited_incumbent)
+        if m.Status!=GRB.OPTIMAL and not bounded:
             status['next_action']='REVIEW_SOLVE_LIMIT_BEFORE_RETRY'
             write_json(RESULTS/f'{tag}_status.json',status);return
+        status['result_quality']='BOUNDED_FEASIBLE' if bounded else 'MIP_GAP_TARGET_MET'
         try:
             lp=fixed_integer_dispatch(m,time_limit=cfg['single_solve_seconds'])
         except RuntimeError as exc:
