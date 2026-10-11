@@ -16,7 +16,7 @@ from .common import LOGS, RESULTS, ROOT, sha256, write_json
 from .scan_inputs import SUPPORTED
 
 
-def cases():
+def cases(group='all'):
     out = []
     def add(group, token, changes):
         if set(changes) - SUPPORTED:
@@ -30,10 +30,26 @@ def cases():
             ('demand','3p5'):'diag_demand3p5_fixed',
             ('demand','3p55'):'diag_demand3p55_fixed',
             ('demand','3p625'):'diag_demand3p625_fixed',
+            ('availability','1'):'diag_demand3_bw1_fixed',
+            ('markup','1'):'diag_demand3p5_fixed',
+            ('joint','b0p1_a1'):'diag_demand3_bw0p1_fixed',
+            ('joint','b0p5_a1'):'server_bandwidth_0p5',
+            ('joint','b1_a0p5'):'server_availability_0p5',
+            ('joint','b1_a1'):'diag_demand3_bw1_fixed',
+            ('joint','b1_a1p5'):'server_availability_1p5',
         }
         tag = prior.get((group,token),f'server_{group}_{token}')
-        if tag == 'diag_demand3_bw1_fixed' and group == 'demand':
-            changes = {**changes,'bandwidth_factor':1.0}
+        if tag == 'diag_demand3_bw1_fixed':
+            changes = {'reserve_demand_factor':3,'bandwidth_factor':1.0}
+        elif tag == 'diag_demand3_bw0p1_fixed' and group == 'joint':
+            changes = {'reserve_demand_factor':3,'bandwidth_factor':.1}
+        elif tag == 'diag_demand3p5_fixed' and group == 'markup':
+            changes = {'reserve_demand_factor':3.5}
+        elif tag == 'server_bandwidth_0p5' and group == 'joint':
+            changes = {'reserve_demand_factor':3,'bandwidth_factor':.5}
+        elif tag.startswith('server_availability_') and group == 'joint':
+            changes = {'reserve_demand_factor':3,
+                       'destination_reserve_factor':changes['destination_reserve_factor']}
         out.append(dict(group=group, run_id=tag, scenario='S3', changes=changes))
     # 105 MW is the first previously observed positive-award demand point.
     anchor = {'reserve_demand_factor': 3.0}
@@ -50,7 +66,16 @@ def cases():
         for a in [.5, 1, 1.5]:
             add('joint', f'b{str(b).replace(".", "p")}_a{str(a).replace(".", "p")}',
                 {**anchor, 'bandwidth_factor': b, 'destination_reserve_factor': a})
-    return list({case['run_id']:case for case in out}.values())
+    if group != 'all':
+        out = [case for case in out if case['group'] == group]
+    # A multiplicative factor of one leaves the physical/offer input unchanged.
+    # Keep the first matching point, preferring the already-audited diagnostics.
+    unique = {}
+    for case in out:
+        signature = tuple(sorted((key,float(value)) for key,value in case['changes'].items()
+                                 if float(value) != 1.0))
+        unique.setdefault(signature,case)
+    return list(unique.values())
 
 
 def existing_state(case):
@@ -118,7 +143,7 @@ def main():
         parser.error('jobs and threads-per-job must be positive')
     if not Path(args.python).exists():
         parser.error(f'Python does not exist: {args.python}')
-    selected = [c for c in cases() if args.group == 'all' or c['group'] == args.group]
+    selected = cases(args.group)
     states = {c['run_id']: existing_state(c) for c in selected}
     print(f'[批量预检] 总计 {len(selected)} 工况；并行 {args.jobs} 个，每工况 {args.threads_per_job} 线程',flush=True)
     for i,c in enumerate(selected,1):
