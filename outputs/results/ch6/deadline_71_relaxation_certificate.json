@@ -22,7 +22,7 @@
     "outputs/results/ch6/network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
     "outputs/results/ch6/wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
     "code_ch6/certify_deadline71_relaxation.py": "4d34866b881ab847bd0088a545d46e04e0716b23e7c8b6b7deac5b86b69390cd",
-    "code_ch6/diagnose_deadline_network.py": "1f7470f69df14b635cca3953e5ce28ad2a3a0b76b54d3b03ea0694a2bb8ae0ab",
+    "code_ch6/diagnose_deadline_network.py": "79de02d5fe6fee801e40a66939ca79f275840afa3be7cef8b24345266cb78100",
     "code_ch6/joint_model.py": "b76b5ecad99786391295df21e948a3867eb7840ed2afcd793c50b4a3b761cb81",
     "code_ch6/unit_commitment.py": "cf348036a906c0e1fc9ae6895b01f2d5c774aa297e8f809608a3023dc4b014e0"
   }

@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "3d9c3c410c8e462f3c9e5e53f4916b5dce305b15a696926cabd1d340cecdc803",
+  "csv_sha256": "32981ea61a7db6e6cda855eaf07397aaefeaf8ea866e6a1025efa41b0f15bf1a",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline_market_bounds.png": "b32c7dd5eea758e02ca90686f10c4f2a0761cae7cb7b93ce939f37744615665b",
@@ -15,7 +15,7 @@
     "results/ch6/S2_d3p5_robust_box_audit.json": "60e08176e27367fe29f257c5c9572d360b6484f3fd8ddef23109e01c60f96e72",
     "results/ch6/S2_d3p5_status.json": "142f08a79ac9eddb8d022b54a95115c15a70452430c20c7b00b27bb0c774de83",
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
-    "results/ch6/deadline_71_relaxation_certificate.json": "dc0fd2d9ac9d9a6d15e729038f4602a765ee7afc5f8ce83443f3197133b8a397",
+    "results/ch6/deadline_71_relaxation_certificate.json": "b67d68131bc577dc0429b77f64d6f0c731b09a534a33f281eadf877ef42aeabe",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
     "results/ch6/deadline_87_fixedstart_independent_audit.json": "08c3ba706e5ee3fb53ab776801e567a5f6e5c148345d88ae7cea326784c6498f",

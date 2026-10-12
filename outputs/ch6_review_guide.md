@@ -47,6 +47,8 @@
 
 **截止时间市场界图。** 看 `outputs/Figures/ch6/deadline_market_bounds.png` 和PDF，逐行核对 `deadline_market_bounds_metrics.csv`、`deadline_87_95_strict_cost_difference.csv`、同名manifest、63档爬坡证书、71档松弛模型证书、79档限时状态，以及87/95档状态、求解日志和双状态审计。87档目标下界为3,962,180.24元，95档可行目标为3,947,647.55元，至少相差14,532.70元；仅这一同模型采购口径的方向有界支持。右图87档0 MWh只是可行解，95档45 MWh达到0.1%阈值，不能对中间未解档插值。79档新增固定基线3.5倍需求诊断为不可行，但调用状态允许迁移，联合模型依旧未解。
 
+**79档补充起点试跑。** 核对 `outputs/results/ch6/deadline_79_uconly_trial_review.json`、`deadline79_network_d1p44286_diagnostic.json`、对应起点清单和 `deadline_79_uconly_trial_status.json`。该档逐时虚拟报价上限72 MW，故正式直接备用至少50.5 MW；按此下限放宽的固定正常状态鲁棒网络可行，但它只提供2304项机组开停选择，不提供联合模型的任务迁移可行解。正式模型以此部分起点试跑120秒，求解器未接受为可行整数解，状态9、解数0；继续保持“未解”，不能把正常状态诊断的可行性或本次超时当作联合模型结论。
+
 **任务负载的联合市场图。** `outputs/Figures/ch6/task_load_market_status.png` 及 PDF 连接0.5、基准和1.5倍三个经审计点，中标量为45.00、45.00与40.95 MWh；灰区仅标2倍联合不可行。右图是中标数据中心的 DCO 净收益减同样本独立 DR 收益：0.5倍档CRVRC-1为+607.94元，基准与1.5倍为负；CRVRC-2三档均为负。数值与来源哈希见 `task_load_market_status_metrics.csv`、`task_load_market_status_manifest.csv`。不同任务总量的系统目标不能直接相减解释市场效率；三个离散市场点仍不足以支撑连续单调趋势。
 
 **2 倍任务量的不可行诊断。** 复核 `taskload2p0_network_d1_diagnostic.json`、`taskload2p0_network_d3p5_diagnostic.json` 中的 `peak_nominal_net_load_MW`、`total_regional_up_requirement_MW`、`total_generator_pmax_MW`。固定无迁移轨迹在时段 41 的聚合装机余量缺口分别为 1.92 和 89.42 MW，能证明该固定轨迹不可行，不能单独证明可迁移任务的联合模型不可行。独立复算的 `task_load_2p0_iis_status.json` 再次报告联合模型状态 3；`outputs/logs/ch6/task_load_2p0_iis.log` 的 60 秒 IIS 搜索仅得到非最小冲突集，不应据此宣称已定位具体成因。22 MB 的非最小 `.ilp` 保留在本机诊断区，不作为论文图表或归因依据。

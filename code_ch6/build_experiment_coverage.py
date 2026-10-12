@@ -29,7 +29,7 @@ DIMENSIONS = [
     dict(name="任务截止时间", key="deadline",
          runs="deadline_63 deadline_71 deadline_79 deadline_87_fixedstart deadline_95", figure="deadline_market_bounds.png",
          conclusion="87档有经审计的0.688%间隙市场区间，95档达到0.1%阈值；63档爬坡矛盾、71档名义UC松弛不可行，79档仍未解",
-         remains="79档联合模型可行性；87档间隙收敛及零中标是否为最优"),
+         remains="79档UC-only起点重试120秒仍无整数解；87档间隙收敛及零中标是否为最优"),
     dict(name="CVaR风险限额", key="risk_limit",
          runs="diag_demand3p5_fixed risk_0p0025 risk_0p005 risk_0p01 risk_0p02", figure="risk_five_case_market.png",
          conclusion="五档报价、市场与独立审计完成；0.25%档达到0.1%间隙，0.5%、1%、2%档限时有界；导出成本相同但风险轨迹非唯一",

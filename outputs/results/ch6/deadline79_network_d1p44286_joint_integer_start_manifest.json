@@ -1,0 +1,12 @@
+{
+  "status": "CANDIDATE_START",
+  "note": "Gurobi must independently validate this partial start in the full joint model",
+  "robust_model_status": 2,
+  "robust_model_solutions": 1,
+  "binary_entries": 2304,
+  "uc_only_start": true,
+  "start_file": "/Users/roy/virture_reserve_essay/outputs/logs/ch6/deadline79_network_d1p44286_uc_only_joint_integer_start.sol",
+  "start_sha256": "c46b54d188ffde069b8ad7d7476f4e44641bd485d1f161001e38d0dabae1b5f1",
+  "task_samples_sha256": "8f3bc54033f2d1ccb7bc7007a90bd81d171f636aaab139d55d4037b3b0a9b76a",
+  "generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+}

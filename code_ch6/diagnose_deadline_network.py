@@ -22,16 +22,23 @@ def main():
     parser.add_argument("--time-limit", type=float, default=90.)
     parser.add_argument("--export-joint-mip-start", action="store_true",
                         help="Export a no-migration binary start after robust feasibility")
+    parser.add_argument("--uc-only-start", action="store_true",
+                        help="Export only UC binaries; leave migration choices to the joint solver")
     args = parser.parse_args()
     if args.deadline_period not in (63, 71, 79, 87, 95) or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
         parser.error("Use a prepared deadline period and positive bounds")
     if args.task_load_factor is not None and (args.baseline_task or args.deadline_period != 95):
         parser.error("Task-load diagnostics require deadline 95 and no --baseline-task")
-    start_supported = (args.reserve_demand_factor == 3.5 and not args.outage_generator
-                       and ((args.task_load_factor == .5 and args.deadline_period == 95)
-                            or (args.task_load_factor is None
-                                and args.deadline_period in (79, 87)
-                                and not args.baseline_task)))
+    start_supported = (not args.outage_generator and
+                       ((args.reserve_demand_factor == 3.5 and
+                         ((args.task_load_factor == .5 and args.deadline_period == 95)
+                          or (args.task_load_factor is None and args.deadline_period in (79, 87)
+                              and not args.baseline_task)))
+                        or (args.uc_only_start and args.task_load_factor is None
+                            and args.deadline_period == 79 and not args.baseline_task
+                            and 1. <= args.reserve_demand_factor <= 3.5)))
+    if args.uc_only_start and not args.export_joint_mip_start:
+        parser.error("--uc-only-start requires --export-joint-mip-start")
     if args.export_joint_mip_start and not start_supported:
         parser.error("Joint start export supports 0.5x task load or deadline 79/87 at demand factor 3.5")
     load_tag = f"{args.task_load_factor:.1f}".replace(".", "p") if args.task_load_factor is not None else None
@@ -120,25 +127,30 @@ def main():
                         if value not in (0, 1) or abs(var.X - value) > 1e-6:
                             raise AssertionError(f"Nonbinary UC value: {var.VarName}")
                         selected.append(f"{var.VarName} {value}")
-                for _, group in centers.groupby("consortium"):
-                    source = group[group.role == "source"].center.tolist()
-                    destination = group[group.role == "destination"].center.tolist()
-                    for u, v, h in itertools.product(source, destination, (38, 39)):
-                        selected.append(f"arrive_choice_{u}_{v}_{h}_1 0")
-                if len(selected) != 2328:
-                    raise AssertionError(f"Expected 2328 binary choices, got {len(selected)}")
-                start_path = LOGS / f"{tag}_joint_integer_start.sol"
+                if not args.uc_only_start:
+                    for _, group in centers.groupby("consortium"):
+                        source = group[group.role == "source"].center.tolist()
+                        destination = group[group.role == "destination"].center.tolist()
+                        for u, v, h in itertools.product(source, destination, (38, 39)):
+                            selected.append(f"arrive_choice_{u}_{v}_{h}_1 0")
+                expected_entries = 2304 if args.uc_only_start else 2328
+                if len(selected) != expected_entries:
+                    raise AssertionError(f"Expected {expected_entries} binary choices, got {len(selected)}")
+                start_path = LOGS / f"{tag}_{'uc_only_' if args.uc_only_start else ''}joint_integer_start.sol"
                 if start_path.exists():
                     raise FileExistsError(start_path)
-                start_path.write_text("# Zero-migration binary candidate for this prepared case\n"
+                start_path.write_text(("# UC-only binary candidate; migration decisions unspecified\n"
+                                      if args.uc_only_start else
+                                      "# Zero-migration binary candidate for this prepared case\n")
                                       + "\n".join(selected) + "\n", encoding="utf-8")
                 write_json(RESULTS / f"{tag}_joint_integer_start_manifest.json", dict(
                     status="CANDIDATE_START", note="Gurobi must independently validate this partial start in the full joint model",
                     robust_model_status=m.Status, robust_model_solutions=m.SolCount,
-                    binary_entries=len(selected), start_file=str(start_path),
+                    binary_entries=len(selected), uc_only_start=args.uc_only_start,
+                    start_file=str(start_path),
                     start_sha256=sha256(start_path), task_samples_sha256=sha256(task_path),
                     generators_sha256=sha256(saved)))
-                progress.step(f"保存{len(selected)}项零迁移二进制候选起点；待联合模型验证")
+                progress.step(f"保存{len(selected)}项{'仅UC' if args.uc_only_start else '零迁移'}二进制候选起点；待联合模型验证")
             progress.step(f"加入风电盒与样本网络后状态 {m.Status}、可行解 {m.SolCount}")
         else:
             if args.export_joint_mip_start:

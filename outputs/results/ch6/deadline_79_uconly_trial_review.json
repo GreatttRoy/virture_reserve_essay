@@ -1,0 +1,26 @@
+{
+  "status": "UNRESOLVED",
+  "run_id": "deadline_79_uconly_trial",
+  "relaxed_normal_state_direct_up_MW": 50.5,
+  "relaxed_robust_network_solution_count": 1,
+  "partial_UC_binary_entries": 2304,
+  "full_joint_time_limit_s": 120.0,
+  "full_joint_runtime_s": 120.07173204421997,
+  "full_joint_solver_status": 9,
+  "full_joint_integer_solutions": 0,
+  "final_solver_lower_bound_CNY": 4008703.2590619996,
+  "interpretation": "Relaxed normal-state feasibility and a rejected partial MIP start neither prove full-joint feasibility nor infeasibility; no market outcome is exported",
+  "source_sha256": {
+    "outputs/results/ch6/deadline79_network_d1p44286_diagnostic.json": "13d0b063b013a668f9af5c7bbc174674a3c9b260bc499ecd4661356b42cdaefa",
+    "outputs/results/ch6/deadline79_network_d1p44286_joint_integer_start_manifest.json": "5a0e3c0f897d53999603dae7eff0ab9b6ac22e56061d74d44cc3dbe255dc30a2",
+    "outputs/logs/ch6/deadline79_network_d1p44286_uc_only_joint_integer_start.sol": "c46b54d188ffde069b8ad7d7476f4e44641bd485d1f161001e38d0dabae1b5f1",
+    "outputs/results/ch6/deadline_79_uconly_trial_status.json": "7213b642cfcc694d43fc5378d5cc8f4778b4008373c08462c57edcea64e1ab4d",
+    "outputs/results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
+    "outputs/logs/ch6/deadline_79_uconly_trial.log": "95a496f9d3fa038e1d4e5631b582d260aa29d6ee2d5f51209613dddbac5b88aa",
+    "outputs/results/ch6/deadline_79_DCO_offer_candidates.csv": "5a23d077e2f689ce9d73d9aea9a689666e10b8a1b5c842d7cd50e671fcc482c7",
+    "outputs/results/ch6/deadline_inputs/task_samples_deadline_79.csv": "8f3bc54033f2d1ccb7bc7007a90bd81d171f636aaab139d55d4037b3b0a9b76a",
+    "code_ch6/summarize_deadline79_trial.py": "f385281d5aae20758c47837f8eb67f408be62e5b61cac03e39c7f661a7a8012e",
+    "code_ch6/diagnose_deadline_network.py": "79de02d5fe6fee801e40a66939ca79f275840afa3be7cef8b24345266cb78100",
+    "code_ch6/run_consortium.py": "e8b3d46661dc5d3e7d9f0f1f9010c8714160ccb8375b94dde04d6d962fef9a14"
+  }
+}
