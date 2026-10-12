@@ -1,0 +1,8 @@
+﻿run_id,network_audit_status,eligibility,reason,max_line_violation_MW,audit_json
+S3,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,5.3290705182007514e-14,S3_robust_box_audit.json
+diag_demand2,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,4.618527782440651e-14,diag_demand2_robust_box_audit.json
+diag_demand2p5,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,4.973799150320701e-14,diag_demand2p5_robust_box_audit.json
+diag_demand3,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,3.552713678800501e-14,diag_demand3_robust_box_audit.json
+members_C1,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,3.197442310920451e-14,members_C1_robust_box_audit.json
+members_none,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,1.2434497875801753e-13,members_none_robust_box_audit.json
+server_availability_0p5,PASS,earlier_or_superseded_diagnostic,Use only for historical network diagnostics; formal figures use fixed or high-demand rerun,4.263256414560601e-14,server_availability_0p5_robust_box_audit.json
