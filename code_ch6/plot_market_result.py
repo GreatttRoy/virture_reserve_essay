@@ -39,18 +39,19 @@ def main():
     for bar,value in zip(bars,pool.quantity_MW):
         axes[0].text(max(value,.15)+.18,bar.get_y()+bar.get_height()/2,
                      f'{value:.2f} MWh',va='center',fontsize=10)
+    winners=pool.index[pool.quantity_MW>1e-7].tolist()
+    winner_text='、'.join(winners)+'中标' if winners else '联合体均未中标'
     axes[0].set(yticks=y,yticklabels=consortium_names,xlim=(0,max(12,pool.quantity_MW.max()*1.2)),
-                xlabel='联合体虚拟备用中标电量 / MWh',title='只有CRVRC-1中标')
+                xlabel='联合体虚拟备用中标电量 / MWh',title=winner_text)
     axes[0].invert_yaxis()
     axes[0].grid(axis='x',color='#dce3e8')
     delivered=reserve[reserve.quantity_MW>1e-7]
-    if not delivered.empty:
+    if len(winners)==1 and not delivered.empty:
         constant=delivered.quantity_MW.nunique()==1
         if constant:
             axes[0].text(.02,.06,f'交付：{delivered.quantity_MW.iloc[0]:g} MW × '
                          f'{len(delivered)}个15分钟时段',transform=axes[0].transAxes,
                          fontsize=10,color='#405762')
-    zero=bool((reserve.quantity_MW.abs()<1e-6).all())
     source=prices[(prices.region==3)&(prices.direction=='up')&prices.t.between(40,47)].sort_values('t')
     event_bids=awards[awards.t.between(40,47)]
     low,high=event_bids.price.min(),event_bids.price.max()
@@ -63,7 +64,7 @@ def main():
     axes[1].grid(axis='y',color='#dce3e8')
     axes[1].legend(frameon=False,loc='center right',fontsize=9)
     demand=35*float(status.get('sensitivity_changes',{}).get('reserve_demand_factor',1))
-    fig.suptitle(f'区域3正备用需求 {demand:g} MW：'+('联合体未中标' if zero else 'CRVRC-1中标、其余未中标'),fontsize=14,y=.96)
+    fig.suptitle(f'区域3正备用需求 {demand:g} MW：{winner_text}',fontsize=14,y=.96)
     fig.subplots_adjust(left=.13,right=.98,top=.80,bottom=.23,wspace=.35)
     fig.text(.5,.035,'DCO报价仅为联合体费用分量；完整中标还受GO配套、任务、电网及跨时段约束共同影响。',
              ha='center',fontsize=9,color='#536271')
@@ -76,7 +77,7 @@ def main():
     plt.close(fig);progress.step('PNG/PDF输出')
     manifest_path=a.figures/f'{tag}_market_diagnostic_manifest.csv'
     sources=[f'{tag}_status.json',*names,metric_path.name]
-    write_csv(manifest_path,[dict(figure=f'{tag}_market_diagnostic.png',source_csv=n,sha256=sha256(a.results/n),question='Which consortium cleared, how much was delivered, and what price context accompanies the result?',scope='diagnostic_not_causal_evidence') for n in sources])
+    write_csv(manifest_path,[dict(figure=f'{tag}_market_diagnostic.png',source_csv=n,sha256=sha256(a.results/n),question='哪些联合体中标、交付多少，以及服务时段价格和DCO报价分量如何对照？',scope='diagnostic_not_causal_evidence') for n in sources])
     manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n',b'\n'))
     progress.step('来源清单完成')
 
