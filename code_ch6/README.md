@@ -130,3 +130,4 @@
 若只需收紧现有市场点的SCUC最优下界，可用新的 `--bound-only` 诊断模式，配合独立 `--run-id` 与原有可行解 `--mip-start`；它在SCUC结束后立即保存目标、下界、间隙和整数可行解，不重复运行约40秒的固定整数SCED，也不导出定价结果。正式图仍须引用已经通过SCED及独立审计的运行。此前一次未启用该模式的120秒 `MIPFocus=3` 试跑未改善S2下界，进入重复SCED后被中断；日志、状态和可复算摘要分别见 `S2_d3p5_boundfocus.log`、`S2_d3p5_boundfocus_status.json`、`S2_d3p5_boundfocus_interruption.json`，不得作为正式市场结果。
 
 `/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_consistent_price_vectors --time-limit 120 --epsilon-MW .01` 在完整96时段固定整数SCED LP中同步扰动40—47时段备用需求并恢复原问题，保存实际取得的同一最优解的8时段价格向量。`python -m code_ch6.analyze_consistent_price_settlement` 将各组8时段联合价格向量代入原中标量和逐时分账权重，输出成员收益及来源manifest。该检验并未穷尽全部最优对偶向量，也不定义市场价格择优规则。
+`python -m code_ch6.plot_consistent_price_vectors` 从上述审计CSV生成价格向量与成员收益对照PNG/PDF，核验来源哈希及三次恢复后的8时段价格一致。

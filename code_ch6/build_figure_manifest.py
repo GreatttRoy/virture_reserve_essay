@@ -14,6 +14,7 @@ FOCUS={
     'membership_high_demand_contrast': '核对八组成员集合、斜线限时解及误差线；仅三成员降幅下界大于零',
     'membership_cost_decomposition': '核对分项总和与SCED目标；报价项不得等同真实资源成本',
     'market_efficiency_three_metrics': '核对采购目标、结算支付与燃料启机代理三种口径不可相加',
+    'consistent_price_vector_contrast': '核对8时段两组同一LP解的价格分配、两成员收益符号与GO报价成本代理；未穷尽全部对偶价',
     'deadline_market_bounds': '核对63档爬坡证书、71档松弛模型证书、79档未解和87/95目标界；无解不填零',
     'risk_five_case_market': '核对非零CVaR档求解间隙、严格下界与经验风险轨迹非唯一性',
     'task_load_market_status': '核对2倍档容量不可行证书和其余三个有效市场点',
