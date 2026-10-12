@@ -25,8 +25,10 @@ def main():
         raise RuntimeError('Unexpected case states; do not plot a stale interpretation')
     progress.step('八组状态与来源哈希核对')
     FIGURES.mkdir(parents=True,exist_ok=True)
+    plt.rcParams['font.sans-serif']=['Arial Unicode MS','PingFang SC','DejaVu Sans']
+    plt.rcParams['axes.unicode_minus']=False
     fig,axes=plt.subplots(1,2,figsize=(15,5.0))
-    labels=['None','C1','C2','C3','C1+C2','C1+C3','C2+C3*','All three']
+    labels=['无成员','C1','C2','C3','C1+C2','C1+C3','C2+C3*','三成员']
     x=np.arange(len(tags))
     colors=['#596c78','#d58735','#8b62a6','#c5a969',
             '#d49d61','#a984b9','#baa984','#176b82']
@@ -41,13 +43,13 @@ def main():
             label='0' if abs(v)<.01 else f'{v:,.0f}'
             axes[0].annotate(label,(j,v),xytext=(0,7),textcoords='offset points',ha='center',fontsize=9)
     axes[0].axhline(0,color='#778994',lw=.8)
-    axes[0].set(ylabel='Procurement cost reduction vs no consortium / CNY',
-                title='Only the three-member saving clears MIP-gap bounds')
+    axes[0].set(ylabel='相对无成员的采购目标降幅 / 元',
+                title='仅三成员组的降幅下界大于零')
     energy=[float(rows.loc[tag,'virtual_reserve_MWh']) for tag in tags]
     for j,v in enumerate(energy):
         axes[1].bar(j,v,color=colors[j],width=.64,zorder=3,hatch='///' if j==6 else None)
         axes[1].annotate(f'{v:g} MWh',(j,v),xytext=(0,5),textcoords='offset points',ha='center')
-    axes[1].set(ylabel='Virtual reserve awarded / MWh',title='Awarded virtual reserve')
+    axes[1].set(ylabel='虚拟备用中标量 / MWh',title='中标量不等于采购费用降幅')
     for ax in axes:
         ax.set_xticks(x,labels,rotation=20,ha='right')
         ax.grid(axis='y',color='#e1e7eb',zorder=0)
@@ -55,10 +57,9 @@ def main():
     axes[0].set_ylim(min(-2200,float(bounds.conservative_lower_CNY.min())*1.12),
                      max(9800,float(bounds.conservative_upper_CNY.max())*1.18))
     axes[1].set_ylim(0,max(55,max(energy)*1.22))
-    fig.suptitle('Membership ablation at 3.5x reserve demand: all eight combinations audited',fontsize=13)
-    fig.text(.05,.015,'Same IEEE-14 network, task samples, generators and offers. '
-             'Error bars bound true cost savings using both MIP gaps. *C2+C3 is a time-limited feasible solution (0.1912% gap).',
-             fontsize=8.5,color='#53636e')
+    fig.suptitle('3.5倍备用需求下的八组成员消融',fontsize=14)
+    fig.text(.5,.018,'同一网络、任务样本、机组及报价。误差线由两组MIP界限计算；*C2+C3为限时可行解（间隙0.1912%）。',
+             ha='center',fontsize=9,color='#53636e')
     fig.tight_layout(rect=(0,.055,1,.92))
     name='membership_high_demand_contrast'
     png=FIGURES/f'{name}.png';pdf=FIGURES/f'{name}.pdf'
