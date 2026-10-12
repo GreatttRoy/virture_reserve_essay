@@ -29,34 +29,44 @@ def main():
     award_t=awards.groupby(['consortium','t']).quantity_MW.sum()
     for row in reserve.itertuples():
         if abs(row.quantity_MW-award_t.get((row.consortium,row.t),0))>1e-5:raise ValueError('Award/reserve mismatch')
-    colors=['#266a89','#d28431','#658548'];progress=Progress(3,'单场景结果诊断图')
-    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,
+    colors=['#19778b','#c77b39','#6d8a50'];progress=Progress(3,'单场景结果诊断图')
+    plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False,
                          'font.sans-serif':['Arial Unicode MS','PingFang SC','DejaVu Sans'],
                          'axes.unicode_minus':False})
-    fig,axes=plt.subplots(1,3,figsize=(14,4.4),layout='constrained')
-    x=np.arange(len(pool));ax=axes[0]
-    ax.bar(x-.18,pool.capacity_MW,.36,color='#d6dfe6',label='Submitted')
-    bars=ax.bar(x+.18,pool.quantity_MW,.36,color=colors[:len(pool)],label='Awarded')
-    ax.bar_label(bars,fmt='%.2f',padding=4)
-    ax.set(xticks=x,xticklabels=pool.index,ylabel='Capacity × duration (MW h)',title='(a) Did offered capacity clear?');ax.legend()
-    for (name,rows),color in zip(reserve.groupby('consortium'),colors):
-        axes[1].plot(rows.t*.25,rows.quantity_MW,color=color,label=name,lw=2)
+    fig,axes=plt.subplots(1,2,figsize=(10.8,4.9))
+    consortium_names=list(pool.index);y=np.arange(len(consortium_names))
+    bars=axes[0].barh(y,pool.quantity_MW,color=colors[:len(consortium_names)],height=.52)
+    for bar,value in zip(bars,pool.quantity_MW):
+        axes[0].text(max(value,.15)+.18,bar.get_y()+bar.get_height()/2,
+                     f'{value:.2f} MWh',va='center',fontsize=10)
+    axes[0].set(yticks=y,yticklabels=consortium_names,xlim=(0,max(12,pool.quantity_MW.max()*1.2)),
+                xlabel='联合体虚拟备用中标电量 / MWh',title='只有CRVRC-1中标')
+    axes[0].invert_yaxis()
+    axes[0].grid(axis='x',color='#dce3e8')
+    delivered=reserve[reserve.quantity_MW>1e-7]
+    if not delivered.empty:
+        constant=delivered.quantity_MW.nunique()==1
+        if constant:
+            axes[0].text(.02,.06,f'交付：{delivered.quantity_MW.iloc[0]:g} MW × '
+                         f'{len(delivered)}个15分钟时段',transform=axes[0].transAxes,
+                         fontsize=10,color='#405762')
     zero=bool((reserve.quantity_MW.abs()<1e-6).all())
-    if zero:
-        axes[1].text(.5,.55,'All three awards are zero\n(curves overlap)',transform=axes[1].transAxes,ha='center',fontsize=12)
-        axes[1].set_ylim(-.1,1)
-    axes[1].axvspan(10,12,color='#e7c99d',alpha=.3,label='Service window')
-    axes[1].set(xlabel='Hour',ylabel='Awarded reserve (MW)',title='(b) When was reserve delivered?');axes[1].legend(fontsize=8)
-    source=prices[(prices.region==3)&(prices.direction=='up')].sort_values('t')
-    axes[2].step(source.t*.25,source.price_CNY_MWh,where='post',color='#343c48',label='Source-area clearing price')
-    for (name,g),color in zip(awards.groupby('consortium'),colors):
-        series=g.groupby('t').price.agg(['min','max'])
-        axes[2].plot(series.index*.25,series['min'],color=color,label=name+' DCO bid')
-        axes[2].fill_between(series.index.to_numpy()*.25,series['min'].to_numpy(),series['max'].to_numpy(),color=color,alpha=.2)
-    axes[2].set(xlabel='Hour',ylabel='Price (CNY/MWh)',title='(c) Price context (DCO component only)');axes[2].legend(fontsize=7)
+    source=prices[(prices.region==3)&(prices.direction=='up')&prices.t.between(40,47)].sort_values('t')
+    event_bids=awards[awards.t.between(40,47)]
+    low,high=event_bids.price.min(),event_bids.price.max()
+    axes[1].axhspan(low,high,color='#c77b39',alpha=.25,label=f'DCO报价分量 {low:.1f}–{high:.1f}')
+    axes[1].step(source.t*.25,source.price_CNY_MWh,where='post',color='#19778b',lw=2.3,
+                 label='区域3出清价')
+    axes[1].set(xlim=(10,12),ylim=(60,max(270,source.price_CNY_MWh.max()+15)),
+                xticks=[10,10.5,11,11.5,12],xlabel='服务时段 / 小时',
+                ylabel='区域3正备用价格 / 元·MWh⁻¹',title='出清价与DCO报价分量')
+    axes[1].grid(axis='y',color='#dce3e8')
+    axes[1].legend(frameon=False,loc='center right',fontsize=9)
     demand=35*float(status.get('sensitivity_changes',{}).get('reserve_demand_factor',1))
-    fig.suptitle(f'区域3正备用需求 {demand:g} MW：'+('联合体未中标' if zero else '联合体中标、交付与价格'),fontsize=14)
-    fig.supxlabel('DCO bids exclude GO pairing and markup. Submitted tiers are not jointly guaranteed deliverable capacity.',fontsize=9)
+    fig.suptitle(f'区域3正备用需求 {demand:g} MW：'+('联合体未中标' if zero else 'CRVRC-1中标、其余未中标'),fontsize=14,y=.96)
+    fig.subplots_adjust(left=.13,right=.98,top=.80,bottom=.23,wspace=.35)
+    fig.text(.5,.035,'DCO报价仅为联合体费用分量；完整中标还受GO配套、任务、电网及跨时段约束共同影响。',
+             ha='center',fontsize=9,color='#536271')
     metrics=[dict(consortium=name,submitted_capacity_duration_MWh=row.capacity_MW,awarded_capacity_duration_MWh=row.quantity_MW) for name,row in pool.iterrows()]
     write_csv(a.results/f'{tag}_plot_metrics.csv',metrics)
     metric_path=a.results/f'{tag}_plot_metrics.csv'
@@ -65,7 +75,8 @@ def main():
     for ext in ['png','pdf']:fig.savefig(a.figures/f'{tag}_market_diagnostic.{ext}',dpi=180)
     plt.close(fig);progress.step('PNG/PDF输出')
     manifest_path=a.figures/f'{tag}_market_diagnostic_manifest.csv'
-    write_csv(manifest_path,[dict(figure=f'{tag}_market_diagnostic.png',source_csv=n,sha256=sha256(a.results/n),question='Did virtual reserve clear, and what price context accompanies the result?',scope='diagnostic_not_causal_evidence') for n in names])
+    sources=[f'{tag}_status.json',*names,metric_path.name]
+    write_csv(manifest_path,[dict(figure=f'{tag}_market_diagnostic.png',source_csv=n,sha256=sha256(a.results/n),question='Which consortium cleared, how much was delivered, and what price context accompanies the result?',scope='diagnostic_not_causal_evidence') for n in sources])
     manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n',b'\n'))
     progress.step('来源清单完成')
 

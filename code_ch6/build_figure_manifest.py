@@ -6,6 +6,8 @@ from .common import FIGURES, RESULTS, ROOT, Progress, sha256
 
 PATTERN=re.compile(r'!\[([^]]+)\]\(\.\./outputs/Figures/ch6/([^)]*\.png)\)')
 FOCUS={
+    'baseline_bandwidth_fixed_outcome': '核对S2/S3均零中标、30元源区价与DCO报价范围、求解目标区间重叠；报价分量不能单独解释中标',
+    'diag_demand3_bw1_fixed_market_diagnostic': '核对CRVRC-1的10 MWh与8时段各5 MW、其余两家零中标、源区价与DCO报价分量；价差不是中标因果证明',
     'S1_S2_S3_high_demand_bounds': '核对四组同需求输入、SCUC下界、S2的10.18 MWh与S3的45 MWh；区间重叠不得称严格降本',
     'DR_price_break_even_fixed_market': '核对独立DR名义电量、DCO净收益和临界价；S2机组代理亏损，且改变DR补偿需重新出清',
     'S2_S3_bilateral_incentive_same_demand': '核对相同3.5倍需求、四个中标成员的双边参与缺口；正值仅代表可重分配的报价成本代理空间',

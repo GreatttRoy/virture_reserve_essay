@@ -16,7 +16,7 @@ def main():
     import numpy as np
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     tags=[a.narrow_tag,a.wide_tag]
-    display={tags[0]:'S2 (0.1×)',tags[1]:'S3 (1×)'}
+    display={tags[0]:'S2 窄带宽',tags[1]:'S3 宽带宽'}
     progress=Progress(3,f'{a.prefix}结果核验与绘图')
     rows=[];manifest=[];series={}
     baseline=json.loads((a.results/'baseline_calibration_status.json').read_text())
@@ -39,8 +39,10 @@ def main():
         if len(event)!=8 or bids.empty:raise ValueError(f'{tag}: missing event prices or bids')
         volume=float(reserve.quantity_MW.sum()*.25)
         objective=float(status['SCED_objective_CNY'])
+        lower=objective*(1.-float(status['gap']))
         rows.append(dict(scenario=tag,bandwidth_factor=status['bandwidth_factor'],
                          system_objective_CNY=objective,delta_from_fixed_baseline_CNY=objective-base,
+                         SCUC_lower_bound_CNY=lower,SCUC_gap=status['gap'],
                          virtual_reserve_MWh=volume,source_event_price_min_CNY_MWh=event.price_CNY_MWh.min(),
                          source_event_price_max_CNY_MWh=event.price_CNY_MWh.max(),
                          DCO_bid_min_CNY_MWh=bids.price.min(),DCO_bid_max_CNY_MWh=bids.price.max(),
@@ -51,33 +53,49 @@ def main():
     metric_path=a.results/f'{a.prefix}_plot_metrics.csv'
     metric_path.write_bytes(metric_path.read_bytes().replace(b'\r\n',b'\n'))
     progress.step('输入完整性、容量守恒及图表指标')
-    fig,axes=plt.subplots(1,3,figsize=(14,4.3),layout='constrained')
-    colors=['#397d99','#d08139'];x=np.arange(2)
-    volumes=[r['virtual_reserve_MWh'] for r in rows]
-    bars=axes[0].bar(x,volumes,color=colors,width=.55)
-    axes[0].bar_label(bars,fmt='%.2f',padding=4)
-    axes[0].set(xticks=x,xticklabels=['0.1× bandwidth','1× bandwidth'],ylabel='Awarded virtual reserve (MWh)',title='(a) Did bandwidth increase awards?')
-    if max(volumes)<1e-8:axes[0].set_ylim(0,1)
-    delta=[r['delta_from_fixed_baseline_CNY'] for r in rows]
-    axes[1].axis('off')
-    axes[1].set_title('(b) Is the cost difference resolved?')
-    axes[1].text(.02,.82,f'S0 fixed-load calibration: {base:,.2f} CNY',transform=axes[1].transAxes)
-    for i,tag in enumerate(tags):
-        gap=float(json.loads((a.results/f'{tag}_status.json').read_text())['gap'])
-        axes[1].text(.02,.65-i*.18,f'{display[tag]}: {delta[i]:+.3f} CNY vs S0',transform=axes[1].transAxes,color=colors[i])
-        axes[1].text(.02,.57-i*.18,f'MIP gap bound ≈ {gap*rows[i]["system_objective_CNY"]:.1f} CNY',transform=axes[1].transAxes,fontsize=9)
-    axes[1].text(.02,.12,'Differences are smaller than solve gaps.\nNo defensible cost reduction claim.',transform=axes[1].transAxes,fontsize=10,weight='bold')
-    for tag,color in zip(tags,colors):
-        p=series[tag]['prices'];p=p[(p.region==3)&(p.direction=='up')&p.t.between(40,47)].sort_values('t')
-        axes[2].plot(p.t*.25,p.price_CNY_MWh,label=display[tag]+' clearing',color=color,lw=2)
-        bids=series[tag]['awards'];bids=bids[bids.t.between(40,47)]
-        axes[2].hlines([bids.price.min(),bids.price.max()],10,11.75,colors=color,linestyles=':',lw=1)
-    axes[2].set(xlabel='Hour',ylabel='CNY/MWh',title='(c) Service-hour clearing vs DCO bids')
-    axes[2].legend(fontsize=8)
-    axes[2].text(.02,.95,'Dotted: DCO bid range; excludes GO and markup',transform=axes[2].transAxes,va='top',fontsize=8)
-    fig.suptitle('Baseline demand: bandwidth change did not clear virtual reserve',fontsize=13)
+    plt.rcParams.update({'font.sans-serif':['Arial Unicode MS','PingFang SC','DejaVu Sans'],
+                         'axes.unicode_minus':False,'font.size':11})
+    fig,axes=plt.subplots(1,2,figsize=(10.8,4.9))
+    colors=['#c27a3b','#15778a'];ys=[1,0]
+    for y,row,color in zip(ys,rows,colors):
+        axes[0].hlines(y,row['DCO_bid_min_CNY_MWh'],row['DCO_bid_max_CNY_MWh'],
+                       color=color,lw=9,capstyle='round')
+        axes[0].text(row['DCO_bid_max_CNY_MWh']+2,y,
+                     f"{row['DCO_bid_min_CNY_MWh']:.1f}–{row['DCO_bid_max_CNY_MWh']:.1f}",
+                     va='center',color=color,fontsize=10)
+    source_price=rows[0]['source_event_price_min_CNY_MWh']
+    if any(abs(row['source_event_price_min_CNY_MWh']-source_price)>1e-6 or
+           abs(row['source_event_price_max_CNY_MWh']-source_price)>1e-6 for row in rows):
+        raise ValueError('Baseline source-area service prices changed; update price panel')
+    axes[0].axvline(source_price,color='#46515a',ls='--',lw=1.6)
+    axes[0].text(source_price+1,1.35,f'源区出清价 {source_price:g}',color='#46515a',fontsize=10)
+    axes[0].set(yticks=ys,yticklabels=[display[t] for t in tags],xlim=(0,115),ylim=(-.55,1.6),
+                xlabel='服务时段正备用价格 / 元·MWh⁻¹',title='源区价格与DCO报价分量')
+    axes[0].grid(axis='x',color='#dce3e8')
+    for y,row,color in zip(ys,rows,colors):
+        lo=row['SCUC_lower_bound_CNY']-base
+        hi=row['delta_from_fixed_baseline_CNY']
+        axes[1].plot([lo,hi],[y,y],color=color,lw=8,solid_capstyle='round')
+        axes[1].scatter([hi],[y],color=color,s=75,zorder=3)
+        axes[1].text(hi+.2,y+.12,f'{hi:+.2f} 元',color=color,fontsize=10)
+    axes[1].axvline(0,color='#46515a',ls='--',lw=1.6,label='S0可行目标')
+    axes[1].set(yticks=ys,yticklabels=[display[t] for t in tags],ylim=(-.55,1.6),
+                xlim=(min(r['SCUC_lower_bound_CNY']-base for r in rows)-1.5,2),
+                xlabel='相对S0可行目标的采购目标差额 / 元',title='求解区间重叠，不能判定降本')
+    axes[1].grid(axis='x',color='#dce3e8')
+    for ax in axes:ax.set_axisbelow(True)
+    fig.suptitle('基准备用需求下，S2与S3均未中标虚拟备用（0 MWh）',fontsize=14,y=.96)
+    fig.subplots_adjust(left=.13,right=.98,top=.80,bottom=.23,wspace=.38)
+    fig.text(.5,.035,'DCO报价尚不含目的端机组配套费和加成；右侧粗线为SCUC下界至固定整数SCED可行目标。',
+             ha='center',fontsize=9,color='#536271')
     for ext in ['png','pdf']:fig.savefig(a.figures/f'{a.prefix}_outcome.{ext}',dpi=180)
     plt.close(fig);progress.step('PNG/PDF结果图')
+    manifest.extend([dict(figure=f'{a.prefix}_outcome.png',source_file='baseline_calibration_status.json',
+                          sha256=sha256(a.results/'baseline_calibration_status.json'),
+                          question='Are zero awards and model-cost intervals visible at baseline demand?'),
+                     dict(figure=f'{a.prefix}_outcome.png',source_file=f'{a.prefix}_plot_metrics.csv',
+                          sha256=sha256(metric_path),
+                          question='Are zero awards and model-cost intervals visible at baseline demand?')])
     write_csv(a.figures/f'{a.prefix}_figure_manifest.csv',manifest)
     manifest_path=a.figures/f'{a.prefix}_figure_manifest.csv'
     manifest_path.write_bytes(manifest_path.read_bytes().replace(b'\r\n',b'\n'))

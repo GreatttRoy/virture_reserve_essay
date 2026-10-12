@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | 附图 S1：固定 DR 轨迹的网络校核与费用口径 | 6.3 已完成工况的结果与边界，第1087行 | [PNG](ch6/S0_S1_DR_network_check.png) / [PDF](ch6/S0_S1_DR_network_check.pdf) | [CSV](ch6/S0_S1_DR_network_check_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S1a：统一市场内生 S1 的任务调节、采购目标分解与资源池收入 | 6.3 已完成工况的结果与边界，第1089行 | [PNG](ch6/S1_eventonly_120s_market_result.png) / [PDF](ch6/S1_eventonly_120s_market_result.pdf) | [CSV](ch6/S1_eventonly_120s_market_result_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
-| 图 2：S2与S3虚拟备用中标量、成本判断边界及源区服务时段价格 | 6.3 已完成工况的结果与边界，第1093行 | [PNG](ch6/baseline_bandwidth_fixed_outcome.png) / [PDF](ch6/baseline_bandwidth_fixed_outcome.pdf) | [CSV](ch6/baseline_bandwidth_fixed_figure_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
-| 图 3：三倍源区正备用需求下的联合体中标与价格诊断 | 6.3 已完成工况的结果与边界，第1101行 | [PNG](ch6/diag_demand3_bw1_fixed_market_diagnostic.png) / [PDF](ch6/diag_demand3_bw1_fixed_market_diagnostic.pdf) | [CSV](ch6/diag_demand3_bw1_fixed_market_diagnostic_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
+| 图 2：S2与S3虚拟备用中标量、成本判断边界及源区服务时段价格 | 6.3 已完成工况的结果与边界，第1093行 | [PNG](ch6/baseline_bandwidth_fixed_outcome.png) / [PDF](ch6/baseline_bandwidth_fixed_outcome.pdf) | [CSV](ch6/baseline_bandwidth_fixed_figure_manifest.csv) | 核对S2/S3均零中标、30元源区价与DCO报价范围、求解目标区间重叠；报价分量不能单独解释中标 |
+| 图 3：三倍源区正备用需求下的联合体中标与价格诊断 | 6.3 已完成工况的结果与边界，第1101行 | [PNG](ch6/diag_demand3_bw1_fixed_market_diagnostic.png) / [PDF](ch6/diag_demand3_bw1_fixed_market_diagnostic.pdf) | [CSV](ch6/diag_demand3_bw1_fixed_market_diagnostic_manifest.csv) | 核对CRVRC-1的10 MWh与8时段各5 MW、其余两家零中标、源区价与DCO报价分量；价差不是中标因果证明 |
 | 图 4：三倍备用需求下联合体成员收益与需求响应外部选择 | 6.3 已完成工况的结果与边界，第1107行 | [PNG](ch6/diag_demand3_bw1_fixed_member_comparison.png) / [PDF](ch6/diag_demand3_bw1_fixed_member_comparison.pdf) | [CSV](ch6/diag_demand3_bw1_fixed_member_comparison_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S1b：相同高备用需求下常规备用、内生DR、窄带宽及宽带宽联合体的采购目标区间与中标量 | 6.3 已完成工况的结果与边界，第1113行 | [PNG](ch6/S1_S2_S3_high_demand_bounds.png) / [PDF](ch6/S1_S2_S3_high_demand_bounds.pdf) | [CSV](ch6/S1_S2_S3_high_demand_bounds_manifest.csv) | 核对四组同需求输入、SCUC下界、S2的10.18 MWh与S3的45 MWh；区间重叠不得称严格降本 |
 | 附图 S1d：固定联合体出清下数据中心收益与独立DR相等的补偿临界价及机组代理盈亏 | 6.3 已完成工况的结果与边界，第1119行 | [PNG](ch6/DR_price_break_even_fixed_market.png) / [PDF](ch6/DR_price_break_even_fixed_market.pdf) | [CSV](ch6/DR_price_break_even_fixed_market_manifest.csv) | 核对独立DR名义电量、DCO净收益和临界价；S2机组代理亏损，且改变DR补偿需重新出清 |
@@ -36,4 +36,4 @@
 
 九维敏感性的逐点状态及未解问题另见 [第六章九维实验覆盖核对](../ch6_experiment_coverage.md)；每张图的审稿口径和人工检查顺序另见 [第六章人工审阅清单](../ch6_review_guide.md)。
 
-中文稿 SHA256：`3271c7d0c27f6903ab262044abb059ac3df1667f4cadf1a1b300462c7790b5d0`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。
+中文稿 SHA256：`c585ef60a20fc0992d49ef9a6bf4bb7be90c52b1348b0aab9ca6a8652943aaac`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。
