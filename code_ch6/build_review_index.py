@@ -59,7 +59,7 @@ def main():
         path.write_bytes(path.read_bytes().replace(b'\r\n',b'\n'))
     progress.step('保存同口径四场景参数与主指标CSV')
     build_figure_manifest()
-    progress.step('核对并保存正文27张图片索引')
+    progress.step('核对并保存正文图片索引')
 
 
 if __name__=='__main__':

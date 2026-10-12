@@ -1,6 +1,8 @@
 # 第六章实验实现
 
-`python -m code_ch6.build_review_index` 从现有审计结果生成同需求S0—S3的 `outputs/results/ch6/scenario_params.csv`、`method_metrics.csv`，并从中文稿第六章图片引用重建 `outputs/Figures/figure_manifest.md`。该索引检查正文全部27张图的PNG、同名PDF与来源清单是否存在；检查内容是否清晰仍需人工完成。早期通信容差诊断保留原始状态及Git历史，但不再进入这两张主表。
+`python -m code_ch6.build_review_index` 从现有审计结果生成同需求S0—S3的 `outputs/results/ch6/scenario_params.csv`、`method_metrics.csv`，并从中文稿第六章图片引用重建 `outputs/Figures/figure_manifest.md`。该索引检查正文全部正文图片的PNG、同名PDF与来源清单是否存在；检查内容是否清晰仍需人工完成。早期通信容差诊断保留原始状态及Git历史，但不再进入这两张主表。
+
+`python -m code_ch6.analyze_dr_break_even` 不启动求解；从已审计S2/S3成员结算、基准独立DR名义下调轨迹与200元/MWh补偿，计算固定出清下的DCO/DR盈亏平衡补偿价，并导出CSV、PNG、PDF和来源哈希。该分析不能替代改变DR价格后的重新报价及联合市场出清，GO参与条件只采用报价成本代理。
 
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 

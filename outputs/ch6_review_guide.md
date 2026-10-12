@@ -1,8 +1,10 @@
 # 第六章人工审阅清单
 
-**先看主表和正文图片索引：** `outputs/results/ch6/scenario_params.csv` 与 `method_metrics.csv` 现在只汇总区域3正备用需求122.5 MW的同需求S0—S3四组，不再混入早期通信容差诊断。逐行核对方法、带宽、DR资格、SCUC下界、SCED可行目标、间隙和审计状态；目标值点估计不能跨越重叠的最优性区间作严格排序。`outputs/Figures/figure_manifest.md` 从中文稿第六章的27处图片引用生成，给出PNG、PDF、来源清单、稿件行号与人工校核重点；每次调整稿件图号或图片后运行 `python -m code_ch6.build_review_index` 重建。
+**先看主表和正文图片索引：** `outputs/results/ch6/scenario_params.csv` 与 `method_metrics.csv` 现在只汇总区域3正备用需求122.5 MW的同需求S0—S3四组，不再混入早期通信容差诊断。逐行核对方法、带宽、DR资格、SCUC下界、SCED可行目标、间隙和审计状态；目标值点估计不能跨越重叠的最优性区间作严格排序。`outputs/Figures/figure_manifest.md` 从中文稿第六章的正文图片引用生成，给出PNG、PDF、来源清单、稿件行号与人工校核重点；每次调整稿件图号或图片后运行 `python -m code_ch6.build_review_index` 重建。
 
 **三类成本参数来源：** 看 `refs/ch6_experiments/cost_parameter_provenance.md` 和本地全文 `pdfs/03_migration_energy.pdf`、`pdfs/07_bits_migration_network_energy.pdf`、`pdfs/08_deadline_penalty_model.pdf`。人工须区分“文献支持建模形式”和“本文数值已由文献测得”：双端迁移电耗、200元/MWh的DR补偿及κ=0.00005元/未完成任务均为研究设定，尚需具体设备、事件合同和任务SLA校准。CVaR限额敏感性不等于κ的数值敏感性。
+
+**DR补偿临界价：** 看 `outputs/Figures/ch6/DR_price_break_even_fixed_market.png`、`outputs/results/ch6/DR_price_break_even_fixed_market.csv` 和同名 manifest。逐池核对名义DR下调电量乘200元/MWh等于 `DR_pool_metrics.csv` 收入，联合体DCO净收益与 `S2_d3p5_member_economics.csv`、`diag_demand3p5_fixed_member_economics.csv` 一致；S2的CRVRC-1/2临界价69.54/36.01元/MWh，S3为175.77/41.56元/MWh。C3未中标，不给正备用参与阈值。斜线S2柱旁标出的机组亏损只按备用报价成本代理计算。此图固定现有出清，不是改变DR补偿后的重新报价或市场均衡。
 
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
