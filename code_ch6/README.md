@@ -6,6 +6,8 @@
 
 同需求S2/S3双边参与图无需重新求解：先运行 `python -m code_ch6.analyze_incentives --run-id S2_d3p5 --run-id diag_demand3p5_fixed --output incentive_S2_S3_same_demand.csv`，再运行 `python -m code_ch6.plot_s2_s3_bilateral_incentive`。正值只表示固定联合体收入下存在可同时覆盖DCO独立DR选择及GO报价成本代理的内部再分配；不是现行分配已满足，也不是GO真实利润。
 
+`python -m code_ch6.analyze_go_activation_cost` 仅后处理S2/S3已审计出力及机组五段能量报价，给出每个配套机组时段在“全额调用且其余出力固定”下的条件性增量能量报价成本。输出 `GO_conditional_activation_periods.csv`、`GO_conditional_activation_summary.csv` 和来源哈希清单。此值不含启停、网络再调度、机会成本、调用概率或调用能量结算，也不是经实测的燃料成本；不可拿备用容量收入减去它宣称真实利润。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh

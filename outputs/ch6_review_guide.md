@@ -8,6 +8,8 @@
 
 **同需求双边参与空间：** 看 `outputs/Figures/ch6/S2_S3_bilateral_incentive_same_demand.png`、同名PDF和来源manifest，以及 `outputs/results/ch6/incentive_S2_S3_same_demand.csv`。在3.5倍备用需求下，S2的CRVRC-1/2双边缺口为2569.71/3475.36元，S3为正363.01元/缺口3022.69元；各值应等于对应 `member_economics.csv` 中DCO相对DR差额加GO报价成本代理利润。正值表示可以另作分配，并非当前分配已使DCO优于DR；GO真实成本未验证，CRVRC-3未中标。
 
+**GO全额调用能量报价成本诊断：** 查 `outputs/results/ch6/GO_conditional_activation_periods.csv`、`GO_conditional_activation_summary.csv` 与 `GO_conditional_activation_sources.csv`。逐时复核计划出力至“计划出力+配套备用”的五段能量报价积分，并确认未超出机组最大出力；S2的两家汇总值为2013.39/1065.67元，S3为9725.84/3049.92元。这里假设全额调用而没有重新优化系统，且不含调用能量结算、概率、机会成本或网络约束下的再调度；该报价积分不是经实测的燃料成本，不得与备用容量收入直接相减并称为真实利润。
+
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。
