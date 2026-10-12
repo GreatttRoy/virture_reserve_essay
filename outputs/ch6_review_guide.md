@@ -1,5 +1,7 @@
 # 第六章人工审阅清单
 
+**先看主表和正文图片索引：** `outputs/results/ch6/scenario_params.csv` 与 `method_metrics.csv` 现在只汇总区域3正备用需求122.5 MW的同需求S0—S3四组，不再混入早期通信容差诊断。逐行核对方法、带宽、DR资格、SCUC下界、SCED可行目标、间隙和审计状态；目标值点估计不能跨越重叠的最优性区间作严格排序。`outputs/Figures/figure_manifest.md` 从中文稿第六章的27处图片引用生成，给出PNG、PDF、来源清单、稿件行号与人工校核重点；每次调整稿件图号或图片后运行 `python -m code_ch6.build_review_index` 重建。
+
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。

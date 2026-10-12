@@ -1,15 +1,5 @@
-﻿run_id,scope,solver_status,exports_complete,SCUC_runtime_s,SCED_runtime_s,objective_CNY,virtual_reserve_MWh,source_status_file,interpretation
-S0_calibration,fixed-load network calibration,2,,25.111270904541016,,3468992.5270497333,0,baseline_calibration_status.json,calibration_only
-S1_DR_network_check,independently optimized DR trajectory network check; external DR compensation not in objective,2,,29.33547306060791,7.39231014251709,3476309.934948065,0,DR_network_status.json,calibration_only
-S3,formal wide-bandwidth baseline,2,True,358.71399998664856,73.76800012588501,3468992.192670556,0.0,S3_status.json,completed_run
-diag_demand2,"double demand diagnostic, former communication tolerance",2,True,283.14730310440063,66.10161685943604,3619066.1871703696,0.0,diag_demand2_status.json,completed_run
-diag_demand2p5,"intermediate demand diagnostic, former communication tolerance",2,True,352.1465280056,66.64181590080261,3715651.3817929253,0.0,diag_demand2p5_status.json,completed_run
-diag_demand3,"triple demand diagnostic, former communication tolerance",2,True,281.14988708496094,80.41814684867859,3822565.2267549187,10.00000000000006,diag_demand3_status.json,completed_run
-diag_demand4,"infeasible demand boundary, former communication tolerance",3,False,1.1702499389648438,,,,diag_demand4_status.json,infeasible_no_cost_point
-diag_demand1_fixed,corrected communication demand baseline,2,True,295.9517660140991,50.17190408706665,3468992.1926705553,0.0,diag_demand1_fixed_status.json,completed_run
-diag_demand2_fixed,corrected communication double demand,2,True,124.01464200019836,61.45804786682129,3619057.674565445,0.0,diag_demand2_fixed_status.json,completed_run
-diag_demand2p5_fixed,corrected communication intermediate demand,2,True,109.0165638923645,48.483561992645264,3715651.3817929253,0.0,diag_demand2p5_fixed_status.json,completed_run
-diag_demand3_bw0p02_fixed,corrected communication narrowest bandwidth,2,True,147.31982493400574,74.68190598487854,3823144.966399313,2.350277279803562,diag_demand3_bw0p02_fixed_status.json,completed_run
-diag_demand3_bw0p1_fixed,corrected communication narrow bandwidth,2,True,125.31645512580872,76.86396598815918,3822753.2456564005,10.000000000000005,diag_demand3_bw0p1_fixed_status.json,completed_run
-diag_demand3_bw1_fixed,corrected communication wide bandwidth,2,True,132.35984992980957,65.48555898666382,3822565.226754919,10.000000000000002,diag_demand3_bw1_fixed_status.json,completed_run
-diag_demand4_fixed,corrected communication infeasible boundary,3,False,1.1353609561920166,,,,diag_demand4_fixed_status.json,infeasible_no_cost_point
+﻿scenario_id,method,run_id,objective_value,cost,runtime,feasibility,gap,SCUC_lower_bound_CNY,virtual_reserve_MWh,paid_DR_down_MWh,objective_scope,source_status_file
+region3_up_3p5,S0,members_none_d3p5,3952489.210605363,3952489.210605363,21.983593940734863,AUDITED_SCED_AND_ROBUST_BOX,0.0009973464764577,3948547.209417929,0.0,0.0,modeled_procurement_CNY_including_DR_payment_if_S1,members_none_d3p5_status.json
+region3_up_3p5,S1,S1_d3p5_robust_export,3950112.636271315,3950112.636271315,73.92447018623352,AUDITED_SCED_AND_ROBUST_BOX,0.0009930333153663,3946190.0428240593,0.0,0.0,modeled_procurement_CNY_including_DR_payment_if_S1,S1_d3p5_robust_export_status.json
+region3_up_3p5,S2,S2_d3p5,3949587.9100559736,3949587.9100559736,91.16009306907654,AUDITED_SCED_AND_ROBUST_BOX,0.0009812770294886,3945712.270163889,10.17903697274077,0.0,modeled_procurement_CNY_including_DR_payment_if_S1,S2_d3p5_status.json
+region3_up_3p5,S3,diag_demand3p5_fixed,3947647.5462417263,3947647.5462417263,151.69182586669922,AUDITED_SCED_AND_ROBUST_BOX,0.0,3947647.5462417263,44.999999999999986,0.0,modeled_procurement_CNY_including_DR_payment_if_S1,diag_demand3p5_fixed_status.json

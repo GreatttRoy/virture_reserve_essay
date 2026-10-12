@@ -1,5 +1,7 @@
 # 第六章实验实现
 
+`python -m code_ch6.build_review_index` 从现有审计结果生成同需求S0—S3的 `outputs/results/ch6/scenario_params.csv`、`method_metrics.csv`，并从中文稿第六章图片引用重建 `outputs/Figures/figure_manifest.md`。该索引检查正文全部27张图的PNG、同名PDF与来源清单是否存在；检查内容是否清晰仍需人工完成。早期通信容差诊断保留原始状态及Git历史，但不再进入这两张主表。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh
