@@ -131,3 +131,5 @@
 
 `/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_consistent_price_vectors --time-limit 120 --epsilon-MW .01` 在完整96时段固定整数SCED LP中同步扰动40—47时段备用需求并恢复原问题，保存实际取得的同一最优解的8时段价格向量。`python -m code_ch6.analyze_consistent_price_settlement` 将各组8时段联合价格向量代入原中标量和逐时分账权重，输出成员收益及来源manifest。该检验并未穷尽全部最优对偶向量，也不定义市场价格择优规则。
 `python -m code_ch6.plot_consistent_price_vectors` 从上述审计CSV生成价格向量与成员收益对照PNG/PDF，核验来源哈希及三次恢复后的8时段价格一致。
+
+`python -u -m code_ch6.audit_joint_price_income_bounds --time-limit 120 --epsilon .01` 固定原整数选择，按逐时“中标MW×DCO分账权重”联合扰动8个区域3正备用需求右端项，计算完整SCED目标的前后方向差分。凸LP值函数保证这两个有限步长割线分别为固定调度下全部基准最优对偶解的DCO收入保守下/上界；结果在 `diag_demand3p5_fixed_joint_price_income_bounds.csv` 与来源manifest。C1、C2相对DR收益上界均为负；此结论不覆盖不同最优整数调度。`plot_price_envelope.py` 将该界叠加到逐时独立外包络图。
