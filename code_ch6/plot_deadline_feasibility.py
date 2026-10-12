@@ -25,15 +25,21 @@ def main():
     early_path = RESULTS / "deadline_inputs/task_samples_deadline_63.csv"
     early_diag_path = RESULTS / "deadline63_network_d1_diagnostic.json"
     base_diag_path = RESULTS / "baseline_network_d1_diagnostic.json"
+    joint_certificate_path = RESULTS / "deadline_63_joint_ramp_certificate.json"
     centers = pd.read_csv(centers_path)
     baseline = total_center_power(base_path, centers)
     early = total_center_power(early_path, centers)
     early_diag = json.loads(early_diag_path.read_text(encoding="utf-8"))
     base_diag = json.loads(base_diag_path.read_text(encoding="utf-8"))
+    joint_certificate = json.loads(joint_certificate_path.read_text(encoding="utf-8"))
     if not early_diag["fixed_baseline_transition_ruled_out"] or base_diag["fixed_baseline_transition_ruled_out"]:
         raise ValueError("Expected fixed-baseline transition diagnosis changed")
     if abs(early.loc[63] - early.loc[64] - (early_diag["load_t63_MW"] - early_diag["load_t64_MW"])) > 1e-6:
         raise ValueError("Center-power cliff differs from total-load difference")
+    if (joint_certificate["status"] != "PASS"
+            or abs(joint_certificate["required_generation_drop_MW"]
+                   - early_diag["required_generation_drop_MW"]) > 1e-8):
+        raise ValueError("Current joint-model transition certificate changed")
     progress.step("校核两档中心功率与降出力必要条件")
 
     plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "PingFang SC", "DejaVu Sans"]
@@ -63,7 +69,7 @@ def main():
         ax.grid(axis="y", color="#e1e7eb", linewidth=.8)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
-    fig.text(.5, .015, "仅证明固定无迁移基线不可行；联合体可重排处理时序，其不可行原因须另行核验。",
+    fig.text(.5, .015, "当前联合模型的正常状态固定采用此基线，144.57 MW的必要降坡缺口证明63档不可行；不外推至可重排正常状态的其他模型。",
              ha="center", fontsize=9, color="#536271")
     fig.tight_layout(rect=[0, .055, 1, 1])
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -76,7 +82,8 @@ def main():
     manifest = FIGURES / "deadline63_fixed_baseline_cliff_manifest.csv"
     write_csv(manifest, [dict(file=str(path.relative_to(RESULTS.parent.parent)), sha256=sha256(path))
                          for path in [centers_path, base_path, early_path,
-                                      early_diag_path, base_diag_path, png, pdf]])
+                                      early_diag_path, base_diag_path,
+                                      joint_certificate_path, png, pdf]])
     manifest.write_bytes(manifest.read_bytes().replace(b"\r\n", b"\n"))
     progress.step("保存图表来源哈希")
 

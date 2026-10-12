@@ -1,9 +1,9 @@
 {
   "dimensions": 9,
-  "csv_sha256": "020e4c005bb00d819f495d02f9288ac2d40135fc2e15dfff10ec5e9d775c8c68",
+  "csv_sha256": "eed8e6eb4fec11dcb14d5c1dc2079f3858cf28ccbcee0d354efbf5e8a56718fc",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
-    "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
+    "Figures/ch6/deadline_market_bounds.png": "3bf132786ee770d0318e3ac0431c6bc3b9106f12c8343aeb7715f7fb9d7e690e",
     "Figures/ch6/demand_scan.png": "83275c568bff677a417559e2ebf530b95fa741feb1b336335ad4788dbdf39867",
     "Figures/ch6/generator_outage_market.png": "ea3640ce17c4a5b12c4bbd9ff8764b7d3b6db696fbd064d8475f007889294f96",
     "Figures/ch6/membership_high_demand_contrast.png": "b17b86d138546648f84d3e14e275a9a17a71f106e70e9e1899fa7731e87d1af0",
@@ -14,7 +14,9 @@
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
-    "results/ch6/deadline_87_status.json": "94dded080ade003fde2ca5a73282ff9ae751a3a2ae68764ef88d0ce749752f11",
+    "results/ch6/deadline_87_fixedstart_independent_audit.json": "08c3ba706e5ee3fb53ab776801e567a5f6e5c148345d88ae7cea326784c6498f",
+    "results/ch6/deadline_87_fixedstart_robust_box_audit.json": "63c19ba159f014532a3ffc44c05e1eb070575be07aaadba7cdf5c36b7dd9ccf3",
+    "results/ch6/deadline_87_fixedstart_status.json": "8e044fdd632a16a45804a72b664857f0fc913474b08e828f5abd3e502f5f1e58",
     "results/ch6/deadline_95_independent_audit.json": "f3d161740999a9e16954500d36ed9b7f48ecff3cabe023d0eb4e05ef348f3cca",
     "results/ch6/deadline_95_robust_box_audit.json": "d92baabbb92560042b6f4bab870ac5231a7028bf7870b6ef5e3a9976a0fe3029",
     "results/ch6/deadline_95_status.json": "21d465d7ea677356a90e300811a2df9e45704e6d47dea207bd3a035a47ab42a0",

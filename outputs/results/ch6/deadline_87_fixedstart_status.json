@@ -1,0 +1,53 @@
+{
+  "scenario": "S3",
+  "run_id": "deadline_87_fixedstart",
+  "input_case_id": "deadline_87",
+  "sensitivity_changes": {
+    "deadline_period": 87,
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 1.0,
+  "solver_status": 9,
+  "sol_count": 2,
+  "time_limit_s": 120.0,
+  "SCUC_runtime_s": 120.12163710594177,
+  "variables": 139461,
+  "constraints": 461667,
+  "offer_file": "deadline_87_DCO_offer_candidates.csv",
+  "offer_sha256": "ab4ce6785dfa02649adbf5a0ffef58b9633e1b1db9a1499099a3c95491fbc30c",
+  "task_samples_file": "deadline_inputs/task_samples_deadline_87.csv",
+  "task_samples_sha256": "331c063ca625b49dae4bc244f8166ec0c41b37540fd230c4efae03e300f40948",
+  "dr_metrics_file": "deadline_87_DR_pool_metrics.csv",
+  "dr_metrics_sha256": "79dc49e760ae6738ebb68feeb2b19914b9acb37d2d6dfeb79b8f0d41f9ae2ee0",
+  "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/deadline87_network_d3p5_joint_integer_start.sol",
+  "mip_start_sha256": "b3bfefb88cd5fbd6c0bf7f882aeaa92e6d5e22f6928ac3629a4b3b8bdcd22d2b",
+  "exports_complete": true,
+  "objective_CNY": 3989627.975642419,
+  "gap": 0.006879772523588748,
+  "result_quality": "BOUNDED_FEASIBLE",
+  "SCED_runtime_s": 56.30418300628662,
+  "SCED_objective_CNY": 3989627.975642421,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 3.268496584496461e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "reserve": "91ac95183271e1dc83f3e853d08adf74e52faee1e7eb69b666d882bc50b51083",
+    "prices": "f5731232a8f0cc1c1ce7ed24dc0a4b4caee9de6ff9bd79d9ba523294c8f7660a",
+    "awards": "fabc79adf9826af833c3e75002c10617c66d708bf2d949d15f440a6819559759",
+    "dispatch": "7d7a179acd7a017f62bb7e9d0f92a8c2115a9b2d2c8b23ff266ea951f45cbf6e",
+    "task_trajectory": "c3b76c51b0ce2b2a272a447ef604c14e06d3a572a56ad09107ff22da110fd633",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "018ea69a97df0db3ef152bbbd540d0c13120e8042e08b8cf10000bc9edca2623",
+    "attribution": "2eca3f96c60d78472097d60895f1d3abeb91a7dc1584f4e42b3fbe9dab1716a0"
+  }
+}

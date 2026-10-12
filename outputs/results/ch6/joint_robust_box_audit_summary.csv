@@ -1,4 +1,5 @@
 ﻿run_id,scenario,status,samples,periods,states,generators,lines,max_balance_error_MW,max_line_violation_MW,max_generator_limit_violation_MW,max_ramp_violation_MW,audit_json
+deadline_87_fixedstart,S3,PASS,21,96,0+c,8,20,3.822719918389339e-12,6.394884621840902e-14,1.4210854715202004e-14,4.405364961712621e-13,deadline_87_fixedstart_robust_box_audit.json
 deadline_95,S3,PASS,21,96,0+c,8,20,6.558309451065725e-12,6.039613253960852e-14,1.4210854715202004e-14,3.552713678800501e-14,deadline_95_robust_box_audit.json
 diag_baseline_bw0p1_fixed,S2,PASS,21,96,0+c,8,20,3.680611371237319e-12,4.973799150320701e-14,1.4210854715202004e-14,4.973799150320701e-14,diag_baseline_bw0p1_fixed_robust_box_audit.json
 diag_demand1_fixed,S3,PASS,21,96,0+c,8,20,4.511946372076636e-12,3.907985046680551e-14,1.4210854715202004e-14,4.263256414560601e-14,diag_demand1_fixed_robust_box_audit.json
