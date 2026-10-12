@@ -1,6 +1,6 @@
 ﻿deadline_period,run_id,state,SCUC_gap,lower_bound_CNY,feasible_objective_CNY,total_virtual_reserve_MWh,reserve_is_optimal
 63,deadline_63,PROVEN_INFEASIBLE,,,,,False
-71,deadline_71,UNRESOLVED,,,,,False
+71,deadline_71,PROVEN_RELAXATION_INFEASIBLE,,,,,False
 79,deadline_79,UNRESOLVED,,,,,False
 87,deadline_87_fixedstart,BOUNDED_MARKET,0.006879772523588748,3962180.242716,3989627.975642421,0.0,False
 95,deadline_95,VERIFIED_MARKET,0.0009982279454818837,3943706.894142,3947647.546241729,44.999999999999986,True

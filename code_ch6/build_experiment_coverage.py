@@ -28,8 +28,8 @@ DIMENSIONS = [
          remains="其他机会成本和风险成本参数不随该系数联动"),
     dict(name="任务截止时间", key="deadline",
          runs="deadline_63 deadline_71 deadline_79 deadline_87_fixedstart deadline_95", figure="deadline_market_bounds.png",
-         conclusion="87档有经审计的0.688%间隙市场区间，95档达到0.1%阈值；63档有爬坡不可行证书，71/79档仍未解",
-         remains="71、79档联合模型可行性；87档间隙收敛及零中标是否为最优"),
+         conclusion="87档有经审计的0.688%间隙市场区间，95档达到0.1%阈值；63档爬坡矛盾、71档名义UC松弛不可行，79档仍未解",
+         remains="79档联合模型可行性；87档间隙收敛及零中标是否为最优"),
     dict(name="CVaR风险限额", key="risk_limit",
          runs="diag_demand3p5_fixed risk_0p0025 risk_0p005 risk_0p01 risk_0p02", figure="risk_five_case_market.png",
          conclusion="五档报价、市场与独立审计完成；0.25%档达到0.1%间隙，0.5%、1%、2%档限时有界；导出成本相同但风险轨迹非唯一",
@@ -51,6 +51,16 @@ def market_state(run_id):
         return "NO_MARKET", []
     status = json.loads(path.read_text(encoding="utf-8"))
     sources = [path]
+    if run_id == "deadline_71":
+        cert_path = RESULTS / "deadline_71_relaxation_certificate.json"
+        if cert_path.is_file():
+            cert = json.loads(cert_path.read_text(encoding="utf-8"))
+            if (cert.get("status") == "PASS" and
+                    cert.get("conclusion") == "JOINT_INFEASIBLE_BY_NOMINAL_UC_RELAXATION" and
+                    all((RESULTS.parents[2] / rel).is_file() and
+                        sha256(RESULTS.parents[2] / rel) == digest
+                        for rel, digest in cert.get("source_sha256", {}).items())):
+                return "PROVEN_INFEASIBLE", [path, cert_path]
     if status.get("solver_status") == 3 and status.get("sol_count", 0) == 0:
         return "PROVEN_INFEASIBLE", sources
     if not status.get("exports_complete") or status.get("SCED_status") != 2:
@@ -113,7 +123,7 @@ def main():
           "| 维度 | 达阈值市场点 | 限时有界点 | 双状态网络审计通过 | 网络审计缺失/无效 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---:|---:|---|"]
     for row in rows:
         md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["ROBUST_BOX_PASS"]} | {row["ROBUST_BOX_MISSING"] + row["ROBUST_BOX_INVALID"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
-    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json`，并检查图题只描述已计算的离散点。双状态网络审计不代替任务归属、通信和真实资源成本审计。任务负载已有三个经审计市场点和一个有容量证书的不可行点；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
+    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json`，并检查图题只描述已计算的离散点。截止71档的完整联合SCUC虽限时无解，但经同任务、同机组的35 MW名义网络UC松弛模型不可行及逐时72 MW虚拟报价上限证明其在当前固定正常状态模型下不可行；证书及输入哈希另见 `deadline_71_relaxation_certificate.json`。双状态网络审计不代替任务归属、通信和真实资源成本审计。任务负载已有三个经审计市场点和一个有容量证书的不可行点；截止79档和CVaR最优界仍待解决。", ""])
     (RESULTS.parent.parent / "ch6_experiment_coverage.md").write_text("\n".join(md), encoding="utf-8")
     sources = sorted(set(sources))
     write_json(RESULTS / "chapter6_nine_dimension_coverage_manifest.json", dict(

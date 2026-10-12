@@ -1,9 +1,9 @@
 {
   "dimensions": 9,
-  "csv_sha256": "a824b4b17ef9c9fad326baf0af05591e112cc2b63eb1f9f2b105c6264eeb7926",
+  "csv_sha256": "3d9c3c410c8e462f3c9e5e53f4916b5dce305b15a696926cabd1d340cecdc803",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
-    "Figures/ch6/deadline_market_bounds.png": "3bf132786ee770d0318e3ac0431c6bc3b9106f12c8343aeb7715f7fb9d7e690e",
+    "Figures/ch6/deadline_market_bounds.png": "b32c7dd5eea758e02ca90686f10c4f2a0761cae7cb7b93ce939f37744615665b",
     "Figures/ch6/demand_scan.png": "83275c568bff677a417559e2ebf530b95fa741feb1b336335ad4788dbdf39867",
     "Figures/ch6/generator_outage_market.png": "ea3640ce17c4a5b12c4bbd9ff8764b7d3b6db696fbd064d8475f007889294f96",
     "Figures/ch6/membership_high_demand_contrast.png": "789840592e18be0bae27bd8ce6013b386d156f79acd92538f97b975e22d32437",
@@ -15,6 +15,7 @@
     "results/ch6/S2_d3p5_robust_box_audit.json": "60e08176e27367fe29f257c5c9572d360b6484f3fd8ddef23109e01c60f96e72",
     "results/ch6/S2_d3p5_status.json": "142f08a79ac9eddb8d022b54a95115c15a70452430c20c7b00b27bb0c774de83",
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
+    "results/ch6/deadline_71_relaxation_certificate.json": "dc0fd2d9ac9d9a6d15e729038f4602a765ee7afc5f8ce83443f3197133b8a397",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
     "results/ch6/deadline_87_fixedstart_independent_audit.json": "08c3ba706e5ee3fb53ab776801e567a5f6e5c148345d88ae7cea326784c6498f",

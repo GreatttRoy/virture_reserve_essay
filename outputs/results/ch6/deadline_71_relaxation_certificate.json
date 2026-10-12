@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "conclusion": "JOINT_INFEASIBLE_BY_NOMINAL_UC_RELAXATION",
+  "full_joint_solver_status": 9,
+  "relaxed_nominal_UC_solver_status": 3,
+  "region3_joint_up_requirement_MW": 122.5,
+  "max_total_virtual_offer_MW_per_period": 72.0,
+  "min_direct_up_requirement_MW_per_period": 50.5,
+  "relaxed_direct_up_requirement_MW": 35.0,
+  "margin_MW": 15.5,
+  "model_inclusion": "Sample-0 normal-state task load, UC, line limits and wind forecast are shared; relaxed UC removes paired headroom and robust/call-state restrictions. Any full-joint solution would satisfy this relaxed UC after setting paired reserve to zero.",
+  "scope": "Current fixed normal-state baseline and prepared offers; not a claim about a model with endogenous normal-state task rescheduling",
+  "source_sha256": {
+    "outputs/results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
+    "outputs/results/ch6/deadline71_network_d1_diagnostic.json": "3951aa926ec638f5de97897e6743c4a8b96ad4f88aa3d41e69fd10638655ae54",
+    "outputs/results/ch6/deadline_71_DCO_offer_candidates.csv": "f00c309c449a99a2865cd80fbaf384771250c584cada019f1454ad3d4ead4803",
+    "outputs/results/ch6/calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+    "outputs/results/ch6/deadline_inputs/task_samples_deadline_71.csv": "98c3373a335dd21e5d96c4899ee019e8fd5bfff3c8fec071c4ef23c91eb09fc4",
+    "outputs/results/ch6/centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "outputs/results/ch6/network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "outputs/results/ch6/network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "outputs/results/ch6/network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "outputs/results/ch6/wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "code_ch6/certify_deadline71_relaxation.py": "4d34866b881ab847bd0088a545d46e04e0716b23e7c8b6b7deac5b86b69390cd",
+    "code_ch6/diagnose_deadline_network.py": "1f7470f69df14b635cca3953e5ce28ad2a3a0b76b54d3b03ea0694a2bb8ae0ab",
+    "code_ch6/joint_model.py": "b76b5ecad99786391295df21e948a3867eb7840ed2afcd793c50b4a3b761cb81",
+    "code_ch6/unit_commitment.py": "cf348036a906c0e1fc9ae6895b01f2d5c774aa297e8f809608a3023dc4b014e0"
+  }
+}

@@ -9,7 +9,7 @@ from .common import FIGURES, LOGS, RESULTS, Progress, sha256, write_csv
 
 
 CASES = ((63, "deadline_63", "PROVEN_INFEASIBLE"),
-         (71, "deadline_71", "UNRESOLVED"),
+         (71, "deadline_71", "PROVEN_RELAXATION_INFEASIBLE"),
          (79, "deadline_79", "UNRESOLVED"),
          (87, "deadline_87_fixedstart", "BOUNDED_MARKET"),
          (95, "deadline_95", "VERIFIED_MARKET"))
@@ -49,6 +49,18 @@ def main():
             cert = RESULTS / "deadline_63_joint_ramp_certificate.json"
             if json.loads(cert.read_text())["status"] != "PASS":
                 raise AssertionError("Deadline-63 independent certificate absent")
+            sources.append(cert)
+        elif state == "PROVEN_RELAXATION_INFEASIBLE":
+            if status.get("solver_status") != 9 or status.get("sol_count") != 0:
+                raise AssertionError(f"Full-model time-limit record changed: {tag}")
+            cert = RESULTS / "deadline_71_relaxation_certificate.json"
+            details = json.loads(cert.read_text())
+            if (details.get("status") != "PASS" or
+                    details.get("conclusion") != "JOINT_INFEASIBLE_BY_NOMINAL_UC_RELAXATION" or
+                    not all((RESULTS.parents[2] / rel).is_file() and
+                            sha256(RESULTS.parents[2] / rel) == digest
+                            for rel, digest in details.get("source_sha256", {}).items())):
+                raise AssertionError("Deadline-71 relaxation certificate absent")
             sources.append(cert)
         elif state == "UNRESOLVED":
             if status.get("solver_status") != 9 or status.get("sol_count") != 0:
@@ -114,7 +126,7 @@ def main():
                              xytext=(0, 9), textcoords="offset points",
                              ha="center", fontsize=9)
     for ax in axes:
-        for t, label in ((63, "不可行"), (71, "未解"), (79, "未解")):
+        for t, label in ((63, "不可行"), (71, "松弛证明\n不可行"), (79, "未解")):
             ax.axvspan(t-1.4, t+1.4, color="#f0f1f2", alpha=.85)
             ax.text(t, .94, label, transform=ax.get_xaxis_transform(),
                     ha="center", va="top", fontsize=8, color="#5b6871")

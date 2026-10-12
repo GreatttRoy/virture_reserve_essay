@@ -25,7 +25,7 @@
 | 附图 S3：截止时间改变任务处理时序但当前 DR 外部收入保持不变 | 6.4 消融与敏感性分析设计，第1181行 | [PNG](ch6/deadline_dr_diagnostic.png) / [PDF](ch6/deadline_dr_diagnostic.pdf) | [CSV](ch6/deadline_dr_diagnostic_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S3a：63 时段正常状态基线的负荷断崖与机组降出力必要条件 | 6.4 消融与敏感性分析设计，第1183行 | [PNG](ch6/deadline63_fixed_baseline_cliff.png) / [PDF](ch6/deadline63_fixed_baseline_cliff.pdf) | [CSV](ch6/deadline63_fixed_baseline_cliff_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S3b：五档截止时间下的事前可行报价数量与均价；并非市场中标或结算结果 | 6.4 消融与敏感性分析设计，第1185行 | [PNG](ch6/deadline_offer_diagnostic.png) / [PDF](ch6/deadline_offer_diagnostic.pdf) | [CSV](ch6/deadline_offer_diagnostic_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
-| 附图 S3c：截止时间五档的市场状态、采购目标最优性界与已导出虚拟备用中标量 | 6.4 消融与敏感性分析设计，第1187行 | [PNG](ch6/deadline_market_bounds.png) / [PDF](ch6/deadline_market_bounds.pdf) | [CSV](ch6/deadline_market_bounds_manifest.csv) | 核对不可行、限时有界与未解状态分别标识，不把无解填零 |
+| 附图 S3c：截止时间五档的市场状态、采购目标最优性界与已导出虚拟备用中标量 | 6.4 消融与敏感性分析设计，第1187行 | [PNG](ch6/deadline_market_bounds.png) / [PDF](ch6/deadline_market_bounds.pdf) | [CSV](ch6/deadline_market_bounds_manifest.csv) | 核对63档爬坡证书、71档松弛模型证书、79档未解和87/95目标界；无解不填零 |
 | 附图 S4：五档CVaR容许上限下已导出调度的经验风险与尚未排除的最优成本节约 | 6.4 消融与敏感性分析设计，第1195行 | [PNG](ch6/risk_five_case_market.png) / [PDF](ch6/risk_five_case_market.pdf) | [CSV](ch6/risk_five_case_market_manifest.csv) | 核对非零CVaR档求解间隙、严格下界与经验风险轨迹非唯一性 |
 | 附图 S4a：零限额与2%限额的两份已导出调度成本相同，但风险轨迹不同 | 6.4 消融与敏感性分析设计，第1197行 | [PNG](ch6/risk_equal_cost_diagnostic.png) / [PDF](ch6/risk_equal_cost_diagnostic.pdf) | [CSV](ch6/risk_equal_cost_diagnostic_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S4b：0.5%风险限额下两份同成本可行调度的成员收益分配差异 | 6.4 消融与敏感性分析设计，第1203行 | [PNG](ch6/risk_0p005_member_allocation_nonunique.png) / [PDF](ch6/risk_0p005_member_allocation_nonunique.pdf) | [CSV](ch6/risk_0p005_member_allocation_nonunique_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
@@ -36,4 +36,4 @@
 
 九维敏感性的逐点状态及未解问题另见 [第六章九维实验覆盖核对](../ch6_experiment_coverage.md)；每张图的审稿口径和人工检查顺序另见 [第六章人工审阅清单](../ch6_review_guide.md)。
 
-中文稿 SHA256：`bad5e61c95d2256214f1d35aa3bc98215cbfe26fb475f3759fbf7527c74f4afd`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。
+中文稿 SHA256：`eb80662d8c36b74ca3cd9ab451d24aac916a6c687a620236e794be035bd51397`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。
