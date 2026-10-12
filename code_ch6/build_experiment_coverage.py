@@ -18,10 +18,10 @@ DIMENSIONS = [
          figure="generator_outage_market.png", conclusion="五档配套申报上限及三个目的端机组单独停运市场结果；两类可用性分开解释",
          remains="多机组同时停运及真实GO机会成本尚未校准"),
     dict(name="任务负载", key="task_load",
-         runs="task_load_0p5_from1p5 diag_demand3p5_fixed task_load_1p5 task_load_2p0",
+         runs="task_load_0p5_fixedstart diag_demand3p5_fixed task_load_1p5 task_load_2p0",
          figure="task_load_market_status.png",
-         conclusion="基准和1.5倍市场点经审计；0.5倍限时无整数解，2倍联合模型不可行",
-         remains="0.5倍整数可行性；2倍固定正常状态容量矛盾已证，仍需其他可比较档位"),
+         conclusion="0.5、1、1.5倍市场点均经SCED及双状态网络审计；2倍联合模型有容量不可行证书",
+         remains="2倍固定正常状态容量矛盾已证；中间任务量、成本口径及激励规律仍待扩展"),
     dict(name="迁移成本（双端传输能耗）", key="migration_cost",
          runs="migration_energy_0p5 diag_demand3p5_fixed migration_energy_2",
          figure="migration_energy_scan.png", conclusion="三个离散能耗档位完成市场及成员审计",
@@ -113,7 +113,7 @@ def main():
           "| 维度 | 达阈值市场点 | 限时有界点 | 双状态网络审计通过 | 网络审计缺失/无效 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---:|---:|---|"]
     for row in rows:
         md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["ROBUST_BOX_PASS"]} | {row["ROBUST_BOX_MISSING"] + row["ROBUST_BOX_INVALID"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
-    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json`，并检查图题只描述已计算的离散点。双状态网络审计不代替任务归属、通信和真实资源成本审计。任务负载已有两个经审计市场点，但尚不能形成完整趋势；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
+    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json`，并检查图题只描述已计算的离散点。双状态网络审计不代替任务归属、通信和真实资源成本审计。任务负载已有三个经审计市场点和一个有容量证书的不可行点；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
     (RESULTS.parent.parent / "ch6_experiment_coverage.md").write_text("\n".join(md), encoding="utf-8")
     sources = sorted(set(sources))
     write_json(RESULTS / "chapter6_nine_dimension_coverage_manifest.json", dict(

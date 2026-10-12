@@ -1,0 +1,9 @@
+{
+  "status": "CANDIDATE_START",
+  "note": "Gurobi must independently validate this partial start in the full joint model",
+  "binary_entries": 2328,
+  "start_file": "/Users/roy/virture_reserve_essay/outputs/logs/ch6/taskload0p5_network_d3p5_joint_integer_start.sol",
+  "start_sha256": "fffed831d08e021f614a58519dd43daed3921fede285e47fbd171e8a45300c0c",
+  "task_samples_sha256": "fb125d6c35bc31a16eddd6ee0e44c73b0fe9466070df9381565a64029a0a512c",
+  "generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+}

@@ -6,7 +6,7 @@ import gurobipy as gp
 from gurobipy import GRB
 
 from .calibrate_baseline import inputs
-from .common import RESULTS, Progress, sha256, write_json
+from .common import LOGS, RESULTS, Progress, sha256, write_json
 from .robust_network import add_robust_network
 from .unit_commitment import Generator, add_unit_commitment
 
@@ -20,11 +20,17 @@ def main():
     parser.add_argument("--outage-generator", help="Remove one generator before the 96-period study")
     parser.add_argument("--reserve-demand-factor", type=float, default=1.)
     parser.add_argument("--time-limit", type=float, default=90.)
+    parser.add_argument("--export-joint-mip-start", action="store_true",
+                        help="Export a task-load-0.5 no-migration binary start after robust feasibility")
     args = parser.parse_args()
     if args.deadline_period not in (63, 71, 79, 87, 95) or args.reserve_demand_factor <= 0 or args.time_limit <= 0:
         parser.error("Use a prepared deadline period and positive bounds")
     if args.task_load_factor is not None and (args.baseline_task or args.deadline_period != 95):
         parser.error("Task-load diagnostics require deadline 95 and no --baseline-task")
+    if args.export_joint_mip_start and not (args.task_load_factor == .5
+            and args.deadline_period == 95 and args.reserve_demand_factor == 3.5
+            and not args.outage_generator):
+        parser.error("The joint MIP start export is calibrated only for task load 0.5, demand 3.5")
     load_tag = f"{args.task_load_factor:.1f}".replace(".", "p") if args.task_load_factor is not None else None
     task_path = RESULTS / (f"task_load_inputs/task_samples_load_{load_tag}.csv" if load_tag else
                            "task_samples.csv" if args.baseline_task else
@@ -41,7 +47,7 @@ def main():
     if args.outage_generator:
         case_tag += f"_outage{args.outage_generator}"
     tag = f'{case_tag}_network_d{args.reserve_demand_factor:g}'.replace(".", "p")
-    progress = Progress(4, f"{tag}分层网络诊断")
+    progress = Progress(5 if args.export_joint_mip_start else 4, f"{tag}分层网络诊断")
     t0, t1 = ((94, 95) if args.deadline_period == 95 else
               (args.deadline_period, args.deadline_period + 1))
     load_before = sum(loads[n, t0, 0, "0"] for n in regions) * s.power_MW
@@ -94,6 +100,40 @@ def main():
             rows.append(dict(stage="fixed_baseline_robust_network", solver_status=m.Status,
                              solutions=m.SolCount, runtime_s=m.Runtime,
                              objective_CNY=m.ObjVal * s.money_CNY if m.SolCount else None))
+            if args.export_joint_mip_start:
+                if m.Status != GRB.OPTIMAL:
+                    raise AssertionError("Robust fixed-baseline solution must be optimal before export")
+                import itertools
+                import pandas as pd
+                centers = pd.read_csv(RESULTS / "centers.csv")
+                task_rows = pd.read_csv(task_path)
+                if task_rows.baseline_deadline_loss_tasks.max() > 1e-7:
+                    raise AssertionError("No-migration task baseline has deadline loss")
+                selected = []
+                for label in ("on", "start", "stop"):
+                    for key, var in uc[label].items():
+                        value = round(var.X)
+                        if value not in (0, 1) or abs(var.X - value) > 1e-6:
+                            raise AssertionError(f"Nonbinary UC value: {var.VarName}")
+                        selected.append(f"{var.VarName} {value}")
+                for _, group in centers.groupby("consortium"):
+                    source = group[group.role == "source"].center.tolist()
+                    destination = group[group.role == "destination"].center.tolist()
+                    for u, v, h in itertools.product(source, destination, (38, 39)):
+                        selected.append(f"arrive_choice_{u}_{v}_{h}_1 0")
+                if len(selected) != 2328:
+                    raise AssertionError(f"Expected 2328 binary choices, got {len(selected)}")
+                start_path = LOGS / f"{tag}_joint_integer_start.sol"
+                if start_path.exists():
+                    raise FileExistsError(start_path)
+                start_path.write_text("# Zero-migration binary candidate for the 0.5x task case\n"
+                                      + "\n".join(selected) + "\n", encoding="utf-8")
+                write_json(RESULTS / f"{tag}_joint_integer_start_manifest.json", dict(
+                    status="CANDIDATE_START", note="Gurobi must independently validate this partial start in the full joint model",
+                    binary_entries=len(selected), start_file=str(start_path),
+                    start_sha256=sha256(start_path), task_samples_sha256=sha256(task_path),
+                    generators_sha256=sha256(saved)))
+                progress.step(f"保存{len(selected)}项零迁移二进制候选起点；待联合模型验证")
             progress.step(f"加入风电盒与样本网络后状态 {m.Status}、可行解 {m.SolCount}")
         else:
             progress.step("名义跨时段模型未得可行解，鲁棒阶段未启动")

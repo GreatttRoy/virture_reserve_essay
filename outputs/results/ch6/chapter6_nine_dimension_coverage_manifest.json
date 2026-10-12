@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "3ba52be9ce328606b125413d1514080121a0b5245cd6b7d2db087dbe52544028",
+  "csv_sha256": "020e4c005bb00d819f495d02f9288ac2d40135fc2e15dfff10ec5e9d775c8c68",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
@@ -10,7 +10,7 @@
     "Figures/ch6/migration_energy_scan.png": "7106f653c6c4efb3af01cc52fd163bd40f91346dc10cabf1a7127f56a5d84abf",
     "Figures/ch6/risk_five_case_market.png": "9915e90178d947ff2435b8c7dda5288fa84123795a456ebc91684b7c1fc013c9",
     "Figures/ch6/server_scan_markup.png": "adbe8f2e1880acc6801d7f5238af2f54b660ea431949be532c7f87b4c850ec90",
-    "Figures/ch6/task_load_market_status.png": "888844a89338936cc69a886f7212df8aa9cb15c31b80eb4cfcdfabde6af53d5c",
+    "Figures/ch6/task_load_market_status.png": "e60308f3fec3892d494442dcb8b76c753eebc0401ad9c78340753dab88748831",
     "results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
     "results/ch6/deadline_71_status.json": "88f4bd15305005ba83df87da7bce75e9918f838ab656bfa5c2b99e377aa454ba",
     "results/ch6/deadline_79_status.json": "9e5ed06b927a07d6b134bf5e8a4be9f8a9bc6bfe61da509d2473f54dd20209e9",
@@ -120,7 +120,9 @@
     "results/ch6/server_markup_2_independent_audit.json": "6b73a2cb5c6bb3661b94ea628c9f96974a5e21043f6f0a91b62ac977846194c1",
     "results/ch6/server_markup_2_robust_box_audit.json": "ee2da40f46c7eacaa74c6ca0685b182d7f1422b11b7e01fcc28883e405cabf7a",
     "results/ch6/server_markup_2_status.json": "cbd292e41a76bb6d5e1a101ca7e2ba34adfd0b61da2687e2ad1c23d1dc563b3a",
-    "results/ch6/task_load_0p5_from1p5_status.json": "ab417a4496e5be1ea62cb68683e45f0a49c62e2d2b54783b1af088042778294b",
+    "results/ch6/task_load_0p5_fixedstart_independent_audit.json": "9bbf9785c58681025ba7808f4aaa9c2a905f21229f9400529ab36ce87f4e6e12",
+    "results/ch6/task_load_0p5_fixedstart_robust_box_audit.json": "d80219cca049f1eece9b7297397653f09f01432e7f04a471ff4136ae09bbb9ed",
+    "results/ch6/task_load_0p5_fixedstart_status.json": "653be1281745d6443c30d5f0e589b6bef100f3b0be120333f940dfe7fb4a54e5",
     "results/ch6/task_load_1p5_independent_audit.json": "441d6cbead750746b7c2b322d052ae80acc250100951257d6bf782c477ff2ae8",
     "results/ch6/task_load_1p5_robust_box_audit.json": "d01f30a0d5264b001cd6c1db8bff46fca3d566dcb624d33dd39755bd6a6c35a3",
     "results/ch6/task_load_1p5_status.json": "d3f150834d28bbc02c66bed4ba80c48aef8e21542baa5e3113629d8d63c89884",

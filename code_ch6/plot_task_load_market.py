@@ -8,7 +8,7 @@ import pandas as pd
 from .common import FIGURES, RESULTS, Progress, sha256, write_csv
 
 
-CASES = ((.5, "task_load_0p5_from1p5"), (1., "diag_demand3p5_fixed"),
+CASES = ((.5, "task_load_0p5_fixedstart"), (1., "diag_demand3p5_fixed"),
          (1.5, "task_load_1p5"), (2., "task_load_2p0"))
 
 
@@ -33,8 +33,11 @@ def main():
             audit_path = RESULTS / f"{run_id}_independent_audit.json"
             if json.loads(audit_path.read_text(encoding="utf-8")).get("status") != "PASS":
                 raise ValueError(f"{run_id}: independent audit not PASS")
+            robust_path = RESULTS / f"{run_id}_robust_box_audit.json"
+            if json.loads(robust_path.read_text(encoding="utf-8")).get("status") != "PASS":
+                raise ValueError(f"{run_id}: two-state robust network audit not PASS")
             state = "VERIFIED_MARKET"
-            sources.append(audit_path)
+            sources.extend([audit_path, robust_path])
         else:
             raise ValueError(f"{run_id}: unexpected market status")
         base = dict(task_load_factor=factor, run_id=run_id, market_state=state,
@@ -82,21 +85,18 @@ def main():
     axes[1].plot(xs, [r["CRVRC2_DCO_over_DR_CNY"] for r in market],
                  color="#d98731", marker="o", lw=2, label="CRVRC-2数据中心")
     axes[1].axhline(0, color="#9eacb7", lw=1)
-    axes[1].set(xlim=(.38, 2.12), ylim=(-4400, 350), xticks=[.5, 1, 1.5, 2],
+    axes[1].set(xlim=(.38, 2.12), ylim=(-4400, 900), xticks=[.5, 1, 1.5, 2],
                 xlabel="任务量 / 基准倍数", ylabel="DCO净收益减独立DR收益 / 元",
                 title="中标数据中心是否跨过DR外部选择？")
     axes[1].legend(frameon=False, loc="lower left", fontsize=9)
     for ax in axes:
-        ax.axvspan(.45, .55, color="#f0f1f2", alpha=.8)
         ax.axvspan(1.95, 2.05, color="#f0f1f2", alpha=.8)
-        ax.text(.5, .96, "限时未解", transform=ax.get_xaxis_transform(),
-                ha="center", va="top", fontsize=8, color="#5b6871")
         ax.text(2., .96, "不可行", transform=ax.get_xaxis_transform(),
                 ha="center", va="top", fontsize=8, color="#5b6871")
         ax.grid(axis="y", color="#dce3e8", lw=.8)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
-    fig.text(.5, .02, "仅连接经审计的基准和1.5倍市场点；灰区状态不填零。采购目标随任务量变化，不能直接按差额判定效率。",
+    fig.text(.5, .02, "连接经审计的0.5、1、1.5倍市场点；2倍档有独立容量不可行证书。不同任务量的采购目标不可直接比较效率。",
              ha="center", fontsize=9, color="#536271")
     fig.tight_layout(rect=[0, .07, 1, 1])
     FIGURES.mkdir(parents=True, exist_ok=True)
