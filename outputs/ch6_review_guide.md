@@ -10,6 +10,8 @@
 
 **GO全额调用能量报价成本诊断：** 查 `outputs/results/ch6/GO_conditional_activation_periods.csv`、`GO_conditional_activation_summary.csv` 与 `GO_conditional_activation_sources.csv`。逐时复核计划出力至“计划出力+配套备用”的五段能量报价积分，并确认未超出机组最大出力；S2的两家汇总值为2013.39/1065.67元，S3为9725.84/3049.92元。这里假设全额调用而没有重新优化系统，且不含调用能量结算、概率、机会成本或网络约束下的再调度；该报价积分不是经实测的燃料成本，不得与备用容量收入直接相减并称为真实利润。
 
+**完整SCED价格双向差分：** 先看 `outputs/Figures/ch6/full_SCED_price_degeneracy.png`，再查 `diag_demand3p5_fixed_full_SCED_price_finite_difference.csv` 及两份来源manifest。程序固定原SCED保存的2328个整数选择，重建147,521变量、467,883约束的96时段LP；目标与原结果一致。区域3的40、42、47时段分别扰动正备用需求±0.01 MW，三点左侧差分均约230、右侧均约302元/MWh；原导出价230/302/302元/MWh均在局部区间内，但重新求解在47时段给出263.06元/MWh。人工须核对目标复算、上下调方向、0.25 h单位换算和图中方块/圆点；这些结果证明局部价格存在退化或拐点，不证明任意价格选择下成员收益相同。图中的成员收益只对应原导出的一组对偶价，正式市场应用需要约定退化价格选取规则。
+
 **CVaR目标区间逐对检验：** 查 `outputs/results/ch6/risk_pairwise_objective_bounds.csv` 及同名前缀来源清单。五档共10组差额区间均跨零，核对每组下界是否等于高风险档SCUC下界减低风险档SCED可行目标、上界是否反向相减；因此图S4不能宣称任意两档严格降本。各档报价已重估，跨档比较不是固定报价下单独改变CVaR约束的实验。
 
 **归一化变量与目标：** 查 `outputs/results/ch6/normalized_variable_inventory.csv`、`normalized_variable_inventory_audit.json`。完整S3、3.5倍备用需求模型应有147,521变量、467,883约束，22类变量无遗漏；机组/网络及报价容量按100 MW、队列/迁移/CVaR按10万个任务，二元选择和风电参与率无量纲。已导出SCUC目标乘1万元应还原为3,947,647.55元。清单只覆盖变量名、域和声明的换算，人工仍须对照 `scaling.py`、`joint_model.py`、`task_queue.py`、`robust_network.py` 逐式检查系数与对偶价格的单位。

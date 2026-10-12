@@ -2,7 +2,7 @@
 
 ## 当前状态（2026-10-12）
 
-下文保留最初核查时的历史记录，其中“尚无S3”“正式图未全部实现”等描述已经过时。当前第六章正文引用30张图，见 `outputs/Figures/figure_manifest.md` 与 `outputs/ch6_review_guide.md`。单场景图 `plot_market_result.py` 现从结果CSV自动识别零中标、单家中标和多家中标；只在唯一中标成员的逐时交付量相同时注记“MW×时段数”，避免将两家交付记录误算为一家。已用 S2、`diag_demand3_bw1_fixed` 和 `diag_demand3p5_fixed` 三种工况作图核对。价格面板仍只显示区域3服务时段出清价与DCO报价分量，不能解释完整中标因果。
+下文保留最初核查时的历史记录，其中“尚无S3”“正式图未全部实现”等描述已经过时。当前第六章正文引用31张图，见 `outputs/Figures/figure_manifest.md` 与 `outputs/ch6_review_guide.md`。单场景图 `plot_market_result.py` 现从结果CSV自动识别零中标、单家中标和多家中标；只在唯一中标成员的逐时交付量相同时注记“MW×时段数”，避免将两家交付记录误算为一家。已用 S2、`diag_demand3_bw1_fixed` 和 `diag_demand3p5_fixed` 三种工况作图核对。价格面板仍只显示区域3服务时段出清价与DCO报价分量，不能解释完整中标因果。
 
 本机核查基于提交 `6ce5e9a` 及当前工作区；服务器最新结果尚未定位。
 

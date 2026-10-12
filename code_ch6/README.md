@@ -16,6 +16,9 @@
 
 `/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_normalized_variables` 构建完整3.5倍需求S3模型但不调用优化器，核对147,521个变量分属22类：功率/备用/网络量除以100 MW，任务和CVaR量除以10万个任务，选择与参与比例无量纲；已导出SCUC目标与1万元尺度对账。生成 `normalized_variable_inventory.csv` 和输入/源码哈希JSON。这是变量家族与尺度声明的审计，逐式系数的量纲仍需人工检查。
 
+`/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_full_sced_prices --time-limit 90` 固定 `diag_demand3p5_fixed_SCED.sol` 中的整数变量，重建完整96时段连续SCED并核对目标与导出对偶价，再对区域3的40、42、47时段各作±0.01 MW备用需求扰动。三点左、右差分分别为230和302元/MWh；47时段的重建对偶价263.06元/MWh不同于原导出302元/MWh但处于区间内。该脚本生成CSV和来源清单，说明这些点存在对偶退化或价格拐点；成员结算依赖选定的对偶价。它不重新求SCUC，也不证明其他时段价格唯一。
+`python -m code_ch6.plot_full_sced_price_audit` 仅读取上述CSV，绘制局部价格区间、原导出对偶价和重建LP对偶价，生成PNG/PDF及图表来源清单。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh
