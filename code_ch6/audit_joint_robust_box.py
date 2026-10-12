@@ -35,8 +35,13 @@ def main():
             line_endings[stem]='LF_normalized_after_solve_original_CRLF_hash_verified'
         else:
             raise AssertionError(f'Export differs from solved joint-market status beyond line endings: {stem}')
-    if status.get('task_samples_sha256') and sha256(RESULTS/'task_samples.csv')!=status['task_samples_sha256']:
+    task_samples_path=RESULTS/status.get('task_samples_file','task_samples.csv')
+    if status.get('task_samples_sha256') and sha256(task_samples_path)!=status['task_samples_sha256']:
         raise AssertionError('Task samples changed after joint-market solve')
+    generator_path=RESULTS/'calibrated_generator_candidates.json'
+    if (status.get('calibrated_generators_sha256')
+            and sha256(generator_path)!=status['calibrated_generators_sha256']):
+        raise AssertionError('Generator candidates changed after joint-market solve')
     progress.step('SCED、既有审计及三份导出CSV哈希一致')
 
     buses=pd.read_csv(RESULTS/'network_buses.csv')
@@ -48,7 +53,12 @@ def main():
     recourse=pd.read_csv(paths['recourse'])
     task=pd.read_csv(paths['task_trajectory'])
     generators={g['name']:g for g in json.loads(
-        (RESULTS/'calibrated_generator_candidates.json').read_text(encoding='utf-8'))}
+        generator_path.read_text(encoding='utf-8'))}
+    outage=status.get('sensitivity_changes',{}).get('generator_outage')
+    if outage:
+        if outage not in generators:
+            raise AssertionError('Outage generator absent from calibrated candidates')
+        del generators[outage]
     names=set(generators);samples=sorted(recourse['sample'].unique().tolist())
     states=sorted(recourse['state'].astype(str).unique().tolist())
     if states!=['0','c'] or len(recourse)!=len(names)*96*len(samples)*2:
@@ -173,6 +183,9 @@ def main():
         input_sha256={name:sha256(RESULTS/name) for name in
             ('network_buses.csv','network_branches.csv','network_ptdf.csv','wind_box.csv',
              'centers.csv','calibrated_generator_candidates.json')},
+        task_samples_file=str(task_samples_path.relative_to(RESULTS)),
+        task_samples_sha256=sha256(task_samples_path),
+        generator_outage=outage,
         export_sha256={path.name:sha256(path) for path in [*paths.values(),status_path,prior_audit_path]}))
     progress.step('保存双状态鲁棒网络审计与来源哈希')
 
