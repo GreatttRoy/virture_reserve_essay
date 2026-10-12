@@ -22,6 +22,8 @@ def main():
     parser.add_argument('--input-case-id',help='Reuse a validated task/DR/offer input case under a distinct output run id')
     parser.add_argument('--threads',type=int,help='Gurobi threads for this run; useful for parallel server batches')
     parser.add_argument('--time-limit',type=float,help='Bound this local SCUC attempt in seconds')
+    parser.add_argument('--mip-focus',type=int,choices=range(4),default=0,
+                        help='Gurobi MIPFocus: 0 balanced, 1 feasible solutions, 2 optimality proof, 3 bound')
     parser.add_argument('--mip-start',type=Path,help='Existing Gurobi .sol file used only as a candidate MIP start')
     parser.add_argument('--export-time-limited-incumbent',action='store_true',
                         help='If time expires with a feasible MIP solution, export fixed-integer SCED with the MIP gap clearly recorded')
@@ -125,6 +127,7 @@ def main():
     # where a MIP-only callback cannot provide a continuous visible status.
     with gp.Env(params={'OutputFlag':1}) as env,gp.Model(tag,env=env) as m:
         m.Params.TimeLimit=args.time_limit or cfg['single_solve_seconds'];m.Params.Threads=args.threads or cfg['threads'];m.Params.MIPGap=cfg['mip_relative_gap']
+        m.Params.MIPFocus=args.mip_focus
         m.Params.FeasibilityTol=1e-9
         m.Params.LogFile=str(LOGS/f'{tag}.log')
         result=build_joint(m,data,s);m.update()
@@ -142,6 +145,7 @@ def main():
                     inactive_center_policy=inactive_policy,
                     bandwidth_factor=effective_bandwidth,solver_status=m.Status,sol_count=m.SolCount,
                     time_limit_s=m.Params.TimeLimit,
+                    mip_focus=args.mip_focus,
                     SCUC_runtime_s=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs,
                     offer_file=offer_path.name,offer_sha256=sha256(offer_path),
                     task_samples_file=str(task_path.relative_to(RESULTS)),task_samples_sha256=sha256(task_path),
@@ -163,7 +167,7 @@ def main():
                 status['iis_skipped']=True
                 write_json(RESULTS/f'{tag}_status.json',status)
             return
-        status.update(objective_CNY=m.ObjVal*s.money_CNY,gap=m.MIPGap)
+        status.update(objective_CNY=m.ObjVal*s.money_CNY,best_bound_CNY=m.ObjBound*s.money_CNY,gap=m.MIPGap)
         try:
             migration_rows=audit_arrivals(result['communication'])
         except ValueError as exc:
@@ -183,6 +187,15 @@ def main():
             status.update(SCED_error=str(exc),next_action='REVIEW_SOLVE_LIMIT_BEFORE_RETRY')
             write_json(RESULTS/f'{tag}_status.json',status)
             raise
+        objective_difference_CNY=(lp.ObjVal-m.ObjVal)*s.money_CNY
+        status['SCUC_SCED_objective_difference_CNY']=objective_difference_CNY
+        if abs(objective_difference_CNY)>max(1.0,1e-6*abs(m.ObjVal*s.money_CNY)):
+            status.update(result_quality='QUARANTINED_OBJECTIVE_MISMATCH',exports_complete=False,
+                          next_action='INVESTIGATE_FIXED_INTEGER_OBJECTIVE_MISMATCH')
+            write_json(RESULTS/f'{tag}_status.json',status)
+            lp.dispose()
+            raise RuntimeError(f'{tag}: fixed-integer SCED objective differs from SCUC incumbent by '
+                               f'{objective_difference_CNY:.2f} CNY; no priced result is released')
         status.update(SCED_runtime_s=lp.Runtime,SCED_objective_CNY=lp.ObjVal*s.money_CNY,
                       SCED_status=lp.Status,SCED_constraint_violation=lp.ConstrVio,
                       SCED_bound_violation=lp.BoundVio)
