@@ -1,0 +1,18 @@
+{
+  "conclusion": "Period-0 regional direct upward reserve ceiling is below demand; virtual reserve is unavailable outside service windows. This is a sufficient infeasibility certificate for these three cases and does not depend on solver IIS files.",
+  "direct_reserve_ceiling_MW": 126.0,
+  "csv_sha256": "591aecee55f48c6a5ac578807699a036818d9723a15530a6c7668912e4ee2b1e",
+  "source_sha256": {
+    "outputs/results/ch6/calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+    "outputs/results/ch6/task_samples.csv": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+    "outputs/results/ch6/DCO_offer_candidates.csv": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+    "code_ch6/diagnose_high_demand_capacity.py": "525ab3012d2ebbdef33ee1da5796098e69c89ef1c1b0b13aa16248891216cbd5",
+    "code_ch6/unit_commitment.py": "cf348036a906c0e1fc9ae6895b01f2d5c774aa297e8f809608a3023dc4b014e0",
+    "code_ch6/joint_model.py": "b76b5ecad99786391295df21e948a3867eb7840ed2afcd793c50b4a3b761cb81",
+    "code_ch6/experiment_inputs.py": "163e9fca2625a891c62399dce4559fc9c178d4aea211da737f13adcf71533569",
+    "code_ch6/scan_inputs.py": "a0ebb6b1c11eed2aa9459464189eb3764e2abe2e5f87eeb5c017ad7bb4971941",
+    "outputs/results/ch6/diag_demand3p625_fixed_status.json": "1bea8f61bd9c9d83219b43a71f9827a3a8b2dec5027e2b45c2d1cb58e8f8c873",
+    "outputs/results/ch6/diag_demand3p75_fixed_status.json": "40f26b3ad7e68bedf45da71fb64a75f362d40c885a0aad72385db2e4600107d6",
+    "outputs/results/ch6/diag_demand4_fixed_status.json": "5aa5df4e03cd3f75413a7375a7b2a5c41a1105f02861f531dfa71ccb25b3e7e1"
+  }
+}

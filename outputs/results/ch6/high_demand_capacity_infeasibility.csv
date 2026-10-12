@@ -1,0 +1,4 @@
+﻿run_id,reserve_demand_factor,period,region,required_up_MW,C1_max_up_MW,C2_max_up_MW,C3_max_up_MW,direct_reserve_ceiling_MW,virtual_reserve_ceiling_MW,necessary_capacity_deficit_MW,solver_status
+diag_demand3p625_fixed,3.625,0,3,126.875,50.0,50.0,26.0,126.0,0.0,0.875,3
+diag_demand3p75_fixed,3.75,0,3,131.25,50.0,50.0,26.0,126.0,0.0,5.25,3
+diag_demand4_fixed,4.0,0,3,140.0,50.0,50.0,26.0,126.0,0.0,14.0,3

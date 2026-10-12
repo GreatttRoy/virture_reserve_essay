@@ -8,7 +8,7 @@ DIMENSIONS = [
     dict(name="区域3正备用需求", key="reserve_demand",
          runs="diag_demand1_fixed diag_demand2_fixed diag_demand2p5_fixed diag_demand3_bw1_fixed diag_demand3p5_fixed diag_demand3p55_fixed diag_demand3p625_fixed diag_demand3p75_fixed diag_demand4_fixed",
          figure="demand_scan.png", conclusion="六个可行离散点及三个不可行高需求点；点间不插值",
-         remains="高需求不可行的物理冲突解释"),
+         remains="时段0的126 MW备用上限已解释三个不可行点；更细的网络瓶颈未分解"),
     dict(name="通信带宽", key="bandwidth",
          runs="diag_demand3_bw0p02_fixed diag_demand3_bw0p1_fixed diag_demand3_bw1_fixed",
          figure="bandwidth_scan.png", conclusion="三档离散市场结果；与配套上限的2×2互补对照缺一角",

@@ -1,6 +1,6 @@
 {
   "dimensions": 9,
-  "csv_sha256": "edcde3cca824f72c5be61fa26e1a970d21c09c7b02a542102641b3f86d91b563",
+  "csv_sha256": "326fed9b75a7bed33b21525f4cb389d4090cf42853bb4b01af29cd3bac39a56e",
   "source_sha256": {
     "Figures/ch6/bandwidth_scan.png": "f77d4ec6c671fbc4096fb5d6dc3912564b7fcec61c5396638219448db17d8a77",
     "Figures/ch6/deadline_offer_diagnostic.png": "4fa61e508a42e4d39abc2c74749abd6f4aa7cb60a3edca5f49490e974056fc63",
