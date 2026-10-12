@@ -1,0 +1,53 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 01:24:28 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/server_availability_0p02.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  900
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0x87d51f46
+Model has 6716 linear objective coefficients
+Variable types: 145193 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [6e-03, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 1040 rows and 768 columns
+Presolve time: 0.60s
+
+Explored 0 nodes (0 simplex iterations) in 1.30 seconds (1.43 work units)
+Thread count was 1 (of 10 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+User-callback calls 592, time in user-callback 0.00 sec
+Set parameter TimeLimit to value 60
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+
+IIS computed: 1 constraints, 3 bounds
+IIS runtime: 0.01 seconds (0.00 work units)

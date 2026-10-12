@@ -1,0 +1,12 @@
+\ Model server_availability_0p02_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x819a44279224fe05
+Minimize
+ 
+Subject To
+ reserve_up_1_0: up[A1,0] + up[A2,0] + up[A5,0] >= 0.05
+Bounds
+ -infinity <= up[A1,0] <= 0.0182
+ -infinity <= up[A2,0] <= 0.0182
+ -infinity <= up[A5,0] <= 0.00648
+End

@@ -1,0 +1,177 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Sun Oct 11 23:56:26 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/diag_demand1_fixed.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  900
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0xb0b105b0
+Model has 6716 linear objective coefficients
+Variable types: 145193 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 79905 rows and 63389 columns (presolve time = 5s)...
+Presolve removed 184927 rows and 64032 columns (presolve time = 10s)...
+Presolve removed 187155 rows and 66270 columns (presolve time = 15s)...
+Presolve removed 189639 rows and 66735 columns (presolve time = 20s)...
+Presolve removed 189773 rows and 66812 columns
+Presolve time: 22.18s
+Presolved: 278110 rows, 80709 columns, 2960103 nonzeros
+Variable types: 79170 continuous, 1539 integer (1539 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Elapsed ordering time = 5s
+Elapsed ordering time = 9s
+Elapsed ordering time = 10s
+Elapsed ordering time = 14s
+Elapsed ordering time = 15s
+Elapsed ordering time = 20s
+Elapsed ordering time = 25s
+Ordering time: 25.24s
+
+Barrier statistics:
+ Dense cols : 1815
+ AA' NZ     : 7.850e+06
+ Factor NZ  : 2.368e+08 (roughly 2.0 GB of memory)
+ Factor Ops : 4.867e+11 (roughly 4 seconds per iteration)
+ Threads    : 1
+
+Barrier performed 0 iterations in 52.06 seconds (59.98 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 2.99s
+
+Solved with primal simplex
+
+Root relaxation: objective 3.464079e+02, 147875 iterations, 30.84 seconds (32.88 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  346.40787    0  227          -  346.40787      -     -  247s
+H    0     0                     347.6941311  346.40787  0.37%     -  282s
+     0     0  346.89814    0   98  347.69413  346.89814  0.23%     -  294s
+H    0     0                     346.8992193  346.89837  0.00%     -  295s
+
+Cutting planes:
+  Gomory: 3
+  Implied bound: 339
+  MIR: 641
+  Flow cover: 215
+  RLT: 25
+  Relax-and-lift: 77
+
+Explored 1 nodes (241273 simplex iterations) in 295.94 seconds (302.62 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 346.899 347.694 
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 3.468992192671e+02, best bound 3.468983685452e+02, gap 0.0002%
+
+User-callback calls 27823, time in user-callback 0.13 sec
+Set parameter TimeLimit to value 900
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  900
+FeasibilityTol  1e-09
+MIPGap  0
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0xabd27fd0
+Model has 6716 linear objective coefficients
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 169374 rows and 86488 columns
+Presolve time: 4.12s
+Presolved: 60216 rows, 366265 columns, 3368089 nonzeros
+
+Concurrent LP optimizer: dual simplex and barrier
+Showing barrier log only...
+
+Ordering time: 1.85s
+
+Barrier statistics:
+ Dense cols : 18
+ Free vars  : 5136
+ AA' NZ     : 2.850e+06
+ Factor NZ  : 5.267e+07 (roughly 600 MB of memory)
+ Factor Ops : 9.112e+10 (roughly 1 second per iteration)
+ Threads    : 3
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.91223848e+06  5.12346119e+02  9.23e+02 2.97e+00  3.14e+02     8s
+   1  -1.48732307e+06  2.16381235e+03  6.46e+02 8.99e+00  2.22e+02     9s
+   2  -6.98084046e+05  1.80686745e+03  7.42e+01 5.50e+00  1.33e+02    11s
+   3  -3.71918037e+05  6.15346783e+02  1.08e-06 2.38e-01  1.22e+01    12s
+   4  -6.93163787e+04  5.58036035e+02  3.14e-08 5.18e-02  1.91e+00    14s
+   5  -2.63328089e+04  5.50732595e+02  1.68e-07 2.71e-02  7.04e-01    15s
+   6  -4.34636964e+03  5.14019713e+02  3.65e-07 3.08e-03  1.06e-01    17s
+   7  -7.68066134e+02  4.60752387e+02  7.35e-08 5.71e-05  2.53e-02    20s
+   8  -9.04993017e+01  4.26971817e+02  3.24e-08 3.64e-05  1.07e-02    22s
+   9   2.08735201e+02  3.80866977e+02  3.75e-07 1.16e-05  3.54e-03    24s
+  10   2.78080007e+02  3.63706988e+02  1.67e-07 5.81e-06  1.76e-03    26s
+  11   3.35626258e+02  3.53513814e+02  1.27e-07 5.56e-06  3.68e-04    29s
+  12   3.43930996e+02  3.50460182e+02  1.46e-07 5.38e-06  1.34e-04    32s
+  13   3.45285997e+02  3.48807834e+02  1.06e-07 2.95e-06  7.25e-05    33s
+  14   3.46489903e+02  3.47730510e+02  1.68e-07 1.30e-06  2.56e-05    36s
+  15   3.46721069e+02  3.47304600e+02  6.74e-08 9.64e-07  1.20e-05    38s
+  16   3.46870554e+02  3.47020209e+02  3.12e-08 7.83e-07  3.08e-06    40s
+  17   3.46894915e+02  3.46915060e+02  2.35e-08 7.82e-07  4.15e-07    42s
+  18   3.46898276e+02  3.46901881e+02  1.55e-08 1.06e-07  7.42e-08    44s
+  19   3.46899086e+02  3.46899250e+02  4.45e-09 2.70e-08  3.38e-09    46s
+  20   3.46899219e+02  3.46899219e+02  2.69e-10 7.38e-10  3.40e-12    48s
+
+Barrier solved model in 20 iterations and 47.63 seconds (88.90 work units)
+Optimal objective 3.46899219e+02
+
+Crossover log...
+
+   26674 DPushes remaining with DInf 0.0000000e+00                48s
+       0 DPushes remaining with DInf 0.0000000e+00                49s
+
+   24062 PPushes remaining with PInf 1.5052902e-06                49s
+       0 PPushes remaining with PInf 0.0000000e+00                49s
+
+  Push phase complete: Pinf 0.0000000e+00, Dinf 2.2172118e-04     49s
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+   48001    3.4689922e+02   0.000000e+00   2.217212e-04     49s
+Crossover time: 1.22 seconds (0.66 work units)
+
+Solved with barrier
+
+Extra simplex iterations after uncrush: 1541
+   49543    3.4689922e+02   0.000000e+00   0.000000e+00     50s
+
+Solved in 49543 iterations and 50.17 seconds (92.40 work units)
+Optimal objective  3.468992193e+02

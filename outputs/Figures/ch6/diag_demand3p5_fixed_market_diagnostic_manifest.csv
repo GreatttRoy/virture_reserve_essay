@@ -1,0 +1,4 @@
+﻿figure,source_csv,sha256,question,scope
+diag_demand3p5_fixed_market_diagnostic.png,diag_demand3p5_fixed_awards.csv,67b56f091c3b7fe9ba8427c677258c59eabf9944f7942ef99c653a4010ef198a,"Did virtual reserve clear, and what price context accompanies the result?",diagnostic_not_causal_evidence
+diag_demand3p5_fixed_market_diagnostic.png,diag_demand3p5_fixed_reserve.csv,5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b,"Did virtual reserve clear, and what price context accompanies the result?",diagnostic_not_causal_evidence
+diag_demand3p5_fixed_market_diagnostic.png,diag_demand3p5_fixed_prices.csv,18f720324a872c8315006502340d1b4b834850eed7740347218f9c8264584e92,"Did virtual reserve clear, and what price context accompanies the result?",diagnostic_not_causal_evidence

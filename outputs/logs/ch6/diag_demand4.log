@@ -1,0 +1,60 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Sun Oct 11 22:42:15 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/diag_demand4.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  900
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 468435 rows, 151349 columns and 7604631 nonzeros (Min)
+Model fingerprint: 0x6f98c831
+Model has 6716 linear objective coefficients
+Variable types: 148997 continuous, 2352 integer (2352 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 1040 rows and 768 columns
+Presolve time: 0.49s
+
+Explored 0 nodes (0 simplex iterations) in 1.17 seconds (1.44 work units)
+Thread count was 1 (of 10 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+User-callback calls 563, time in user-callback 0.00 sec
+Set parameter TimeLimit to value 60
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+MIPGap  0.001
+Threads  4
+
+
+Computing Irreducible Inconsistent Subsystem (IIS)...
+
+           Constraints          |            Bounds           |  Runtime
+      Min       Max     Guess   |   Min       Max     Guess   |
+--------------------------------------------------------------------------
+        0    468339         -         0    120145         -           0s
+        0    468339         -         0    120145         -          60s
+        0     98713         -         0    120145         -          60s
+
+Non-minimal IIS computed: 98713 constraints, 120145 bounds
+IIS runtime: 60.47 seconds (131.98 work units)

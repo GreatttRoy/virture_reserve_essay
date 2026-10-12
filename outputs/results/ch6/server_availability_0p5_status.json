@@ -1,0 +1,34 @@
+{
+  "scenario": "S3",
+  "run_id": "server_availability_0p5",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3,
+    "destination_reserve_factor": 0.5
+  },
+  "bandwidth_factor": 1.0,
+  "solver_status": 2,
+  "sol_count": 1,
+  "SCUC_runtime_s": 93.97413921356201,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "exports_complete": true,
+  "objective_CNY": 3822565.2267549178,
+  "gap": 0.0,
+  "SCED_runtime_s": 57.59477210044861,
+  "SCED_objective_CNY": 3822565.226754919,
+  "SCED_status": 2,
+  "SCED_constraint_violation": 3.020465821901297e-13,
+  "SCED_bound_violation": 0.0,
+  "export_sha256": {
+    "migration": "237e793b22bccdccd049b1cd11e0f837fc6767eb5a12915229a8c34a688be6ba",
+    "reserve": "c356e3efb57cab645d83ded74624894dcb6bbe17ea9d9fd7a19c19763a0fa03b",
+    "prices": "69a387158f93d5a2487875ce7c6b03b8f94235c277fdec13b5977555c685345f",
+    "awards": "cdfbf6810fda5aa54c6979e53d30df314f3b6c56031f9ca8e817d1c505924af1",
+    "dispatch": "2052a429e97f5d5f8b23417d2bcc03d03a4b4f8fda061efc218c7ebf9599a4b9",
+    "task_trajectory": "5652c4c87e248abe3c2e5d947e94bde4b3e60b717504069d0920bd046e070fdf",
+    "deadline_losses": "10b1198444bed4e83956f949d5ed2ca4273e81c5b897ec2934f39d1e6298af09",
+    "recourse": "52246e087398da27337d55939d199804e94dd5a5c50b11864fed050d44379429",
+    "attribution": "f83065749a7e800421d33967c623712defb93115fbe61d5be7d567614f7da2d4"
+  }
+}
