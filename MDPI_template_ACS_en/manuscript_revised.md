@@ -32,37 +32,35 @@ migration; deadline; bandwidth; conditional value-at-risk; joint pricing
 
 ## 1.1. Background and Motivation
 
-The large-scale integration of renewable energy sources, such as wind and solar power, has intensified the variability and uncertainty of power-system net load, increasing the need for operating reserves and multi-timescale regulation [1,2]. As ancillary service markets open to distributed resources, demand-side flexibility is becoming an important means of expanding reserve resources [3].
-
-Data centers can reshape the spatiotemporal distribution of their loads through deferred task processing or inter-data-center migration. Although cross-regional migration can reduce computational load in the source region and create potential reserve capability, its activation remains constrained by migration delays, task deadlines, destination-side processing capability, and reserve-response requirements. Mechanisms for data centers and generation-side resources to jointly provide virtual reserve services therefore warrant investigation.
+With the large-scale integration of renewable energy sources, such as wind and solar power, the variability and uncertainty of power-system net load have increased, placing greater demands on operating reserves and multi-timescale regulation capability [1,2]. Meanwhile, the gradual opening of ancillary service markets to distributed resources has created conditions for demand-side flexibility to supplement conventional generation-side regulation [3]. In this context, some data-center tasks can be deferred or transferred to other data centers for processing, allowing data centers to provide demand-side flexibility. It is therefore necessary to investigate the capacity relationships, transaction mechanisms, and participation conditions under which data centers and generation-side resources can jointly provide cross-regional virtual reserves.
 
 ## 1.2. Literature Review
 
 ### 1.2.1. Spatiotemporal Scheduling of Data Center Tasks and Load Regulation Capability
 
-The computational loads and energy-consuming equipment of data centers can serve as demand-side flexibility resources. Wang et al. [4] investigated the use of computational-load flexibility to provide frequency regulation, while Senga et al. [5] analyzed its effects on power-system operating costs and carbon emissions.
+Data centers can participate in power-system regulation by scheduling computing tasks and adjusting the operation of energy-consuming equipment. Aikema et al. [4] investigated the feasibility of data centers providing ancillary services, Wang et al. [5] used computational-load flexibility to provide frequency regulation, and Fu et al. [6] further assessed the frequency-regulation capability of data centers. Senga et al. [7] analyzed the effects of data-center load flexibility on power-system operating costs and carbon emissions.
 
-Research subsequently expanded to spatiotemporal task scheduling. Yang et al. [6], Lindberg et al. [7], and Zhu et al. [8] investigated scheduling for carbon management, geographic load shifting, and task migration, respectively. Hogade et al. [9], Wang et al. [10], and Li et al. [11] incorporated energy supply, communication conditions, and grid constraints, showing that cross-regional task migration can reshape load distributions and support power-system optimization.
+Related research has expanded to the spatiotemporal scheduling of computing tasks. Yang et al. [8], Lindberg et al. [9], and Zhu et al. [10] examined carbon management, geographic load shifting, and migration potential under spatiotemporal task migration, respectively. Hogade et al. [11] incorporated energy and communication-network conditions into workload management, while Wang et al. [12] and Li et al. [13] incorporated computing-load shifting and flexible workload scheduling into integrated-energy scheduling and intraday optimal power flow, respectively. Han et al. [14] further considered data-transmission constraints and workload uncertainty to evaluate the dispatchable capacity of cross-regional data-center clusters.
 
-Aikema et al. [12] and Fu et al. [13] examined the use of deferrable workloads, power modulation, and coordinated server--cooling operation to provide regulation reserves and frequency regulation. S. Liu et al. [14] incorporated cross-regional workload migration, generator dispatch, spinning reserve, and frequency-regulation reserve into two-stage scheduling and used nodal power balance to coordinate migration-induced load changes with generation-side reserves.
+Wan et al. [15] incorporated the allocation of interactive workloads across data centers and the temporal scheduling of batch workloads into demand response and analyzed how changes in load distribution affect power-network transition and transmission-expansion planning. Their spatial regulation mainly describes the allocation of interactive requests among data centers and does not further characterize transmission, queueing, or deadline completion during the cross-center migration of tasks that have already arrived.
 
-Existing studies have incorporated cross-regional workload migration, link bandwidth, server processing capability, workload delay tolerance, generator dispatch, and reserve scheduling into joint optimization; some have also separately modeled task queues, execution times, deadlines, network-hop delays, and migration-bandwidth constraints. However, migration is still generally represented by aggregate task flows, link-throughput limits, or preset delays. Existing models have not, within a reserve-response framework, calculated transmission time from task data volume and actually allocated bandwidth while simultaneously coupling propagation delay, queueing time, processing time, and task-completion status.
+In summary, previous studies have incorporated spatiotemporal task scheduling, communication constraints, and processing capability into analyses of data-center flexibility and have considered the effect of workload uncertainty on dispatchable capacity. When task migration is used to provide reserve services, however, the migratable volume alone is insufficient: it is also necessary to determine whether migration can be completed within the response window and whether the corresponding load reduction can be sustained throughout the service period. This requires jointly modeling transmission, in-transit, queueing, and processing processes with deadline requirements, accounting for the additional power consumed by migration, and defining the correspondence between migrated tasks and delivered capacity. Such a formulation prevents deferred execution of unmigrated tasks or duplicate counting of the same task from being included in spatial virtual reserves and provides a basis for evaluating deliverable capacity.
 
-### 1.2.2. Coordinated Scheduling of Data Centers and Generation Resources
+### 1.2.2. Coordination between Data Centers and Power-System Resources
 
-Coordination between data centers, other market participants, and power-system resources has attracted increasing attention. Zhang et al. [15] jointly optimized workload allocation among multiple data centers and aggregator incentive prices. Tsiligkaridis et al. [16] incorporated data centers as flexible loads into economic dispatch to alleviate transmission congestion. Y. Liu et al. [17] used a bilevel structure to coordinate power-system and data-center decisions and employed load migration to support post-disaster critical-load restoration.
+Coordinated regulation by data centers involves both task allocation among different centers and coordination with external parties. Acun et al. [16] proposed a framework for multiple data centers to participate collaboratively in demand response, and Zhang et al. [17] studied coordination between data centers and load aggregators. At the grid-operation level, Tsiligkaridis et al. [18] incorporated data-center flexibility into distributed economic dispatch, while Liu et al. [19] used bilevel coordination between data centers and the power grid to support critical-load restoration. These studies combine task and load adjustments at data centers with the operating decisions of other entities, thereby broadening the use of data-center flexibility.
 
-Dvorkin [18] embedded task allocation among geographically distributed data centers into optimal power flow and jointly optimized generator outputs and task transfers. Acun et al. [19] organized multiple data centers to participate jointly in demand response and submit aggregate power and reserve bids. Su et al. [20] considered spatiotemporal task transfer and transmission time, developed a controllable-reserve model for data centers, and jointly scheduled data centers with cascade hydropower, thermal power, and wind power.
+Such coordination also involves the allocation of benefits among different parties. Wu et al. [20] incorporated the temporal and spatial scheduling of data-center workloads into power-system optimization and used profit sharing between the system operator and cloud service provider to incentivize participation. Their study coordinates workload transfer with generation dispatch, but the two are linked mainly through system power balance and unified dispatch; the correspondence among source-side load release, destination-side additional electricity consumption, and local generation support is not formulated as a separate capacity-matching problem.
 
-Existing studies have jointly scheduled spatiotemporal task migration, generator outputs, multiple data centers, and generation-side reserve resources while considering transmission time and controllable reserves from data centers. However, the capacity relationship between cross-regional task migration and generation-side reserves remains insufficiently studied. The load reduction created by task migration out of the source region, the additional electricity demand created by incoming tasks in the destination region, and the reserve capacity supplied by generators in that region have not been coordinated within a unified framework. A mechanism for data-center operators and destination-region generators to jointly provide cross-regional reserve services also remains to be developed.
+In summary, existing studies coordinate data-center loads with generation resources through multi-center cooperation and system-level joint scheduling and use profit sharing to encourage participation by different parties. For reserves created through cross-regional task migration, the relationships among source-side load reduction, destination-side load increase, and supporting generator capacity require further clarification. Differences in energy-use characteristics and processing schedules at the two ends mean that the power released at the source cannot be directly equated with the generation support required at the destination. The capacity relationship between the two regions should therefore be established from actual load changes, and available reserves should be determined by considering generator headroom, ramping capability, and network constraints rather than evaluating cross-regional service capability solely from source-side load reduction.
 
-### 1.2.3. Data Centers and Multi-Resource Joint Bidding
+### 1.2.3. Data-Center Market Participation and Revenue Allocation
 
-Research on data-center participation in electricity markets has focused on load uncertainty, risk control, and market behavior. Wang et al. [21] developed a day-ahead bidding and two-stage market-clearing model and used conditional value at risk to control load-uncertainty risk. Sun et al. [22] treated a cloud service provider as a price maker and analyzed locational marginal prices and market-clearing outcomes under workload-transfer costs and bandwidth constraints.
+Coordination among resources also requires transactions and revenue allocation to create incentives for participation. Wang et al. [21] examined load uncertainty and risk aversion when data centers participate in demand response. Sun et al. [22] treated a cloud service provider as a price maker and analyzed the relationships among workload-transfer costs, communication bandwidth, and market clearing, showing that load migration may affect locational marginal prices.
 
-Mei et al. [23] investigated joint bidding and multi-market capacity coupling for a virtual power plant while considering dynamic demand-response prices and integrated energy-consumption satisfaction. Wang et al. [24] considered reserve-service quality, price uncertainty, real-time imbalance charges, and reserve non-delivery penalties in joint energy-and-reserve scheduling. Li et al. [25] proposed a robust bidding method accounting for renewable-generation and load uncertainty, integrated demand response, and peak-regulation deviation penalties.
+For the joint market participation of multiple resources, Mei et al. [23] incorporated dynamic demand-response prices and user satisfaction into joint bidding in energy and ancillary-service markets. Wang et al. [24] studied the coordinated scheduling of energy and reserve services by a multi-energy virtual power plant, and Li et al. [25] proposed a robust bidding method that considers uncertainty. These studies describe the market participation of different resources in terms of costs, risks, and capacity constraints.
 
-Existing studies have considered data-center workload-transfer costs, load uncertainty, and risk-averse market clearing, as well as virtual-power-plant operating costs, multi-market capacity coupling, dynamic demand-response prices, uncertainty, non-delivery penalties, and internal compensation. However, they have not developed a joint bidding model for cross-regional virtual reserves provided by data-center operators and destination-region generators that simultaneously reflects task-deadline violation risk and generator reserve costs. The two parties' reserve-quantity declarations, bid prices, and allocation of cooperative benefits have also not been modeled within a unified framework.
+In summary, existing studies have incorporated workload-transfer costs, uncertainty, risk management, and capacity constraints into market decisions and have investigated joint bidding and revenue sharing. When data centers and destination-region generators jointly participate in a reserve market, their different capacity definitions and cost components must be linked to reserve declarations, clearing, and settlement. Data centers incur migration costs, the opportunity cost of foregoing demand response, and changes in deadline risk, while generators provide supporting reserve capacity at the destination; the quantity and price information of both parties must therefore enter market clearing under coupled-capacity constraints. Moreover, reserve-settlement revenue is not equivalent to each member's net income. The internal allocation method must be specified, the revenue from data-center participation in reserves must be compared with that from conventional demand response, and the payment for supporting generators must be calculated. A connected mechanism for quantity--price declaration, joint clearing, marginal settlement, and revenue allocation is therefore needed to evaluate whether a consortium's successful bid satisfies its members' participation requirements and to examine how bidding behavior affects reserve prices and internal allocation.
 
 ## 1.3. Main Contributions
 
@@ -170,7 +168,7 @@ $$
 $$
 
 where $d_{uv}$ is route length in km and $c_f$ is the effective propagation
-speed in optical fiber in km/h. Following Han et al. [26], the pure
+speed in optical fiber in km/h. Following Han et al. [14], the pure
 transmission occupation is
 $n_{uv,t}^{\mathrm{tx}}=\lceil\tau_{uv,t}^{\mathrm{tx}}/\Delta t\rceil$. Including
 propagation, the destination arrival offset is
@@ -404,7 +402,7 @@ H_\ell(x)=\sum_{u\in U}\sum_{d=0}^{D}r_{u,t_D,\ell}^{(d)}\ge0
 $$
 
 At confidence level $\theta\in(0,1)$, the sample approximation of the upper
-tail loss follows the CVaR reformulation of Han et al. [26]:
+tail loss follows the CVaR reformulation of Han et al. [14]:
 
 $$
 \operatorname{CVaR}_{\theta}(H)=
@@ -585,7 +583,7 @@ $$
 ## Simulation Model Design
 
 To verify the economics of cross-regional virtual reserve services, a
-two-region virtual reserve simulation model is constructed [27,28].
+two-region virtual reserve simulation model is constructed [26,27].
 
 Assume that $M$ cross-regional virtual reserve consortia
 $\mathcal{M} = \left\{ {1,2, \ldots ,M} \right\}$ and $N$ traditional
@@ -594,7 +592,7 @@ $G_{{\mathrm{trad}}}^i = \left\{ {1,2, \ldots ,N} \right\}$, participate in
 market bidding. Only virtual reserve services from region $j$ to region
 $i$ are considered. After all participants submit tiered bidding curves,
 market clearing is optimized by minimizing the total cost in region $i$
-[29].
+[28].
 
 The objective function of the simulation model is:
 
@@ -1053,39 +1051,39 @@ G1--3 & 3 & 15 & 75\
 
 [3] Gulotta, F.; Daccò, E.; Bosisio, A.; Falabretti, D. Opening of Ancillary Service Markets to Distributed Energy Resources: A Review. *Energies* **2023**, *16*, 2814. https://doi.org/10.3390/en16062814.
 
-[4] Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D. Frequency Regulation Service Provision in Data Center with Computational Flexibility. *Appl. Energy* **2019**, *251*, 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
+[4] Aikema, D.; Simmonds, R.; Zareipour, H. Delivering Ancillary Services with Data Centres. *Sustain. Comput. Inform. Syst.* **2013**, *3*, 172–182. https://doi.org/10.1016/j.suscom.2013.01.012.
 
-[5] Senga, J.R.L.; Wang, S.; Knittel, C.R. Flexible Data Centers Reduce Power System Costs but Can Increase Emissions. *iScience* **2026**, *29*, 116497. https://doi.org/10.1016/j.isci.2026.116497.
+[5] Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D. Frequency Regulation Service Provision in Data Center with Computational Flexibility. *Appl. Energy* **2019**, *251*, 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.
 
-[6] Yang, T.; Jiang, H.; Hou, Y.; Geng, Y. Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration. *IEEE Trans. Cloud Comput.* **2023**, *11*, 1078–1090. https://doi.org/10.1109/TCC.2021.3130644.
+[6] Fu, Y.; Han, X.; Baker, K.; Zuo, W. Assessments of Data Centers for Provision of Frequency Regulation. *Appl. Energy* **2020**, *277*, 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
 
-[7] Lindberg, J.; Lesieutre, B.C.; Roald, L.A. Using Geographic Load Shifting to Reduce Carbon Emissions. *Electr. Power Syst. Res.* **2022**, *212*, 108586. https://doi.org/10.1016/j.epsr.2022.108586.
+[7] Senga, J.R.L.; Wang, S.; Knittel, C.R. Flexible Data Centers Reduce Power System Costs but Can Increase Emissions. *iScience* **2026**, *29*, 116497. https://doi.org/10.1016/j.isci.2026.116497.
 
-[8] Zhu, L.; Wu, S.; Liu, H.; Wang, Q.; Tang, Y. Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application. *Front. Energy Res.* **2023**, *11*, 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
+[8] Yang, T.; Jiang, H.; Hou, Y.; Geng, Y. Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration. *IEEE Trans. Cloud Comput.* **2023**, *11*, 1078–1090. https://doi.org/10.1109/TCC.2021.3130644.
 
-[9] Hogade, N.; Pasricha, S.; Siegel, H.J. Energy and Network Aware Workload Management for Geographically Distributed Data Centers. *IEEE Trans. Sustain. Comput.* **2022**, *7*, 400–413. https://doi.org/10.1109/TSUSC.2021.3086087.
+[9] Lindberg, J.; Lesieutre, B.C.; Roald, L.A. Using Geographic Load Shifting to Reduce Carbon Emissions. *Electr. Power Syst. Res.* **2022**, *212*, 108586. https://doi.org/10.1016/j.epsr.2022.108586.
 
-[10] Wang, J.; Deng, H.; Liu, Y.; Guo, Z.; Wang, Y. Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting. *Energy* **2023**, *267*, 126585. https://doi.org/10.1016/j.energy.2022.126585.
+[10] Zhu, L.; Wu, S.; Liu, H.; Wang, Q.; Tang, Y. Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application. *Front. Energy Res.* **2023**, *11*, 1289275. https://doi.org/10.3389/fenrg.2023.1289275.
 
-[11] Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q. Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs. *Energy Rep.* **2023**, *9*, 1149–1159. https://doi.org/10.1016/j.egyr.2023.04.139.
+[11] Hogade, N.; Pasricha, S.; Siegel, H.J. Energy and Network Aware Workload Management for Geographically Distributed Data Centers. *IEEE Trans. Sustain. Comput.* **2022**, *7*, 400–413. https://doi.org/10.1109/TSUSC.2021.3086087.
 
-[12] Aikema, D.; Simmonds, R.; Zareipour, H. Delivering Ancillary Services with Data Centres. *Sustain. Comput. Inform. Syst.* **2013**, *3*, 172–182. https://doi.org/10.1016/j.suscom.2013.01.012.
+[12] Wang, J.; Deng, H.; Liu, Y.; Guo, Z.; Wang, Y. Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting. *Energy* **2023**, *267*, 126585. https://doi.org/10.1016/j.energy.2022.126585.
 
-[13] Fu, Y.; Han, X.; Baker, K.; Zuo, W. Assessments of Data Centers for Provision of Frequency Regulation. *Appl. Energy* **2020**, *277*, 115621. https://doi.org/10.1016/j.apenergy.2020.115621.
+[13] Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q. Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs. *Energy Rep.* **2023**, *9*, 1149–1159. https://doi.org/10.1016/j.egyr.2023.04.139.
 
-[14] Liu, S.; Li, Y.; Liu, X.; Zhao, T.; Wang, P. Resilient Power Systems Operation with Offshore Wind Farms and Cloud Data Centers. *CSEE J. Power Energy Syst.* **2023**, *9*, 1985–1998. https://doi.org/10.17775/CSEEJPES.2022.01470.
+[14] Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C. Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation. *IEEE Trans. Smart Grid* **2026**, *17*, 1180–1193. https://doi.org/10.1109/TSG.2025.3623107.
 
-[15] Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K. Data Center and Load Aggregator Coordination towards Electricity Demand Response. *Sustain. Comput. Inform. Syst.* **2024**, *42*, 100957. https://doi.org/10.1016/j.suscom.2024.100957.
+[15] Wan, T.; Tao, Y.; Qiu, J.; Lai, S. Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response. *Appl. Energy* **2023**, *329*, 120305. https://doi.org/10.1016/j.apenergy.2022.120305.
 
-[16] Tsiligkaridis, A.; Andrianesis, P.; Coskun, A.K.; Caramanis, M.C.; Paschalidis, I.C. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility. *IEEE Trans. Sustain. Comput.* **2025**, *10*, 768–783. https://doi.org/10.1109/TSUSC.2025.3538817.
+[16] Acun, F.; Paschalidis, I.C.; Coskun, A.K. Conductor: A Collaboration Framework for Multi-Data-Center Demand Response. In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA, 2–3 November 2024; pp. 22–28. https://doi.org/10.1109/IGSC64514.2024.00013.
 
-[17] Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.-T.; Nguyen, H.D. Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme. *Sustain. Energy Grids Netw.* **2023**, *34*, 101007. https://doi.org/10.1016/j.segan.2023.101007.
+[17] Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K. Data Center and Load Aggregator Coordination towards Electricity Demand Response. *Sustain. Comput. Inform. Syst.* **2024**, *42*, 100957. https://doi.org/10.1016/j.suscom.2024.100957.
 
-[18] Dvorkin, V. Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility. *IEEE Trans. Power Syst.* **2025**, *40*, 1832–1842. https://doi.org/10.1109/TPWRS.2024.3442954.
+[18] Tsiligkaridis, A.; Andrianesis, P.; Coskun, A.K.; Caramanis, M.C.; Paschalidis, I.C. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility. *IEEE Trans. Sustain. Comput.* **2025**, *10*, 768–783. https://doi.org/10.1109/TSUSC.2025.3538817.
 
-[19] Acun, F.; Paschalidis, I.C.; Coskun, A.K. Conductor: A Collaboration Framework for Multi-Data-Center Demand Response. In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA, 2–3 November 2024; pp. 22–28. https://doi.org/10.1109/IGSC64514.2024.00013.
+[19] Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.-T.; Nguyen, H.D. Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme. *Sustain. Energy Grids Netw.* **2023**, *34*, 101007. https://doi.org/10.1016/j.segan.2023.101007.
 
-[20] Su, C.; Wang, L.; Sui, Q.; Wu, H. Optimal Scheduling of a Cascade Hydro-Thermal-Wind Power System Integrating Data Centers and Considering the Spatiotemporal Asynchronous Transfer of Energy Resources. *Appl. Energy* **2025**, *377*, 124360. https://doi.org/10.1016/j.apenergy.2024.124360.
+[20] Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q. Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination. *IEEE Trans. Netw. Sci. Eng.* **2023**, *10*, 1766–1778. https://doi.org/10.1109/TNSE.2023.3234445.
 
 [21] Wang, Z.; Zhang, J.; Liu, J.; Huang, J.; Zhu, G.; Yu, C.; Zhou, H. Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response. *Energy Rep.* **2024**, *11*, 483–497. https://doi.org/10.1016/j.egyr.2023.12.012.
 
@@ -1097,10 +1095,8 @@ G1--3 & 3 & 15 & 75\
 
 [25] Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M. Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties. *Int. J. Electr. Power Energy Syst.* **2023**, *151*, 109101. https://doi.org/10.1016/j.ijepes.2023.109101.
 
-[26] Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C. Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation. *IEEE Trans. Smart Grid* **2026**, *17*, 1180–1193. https://doi.org/10.1109/TSG.2025.3623107.
+[26] Gao, D.; Yang, S.; Tian, X.; Zhang, J.; Wang, X. Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market. *Port Oper.* **2025**, No. 3. (In Chinese)
 
-[27] Gao, D.; Yang, S.; Tian, X.; Zhang, J.; Wang, X. Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market. *Port Operation* **2025**, No. 3. (In Chinese)
+[27] Zou, P.; Cui, X.; He, X.; Jing, Z.; Zhang, C.; Cheng, X.; Sun, T.; Ye, W. Design and Practice of Power Reserve Ancillary Service Market Mechanism of Shanxi in China. *Power Syst. Technol.* **2024**, *48*, 2490–2501. https://doi.org/10.13335/j.1000-3673.pst.2023.2284. (In Chinese)
 
-[28] Zou, P.; Cui, X.; He, X.; Jing, Z.; Zhang, C.; Cheng, X.; Sun, T.; Ye, W. Design and Practice of Power Reserve Ancillary Service Market Mechanism of Shanxi in China. *Power Syst. Technol.* **2024**, *48*, 2490–2501. https://doi.org/10.13335/j.1000-3673.pst.2023.2284. (In Chinese)
-
-[29] Zhang, P. *Research on Optimal Operation Method of Virtual Data Center Cluster Considering Demand Response*. Master's Thesis, North China Electric Power University, Beijing, China, June 2021. (In Chinese)
+[28] Zhang, P. *Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response*. Ph.D. Thesis, North China Electric Power University, Beijing, China, 2021. (In Chinese)

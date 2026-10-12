@@ -18,11 +18,23 @@ Gulotta, F.; Dacc{\`o}, E.; Bosisio, A.; Falabretti, D.
 \newblock {\em Energies} {\bf 2023}, {\em 16},~2814.
 \newblock {\url{https://doi.org/10.3390/en16062814}}.
 
+\bibitem[Aikema et~al.(2013)Aikema, Simmonds, and Zareipour]{aikema2013}
+Aikema, D.; Simmonds, R.; Zareipour, H.
+\newblock Delivering Ancillary Services with Data Centres.
+\newblock {\em Sustainable Computing: Informatics and Systems} {\bf 2013}, {\em 3},~172--182.
+\newblock {\url{https://doi.org/10.1016/j.suscom.2013.01.012}}.
+
 \bibitem[Wang et~al.(2019)Wang, Abdolrashidi, Yu, and Wong]{wang2019}
 Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D.
 \newblock Frequency Regulation Service Provision in Data Center with Computational Flexibility.
 \newblock {\em Applied Energy} {\bf 2019}, {\em 251},~113304.
 \newblock {\url{https://doi.org/10.1016/j.apenergy.2019.05.107}}.
+
+\bibitem[Fu et~al.(2020)Fu, Han, Baker, and Zuo]{fu2020}
+Fu, Y.; Han, X.; Baker, K.; Zuo, W.
+\newblock Assessments of Data Centers for Provision of Frequency Regulation.
+\newblock {\em Applied Energy} {\bf 2020}, {\em 277},~115621.
+\newblock {\url{https://doi.org/10.1016/j.apenergy.2020.115621}}.
 
 \bibitem[Senga et~al.(2026)Senga, Wang, and Knittel]{senga2026}
 Senga, J.R.L.; Wang, S.; Knittel, C.R.
@@ -66,23 +78,23 @@ Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q.
 \newblock {\em Energy Reports} {\bf 2023}, {\em 9},~1149--1159.
 \newblock {\url{https://doi.org/10.1016/j.egyr.2023.04.139}}.
 
-\bibitem[Aikema et~al.(2013)Aikema, Simmonds, and Zareipour]{aikema2013}
-Aikema, D.; Simmonds, R.; Zareipour, H.
-\newblock Delivering Ancillary Services with Data Centres.
-\newblock {\em Sustainable Computing: Informatics and Systems} {\bf 2013}, {\em 3},~172--182.
-\newblock {\url{https://doi.org/10.1016/j.suscom.2013.01.012}}.
+\bibitem[Han et~al.(2026)Han, Du, Du, Li, Guo, Zhang, and Kang]{han2026}
+Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C.
+\newblock Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation.
+\newblock {\em IEEE Transactions on Smart Grid} {\bf 2026}, {\em 17},~1180--1193.
+\newblock {\url{https://doi.org/10.1109/TSG.2025.3623107}}.
 
-\bibitem[Fu et~al.(2020)Fu, Han, Baker, and Zuo]{fu2020}
-Fu, Y.; Han, X.; Baker, K.; Zuo, W.
-\newblock Assessments of Data Centers for Provision of Frequency Regulation.
-\newblock {\em Applied Energy} {\bf 2020}, {\em 277},~115621.
-\newblock {\url{https://doi.org/10.1016/j.apenergy.2020.115621}}.
+\bibitem[Wan et~al.(2023)Wan, Tao, Qiu, and Lai]{wan2023}
+Wan, T.; Tao, Y.; Qiu, J.; Lai, S.
+\newblock Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response.
+\newblock {\em Applied Energy} {\bf 2023}, {\em 329},~120305.
+\newblock {\url{https://doi.org/10.1016/j.apenergy.2022.120305}}.
 
-\bibitem[Liu et~al.(2023)Liu, Li, Liu, Zhao, and Wang]{liu2023resilient}
-Liu, S.; Li, Y.; Liu, X.; Zhao, T.; Wang, P.
-\newblock Resilient Power Systems Operation with Offshore Wind Farms and Cloud Data Centers.
-\newblock {\em CSEE Journal of Power and Energy Systems} {\bf 2023}, {\em 9},~1985--1998.
-\newblock {\url{https://doi.org/10.17775/CSEEJPES.2022.01470}}.
+\bibitem[Acun et~al.(2024)Acun, Paschalidis, and Coskun]{acun2024}
+Acun, F.; Paschalidis, I.C.; Coskun, A.K.
+\newblock Conductor: A Collaboration Framework for Multi-Data-Center Demand Response.
+\newblock In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA,  2--3 November 2024; pp. 22--28.
+\newblock {\url{https://doi.org/10.1109/IGSC64514.2024.00013}}.
 
 \bibitem[Zhang et~al.(2024)Zhang, Tsiligkaridis, Paschalidis, and Coskun]{zhang2024aggregator}
 Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K.
@@ -102,23 +114,11 @@ Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.T.; Nguyen, H.D.
 \newblock {\em Sustainable Energy, Grids and Networks} {\bf 2023}, {\em 34},~101007.
 \newblock {\url{https://doi.org/10.1016/j.segan.2023.101007}}.
 
-\bibitem[Dvorkin(2025)]{dvorkin2025}
-Dvorkin, V.
-\newblock Agent Coordination via Contextual Regression ({AgentCONCUR}) for Data Center Flexibility.
-\newblock {\em IEEE Transactions on Power Systems} {\bf 2025}, {\em 40},~1832--1842.
-\newblock {\url{https://doi.org/10.1109/TPWRS.2024.3442954}}.
-
-\bibitem[Acun et~al.(2024)Acun, Paschalidis, and Coskun]{acun2024}
-Acun, F.; Paschalidis, I.C.; Coskun, A.K.
-\newblock Conductor: A Collaboration Framework for Multi-Data-Center Demand Response.
-\newblock In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA,  2--3 November 2024; pp. 22--28.
-\newblock {\url{https://doi.org/10.1109/IGSC64514.2024.00013}}.
-
-\bibitem[Su et~al.(2025)Su, Wang, Sui, and Wu]{su2025}
-Su, C.; Wang, L.; Sui, Q.; Wu, H.
-\newblock Optimal Scheduling of a Cascade Hydro-Thermal-Wind Power System Integrating Data Centers and Considering the Spatiotemporal Asynchronous Transfer of Energy Resources.
-\newblock {\em Applied Energy} {\bf 2025}, {\em 377},~124360.
-\newblock {\url{https://doi.org/10.1016/j.apenergy.2024.124360}}.
+\bibitem[Wu et~al.(2023)Wu, Chen, Wang, Zhou, Li, and Xia]{wu2023}
+Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q.
+\newblock Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination.
+\newblock {\em IEEE Transactions on Network Science and Engineering} {\bf 2023}, {\em 10},~1766--1778.
+\newblock {\url{https://doi.org/10.1109/TNSE.2023.3234445}}.
 
 \bibitem[Wang et~al.(2024)Wang, Zhang, Liu, Huang, Zhu, Yu, and Zhou]{wang2024market}
 Wang, Z.; Zhang, J.; Liu, J.; Huang, J.; Zhu, G.; Yu, C.; Zhou, H.
@@ -150,12 +150,6 @@ Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M.
 \newblock {\em International Journal of Electrical Power \& Energy Systems} {\bf 2023}, {\em 151},~109101.
 \newblock {\url{https://doi.org/10.1016/j.ijepes.2023.109101}}.
 
-\bibitem[Han et~al.(2026)Han, Du, Du, Li, Guo, Zhang, and Kang]{han2026}
-Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C.
-\newblock Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation.
-\newblock {\em IEEE Transactions on Smart Grid} {\bf 2026}, {\em 17},~1180--1193.
-\newblock {\url{https://doi.org/10.1109/TSG.2025.3623107}}.
-
 \bibitem[Gao et~al.(2025)Gao, Yang, Tian, Zhang, and Wang]{gao2025}
 Gao, D.; Yang, S.; Tian, X.; Zhang, J.; Wang, X.
 \newblock Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market.
@@ -170,8 +164,8 @@ Zou, P.; Cui, X.; He, X.; Jing, Z.; Zhang, C.; Cheng, X.; Sun, T.; Ye, W.
 
 \bibitem[Zhang(2021)]{zhang2021thesis}
 Zhang, P.
-\newblock Research on Optimal Operation Method of Virtual Data Center Cluster Considering Demand Response.
-\newblock Master's thesis, North China Electric Power University, Beijing, China,  2021.
-\newblock June 2021; In Chinese.
+\newblock Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response.
+\newblock PhD thesis, North China Electric Power University, Beijing, China,  2021.
+\newblock In Chinese.
 
 \end{thebibliography}
