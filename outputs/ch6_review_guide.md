@@ -6,6 +6,8 @@
 
 **DR补偿临界价：** 看 `outputs/Figures/ch6/DR_price_break_even_fixed_market.png`、`outputs/results/ch6/DR_price_break_even_fixed_market.csv` 和同名 manifest。逐池核对名义DR下调电量乘200元/MWh等于 `DR_pool_metrics.csv` 收入，联合体DCO净收益与 `S2_d3p5_member_economics.csv`、`diag_demand3p5_fixed_member_economics.csv` 一致；S2的CRVRC-1/2临界价69.54/36.01元/MWh，S3为175.77/41.56元/MWh。C3未中标，不给正备用参与阈值。斜线S2柱旁标出的机组亏损只按备用报价成本代理计算。此图固定现有出清，不是改变DR补偿后的重新报价或市场均衡。
 
+**同需求双边参与空间：** 看 `outputs/Figures/ch6/S2_S3_bilateral_incentive_same_demand.png`、同名PDF和来源manifest，以及 `outputs/results/ch6/incentive_S2_S3_same_demand.csv`。在3.5倍备用需求下，S2的CRVRC-1/2双边缺口为2569.71/3475.36元，S3为正363.01元/缺口3022.69元；各值应等于对应 `member_economics.csv` 中DCO相对DR差额加GO报价成本代理利润。正值表示可以另作分配，并非当前分配已使DCO优于DR；GO真实成本未验证，CRVRC-3未中标。
+
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。

@@ -8,6 +8,7 @@ PATTERN=re.compile(r'!\[([^]]+)\]\(\.\./outputs/Figures/ch6/([^)]*\.png)\)')
 FOCUS={
     'S1_S2_S3_high_demand_bounds': '核对四组同需求输入、SCUC下界、S2的10.18 MWh与S3的45 MWh；区间重叠不得称严格降本',
     'DR_price_break_even_fixed_market': '核对独立DR名义电量、DCO净收益和临界价；S2机组代理亏损，且改变DR补偿需重新出清',
+    'S2_S3_bilateral_incentive_same_demand': '核对相同3.5倍需求、四个中标成员的双边参与缺口；正值仅代表可重分配的报价成本代理空间',
     'membership_high_demand_contrast': '核对八组成员集合、斜线限时解及误差线；仅三成员降幅下界大于零',
     'membership_cost_decomposition': '核对分项总和与SCED目标；报价项不得等同真实资源成本',
     'market_efficiency_three_metrics': '核对采购目标、结算支付与燃料启机代理三种口径不可相加',

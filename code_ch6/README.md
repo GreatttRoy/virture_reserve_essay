@@ -4,6 +4,8 @@
 
 `python -m code_ch6.analyze_dr_break_even` 不启动求解；从已审计S2/S3成员结算、基准独立DR名义下调轨迹与200元/MWh补偿，计算固定出清下的DCO/DR盈亏平衡补偿价，并导出CSV、PNG、PDF和来源哈希。该分析不能替代改变DR价格后的重新报价及联合市场出清，GO参与条件只采用报价成本代理。
 
+同需求S2/S3双边参与图无需重新求解：先运行 `python -m code_ch6.analyze_incentives --run-id S2_d3p5 --run-id diag_demand3p5_fixed --output incentive_S2_S3_same_demand.csv`，再运行 `python -m code_ch6.plot_s2_s3_bilateral_incentive`。正值只表示固定联合体收入下存在可同时覆盖DCO独立DR选择及GO报价成本代理的内部再分配；不是现行分配已满足，也不是GO真实利润。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh

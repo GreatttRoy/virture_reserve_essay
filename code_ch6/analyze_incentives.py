@@ -5,6 +5,7 @@ about realized generator cost or a new strategic bidding experiment.
 """
 import argparse
 import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -49,7 +50,11 @@ def analyze(tag):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-id',action='append',dest='runs',help='Repeat for multiple audited runs')
+    parser.add_argument('--output',default='incentive_feasibility_bounds.csv',
+                        help='Output CSV filename inside results/ch6')
     args=parser.parse_args()
+    if args.output != Path(args.output).name or not args.output.endswith('.csv'):
+        parser.error('--output must be a CSV filename, not a path')
     runs=args.runs or DEFAULT_RUNS
     progress=Progress(len(runs),'联合体双边参与边界')
     rows=[]
@@ -58,7 +63,7 @@ def main():
         rows.extend(result)
         active=[r for r in result if r['participation']=='awarded']
         progress.step(f'{tag}：中标成员 {len(active)}，双边代理条件可满足 {sum(r["both_can_exceed_outside_proxy"] for r in active)}')
-    path=RESULTS/'incentive_feasibility_bounds.csv'
+    path=RESULTS/args.output
     write_csv(path,rows)
     path.write_bytes(path.read_bytes().replace(b'\r\n',b'\n'))
     print(f'[参与边界] {path}',flush=True)
