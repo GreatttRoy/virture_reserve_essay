@@ -10,6 +10,8 @@
 
 **GO全额调用能量报价成本诊断：** 查 `outputs/results/ch6/GO_conditional_activation_periods.csv`、`GO_conditional_activation_summary.csv` 与 `GO_conditional_activation_sources.csv`。逐时复核计划出力至“计划出力+配套备用”的五段能量报价积分，并确认未超出机组最大出力；S2的两家汇总值为2013.39/1065.67元，S3为9725.84/3049.92元。这里假设全额调用而没有重新优化系统，且不含调用能量结算、概率、机会成本或网络约束下的再调度；该报价积分不是经实测的燃料成本，不得与备用容量收入直接相减并称为真实利润。
 
+**CVaR目标区间逐对检验：** 查 `outputs/results/ch6/risk_pairwise_objective_bounds.csv` 及同名前缀来源清单。五档共10组差额区间均跨零，核对每组下界是否等于高风险档SCUC下界减低风险档SCED可行目标、上界是否反向相减；因此图S4不能宣称任意两档严格降本。各档报价已重估，跨档比较不是固定报价下单独改变CVaR约束的实验。
+
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。

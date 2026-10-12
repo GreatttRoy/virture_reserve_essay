@@ -8,6 +8,8 @@
 
 `python -m code_ch6.analyze_go_activation_cost` 仅后处理S2/S3已审计出力及机组五段能量报价，给出每个配套机组时段在“全额调用且其余出力固定”下的条件性增量能量报价成本。输出 `GO_conditional_activation_periods.csv`、`GO_conditional_activation_summary.csv` 和来源哈希清单。此值不含启停、网络再调度、机会成本、调用概率或调用能量结算，也不是经实测的燃料成本；不可拿备用容量收入减去它宣称真实利润。
 
+`python -m code_ch6.analyze_risk_pairwise_bounds` 仅读取五档CVaR已审计市场指标和各自状态哈希，对10组采购目标最优性区间逐对作方向检验，输出 `risk_pairwise_objective_bounds.csv` 及来源清单。当前10组区间均跨零；报价随风险档重估，不能把跨档差额当成固定报价下风险约束的单独效应。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh
