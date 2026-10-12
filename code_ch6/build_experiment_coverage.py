@@ -29,7 +29,7 @@ DIMENSIONS = [
     dict(name="任务截止时间", key="deadline",
          runs="deadline_63 deadline_71 deadline_79 deadline_87 deadline_95", figure="deadline_offer_diagnostic.png",
          conclusion="五档输入、DR、固定基线网络诊断及报价已完成；95档市场经审计，63档联合不可行，71、79、87档限时未解",
-         remains="71、79、87档整数可行解；63档不可行原因及可比较市场档位"),
+         remains="71、79、87档整数可行解；63档固定正常状态爬坡矛盾已证，仍需可比较市场档位"),
     dict(name="CVaR风险限额", key="risk_limit",
          runs="diag_demand3p5_fixed risk_0p0025 risk_0p005 risk_0p01 risk_0p02", figure="risk_five_case_market.png",
          conclusion="五档报价、市场与独立审计完成；0.25%档达到0.1%间隙，0.5%、1%、2%档限时有界；导出成本相同但风险轨迹非唯一",

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "model_scope": "Current joint model fixes the no-call state 0 to the sampled no-migration baseline; calling-state task migration cannot change this necessary bound",
+  "period_before": 63,
+  "period_after": 64,
+  "normal_state_net_load_before_MW": 786.3806087106508,
+  "normal_state_net_load_after_MW": 291.8109557434924,
+  "required_generation_drop_MW": 494.5696529671584,
+  "per_generator_generous_drop_bound_MW": {
+    "A1": 60.0,
+    "A2": 60.0,
+    "A5": 15.0,
+    "B1": 60.0,
+    "B3": 17.5,
+    "C1": 60.0,
+    "C2": 60.0,
+    "C3": 17.5
+  },
+  "aggregate_generous_drop_bound_MW": 350.0,
+  "necessary_transition_deficit_MW": 144.5696529671584,
+  "source_sha256": {
+    "outputs/results/ch6/deadline_63_status.json": "37fdffc76dbddf8f0fb3c899cac79fde258a7f7102329f69fba36c5ab1dc0430",
+    "outputs/results/ch6/deadline63_network_d1_diagnostic.json": "b84a03e700ffef95a06715c85d7f74a00572ba5076cf5a688c854706d5f47559",
+    "outputs/results/ch6/deadline_inputs/task_samples_deadline_63.csv": "fcf74a788302d1a99111e2a475949bdeb1d34049e4e13c815e7a016d23a365dd",
+    "outputs/results/ch6/calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+    "outputs/results/ch6/centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "outputs/results/ch6/wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "outputs/results/ch6/network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "code_ch6/diagnose_deadline_joint_bound.py": "508e18325cc06b3c89d734f88dca7e7cb32d763a1775d813edc15b96f1582ff0",
+    "code_ch6/joint_model.py": "b76b5ecad99786391295df21e948a3867eb7840ed2afcd793c50b4a3b761cb81",
+    "code_ch6/unit_commitment.py": "cf348036a906c0e1fc9ae6895b01f2d5c774aa297e8f809608a3023dc4b014e0"
+  }
+}
