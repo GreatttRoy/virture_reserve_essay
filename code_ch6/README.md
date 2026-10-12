@@ -10,6 +10,8 @@
 
 `python -m code_ch6.analyze_risk_pairwise_bounds` 仅读取五档CVaR已审计市场指标和各自状态哈希，对10组采购目标最优性区间逐对作方向检验，输出 `risk_pairwise_objective_bounds.csv` 及来源清单。当前10组区间均跨零；报价随风险档重估，不能把跨档差额当成固定报价下风险约束的单独效应。
 
+`/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_normalized_variables` 构建完整3.5倍需求S3模型但不调用优化器，核对147,521个变量分属22类：功率/备用/网络量除以100 MW，任务和CVaR量除以10万个任务，选择与参与比例无量纲；已导出SCUC目标与1万元尺度对账。生成 `normalized_variable_inventory.csv` 和输入/源码哈希JSON。这是变量家族与尺度声明的审计，逐式系数的量纲仍需人工检查。
+
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。
 
 ```sh

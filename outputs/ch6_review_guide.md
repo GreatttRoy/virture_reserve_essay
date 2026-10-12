@@ -12,6 +12,8 @@
 
 **CVaR目标区间逐对检验：** 查 `outputs/results/ch6/risk_pairwise_objective_bounds.csv` 及同名前缀来源清单。五档共10组差额区间均跨零，核对每组下界是否等于高风险档SCUC下界减低风险档SCED可行目标、上界是否反向相减；因此图S4不能宣称任意两档严格降本。各档报价已重估，跨档比较不是固定报价下单独改变CVaR约束的实验。
 
+**归一化变量与目标：** 查 `outputs/results/ch6/normalized_variable_inventory.csv`、`normalized_variable_inventory_audit.json`。完整S3、3.5倍备用需求模型应有147,521变量、467,883约束，22类变量无遗漏；机组/网络及报价容量按100 MW、队列/迁移/CVaR按10万个任务，二元选择和风电参与率无量纲。已导出SCUC目标乘1万元应还原为3,947,647.55元。清单只覆盖变量名、域和声明的换算，人工仍须对照 `scaling.py`、`joint_model.py`、`task_queue.py`、`robust_network.py` 逐式检查系数与对偶价格的单位。
+
 本页按“先看结论，再核对证据”的顺序排列。当前文件区含准备阶段、正式场景和诊断工况；标签不同，不可混合统计。所有价格单位为元/MWh，功率 MW，容量时长 MWh。旧确定性章节已移至 `ch6_legacy_results_archive.md`，不作为新版出清证据。
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。
