@@ -64,6 +64,20 @@ def market_state(run_id):
     return "BOUNDED_MARKET", sources
 
 
+def robust_box_state(run_id, market):
+    if market not in ("VERIFIED_MARKET", "BOUNDED_MARKET"):
+        return "NOT_APPLICABLE", []
+    path = RESULTS / f"{run_id}_robust_box_audit.json"
+    if not path.is_file():
+        return "MISSING", []
+    audit = json.loads(path.read_text(encoding="utf-8"))
+    if (audit.get("status") != "PASS" or audit.get("states") != ["0", "c"]
+            or audit.get("run_id") != run_id or audit.get("periods") != 96
+            or audit.get("samples") != 21):
+        return "INVALID", [path]
+    return "PASS", [path]
+
+
 def main():
     progress = Progress(len(DIMENSIONS) + 1, "第六章九维证据覆盖表")
     rows, sources = [], []
@@ -76,21 +90,30 @@ def main():
         sources.append(figure)
         for _, paths in states.values():
             sources.extend(paths)
+        robust = {run_id: robust_box_state(run_id, state)
+                  for run_id, (state, _) in states.items()}
+        for _, paths in robust.values():
+            sources.extend(paths)
         counts = {kind: sum(state == kind for state, _ in states.values())
                   for kind in ("VERIFIED_MARKET", "BOUNDED_MARKET", "PROVEN_INFEASIBLE", "UNRESOLVED", "UNVERIFIED_EXPORT", "NO_MARKET")}
         rows.append(dict(dimension=item["name"], key=item["key"],
                          curated_run_count=len(runs), **counts,
+                         ROBUST_BOX_PASS=sum(state == "PASS" for state, _ in robust.values()),
+                         ROBUST_BOX_MISSING=sum(state == "MISSING" for state, _ in robust.values()),
+                         ROBUST_BOX_INVALID=sum(state == "INVALID" for state, _ in robust.values()),
                          run_states="; ".join(f"{run_id}:{state}" for run_id, (state, _) in states.items()),
+                         robust_box_states="; ".join(f"{run_id}:{state}" for run_id, (state, _) in robust.items()),
                          figure=str(figure.relative_to(RESULTS.parent.parent)),
                          evidence_summary=item["conclusion"], remaining_work=item["remains"]))
         progress.step(f'{item["name"]}：正式{counts["VERIFIED_MARKET"]}、有界{counts["BOUNDED_MARKET"]}、未解{counts["UNRESOLVED"]}')
     csv_path = RESULTS / "chapter6_nine_dimension_coverage.csv"
     write_csv(csv_path, rows)
-    md = ["# 第六章九维实验覆盖核对", "", "本表按当前状态文件、固定整数SCED和独立CSV审计分类；只列代表性离散工况，不把计划清单当作结果。`VERIFIED_MARKET`指SCUC达到0.1%间隙阈值、SCED最优且独立审计通过；`BOUNDED_MARKET`指有可行SCUC与最优固定整数SCED，但未达到该阈值。", "",
-          "| 维度 | 达阈值市场点 | 限时有界点 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---|"]
+    csv_path.write_bytes(csv_path.read_bytes().replace(b"\r\n", b"\n"))
+    md = ["# 第六章九维实验覆盖核对", "", "本表按当前状态文件、固定整数SCED和独立CSV审计分类；只列代表性离散工况，不把计划清单当作结果。`VERIFIED_MARKET`指SCUC达到0.1%间隙阈值、SCED最优且独立任务/收益审计通过；`BOUNDED_MARKET`指有可行SCUC与最优固定整数SCED，但未达到该阈值。鲁棒网络列另统计正常与调用双状态的独立风电盒审计；同一运行可在多个维度重复出现，不应跨行求和。", "",
+          "| 维度 | 达阈值市场点 | 限时有界点 | 双状态网络审计通过 | 网络审计缺失/无效 | 明确不可行点 | 仍需完成 |", "|---|---:|---:|---:|---:|---:|---|"]
     for row in rows:
-        md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
-    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`，并检查图题只描述已计算的离散点。任务负载已有两个经审计市场点，但尚不能形成完整趋势；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
+        md.append(f'| {row["dimension"]} | {row["VERIFIED_MARKET"]} | {row["BOUNDED_MARKET"]} | {row["ROBUST_BOX_PASS"]} | {row["ROBUST_BOX_MISSING"] + row["ROBUST_BOX_INVALID"]} | {row["PROVEN_INFEASIBLE"]} | {row["remaining_work"]} |')
+    md.extend(["", "逐点状态和代表图见 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；人工复核每个工况的 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json`，并检查图题只描述已计算的离散点。双状态网络审计不代替任务归属、通信和真实资源成本审计。任务负载已有两个经审计市场点，但尚不能形成完整趋势；截止时间和CVaR也仍有待解决的边界与最优性问题。", ""])
     (RESULTS.parent.parent / "ch6_experiment_coverage.md").write_text("\n".join(md), encoding="utf-8")
     sources = sorted(set(sources))
     write_json(RESULTS / "chapter6_nine_dimension_coverage_manifest.json", dict(
