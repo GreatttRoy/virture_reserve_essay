@@ -21,7 +21,7 @@ DIMENSIONS = [
          runs="task_load_0p5_from1p5 diag_demand3p5_fixed task_load_1p5 task_load_2p0",
          figure="task_load_market_status.png",
          conclusion="基准和1.5倍市场点经审计；0.5倍限时无整数解，2倍联合模型不可行",
-         remains="0.5倍整数可行性、2倍不可行成因及其他可比较档位"),
+         remains="0.5倍整数可行性；2倍固定正常状态容量矛盾已证，仍需其他可比较档位"),
     dict(name="迁移成本（双端传输能耗）", key="migration_cost",
          runs="migration_energy_0p5 diag_demand3p5_fixed migration_energy_2",
          figure="migration_energy_scan.png", conclusion="三个离散能耗档位完成市场及成员审计",
