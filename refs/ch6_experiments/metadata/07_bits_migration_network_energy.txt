@@ -1,0 +1,686 @@
+                                                                          Applied Energy 392 (2025) 126020
+
+
+                                                                      Contents lists available at ScienceDirect
+
+
+                                                                              Applied Energy
+                                                          journal homepage: www.elsevier.com/locate/apenergy
+
+
+
+
+Decarbonizing data centers through regional bits migration: A
+comprehensive assessment of China’s ‘eastern data, Western computing’
+initiative and its global implications☆
+Yingbo Zhang a , Hangxin Li a , Shengwei Wang a,b,*
+a
+    Department of Building Environment and Energy Engineering, Hong Kong, China
+b
+    Research Institute for Smart Energy, The Hong Kong Polytechnic University, Hong Kong, China
+
+
+
+
+H I G H L I G H T S
+
+• Energy, economic and carbon impacts of ‘Eastern Data, Western Computing’ are assessed.
+• The national initiative shows significant energy-saving potential.
+• ‘Moving bits’ is more energy efficient but doesn’t always benefit decarbonization.
+• The carbon emission benefits in different routes are significantly different.
+• No economic benefit is observed when considering constructing duplicate data centers.
+
+
+
+A R T I C L E I N F O                                       A B S T R A C T
+
+Keywords:                                                   As the world transitions towards a low-carbon economy, the data center industry is under increasing pressure to
+Data center                                                 reduce its energy consumption and greenhouse gas emissions. To address this challenge, the Chinese government
+Data transmission                                           has launched an ambitious initiative, called ‘Eastern Data, Western Computing’, which aims to migrate
+Cooling energy
+                                                            computing workloads from electricity-deficient Eastern regions to renewable-rich Western regions. We therefore
+Decarbonization
+Energy saving
+                                                            conduct a comprehensive assessment of its energy, economic and carbon impacts by analysing three major
+Cost saving                                                 migration routes. We found that ‘moving bits’ is much more energy efficient than ‘moving watts’, but not
+Carbon emission reduction                                   necessarily beneficial for decarbonization. The national initiative shows significant energy-saving potential,
+                                                            332–942 GWh (4.8–12.5 %) annually, attributed to reduced cooling energy and eliminated power-transmission
+                                                            loss. However, no economic benefit is observed if considering the high capital costs for constructing duplicated
+                                                            data centers in Western regions. The carbon emission benefits in different routes are significantly different.
+                                                            Shanghai-Sichuan route could reduce carbon emissions by up to 2803 KtCO2e (79.6 %) annually, whereas
+                                                            Beijing-Inner Mongolia route exhibits a notable increase (1164 KtCO2e (24.9 %)) in carbon emissions. Our
+                                                            findings has broader applicability beyond China, extending to other regions worldwide, and can inform the
+                                                            development of effective strategies for decarbonizing global data center industry.
+
+
+
+
+1. Introduction                                                                                   [3]. In 2021, data centers in China alone consumed over 200 TWh, ac­
+                                                                                                  counting for approximately 2.7 % of total electricity consumption [4].
+   The rapid growth of the digital economy has led to an unprecedented                            However, this trend is not unique to China; data centers in other coun­
+surge in demand for computing capacity and data centers worldwide                                 tries, such as the United States and Europe, also face similar challenges
+[1], resulting in significant energy consumption and greenhouse gas                               in terms of energy consumption and carbon emissions [5].
+emissions [2]. As data centers become increasingly critical to the global                             The concentration of data centers in economically developed yet
+economy, their environmental impact has become a pressing concern                                 electricity-deficient regions, such as the Eastern regions in China, has led
+
+
+    ☆
+      This article is part of a Special issue entitled: ‘MITAB2024 (R.R)’ published in Applied Energy.
+    * Corresponding author at: Department of Building Environment and Energy Engineering, China
+      E-mail address: beswwang@polyu.edu.hk (S. Wang).
+
+https://doi.org/10.1016/j.apenergy.2025.126020
+Received 30 March 2025; Accepted 28 April 2025
+Available online 6 May 2025
+0306-2619/© 2025 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY-NC license (http://creativecommons.org/licenses/by-
+nc/4.0/).
+Y. Zhang et al.                                                                                                                Applied Energy 392 (2025) 126020
+
+
+to power shortages [6] and increased reliance on long-distance power            assessment of the energy-saving potentials, economic benefits, and
+transmission [7]. However, power transmission lines are inevitably              carbon emission reductions of the national initiative EDWC, providing a
+accompanied by power loss, averaging 5–6 % [8]. To address these                valuable benchmark for similar initiatives in other countries. Our find­
+challenges, the concept of “moving bits rather than moving watts” has           ings demonstrate the potential for computing workload migration to
+emerged as a potential solution. By migrating computing workloads               contribute significantly to global decarbonization efforts, particularly in
+from data centers in electricity-deficient regions to data centers in           regions with abundant renewable energy resources. These results serve
+renewable-rich regions, this approach can eliminate power losses                as a crucial foundation for policy-makers, industry stakeholders, and
+incurred by long-distance transmission, reduce cooling energy use, and          researchers to make informed decisions and establish effective strategies
+promote a more sustainable and efficient use of energy resources.               to mitigate the challenges associated with computing workload migra­
+    China’s national initiative, “Eastern Data, Western Computing”              tion and promoting a low-carbon data center industry. Moreover, these
+(EDWC) [9], is a pioneering example of this approach, launched in 2021,         results have broader applicability beyond China, extending to other
+EDWC aims to migrate computing workloads from data centers in the               regions worldwide, and can inform the development of effective stra­
+East (electricity-deficient) to data centers in the West (renewable-rich)       tegies for decarbonizing the global data centers.
+within China. Then, the abundant electricity in the Western regions can
+be utilized locally by the data centers, thereby eliminating the power          2. Results
+losses incurred by long-distance transmission. Furthermore, the Western
+regions of China have favourable climates that could significantly              2.1. Energy performance of cooling systems and data-transmission energy
+reduce cooling energy use by more effective utilization of free cooling
+[10]. This could substantially reduce Power Usage Effectiveness (PUE)               We collect the spatial distribution of the energy consumption of data
+of data centers. Moreover, from the perspective of cost, the construction       centers across China in 2020 (Fig. 1A) [28]. Beijing-Tianjin-Hebei re­
+of fiber-optic networks is much cheaper, at $70-150 K per mile [11,12],         gion, Yangtze River Delta Region, and Pearl River Delta Region show the
+compared to the construction of power transmission infrastructure,              highest energy consumption (see Table S1). These regions are also the
+typically averaging $1.5–$2.0 million per mile [13,14].                         destinations of power delivery in the ‘West-East Power Transmission
+    Fiber-optic communication technology plays a key role in data               (WEPT)’ project. Three existing major long-distance power transmission
+transmission [15], which enables effective communication among                  lines, Inner Mongolia to Beijing, Sichuan Province to Shanghai and
+geographically distributed data centers. Over the past four decades,            Guizhou Province to Guangzhou Province are shown in Fig. 1B (bold
+significant progress has been made in this field [16,17], including the         blue lines). In this study, the three existing power transmission lines are
+development of wavelength-division multiplexing [18] and space-                 considered as the baseline scenarios - power transmission scenarios.
+division multiplexing [19]. Despite these advancements, network                 “Eastern Data, Western Computing (EDWC)” aims to migrate computing
+delay remains a challenge in long-distance data transmission [20,21]. In        workloads from data centers in the East to data centers in the West for
+EDWC initiative, workloads that can tolerate delay, such as storage and         storage and processing, as shown in Fig. 1B (bold orange lines). It can
+backup, will be migrated. Whereas workloads requiring timely re­                eliminate the energy loss of long-distance power transmission and use
+sponses, such as web search and videoconferencing, will continue to be          cold weather in the Western regions for more energy-efficient cooling.
+processed at local data centers in the East. It is noteworthy that data             (A) Spatial distribution of the energy consumption of data centers
+centers typically have a significant proportion of delay-tolerant work­         across China [28].
+loads, more than 50 % of total workloads [22]. This provides substantial            (B) Cooling system COP in different locations.
+temporal and spatial flexibility for geographically distributed data                (C) Cooling system COP as a function of wet-bulb temperature.
+centers [23]. Existing studies have shown an increasing interest in the             (D) Historical development of energy intensity of data transmission
+flexible scheduling of workloads in geo-distributed data centers, with a        between 2004 and 2021.
+focus on optimizing energy use and cost [24,25] and maximizing                      In (D), y-axis is electricity intensity (kWh/GB). x-axis is the year of
+renewable utilization [21]. A study shows that up to 40 % of the oper­          each estimate. Data points: (1) [29]; (2) [30]; (3) [31]; (4) [32]; (5)
+ational cost can be reduced through load distribution and scheduling in         [33]; (6) [34]; (7) [35]; (8) [36]. (9) [37]; (10) [38]; (11) [39] (12) [40];
+geographically distributed data centers [26]. By migrating data center          (13) [41]; (14) [42].
+workloads from the fossil-fuel-heavy regions to the renewable-heavy                 A basic cooling system model (Fig. S1) is developed based on
+regions, up to 239 KtCO2e can be reduced per year [27].                         fundamental principles and mathematical formulas combined with the
+    Despite the growing interest in computing workload migration, there         test data of cooling equipment performance. Using the weather data in
+is a knowledge gap in understanding the energy-saving potentials,               typical years, we simulated the cooling system under the three operation
+economic benefits, and carbon emission reductions of such initiatives.          modes corresponding to outdoor conditions, and compared their co­
+Existing studies have primarily focused on the technical aspects of             efficients of performance (COPs). The mode that satisfies the cooling
+computing workload migration, with limited attention to the economic            load and consumes the lowest cooling energy is selected for each out­
+and environmental implications. Furthermore, the applicability of               door condition.
+computing workload migration to other countries and regions remains                 The cooling system COP in the wet-bulb temperatures range between
+unclear. This paper addresses this knowledge gap by presenting a                − 40 ◦ C and 40 ◦ C is shown in Fig. 1C. In both partial-free-cooling and
+comprehensive and quantitative assessment of the energy-saving po­              mechanical-cooling modes (with chillers in operation), the cooling
+tentials, economic benefits, and carbon emission reductions of EDWC.            system COP is around 3–5, whereas in free-cooling mode the COP is
+Our analysis focuses on three major routes, considering two scenarios for       around 11 (without chillers in operation). According to the annual wet-
+data transmission: on existing backbone networks and newly built                bulb temperature distribution of different cities and the cooling system
+dedicated fiber-optic lines. We develop a typical cooling system model          COP as a function of wet-bulb temperature, the annual average COP of
+and evaluate the power required for data transmission and power                 cooling systems in each city can be obtained. Fig. 1B shows the annual
+transmission losses for each route. By analysing three complex trade-offs       average COP of cooling systems in six major cities involved in three
+on energy, economics, and carbon emissions for the implementation of            routes. The annual average COP of cooling systems is improved from
+the iniative, we provide a holistic understanding of the benefits and           8.17 to 9.06 for Beijing – Inner Mongolia route, and from 5.75 to 7.08 for
+challenges of computing workload migration, and shed light on the               Guangzhou – Guizhou route, respectively. Whereas, it is reduced from
+potential for EDWC to serve as a model for similar initiatives in other         7.05 to 6.75 for Shanghai – Sichuan route.
+countries and regions.                                                              Two scenarios for data transmission are considered in this study. One
+    This study presents the first comprehensive and quantitative                is data transmission on existing backbone networks, the other is on
+
+                                                                            2
+Y. Zhang et al.                                                                                                                      Applied Energy 392 (2025) 126020
+
+
+
+
+              Fig. 1. Data center energy consumption, major migration routes, performance of cooling systems, and data-transmission energy intensity,
+
+
+dedicated fiber-optic lines newly built. A commonly used metric, elec­               efficient.
+tricity intensity, representing the energy efficiency of Internet data                   Unlike the above two routes, the Shanghai-Sichuan route shows a
+transmission is adopted in this study. It is defined as the “electrical en­          notable increase in cooling energy consumption. This is due to the fact
+ergy consumed per amount of data transmitted”, and is measured as                    that this route transfers a portion of the cooling load of data centers to
+kilowatt hour per gigabyte of data transferred (kWh/GB) [43]. The                    the region where cooling systems are less energy efficient. However, this
+historical evolution of the energy intensity (EI) of data transmission on            route still shows high energy saving, i.e., 320 GWh (4.8 %) annually,
+the backbone networks from 2004 to 2021 is summarized in Fig. 1D.                    primarily due to the elimination of long-distance power transmission
+There is a consistent downward trend in data-transmission EI over this               loss. Similarly, the energy consumption associated with ‘moving bits’ is
+period. In 2021, data-transmission EI on the backbone networks is                    considerably lower than the eliminated power loss. Moreover, all these
+estimated as 0.001 kWh/GB at an average distance of 700 km [42]. We                  three routes show that more computing workload migration results in
+also calculate the data-transmission EI on newly-built dedicated fiber-              more overall energy saving (Fig. 2B).
+optic lines for three routes based on the power model developed by                       However, no economic benefit is observed for all migration routes if
+Heddeghem et al. [44,45], given by Eq. 12–17. Furthermore, we                        considering the high capital costs for constructing duplicated data centers in
+consider the improvement in energy efficiency of equipment due to                    the Western regions (Fig. 3C). The energy cost savings associated with
+technological updates according to Moore’s law. The data-transmission                reduced cooling energy and eliminated power transmission loss are
+EI on newly built dedicated fiber-optic lines is estimated as 0.00003                quite low, compared with the capital cost of constructing new data
+kWh/GB in 2021.                                                                      centers. Furthermore, we assess the impact of government subsidies on
+                                                                                     overall economic benefits, and the results are shown in Fig. 3D. The
+                                                                                     government subsidies refer to incentives offered by certain regions to
+2.2. Impacts on energy, economy and carbon emissions                                 encourage companies to build and operate data centers in their regions.
+                                                                                     These subsidies are mainly discounted electricity rates for data center
+2.2.1. Data transmission on the existing backbone networks                           operations. Some regions offer significantly reduced electricity costs,
+    All migration routes show significant energy-saving potential, indicating        with discounts of up to 50 % or more (see Table S2). Currently, the local
+that ‘moving bits’ is much more energy efficient than ‘moving watts’                 governments of Ulanqab in Inner Mongolia Province, Ya’an in Sichuan
+(Fig. 2A). Both Beijing-Inner Mongolia and Guangzhou-Guizhou routes                  Province, and Guiyang in Guizhou Province provide substantial sub­
+show substantial energy savings, i.e., 695 GWh (9.8 %) and 942 GWh                   sidies on their electricity bills for data centers to encourage the devel­
+(12.5 %) annually respectively. For these two routes, the energy benefits            opment of data centers in the Western regions. Nevertheless, the three
+can be primarily attributed to the cooling energy saving and eliminated              routes still do not yield economic benefits although a certain amount of
+power transmission loss. Both routes transfer a portion of the cooling               capital costs are offset by government subsidies.
+load of data centers to regions where cooling systems are more energy
+
+                                                                                 3
+Y. Zhang et al.                                                                                                    Applied Energy 392 (2025) 126020
+
+
+
+
+                  Fig. 2. Energy and economic benefits when data transmission on the existing backbone networks.
+
+
+
+
+                   Fig. 3. Carbon emission reductions when data transmission on the existing backbone networks.
+
+
+
+                                                                4
+Y. Zhang et al.                                                                                                                     Applied Energy 392 (2025) 126020
+
+
+    The high capital costs of constructing new dedicated data centers                eliminated power transmission loss and the reduced cooling energy,
+reduce its economic feasibility. However, several potential cost-offset              respectively. In addition, both Guangzhou-Guizhou and Shanghai-
+strategies can be explored to enhance economic viability. One prom­                  Sichuan routes show that more computing workload migration results
+ising approach is modular data center design, which can substantially                in more carbon emission reductions (Fig. 3B), whereas Beijing-Inner
+reduce capital costs. Additionally, colocation models, shared infra­                 Mongolia shows the opposite results.
+structure, leasing or renting data center space, and phased construction                 It can be concluded that migrating computing workloads to regions
+are also viable solutions that can help mitigate upfront costs. By                   with high renewable energy penetration holds great promise for
+adopting one or more of these strategies, the initiative can potentially             reducing carbon emissions from data centers. Policymakers can leverage
+reduce its capital expenditures, improve its return on investment, and               this insight to develop targeted strategies that encourage the develop­
+ultimately enhance its economic feasibility.                                         ment of data centers in regions with abundant renewable energy re­
+    (A) Overall energy savings and the detailed breakdown with 50 %                  sources. For instance, governments can offer incentives, such as tax
+workload migration.                                                                  breaks or subsidies, to data center operators that locate their facilities in
+    (B) Overall energy performance with 10 %–50 % workload                           areas with high renewable energy penetration. Additionally, policy­
+migration.                                                                           makers can expedite the transition towards low-carbon power genera­
+    (C) Total cost savings and detailed breakdown with 50 % workload                 tion in fossil-fuel-heavy regions by increasing investments in renewable
+migration.                                                                           energy infrastructure, such as wind farms and solar panels. By imple­
+    (D) Total cost savings considering government subsidies with 50 %                menting these policies, governments can help reduce the carbon foot­
+workload migration.                                                                  print of the digital economy and contribute to a more sustainable future
+    The benefits of carbon emission reduction in different routes are signifi­       for the data center industry.
+cantly different (Fig. 3A). Both Shanghai-Sichuan and Guangzhou-                         (A) Total carbon emission reductions and detailed breakdown with
+Guizhou routes show a reduction in total carbon emissions, i.e., 2803                50 % workload migration.
+KtCO2e (79.6 %) and 356 KtCO2e (10.7 %) respectively. However, the                       (B) Total carbon emission reductions with 10 %–50 % workload
+Beijing-Inner Mongolia route shows an increase in total carbon emis­                 migration.
+sions, i.e., 1164 KtCO2e (24.9 %). Although there are different causes for
+the carbon emissions changes in the three routes, there are still some               2.2.2. Data transmission on newly built dedicated fiber-optic lines
+similar observations. The eliminated transmission power loss contrib­                    Currently, the bandwidth on existing backbone networks connecting
+utes to total carbon reduction for all three routes but it is not the major          the Eastern and Western regions is insufficient for the implementation of
+reason. In addition, the energy consumption of data transmission is                  EDWC. A low network latency and higher network capacity are required
+extremely low, thereby having a negligible influence on the overall                  for the timely transmission of batch computing workloads without data
+magnitude of total carbon emissions for all three routes.                            loss. Therefore, establishing new dedicated fiber-optic communication
+    For the route unfavourable to carbon reduction (Beijing-Inner                    lines with higher bandwidth is needed for the implementation of EDWC.
+Mongolia), the increase in CO2 emissions is primarily attributed to the                  Furthermore, it is worth discussing the feasibility of implementing
+difference in the CO2 emission associated with electricity consumption               dedicated fiber-optic communication lines for the EDWC initiative. The
+at the departure city (Beijing) and destination city (Inner Mongolia). As            implementation of dedicated fiber-optic communication lines requires
+reported by a published comprehensive study of regional CO2 emissions                careful consideration of several factors, including significant in­
+in China, summarized in Table S3, the CO2e factor in Inner Mongolia                  vestments in infrastructure development and the development of new
+(917 g/kWh, where thermal power dominates local power generation                     protocols and standards for data transmission. Despite these challenges,
+nowadays) is much higher than that in Beijing (661 g/kWh). There is an               the implementation of these technologies is still feasible and necessary
+increase in carbon emission by 1612 KtCO2e as the Beijing-Inner                      for the success of the initiative. Firstly, recent advancements in fiber-
+Mongolia route transfers a total electricity consumption of 7064.71                  optic technology have made it more efficient and cost-effective to
+GWh computing workloads from Beijing to Inner Mongolia (the total                    deploy high-capacity networks, reducing the barriers to implementa­
+electricity consumption of these computing workloads in Inner                        tion. Secondly, while there is certain initial investment, the long-term
+Mongolia is 6856.52 GWh, due to the cooling energy savings). In addi­                benefits of increased data transmission speed and reliability can
+tion, the increase in carbon emission incurred by ‘moving bits’ is                   outweigh the costs. Additionally, the scalability of fiber-optic networks
+extremely low, only 6 KtCO2e. In contrast, there is a reduction in carbon            allows for future upgrades and expansions, ensuring that the infra­
+emissions of 454 KtCO2e due to eliminated power transmission loss.                   structure can adapt to growing data demands and technological ad­
+    For the route favourable to carbon reduction (Shanghai-Sichuan),                 vancements, making it a sustainable long-term solution for the EDWC
+the reduction in CO2 emissions is also primarily attributed to the dif­              initiative.
+ference in the CO2 emission associated with electricity consumption at                   Fig. 4A-4D shows the overall energy savings, economic benefits, and
+the departure city (Shanghai) and destination city (Sichuan). The CO2e               carbon emission reductions of the national project EDWC in the scenario
+factor in Sichuan Province (112 g/kWh, a large proportion of hydro­                  of ‘data transmission on newly built dedicated lines’. The energy con­
+power [46])) is much lower than that in Shanghai (532 g/kWh). There is               sumption of data transmission on newly built dedicated lines is lower
+a reduction in carbon emission by 2769 KtCO2e as the Shanghai-Sichuan                than that on the existing backbone networks, and can even be ignored
+route transfers a total electricity consumption of 6610.15 GWh                       (Fig. 4A). The amortized capital cost of constructing fiber-optic lines is
+computing workloads from Shanghai to Sichuan (the total electricity                  relatively low, compared with that of newly built data centers. All three
+consumption of these computing workloads in Sichuan is 6698.85 GWh,                  representative routes show higher energy-saving potential, compared with
+due to an increase in cooling energy). Furthermore, there is a reduction             data transmission on the existing backbone networks, ranging from 344 GWh
+in carbon emissions of 42 KtCO2e due to eliminated power transmission                to 955 GWh. Similarly, all routes are not economically beneficial if
+loss.                                                                                involving high capital costs for constructing new data centers for two
+    For another route favourable to carbon reduction (Guangzhou-                     scenarios, without considering government subsidies (Fig. 4B) and
+Guizhou), the reason is significantly different from the above two routes.           considering government subsidies (Fig. 4C). Regarding the benefit of
+In this route, the CO2e factors at the departure city (Guangzhou) and                carbon emission reduction (Fig. 4D), both Shanghai-Sichuan and
+destination city (Guizhou) are similar. The reduction in CO2 emissions in            Guangzhou-Guizhou routes show a notable reduction in carbon emis­
+this route is primarily attributed to energy-saving benefits, i.e., elimi­           sions, i.e., 2810 KtCO2e and 362 KtCO2e respectively. While the Beijing-
+nated power transmission loss and reduced cooling energy. There is a                 Inner Mongolia route shows an increase in carbon emissions, i.e., 1158
+reduction in CO2 emissions of 240 KtCO2e and 122 KtCO2e for                          KtCO2e. The results are also similar to the scenario ‘data transmission on
+
+                                                                                 5
+Y. Zhang et al.                                                                                                                Applied Energy 392 (2025) 126020
+
+
+
+
+                                  Fig. 4. Energy, economic and carbon benefits when data transmission on dedicated lines.
+
+
+existing backbone networks’.                                                     current difference in the CO2e factors is − 420 gCO2/kWh (Fig. 5B). If we
+   (A) Overall energy savings and the detailed breakdown with 50 %               consider the potential decrease in the difference in CO2e factor in
+workload migration.                                                              Shanghai (532 g/kWh) and Sichuan (112 g/kWh), the carbon emission
+   (B) Total cost savings and detailed breakdown with 50 % workload              reductions of this route will decrease. For the Guangzhou-Guizhou
+migration.                                                                       route, the current difference in the CO2e factors is − 9 gCO2/kWh, and
+   (C) Total carbon emission reductions and detailed breakdown with              the total carbon emission of this route is reduced (Fig. 5C). However, the
+50 % workload migration.                                                         CO2e difference may increase or decrease in the future, primarily due to
+   (D) Total cost savings considering government subsidies with 50 %             the penetration of renewable energy in these two regions involved.
+workload migration.                                                                  In addition, it is worth noting that the Shanghai-Sichuan route shows
+                                                                                 more carbon emission reductions when more workloads are transferred
+                                                                                 (Fig. 5B). Whereas, the other two routes show significantly different
+2.3. Future perspectives on carbon emission reduction and abatement cost
+                                                                                 trends when CO2e factor differences are on either side of a critical value.
+                                                                                 For example, in the Beijing-Inner Mongolia route, when more workloads
+   Figs. 5A-5C show the total carbon emission reductions considering
+                                                                                 are transferred, carbon emission reductions increase when the CO2e
+future potential changes and uncertainties, an increase or a decrease in
+                                                                                 difference is greater than 85 gCO2/kWh, and decrease when the CO2e
+the difference in CO2e factor of power consumption between the two
+                                                                                 difference is less than 85 gCO2/kWh (Fig. 5A). Similarly, the critical
+locations involved in a route.
+                                                                                 value for the Guangzhou-Guizhou route is 56 gCO2/kWh (the current
+   Currently, the Beijing-Inner Mongolia route exhibits a notable in­
+                                                                                 difference is − 9 gCO2/kWh) (Fig. 5C).
+crease in total carbon emissions. However, once the CO2e factor differ­
+                                                                                     Fig. 6A-6B shows the net carbon abatement costs considering future
+ence between Inner Mongolia and Beijing is reduced to 85 gCO2/kWh
+                                                                                 potential changes and uncertainties in the CO2e factors in the two lo­
+(the current difference is 255 gCO2/kWh), the route could yield carbon
+                                                                                 cations involved in each route. Currently, the net carbon abatement
+emission reductions (Fig. 5A). For the Shanghai-Sichuan route, the
+
+                                                                             6
+Y. Zhang et al.                                                                                                                       Applied Energy 392 (2025) 126020
+
+
+
+
+Fig. 5. Quantitative carbon emission reductions considering potential increases or decreases in the difference in CO2e factor between the two locations involved in a
+route. (A) Beijing-Inner Mongolia route (B) Shanghai-Sichuan route (C) Guangzhou-Guizhou route.
+
+
+
+
+                    Fig. 6. Net carbon abatement cost considering future potential changes in CO2e factor difference of power consumption.
+
+
+costs for Shanghai-Sichuan and Guangzhou-Guizhou are 174 $/tCO2e                      3. Discussion and policy implications
+and 1431 $/tCO2e, respectively. In the Shanghai-Sichuan route, the net
+carbon abatement cost will increase if the CO2e factor difference de­                     The above sections provide a comprehensive analysis of the energy,
+creases in the future. For the Guangzhou-Guizhou route, the net carbon                economic, and carbon impacts of EDWC, summarizing key conclusions
+abatement cost will decrease if the CO2e factor difference increases.                 that have far-reaching implications. Notably, these findings are not only
+   (A) Net carbon abatement cost for Shanghai-Sichuan route.                          relevant to this national project but also applicable to global cases, as the
+   (B) Net carbon abatement cost for Guangzhou-Guizhou route.                         demand for cloud services continues to grow worldwide. From the
+
+
+                                                                                  7
+Y. Zhang et al.                                                                                                                         Applied Energy 392 (2025) 126020
+
+
+perspective of energy savings, ‘moving bits’ is much more energy effi­               356 KtCO2e respectively. However, the Beijing-Inner Mongolia route
+cient than ‘moving watts’, which is suitable for all cases globally. From            shows a significant increase in total carbon emissions, 1164 KtCO2e.
+an economic perspective, while the initial investment in constructing                Furthermore, we find that, if the CO2e factor difference between Inner
+data centers may be high, the long-term returns and benefits are sub­                Mongolia and Beijing is reduced to 85 gCO2/kWh, this route could also
+stantial. The development of AI technology, in particular, is likely to              achieve carbon emission reduction. In addition, the net carbon abate­
+drive local economic growth and yield multifaceted benefits. Further­                ment costs for Shanghai-Sichuan and Guangzhou-Guizhou routes are
+more, from a decarbonization standpoint, migrating computing work­                   174 $/tCO2e and 1431 $/tCO2e respectively, when considering extra
+loads to regions with high renewable energy penetration holds great                  capital cost for building duplicated data centers in Western regions.
+promise for reducing carbon emissions from data centers. There are some                  The routes migrating computing workloads to renewable-heavy re­
+other challenges and concerns faced for the successful implementation of the         gions have great potential to reduce carbon emissions, whereas the
+EDWC project, such as data confidentiality and security, efficient workload          routes migrating workloads to fossil-fuel-heavy regions show negative
+scheduling and timely transmission of workloads. A combination of policy             impacts. One recommendation for the governments in making policies is
+formulation, technological investment, and strategic planning is essen­              to expedite the transition towards low-carbon power generation in these
+tial for addressing these challenges to ensure the successful imple­                 fossil-fuel-heavy regions. Another alternative is to establish new
+mentation of the EDWC project.                                                       migration routes in which computing workloads are transferred to re­
+    Firstly, ensuring the confidentiality of sensitive data is a major               gions with low carbon emission factors, such as Yunnan province.
+challenge when transferring batch computing workloads across                             Currently, no economic benefit is observed if considering the high capital
+geographically distributed data centers. Addressing data confidentiality             costs for constructing duplicated data centers in the Western regions unless
+necessitates the formulation of stringent data encryption policies. This             new data centers need to be built anyway. However, other potential eco­
+involves mandating the use of cutting-edge encryption technologies for               nomic benefits are visible in the near future. For example, the devel­
+both data at rest and in transit, such as homomorphic encryption [47]. In            opment of the data industry could attract other industries and businesses
+addition, aggregation protocols, advanced encryption technology and                  to these regions, thereby boosting overall economic development.
+financial incentives could potentially address confidentiality-related               Additionally, zero-carbon data centers [27] adopting containers and co-
+concerns [27].                                                                       locating at renewable generation sites directly could be a promising
+    Secondly, the challenge of efficient workload scheduling in geo-                 alternative for building new data centers. They are more cost-effective
+distributed data centers calls for the development and implementation                and highly customizable compared to traditional data centers.
+of dynamic scheduling algorithms. These algorithms must be capable of                    Our findings imply that the major plans of the national initiative
+adapting to changing network conditions and workload demands,                        ‘EDWC’ offer significant opportunities for reducing carbon emissions in
+optimizing for both cost and latency. Policies prioritizing resource                 the data center industry, whereas the others do not. These results serve
+allocation based on the criticality and latency-sensitivity of workloads             as a crucial foundation for policy-makers, industry stakeholders, and
+are needed to ensure that high-priority tasks are completed first. Addi­             researchers to make informed decisions and establish effective strategies
+tionally, a framework for conducting cost-benefit analysis is needed to              for the successful implementation of the EDWC projects. Moreover, our
+make informed decisions when balancing the trade-offs between cost,                  research has broader applicability beyond China, extending to other
+performance, and latency.                                                            regions worldwide. As the need for cloud services continues to expand
+    Thirdly, current technologies are still far from reaching the level of           globally, there is substantial potential for reducing carbon emissions
+timely transmission of batch computing workloads without data loss. To               through ‘moving bits’. The quantitative results offer a promising direc­
+fulfill the need for timely transmission of batch computing workloads                tion for the global decarbonization of the data center industry.
+without data loss, significant investment in high-speed network infra­
+structure is required. Exploring data transfer optimization techniques,              5. Methods
+such as data compression and deduplication, can minimize the volume
+of data needing transmission.                                                        5.1. Modeling approach
+    Furthermore, the inconvenience and higher cost of employing IT ex­
+perts locally is another practical issue of concern. Establishing training           5.1.1. Cooling system model
+and development programs to upskill local IT staff will reduce reliance                  In this study, a cooling system commonly deployed in practice is
+on external experts. Investing in remote collaboration and support tools             selected to simulate the coefficient of performance (COP) of the cooling
+would enable remote experts in the East to effectively assist local teams.           system under varying climatic conditions. The cooling system consists of
+                                                                                     chillers, heat exchangers, cooling towers, chilled water pumps, cooling
+4. Conclusions                                                                       water pumps and computer room air handlers, shown in Fig. S1. The
+                                                                                     cooling load of the cooling system unit is assumed to be 4000 kW. The
+    This paper presents a comprehensive assessment of the impact of                  specification of the cooling system is shown in Table S4.
+China’s national initiative ‘Eastern Data, Western Computing’ on en­                     Chiller modeling and the assumption for heat exchangers.
+ergy, economic, and carbon emission aspects. By analysing the three                      Braun’s method is used to model the power consumption of chillers
+major migration routes, we found that ‘moving bits’ is much more energy              [48], shown in Eqs. 1–3. Two variables are used, i.e., the load and the
+efficient than ‘moving watts’, but not necessarily beneficial in decarbon­           temperature difference between the leaving condenser and chilled water
+ization. The results provide valuable insights into the potential envi­              flows. Eq. 1 is the correlation of the chiller power and variables. In
+ronmental and economic implications of this national initiative.                     addition, the testing data of the chiller used in this study is from a major
+    All migration routes show significant energy-saving potential, ranging           manufacturer (Trane).
+from 332 GWh to 942 GWh per year. The energy consumption associated
+                                                                                     Pch
+with data transmission in both scenarios is significantly lower than the                  = a0 + a1 X + a2 X2 + a3 Y + a4 Y 2 + a5 XY                               (1)
+                                                                                     Pdes
+energy savings due to the reduction of cooling energy and the elimina­
+tion of power transmission losses. Particularly, when dedicated data                      Q̇e
+transmission lines are built, the energy consumption of data trans­                  X=                                                                             (2)
+                                                                                          Q˙des
+mission can be even ignored.
+    The benefits of carbon emission reduction in different routes are signifi­            (Tcwr − Tchws )
+cantly different. Both Shanghai-Sichuan and Guangzhou-Guizhou routes                 Y=                                                                             (3)
+                                                                                              ΔTdes
+show a sharp decline in total carbon emissions, up to 2803 KtCO2e and
+
+                                                                                 8
+Y. Zhang et al.                                                                                                                             Applied Energy 392 (2025) 126020
+
+
+where, X is the ratio of the chiller load to the design load. Y is the leaving                    (
+                                                                                     Tct,out = max Twet + 5 C, Tmin,cd
+                                                                                                           ◦           )
+                                                                                                                                                                        (9)
+water temperature difference divided by a design value. Pch is the chiller
+power consumption and Pdes is the power consumption at the design
+                                                                                     5.1.1.2. Pump modeling. The cooling water pumps are usually constant-
+condition. The empirical coefficients in Eq. 1 (a0, a1, a2, a3, a4 and a5) are
+                                                                                     speed pumps and they are assumed to work at rated power. The chilled
+determined using linear least-squares curve fitting based on the chiller
+                                                                                     water pumps are variable-speed pumps. The energy consumption of
+performance data from the manufacturer. Detailed empirical co­
+                                                                                     chilled water pumps depends on the pressure drop, the water flow rate
+efficients and parameters of the chiller model can be found in Table S5.
+                                                                                     and pump efficiency, as shown in Eq. 10. Where, Wcwp is the energy
+In addition, a 1.5 ◦ C temperature approach for heat exchangers is
+                                                                                     consumption of pumps, Δpcwp is the pressure head of pumps, mw is the
+assumed [49,50].
+                                                                                     water flow rate, and ηcwp is the efficiency of pumps [10]. The pressure
+5.1.1.1. Cooling tower modeling. In the cooling system, heat rejection               head of pumps (equal to the pressure drop of the chilled water loop) is
+equipment includes open cooling towers and dry coolers [51]. The                     set to be linear to the water flow rate in operation [54].
+cooling water loop will switch to dry coolers when the ambient wet-bulb                       Δpcwp × mw
+                                                                                     Wcwp =                                                                           (10)
+temperature is lower than − 5 ◦ C according to engineering practice, to                            ηcwp
+avoid freeze problems.
+   Open cooling towers involve sensible and latent heat transfer. In this
+                                                                                     5.1.1.3. Computer room air handlers. The difference between supply
+study, the ε-NTU method is used to model open cooling towers [52]. For
+                                                                                     and return air temperatures of the computer rooms is assumed a con­
+a counterflow cooling tower, it is described as Eq. 4–6.
+                                                                                     stant of 10 K [55].
+        1 − exp( − NTU(1 − m* ) )
+εa =                                                                      (4)
+       1 − m* exp( − NTU(1 − m* ) )                                                  5.1.1.4. Energy efficiency of cooling systems. The coefficient of cooling
+                                                                                     system performance (COP) is used to analyze the energy performance
+where,                                                                               and efficiency of data center cooling systems, given by Eq. 11.
+          hD Av Vcell                                                                         Lcooling
+NTU =                                                                     (5)        COP =                                                                            (11)
+             ma                                                                               Wsystem
+
+        ma Cs                                                                        where Lcooling is the cooling load and Wsystem is the total energy con­
+m* =                                                                      (6)
+       mw,i Cpw                                                                      sumption of the cooling system.
+   The saturation-specific heat, Cs, is defined as the average slope of the
+                                                                                     5.1.2. Data transmission model
+saturation enthalpy with respect to the temperature curve. It can be
+determined with the water inlet and outlet conditions and psychometric
+data using Eq. 7.                                                                    5.1.2.1. Data transmission on the existing backbone networks. The his­
+                                                                                     torical trends of the energy intensity (EI) of data transmission on the
+       hs,w,i − hs,w,o                                                               existing backbone networks from 2006 to 2021 are shown in Fig. 1D and
+Cs =                                                                      (7)
+        Tw,i − Tw,o                                                                  Table S6. In 2021, data-transmission EI on the backbone network is
+                                                                                     estimated as 0.001 kWh/GB at an average distance of 700 km [42]. The
+    The wet-bulb temperature is used as a primary input of the open
+                                                                                     power consumption of the backbone network is the sum of the energy
+cooling tower model because the enthalpy can be approximated as a
+                                                                                     consumption of network equipment (i.e., routers, amplifiers, etc.) [56].
+formula related to wet-bulb temperature [53], at a given atmospheric
+                                                                                     Notably, it is assumed that the data-transmission EIs are proportional to
+pressure. For dry coolers, the ε-NTU method is also used to obtain the
+                                                                                     the distance between the two regions involved.
+performance of the dry cooler at different conditions. Dry-bulb tem­
+perature is one of the main input parameters for the dry cooler model.
+Detailed mathematical references of these two models can be found in                 5.1.2.2. Data transmission on newly built dedicated fiber-optic lines. In the
+TRNSYS 18 component mathematical manual [52].                                        scenario ‘dedicated data-transmission lines’, we use the power con­
+    According to the desired cooling capacity for cooling towers and                 sumption model developed by Heddeghem et al. [44,45], given by Eqs.
+outdoor conditions, the airflow rate can be determined. The fan power is             12–13.
+in cubic growth of the rotational speed ideally, (k = 3) as shown in Eq. 8           PBACKBONE = PIP + PWDM                                                           (12)
+[54]. In this study, k is selected as 1.5 based on practical in-situ oper­
+ation data. Cooling towers cannot achieve the ideal performance (k = 3)              PWDM = POXC + PTXP + POLA                                                        (13)
+in practical operations [54].
+                                                                                         The power consumption of each network equipment is further given
+             (           )k
+  Wct           Qct                                                                  as Eq. 14–17 [44,45].
+           =                                                           (8)
+Wct,design    Qct,design                                                                         ηpr
+                                                                                                                           (
+                                                                                                                             Pip
+                                                                                                                                   )
+                                                                                     PIP = ηeo •     • ηop • T • (H + 1) •       •2                  (14)
+                                                                                                  2                         Cip
+where, Wct is the energy consumption of cooling towers. Wct,design is the
+energy consumption of cooling towers at the design condition. Qct is the                                                    (
+                                                                                                                                Poxc
+                                                                                                                                       )
+air flow rate, and Qct,design is the air flow rate at the design condition.          POXC = ηeo • ηpr • ηop • T • H •                •2                               (15)
+                                                                                                                                Coxc
+    In the free cooling mode, the speed of the cooling tower fans is
+controlled to make the outlet water temperature of the heat exchangers                                                      (
+                                                                                                                                Ptxp
+                                                                                                                                       )
+reach the desired chilled water supply temperatures. In both partial free            PTXP = ηeo • ηpr • ηop • T • H •                •2                               (16)
+                                                                                                                                Ctxp
+cooling and mechanical cooling modes, the chilled water supply tem­
+perature is controlled by the chiller itself, and the speed of cooling tower                  ηeo ηpr
+                                                                                                                            (
+                                                                                                                                Pola link length
+                                                                                                                                                )
+fans is modulated to maintain the cooling tower water outlet tempera­                POLA =       •       • ηop • T • H •            •                                (17)
+                                                                                              2       2                         Cola    80 km
+ture at a setpoint given by Eq. 9. Where, Tct,out is the outlet cooling water
+temperature, Twet is the wet bulb temperature, and Tmin,cd is the mini­              where Px is the power consumption of network equipment x, Internet
+mum condenser water entering the temperature setpoint.                               protocol (IP), Wavelength division multiplexing (WDM), Optical cross-
+
+
+                                                                                 9
+Y. Zhang et al.                                                                                                                               Applied Energy 392 (2025) 126020
+
+
+connects (OXC), Transponder (TXP) and Optical cross-connects (OLA)                    raw material and production of data transmission and power trans­
+(W); ηeo is the external overhead factor; ηpr is the protection factor; ηop is        mission are summarized in Table S12. The equations for calculating total
+the overprovisioning factor; T is the total traffic in the network (Gbps); H          carbon emission reductions are presented in Eqs. 23–27.
+is the average hop count in the respective network layer; CPxx expresses the          ΔCETotal = ΔCEElecons + ΔCEOther                                                  (23)
+average power per capacity (in W/Gbps) for a given equipment x. Note
+that telecommunication equipment becomes more power efficient each                    ΔCEElecons = fWestcons × TotEleWest − fEastcons × TotEleEast                      (24)
+year largely driven by Moore’s law. In this study, we assume there is an
+11 % per year reduction in energy-per-bit [44,57]. The analytical pa­                 ΔCEOther = CEDatatrans − CEPloss                                                  (25)
+rameters (Table S7) are all based on the latest-generation equipment in
+this study.                                                                           CEDatatrans = βDatatrans × VDatatrans + fAvecons × EleDatatrans                   (26)
+
+                                                                                      CEPloss = βPtrans × ElePloss + fWestgene × ElePloss                               (27)
+5.2. Analysis on energy, economy and carbon emissions
+                                                                                      5.2.3. Economic analysis
+5.2.1. Energy-saving potential                                                            In the economic analysis, we consider several key factors. i, capital
+   The potential energy benefits can be achieved by i. the reduction in               investment required for building duplicated data centers in the Western
+cooling energy due to the different climate conditions in two regions                 regions (and building dedicated fiber-optic lines). ii, the difference in
+involved in each route and ii. the eliminated power transmission loss                 electricity prices between Eastern regions and Western regions. Iii, the
+involved in long-distance power transmission.                                         difference in the energy costs of data transmission and eliminated power
+                                                                                      transmission loss.
+5.2.1.1. Difference in cooling energy consumption of data centers in the                  In the data-transmission scenario, the amortized cost of traditional
+East and West. It is assumed that the electricity used by data centers in             data centers is $1.56/W per year (at an interest rate of 8 % and depre­
+the East is transmitted from Western regions. The power transmission                  ciating data centers over 12 years) [61]. Therefore, a 10 MW traditional
+losses of these power transmission lines are summarized in Table S8. A                data center has an amortized facility cost of $15.6 million. The amor­
+10 MW typical data center is used as the fundamental unit for analysis                tized capital cost for newly built fiber-optic lines is estimated according
+[27], which has a total peak power of 21 MW and consumes approxi­                     to the literature [62,63], shown in Table S13. The electricity cost in
+mately 114 GWh of electricity annually [27]. The detailed specifications              different regions involved in this study is summarized in Table S2. The
+and characteristics of the typical data center are given in Table S9. The             economic analysis is calculated by Eqs. 28–32. Nomenclature for Eqs.
+energy consumption breakdown in a typical data center is summarized                   18–32 is shown in Table S14.
+in Table S10. In addition, it is assumed that the energy consumption of
+IT equipment is proportional to computing workloads [58]. The cooling                 ΔCostTotal = ΔCostDC + ΔCostEle + ΔCostOther + (ΔCostDL )                         (28)
+energy of processing the same computing workloads in the West is
+                                                                                      ΔCostEle = EpriceWest × TotEleWest − EpriceEast × TotEleEast                      (29)
+calculated by Eq. 18. The energy consumption of the same computing
+workloads in the East and West is given by Eq. 19–20.
+                                                                                      ΔCostOther = CostDatatrans − CostPloss                                            (30)
+              Elecooleast × COPWest
+Elecoolwest =                                                            (18)         CostDatatrans = AveEprice × EleDatatrans                                          (31)
+                     COPEast
+
+TotEleEest = EleIT + Elecooleast + Eleothers                             (19)         CostPloss = AveEprice × ElePloss                                                  (32)
+
+TotEleWest = EleIT + Elecoolwest + Eleothers                             (20)         CRediT authorship contribution statement
+
+5.2.1.2. Energy Consumption of Data Transmission vs Power Transmission                    Yingbo Zhang: Conceptualization, Data curation, Formal analysis,
+Loss. The amount of data in China’s data centers is estimated by                      Investigation, Methodology, Software, Writing – original draft. Hangxin
+[59,60], shown in Table S11. It is assumed that data volume is propor­                Li: Writing – review & editing. Shengwei Wang: Funding acquisition,
+tional to the computing workloads from the perspective of overall trends              Writing – review & editing.
+and general patterns. The energy consumption of data transmission is
+calculated by Eq. 21.                                                                 Declaration of competing interest
+
+EleDatatrans = EIDatatrans × VDatatrans                                  (21)             The authors declare that they have no known competing financial
+   Three existing typical lines in the WEPT project are selected as                   interests or personal relationships that could have appeared to influence
+baseline scenarios. The energy loss of power transmission is calculated               the work reported in this paper.
+by Eq. 22.
+                                                                                      Acknowledgments
+ElePloss = λPtrans × ElePtrans                                           (22)
+                                                                                          The research of this paper is financially supported by a collaborative
+5.2.2. Carbon emission reduction                                                      research fund (C5018-20G) and a grant under the Hong Kong PhD
+    The carbon emission reductions are achieved by i. the difference in               Fellowship Scheme of the Research Grants Council in the Hong Kong
+carbon emissions of power consumption between Eastern regions and                     SAR.
+Western regions. ii. the difference in carbon emissions of data trans­
+mission and power transmission losses.                                                Appendix A. Supplementary data
+    Cross-regional electricity trade entails the transfer of carbon emis­
+sions, thereby resulting in unequal CO2 emission factors associated with                 Supplementary data to this article can be found online at https://doi.
+power generation and power consumption in specific provinces and                      org/10.1016/j.apenergy.2025.126020.
+cities. The carbon emission factors associated with power generation
+and power consumption of different provinces and cities are summa­
+rized in Table S3. In addition, carbon emissions factors associated with
+
+                                                                                 10
+Y. Zhang et al.                                                                                                                                         Applied Energy 392 (2025) 126020
+
+
+Data availability                                                                                [32] Malmodin J, Lundén D, Nilsson M, Andersson G. LCA of data transmission and IP
+                                                                                                      core networks. 2012 Electronics Goes Green 2012+2012. p. 1–6.
+                                                                                                 [33] Schien D, Preist C. Approaches to energy intensity of the internet. IEEE Commun
+    Data will be made available on request.                                                           Mag 2014;52:130–7.
+                                                                                                 [34] Krug L, Shackleton M, Saffre F. Understanding the environmental costs of fixed line
+References                                                                                            networking. In: Proceedings of the 5th international conference on Future energy
+                                                                                                      systems; 2014. p. 87–95.
+                                                                                                 [35] Schien D, Coroama VC, Hilty LM, Preist C. The energy intensity of the internet:
+ [1] Wu S, Zheng W, Wang Z, Chen G, Yang P, Yue S, et al. AlphaDataCenterCooling: a                   Edge and core networks. ICT Innovations for Sustainability: Springer; 2015.
+     virtual testbed for evaluating operational strategies in data center cooling plants.             p. 157–70.
+     Appl Energy 2025;380:125100.                                                                [36] Malmodin J, Lundén D. The energy and carbon footprint of the ICT and E&M sector
+ [2] Chen D, Chui C-K, Lee PS. Adaptive physically consistent neural networks for data                in Sweden 1990–2015 and beyond. ICT for Sustainability 2016: Atlantis Press;
+     center thermal dynamics modeling. Appl Energy 2025;377:124637.                                   2016. p. 209–18.
+ [3] Mahbod MHB, Chng CB, Lee PS, Chui CK. Energy saving evaluation of an energy                 [37] Aslan J, Mayers K, Koomey JG, France C. Electricity intensity of internet data
+     efficient data center using a model-free reinforcement learning approach. Appl                   transmission: untangling the estimates. J Ind Ecol 2018;22:785–98.
+     Energy 2022;322:119392.                                                                     [38] Preist C, Schien D, Shabajee P. Evaluating sustainable interaction design of digital
+ [4] Di L, Junwei C, Mingshuang L. Collaborative optimization strategy of information                 services: The case of YouTube. In: Proceedings of the 2019 CHI conference on
+     and energy for distributed data centers. J Tsinghua Univ (Sci Technol) 2022;62:                  human factors in computing systems; 2019. p. 1–12.
+     1864–74.                                                                                    [39] Wu A, Ryan Paul, Smith Terence. Intelligent Efficiency for Data Centres and Wide
+ [5] Koot M, Wijnhoven F. Usage impact on data center electricity needs: a system                     Area Networks. International Energy Agency; 2019.
+     dynamic forecasting model. Appl Energy 2021;291:116798.                                     [40] Ullrich N, Piontek FM, Herrmann C, Saraev A, Viere T. Estimating the resource
+ [6] Lou J, Hu G, Shen X, Cui RY. Quantifying the economy-wide employment effects of                  intensity of the internet: a meta-model to account for cloud-based services in LCA.
+     coal-fired power plants: two different cases China and the United States. Appl                   Procedia CIRP 2022;105:80–5.
+     Energy 2025;377:124561.                                                                     [41] Coroama V. Investigating the inconsistencies among energy and energy intensity
+ [7] Ming Z, Lilin P, Qiannan F, Yingjie Z. Trans-regional electricity transmission in                estimates of the internet. Bern, Switzerland, Tech Rep: Metrics and Harmonising
+     China: status, issues and strategies. Renew Sust Energ Rev 2016;66:572–83.                       Values; 2021.
+ [8] https://chinaenergyportal.org/en/2021-electricity-other-energy-statistics-                  [42] Ficher M, Berthoud F, Ligozat A-L, Sigonneau P, Wisslé M, Tebbani B. Assessing the
+     preliminary/. 2025.                                                                              carbon footprint of the data transmission on a backbone network. In: 2021 24th
+ [9] https://www.ndrc.gov.cn/xwdt/ztzl/dsxs/.2025.                                                    conference on innovation in clouds, internet and networks and workshops (ICIN).
+[10] Zhang Y, Li H, Wang S. The global energy impact of raising the space temperature                 IEEE; 2021. p. 105–9.
+     for high-temperature data centers. Cell reports physical. Science 2023:4.                   [43] Mytton D, Ashtine M. Sources of data center energy estimates: a comprehensive
+[11] Lehpamer H. Microwave transmission networks: Planning, design, and                               review. Joule 2022;6:2032–56.
+     deployment. McGraw-Hill Education; 2010.                                                    [44] Van Heddeghem W, Lannoo B, Colle D, Pickavet M, Demeester P. A quantitative
+[12] Korotky SK. Price-points for components of multi-core fiber communication                        survey of the power saving potential in IP-over-WDM backbone networks. IEEE
+     systems in backbone optical networks. J Optical Comm Netw 2012;4:426–35.                         Commun Surv Tutor 2014;18:706–31.
+[13] Bird S, Achuthan A, Maatallah OA, Hu W, Janoyan K, Kwasinski A, et al.                      [45] Van Heddeghem W, Idzikowski F, Vereecken W, Colle D, Pickavet M, Demeester P.
+     Distributed (green) data centers: a new concept for energy, computing, and                       Power consumption modeling in optical multilayer networks. Photonic Netw
+     telecommunications. Energy Sustain Dev 2014;19:83–91.                                            Comm 2012;24:86–102.
+[14] Fox-Penner PS, Chubka M, Earle RL. Transforming America’s power industry: the               [46] Tian C, Huang G, Xie Y. Systematic evaluation for hydropower exploitation
+     investment challenge. Rep Forthcoming Edison Elect Foundation 2008.                              rationality in hydro-dominant area: a case study of Sichuan Province. China Renew
+[15] Al-Amri MD, El-Gomati M, Zubairy MS. Optics in our time. Springer Nature; 2016.                  Energy 2021;168:1096–111.
+[16] Richardson DJ, Fini JM, Nelson LE. Space-division multiplexing in optical fibres.           [47] Acar A, Aksu H, Uluagac AS, Conti M. A survey on homomorphic encryption
+     Nat Photonics 2013;7:354–62.                                                                     schemes: theory and implementation. ACM Comp Surveys (Csur) 2018;51:1–35.
+[17] Agrawal GP. Optical communication: its history and recent progress. Optics Our              [48] Braun JE. Methodologies for the design and control of central cooling plants. The
+     Time 2016:177–99.                                                                                University of Wisconsin-Madison; 1988.
+[18] Mukherjee B. WDM optical communication networks: progress and challenges.                   [49] Lui YY. Waterside and airside economizers design considerations for data center
+     IEEE J Sel Areas Commun 2000;18:1810–24.                                                         facilities. ASHRAE Trans 2010;116:98–108.
+[19] Kahn JM, Miller DAB. Communications expands its space. Nat Photonics 2017;11:               [50] Taylor ST. How to design & control waterside economizers. ASHRAE J 2014;56:
+     5–8.                                                                                             30–6.
+[20] Liu Z, Lin M, Wierman A, Low SH, Andrew LL. Geographical load balancing with                [51] ASHRAE. ASHRAE Handbook HVAC Systems and Equipment. 2020.
+     renewables. ACM SIGMETRICS Perf Evaluat Rev 2011;39:62–6.                                   [52] TRNSYS 18. A transient systems simulation program. 2025. http://sel.me.wisc.
+[21] Kong F, Liu X. A survey on green-energy-aware power management for                               edu/trnsys.
+     datacenters. ACM Comp Surveys (CSUR) 2014;47:1–38.                                          [53] Ma Z, Wang S, Xu X, Xiao F. A supervisory control strategy for building cooling
+[22] Cortez E, Bonde A, Muzio A, Russinovich M, Fontoura M, Bianchini R. Resource                     water systems for practical and real time applications. Energy Convers Manag
+     central: Understanding and predicting workloads for improved resource                            2008;49:2324–36.
+     management in large cloud platforms. In: Proceedings of the 26th Symposium on               [54] Lu Y, Wang S, Zhao Y, Yan C. Renewable energy system optimization of low/zero
+     Operating Systems Principles; 2017. p. 153–67.                                                   energy buildings using single-objective and multi-objective optimization methods.
+[23] Ahmad I, Khalil MIK, Shah SAA. Optimization-based workload distribution in                       Energ Buildings 2015;89:61–75.
+     geographically distributed data centers: a survey. Int J Commun Syst 2020;33:               [55] ASHRAE. Best practices for Datacom facility energy efficiency. 2nd ed. 2009.
+     e4453.                                                                                      [56] Malmodin J. The power consumption of mobile and fixed network data services-
+[24] Rahman S, Gupta A, Tornatore M, Mukherjee B. Dynamic workload migration over                     the case of streaming video and downloading large files. Electronics Goes Green
+     backbone network to minimize data center electricity cost. IEEE Trans Green                      2020.
+     Comm Netw 2017;2:570–9.                                                                     [57] Elmirghani J, Klein T, Hinton K, Nonde L, Lawey A, El-Gorashi T, et al. GreenTouch
+[25] Gupta A, Mandal U, Chowdhury P, Tornatore M, Mukherjee B. Cost-efficient live                    GreenMeter core network energy-efficiency improvement measures and
+     VM migration based on varying electricity cost in optical cloud networks. Photonic               optimization. J Optical Communicat Netw 2018;10:A250–69.
+     Netw Comm 2015;30:376–86.                                                                   [58] Lu X, Kong F, Liu X, Yin J, Xiang Q, Yu H. Bulk savings for bulk transfers:
+[26] Goudarzi H, Pedram M. Force-directed geographical load balancing and scheduling                  minimizing the energy-cost for geo-distributed data centers. IEEE Trans Cloud
+     for batch jobs in distributed datacenters. In: 2013 IEEE international conference on             Comput 2017;8:73–85.
+     Cluster computing (CLUSTER): IEEE; 2013. p. 1–8.                                            [59] https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2018/m02/global-cloud-
+[27] Zheng J, Chien AA, Suh S. Mitigating curtailment and carbon emissions through                    index-projects-cloud-traffic-to-represent-95-percent-of-total-data-center-traffic-by-
+     load migration between data centers. Joule 2020;4:2208–22.                                       2021.html.2025.
+[28] The decarbonization path of China’s digital infrastructure - data centers and the           [60] http://www.cac.gov.cn/2022-08/02/c_1661066515613920.htm. 2025.
+     carbon reduction potential and challenges of 5G (2020–2035). 2021.                          [61] Barroso LA, Hölzle U, Ranganathan P. The datacenter as a computer: Designing
+[29] Taylor C, Koomey J. Estimating energy use and greenhouse gas emissions of                        warehouse-scale machines. Springer Nature; 2019.
+     internet advertising. Network 2008.                                                         [62] https://www.ndrc.gov.cn/xwdt/ztzl/dsxs/gzdt5/202206/t20220623_1327721.
+[30] Schien D, Preist C, Yearworth M, Shabajee P. Impact of location on the energy                    html. 2025.
+     footprint of digital media. In: 2012 IEEE international symposium on sustainable            [63] Yang F, Chien AA. Large-scale and extreme-scale computing with stranded green
+     systems and technology (ISSST). IEEE; 2012. p. 1–6.                                              power: opportunities and costs. IEEE Trans Parallel Distrib Syst 2017;29:1103–16.
+[31] Schien D, Shabajee P, Yearworth M, Preist C. Modeling and assessing variability in
+     energy consumption during the use stage of online multimedia services. J Ind Ecol
+     2013;17:800–13.
+
+
+
+
+                                                                                            11
+

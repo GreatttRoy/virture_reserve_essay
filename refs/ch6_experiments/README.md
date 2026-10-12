@@ -8,9 +8,10 @@
 - 4. Agent Coordination via Contextual Regression (AgentCONCUR) for Data Center Flexibility：downloaded-oa，10 页。
 - 5. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility：downloaded-oa，15 页。
 - 6. Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets：existing-local，14 页。
+- 7. Decarbonizing data centers through regional bits migration：downloaded-oa，开放正式版，11 页。
 
 详见 papers.tsv、download_manifest.tsv、references.bib 与 metadata/。正文引用前按实际版本核验。
 
 “市场效率”的定义、两篇可直接引用的全文论点、与本章备用模型的差异，见 [`market_efficiency_note.md`](market_efficiency_note.md)。
 
-迁移电耗系数的反推来源、文献系统边界及尚待实测的部分见 [`migration_energy_provenance.md`](migration_energy_provenance.md)。[Zhang 等（2025）机构库开放正式版](https://ira.lib.polyu.edu.hk/handle/10397/113048)已定位，但当前本机无法解析下载域名，因此尚未列入本地 PDF 清单。
+迁移电耗系数的反推来源、文献系统边界及尚待实测的部分见 [`migration_energy_provenance.md`](migration_energy_provenance.md)。[Zhang 等（2025）机构库开放正式版](https://ira.lib.polyu.edu.hk/handle/10397/113048)已下载并核验页数；可在 [`07_bits_migration_network_energy.pdf`](pdfs/07_bits_migration_network_energy.pdf) 阅读。

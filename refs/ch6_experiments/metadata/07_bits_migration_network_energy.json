@@ -1,0 +1,15 @@
+{
+  "title": "Decarbonizing data centers through regional bits migration: A comprehensive assessment of China's eastern data, Western computing initiative and its global implications",
+  "authors": ["Yingbo Zhang", "Hangxin Li", "Shengwei Wang"],
+  "doi": "10.1016/j.apenergy.2025.126020",
+  "article_url": "https://ira.lib.polyu.edu.hk/handle/10397/113048",
+  "download_url": "https://ira.lib.polyu.edu.hk/bitstream/10397/113048/1/1-s2.0-S0306261925007500-main.pdf",
+  "journal": "Applied Energy",
+  "volume": "392",
+  "article_number": "126020",
+  "pages": 11,
+  "bytes": 3747278,
+  "sha256": "d6f161b5851a3e7626fb34935574497d420abe0a3193ad0ba8292d59ae45a8ac",
+  "version_note": "Open version of record in PolyU Institutional Research Archive; PDF header, page count and first-page bibliographic metadata validated",
+  "relevant_evidence": "PDF page 2: estimated backbone network EI 0.001 kWh/GB at average 700 km in 2021, citing its ref [42]; modeled newly built dedicated fiber EI 0.00003 kWh/GB in 2021. Different system boundaries from the chapter's combined sender and receiver facility energy."
+}

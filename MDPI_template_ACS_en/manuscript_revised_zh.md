@@ -1045,7 +1045,7 @@ $$
 
 ### 6.1.3 成本与可追溯性
 
-迁移附加用电按实际发送及接收时段计费，任务截止风险由样本 CVaR 映射为货币成本。迁移能耗采用 De Maio 等[52]关于传输与迁移流程的建模思路，但单位数据量能耗并未由该文献直接确定为本算例所用数值。算例发送端与接收端各取0.00125 kWh/GB，合计0.0025 kWh/GB，系由初始合成任务费用反推的研究设定，并非[52]的实测系数。跨区域数据中心迁移研究表明网络传输能耗须结合传输距离及设施边界评估[55]；该文献的骨干网口径与本文包含检查点、发送、接收及恢复的双端设施口径不同，不能直接以其中单一数值标定本文两端系数。任务样本扰动、需求响应补偿和风险系数同样属于明确披露的研究设定；文献和政策资料分别用于机制与适用边界核对，不将特定设备试验值或政策上限直接当作普遍市场参数。各输入的原始文件、转换关系和校准状态应随结果 CSV 一并保存。
+迁移附加用电按实际发送及接收时段计费，任务截止风险由样本 CVaR 映射为货币成本。迁移能耗采用 De Maio 等[52]关于传输与迁移流程的建模思路，但单位数据量能耗并未由该文献直接确定为本算例所用数值。算例发送端与接收端各取0.00125 kWh/GB，合计0.0025 kWh/GB，系由初始合成任务费用反推的研究设定，并非[52]的实测系数。跨区域数据中心迁移研究[55]报告2021年平均700 km骨干网传输电耗强度估计值0.001 kWh/GB，并基于专线网络设备模型估计新建线路可达0.00003 kWh/GB；其骨干网或专线口径与本文包含检查点、发送、接收及恢复的双端设施口径不同，不能以这两个数字直接标定本文两端系数。任务样本扰动、需求响应补偿和风险系数同样属于明确披露的研究设定；文献和政策资料分别用于机制与适用边界核对，不将特定设备试验值或政策上限直接当作普遍市场参数。各输入的原始文件、转换关系和校准状态应随结果 CSV 一并保存。
 
 ## 6.2 对照场景与评价指标
 
@@ -1537,4 +1537,4 @@ CRVRC-3 未中标不能仅以数据中心报价解释。其可行报价的中位
 
 [54] Chen, Min, Ciwei Gao, Mohammad Shahidehpour, and Zuyi Li. 2021. “Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets.” *IEEE Transactions on Smart Grid* 12 (4): 3056–3069. https://doi.org/10.1109/TSG.2021.3053433.
 
-[55] Zhang, Y., H. Li, and S. Wang. 2025. “Decarbonizing Data Centers through Regional Bits Migration: A Comprehensive Assessment of China's ‘Eastern Data, Western Computing’ Initiative and Its Global Implications.” *Applied Energy* 392: 126020. https://doi.org/10.1016/j.apenergy.2025.126020. 开放正式版见香港理工大学机构库；本地全文尚未保存。
+[55] Zhang, Yingbo, Hangxin Li, and Shengwei Wang. 2025. “Decarbonizing Data Centers through Regional Bits Migration: A Comprehensive Assessment of China's ‘Eastern Data, Western Computing’ Initiative and Its Global Implications.” *Applied Energy* 392: 126020. https://doi.org/10.1016/j.apenergy.2025.126020. 开放正式版及本地全文见第六章文献清单。
