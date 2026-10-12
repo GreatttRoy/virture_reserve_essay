@@ -102,3 +102,5 @@
 每个敏感性点的`*_offer_generation_status.json`记录报价、任务样本、中心和DR输入哈希。出清器要求这些哈希匹配，结算器按同一能耗系数重新核算实际迁移费用；CSV审计再次检查费用因子。`migration_energy_scan_manifest.csv`列出图所依据的全部输入。该扫描只改变模型中的双端传输电耗，不包含机会成本或截止风险的同步缩放。
 
 `python -m code_ch6.build_experiment_coverage` 根据现存的SCUC状态、固定整数SCED、独立CSV审计和代表图，生成 `outputs/ch6_experiment_coverage.md`、`outputs/results/ch6/chapter6_nine_dimension_coverage.csv` 及来源哈希清单。这里九维中的“迁移成本”以双端传输能耗系数作已执行的操作化扫描；`sensitivity_run_manifest.csv` 另列的通用 `migration_cost_factor` 仍只是计划项，不能算作第十个已完成维度。覆盖表只列代表性离散点，不替代完整计划或交稿前的人工审图。
+
+同一122.5 MW区域3正备用需求下的窄带宽S2补算使用 `python -m code_ch6.run_consortium --scenario S2 --run-id S2_d3p5 --changes-json '{"reserve_demand_factor":3.5}' --time-limit 120 --threads 4 --mip-focus 1 --mip-start outputs/logs/ch6/diag_demand3_bw0p1_fixed_incumbent.sol --export-time-limited-incumbent --skip-iis`。该运行SCUC达到0.1%间隙阈值，固定整数SCED最优，成员结算、独立任务审计和双状态风电盒网络审计均通过。运行 `python -m code_ch6.plot_s1_s2_s3_high_demand` 可由现有CSV重建常规备用、内生DR、窄带宽S2及宽带宽S3的同需求区间图；图内保留S1/S2目标区间与S3重叠的未判定边界。S2中标10.18 MWh，S3中标45 MWh；不能把两组可行目标的差额当作已证实的最优降本量。

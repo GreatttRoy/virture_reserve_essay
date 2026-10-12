@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "run_id": "S2_d3p5",
+  "scope": "CSV-level checks of task attribution, source delivery, destination pairing and settlement; not a full independent network-robustness proof",
+  "max_award_error_MW": 4.440892098500626e-16,
+  "max_batch_reuse_tasks": 2.2737367544323206e-11,
+  "max_unsupported_source_shift_tasks": 2.4783730623312294e-11,
+  "max_inactive_center_service_error_tasks": 0.0,
+  "max_inactive_center_power_error_MW": 0.0,
+  "max_source_delivery_deficit_MW": 5.861977570020827e-14,
+  "max_destination_pairing_deficit_MW": 3.1441516057384433e-12,
+  "max_settlement_imbalance_CNY": 5.684341886080802e-14,
+  "max_migration_cost_error_CNY": 0.0
+}
