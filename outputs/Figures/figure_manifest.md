@@ -1,6 +1,6 @@
 # 第六章图表与正文对应
 
-由中文稿第六章的 29 处图片引用生成；每行均检查 PNG、同名 PDF 和来源清单存在。图片是否清晰及论断是否成立仍需人工审阅。
+由中文稿第六章的 30 处图片引用生成；每行均检查 PNG、同名 PDF 和来源清单存在。图片是否清晰及论断是否成立仍需人工审阅。
 
 | 正文图题 | 稿件位置 | 图片 / PDF | 来源清单 | 人工校核重点 |
 |---|---|---|---|---|
@@ -31,9 +31,10 @@
 | 附图 S4b：0.5%风险限额下两份同成本可行调度的成员收益分配差异 | 6.4 消融与敏感性分析设计，第1207行 | [PNG](ch6/risk_0p005_member_allocation_nonunique.png) / [PDF](ch6/risk_0p005_member_allocation_nonunique.pdf) | [CSV](ch6/risk_0p005_member_allocation_nonunique_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 附图 S5：三家联合体配套机组报价与已观察区域备用价格及中标量 | 6.4 消融与敏感性分析设计，第1217行 | [PNG](ch6/member_entry_quote_price_diagnostic.png) / [PDF](ch6/member_entry_quote_price_diagnostic.pdf) | [CSV](ch6/member_entry_quote_price_diagnostic_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
 | 图11：高备用需求下八种联合体成员集合的采购目标降幅与虚拟备用中标量；斜线柱为限时可行解，误差线为整数求解间隙给出的保守范围 | 6.4 消融与敏感性分析设计，第1219行 | [PNG](ch6/membership_high_demand_contrast.png) / [PDF](ch6/membership_high_demand_contrast.pdf) | [CSV](ch6/membership_high_demand_contrast_manifest.csv) | 核对八组成员集合、斜线限时解及误差线；仅三成员降幅下界大于零 |
-| 图12：高备用需求下三成员相对零成员的采购目标分解；区分发电运行成本代理与市场报价项 | 6.5 市场效率与结果讨论，第1231行 | [PNG](ch6/membership_cost_decomposition.png) / [PDF](ch6/membership_cost_decomposition.pdf) | [CSV](ch6/membership_cost_decomposition_manifest.csv) | 核对分项总和与SCED目标；报价项不得等同真实资源成本 |
-| 图13：高备用需求下采购目标、备用结算支付与燃料启机成本代理的三种降幅 | 6.5 市场效率与结果讨论，第1233行 | [PNG](ch6/market_efficiency_three_metrics.png) / [PDF](ch6/market_efficiency_three_metrics.pdf) | [CSV](ch6/market_efficiency_three_metrics_manifest.csv) | 核对采购目标、结算支付与燃料启机代理三种口径不可相加 |
+| 附图 S6：带宽与机组配套申报上限的2×2对照；灰色角点仅为有界可行解 | 6.4 消融与敏感性分析设计，第1225行 | [PNG](ch6/server_scan_joint_partial.png) / [PDF](ch6/server_scan_joint_partial.pdf) | [CSV](ch6/server_scan_joint_partial_manifest.csv) | 核对可见数值、图题限定条件与来源清单；未解档位不得当作零值 |
+| 图12：高备用需求下三成员相对零成员的采购目标分解；区分发电运行成本代理与市场报价项 | 6.5 市场效率与结果讨论，第1237行 | [PNG](ch6/membership_cost_decomposition.png) / [PDF](ch6/membership_cost_decomposition.pdf) | [CSV](ch6/membership_cost_decomposition_manifest.csv) | 核对分项总和与SCED目标；报价项不得等同真实资源成本 |
+| 图13：高备用需求下采购目标、备用结算支付与燃料启机成本代理的三种降幅 | 6.5 市场效率与结果讨论，第1239行 | [PNG](ch6/market_efficiency_three_metrics.png) / [PDF](ch6/market_efficiency_three_metrics.pdf) | [CSV](ch6/market_efficiency_three_metrics_manifest.csv) | 核对采购目标、结算支付与燃料启机代理三种口径不可相加 |
 
 九维敏感性的逐点状态及未解问题另见 [第六章九维实验覆盖核对](../ch6_experiment_coverage.md)；每张图的审稿口径和人工检查顺序另见 [第六章人工审阅清单](../ch6_review_guide.md)。
 
-中文稿 SHA256：`c585ef60a20fc0992d49ef9a6bf4bb7be90c52b1348b0aab9ca6a8652943aaac`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。
+中文稿 SHA256：`76b9b3dfa5f92525df9dae820d462cea4f12cef901c25d7fa8e5250f1851a1fb`。本索引只登记正文实际引用的图片，未引用的诊断图不自动列为论文证据。

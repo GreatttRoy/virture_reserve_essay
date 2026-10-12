@@ -44,6 +44,13 @@ def record_sources(group, rows, name):
         if any(row['run_id']==tag and row['state']=='complete' for row in rows):
             sources.extend(RESULTS/f'{tag}_{suffix}' for suffix in
                            ['reserve.csv','awards.csv','prices.csv','member_economics.csv','independent_audit.json'])
+    if group=='joint':
+        bounded='joint_b0p02_a0p02_warmstart_v2'
+        for suffix in ('status.json','reserve.csv','independent_audit.json','robust_box_audit.json'):
+            path=RESULTS/f'{bounded}_{suffix}'
+            if path.exists():sources.append(path)
+        certificate=RESULTS/'joint_bandwidth_availability_corner_bounds.csv'
+        if certificate.exists():sources.append(certificate)
     manifest=[dict(path=str(path.relative_to(RESULTS.parents[2])),
                    sha256_lf=hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest())
               for path in sources]
@@ -149,6 +156,14 @@ def plot_joint(allow_partial):
         i=av.index(row['destination_reserve_factor']);j=bs.index(row['bandwidth_factor'])
         states[i,j]=row['state']
         if row['state']=='complete':matrix[i,j]=row['virtual_reserve_MWh']
+    bounded_label=None
+    certificate=RESULTS/'joint_bandwidth_availability_corner_bounds.csv'
+    if certificate.exists():
+        with certificate.open(encoding='utf-8-sig',newline='') as handle:
+            bounded=list(csv.DictReader(handle))
+        if len(bounded)!=1 or bounded[0]['joint_award_optimality']!='UNPROVEN':
+            raise RuntimeError('Joint-corner certificate is malformed')
+        bounded_label=f"限时可行解 {float(bounded[0]['joint_exported_award_MWh']):.2f} MWh\n最优中标量未证"
     fig,ax=plt.subplots(figsize=(6.6,5.5))
     cmap=plt.cm.YlGnBu.copy();cmap.set_bad('#e7ebef')
     image=ax.imshow(np.ma.masked_invalid(matrix),cmap=cmap,vmin=0,
@@ -156,6 +171,7 @@ def plot_joint(allow_partial):
     for (i,j),state in states.items():
         if state=='complete': label=f'{matrix[i,j]:.2f} MWh'
         elif state=='infeasible':label='不可行'
+        elif bounded_label and av[i]==.02 and bs[j]==.02:label=bounded_label
         else:label='待求解'
         color='white' if np.isfinite(matrix[i,j]) and matrix[i,j]>.55*np.nanmax(matrix) else '#263b47'
         ax.text(j,i,label,ha='center',va='center',fontsize=10,color=color)
@@ -164,7 +180,7 @@ def plot_joint(allow_partial):
     ax.set(xlabel='迁移带宽系数',ylabel='联合体机组配套申报上限系数',
            title='带宽与配套申报量共同作用'+('（部分结果）' if partial else ''))
     fig.colorbar(image,ax=ax,label='联合体虚拟备用中标量 / MWh')
-    fig.text(.08,.015,'区域3正备用需求固定105 MW；灰色单元无可比中标数值。',fontsize=9,color='#465765')
+    fig.text(.08,.015,'区域3正备用需求固定105 MW；灰色单元仅有有界可行解，不用于最优中标量比较。',fontsize=9,color='#465765')
     fig.tight_layout(rect=(0,.05,1,1))
     FIGURES.mkdir(parents=True,exist_ok=True)
     name='server_scan_joint'+('_partial' if partial else '')

@@ -204,14 +204,25 @@ def main():
             raise
         objective_difference_CNY=(lp.ObjVal-m.ObjVal)*s.money_CNY
         status['SCUC_SCED_objective_difference_CNY']=objective_difference_CNY
-        if abs(objective_difference_CNY)>max(1.0,1e-6*abs(m.ObjVal*s.money_CNY)):
+        tolerance_CNY=max(1.0,1e-6*abs(m.ObjVal*s.money_CNY))
+        sced_objective_CNY=lp.ObjVal*s.money_CNY
+        best_bound_CNY=m.ObjBound*s.money_CNY
+        # A fixed-integer LP can improve a time-limited MIP incumbent by
+        # reoptimizing its continuous variables. It remains a feasible upper
+        # bound if it is no worse than the incumbent and no lower than the
+        # original MIP lower bound (up to numerical tolerance).
+        if (objective_difference_CNY>tolerance_CNY or
+                sced_objective_CNY<best_bound_CNY-tolerance_CNY):
             status.update(result_quality='QUARANTINED_OBJECTIVE_MISMATCH',exports_complete=False,
                           next_action='INVESTIGATE_FIXED_INTEGER_OBJECTIVE_MISMATCH')
             write_json(RESULTS/f'{tag}_status.json',status)
             lp.dispose()
-            raise RuntimeError(f'{tag}: fixed-integer SCED objective differs from SCUC incumbent by '
-                               f'{objective_difference_CNY:.2f} CNY; no priced result is released')
-        status.update(SCED_runtime_s=lp.Runtime,SCED_objective_CNY=lp.ObjVal*s.money_CNY,
+            raise RuntimeError(f'{tag}: fixed-integer SCED objective {sced_objective_CNY:.2f} CNY '
+                               f'is outside the SCUC bounds [{best_bound_CNY:.2f}, '
+                               f'{m.ObjVal*s.money_CNY:.2f}] CNY; no priced result is released')
+        status.update(SCED_runtime_s=lp.Runtime,SCED_objective_CNY=sced_objective_CNY,
+                      SCED_improvement_over_SCUC_incumbent_CNY=max(0.,-objective_difference_CNY),
+                      SCED_gap_from_SCUC_bound=max(0.,sced_objective_CNY-best_bound_CNY)/max(abs(sced_objective_CNY),1.),
                       SCED_status=lp.Status,SCED_constraint_violation=lp.ConstrVio,
                       SCED_bound_violation=lp.BoundVio)
         lp.write(str(LOGS/f'{tag}_SCED.sol'))

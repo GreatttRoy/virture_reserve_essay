@@ -10,6 +10,10 @@
 
 `python -m code_ch6.analyze_risk_pairwise_bounds` 仅读取五档CVaR已审计市场指标和各自状态哈希，对10组采购目标最优性区间逐对作方向检验，输出 `risk_pairwise_objective_bounds.csv` 及来源清单。当前10组区间均跨零；报价随风险档重估，不能把跨档差额当成固定报价下风险约束的单独效应。
 
+`/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.certify_joint_corner` 不启动求解，检查105 MW、0.02倍带宽的单因素最优工况与0.02倍配套申报上限联合角点：报价、物理输入、24,192条基线功率和初始任务批次相同，288个GO报价段仅收紧容量。程序据可行域包含关系把单因素最优目标作为联合角点下界，与固定整数SCED可行上界组成 `joint_bandwidth_availability_corner_bounds.csv`，另保存状态、审计及源码哈希。该证书只收紧采购目标界，不证明限时导出的0 MWh就是最优中标量。`python -m code_ch6.plot_scan_metrics --group joint --allow-partial` 将该角点标为灰色有界可行解。
+
+限时SCUC的整数解经固定整数SCED连续重优化后，目标可能严格下降。`run_consortium.py` 记录原SCUC目标、原下界、SCED改善额和更新后的相对界差；仅当SCED目标高于原可行目标或低于原下界（超过数值容差）时隔离结果。原求解器间隙仍保留，不能以SCED改善额自动宣称中标结构最优。
+
 `/opt/anaconda3/envs/env_gurobi/bin/python -u -m code_ch6.audit_normalized_variables` 构建完整3.5倍需求S3模型但不调用优化器，核对147,521个变量分属22类：功率/备用/网络量除以100 MW，任务和CVaR量除以10万个任务，选择与参与比例无量纲；已导出SCUC目标与1万元尺度对账。生成 `normalized_variable_inventory.csv` 和输入/源码哈希JSON。这是变量家族与尺度声明的审计，逐式系数的量纲仍需人工检查。
 
 使用 `/opt/anaconda3/envs/env_gurobi/bin/python`。旧 `code/` 仅用于历史结果审计及任务单位参考。

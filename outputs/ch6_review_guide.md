@@ -18,7 +18,7 @@
 
 **通信约束版本说明：**一次105 MW、0.1倍带宽初算在到达时段审计失败，见`diag_demand3_bw0p1_invalid_status.json`，不能作为结果。`*_fixed`工况统一使用双端保守数值裕度与更严格的可行性容差；图2—图6均引用该版本；图5所示九个需求点已按此口径计算。
 
-**敏感性图：**`server_scan_availability.png`、`server_scan_markup.png`及`migration_energy_scan.png`是已完成的正式图；其余`server_scan_*_partial.png`仍仅是绘图程序检查图，灰色或“待求解”表示缺少经过核验的工况，不能据此解释单调性或写入正文。带宽×配套上限联合对照收敛为2×2，低带宽×低配套上限点 `server_joint_b0p02_a0p02` 在本机运行约6分钟仍无整数可行解，主动中断，状态11、可行解0；不能将该点标零或不可行。`*_manifest.csv`列出图表来源文件SHA256。`server_scan_figure_index.csv`分别记录可行、不可行和待补的工况数量；迁移能耗图另有`migration_energy_scan_manifest.csv`。
+**敏感性图：**`server_scan_availability.png`、`server_scan_markup.png`及`migration_energy_scan.png`是已完成的正式图。带宽×配套上限的2×2图 `server_scan_joint_partial.png` 现有三个达阈值市场点、一个经审计的限时有界角点：左上灰格“0 MWh”只是 `joint_b0p02_a0p02_warmstart_v2` 已导出可行调度的中标量，最优中标量未证；早期 `server_joint_b0p02_a0p02` 六分钟无整数解已被新运行覆盖，不可再描述为该角点唯一状态。核对 `joint_bandwidth_availability_corner_bounds.csv` 和来源manifest：原SCUC目标/下界为3,856,337.49/3,817,994.75元，固定整数SCED改善到3,825,649.21元；同带宽、正常配套上限的最优目标3,823,144.97元因288个GO报价段仅缩容量而成为更强下界，最终采购目标区间宽2,504.24元（0.0655%）。逐项查看 `*_status.json`、`*_independent_audit.json`、`*_robust_box_audit.json` 及图中灰格，勿把目标界收紧误认为零中标已证最优或互补性已证。其他 `server_scan_*_partial.png` 仍仅为缺点诊断图；`*_manifest.csv`列出图片来源哈希。`server_scan_figure_index.csv`单列达阈值可行、不可行和部分结果；迁移能耗图另有`migration_energy_scan_manifest.csv`。
 
 **九维证据覆盖：** `outputs/ch6_experiment_coverage.md` 和 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv` 现逐维区分达阈值市场点、限时有界点、不可行/未解点，并新增 `ROBUST_BOX_PASS/MISSING/INVALID`。九维列出的全部有效市场点均有对应双状态审计；同一个基准工况会在多个维度重复出现，不可将列计数相加作为独立运行总数。状态、任务/收益审计与风电盒网络审计是三层不同证据，人工应逐行查看 `run_states` 与 `robust_box_states`。
 
@@ -96,7 +96,7 @@
 九维逐项证据与剩余工作见 `outputs/ch6_experiment_coverage.md`，对应CSV为 `outputs/results/ch6/chapter6_nine_dimension_coverage.csv`；生成脚本按状态、SCED和独立审计核验，来源哈希见同名前缀 manifest JSON。此表只汇总代表性离散点，不替代每张图的人工视觉检查。
 
 - 高备用需求下八种联合体成员集合已完成同口径出清及审计；仍需补齐基准需求下全部成员集合的对照。内生 S1 已按事件下调限制完成 SCUC、固定整数 SCED 与 CSV 审计，能与 S0 作同输入采购目标比较；基准需求下全部成员集合的对照及其他未解敏感性仍须补齐，不能据此称四场景及全章全部闭环。
-- 九维敏感性已有代表性离散点，但不能把它们写成连续规律：截止时间71、79档和87档联合出清尚无已证实的最优结果；CVaR三个限时档仍需收紧最优界；低带宽×低配套上限点尚无整数可行解。`sensitivity_run_manifest.csv` 是原计划，不是结果。机组可用性已有九个经审计市场点，多机组同时停运和真实GO机会成本仍待校准。
+- 九维敏感性已有代表性离散点，但不能把它们写成连续规律：截止时间71、79档和87档联合出清尚无已证实的最优结果；CVaR三个限时档仍需收紧最优界；低带宽×低配套上限联合角点已有经审计的零中标可行解，但最优中标量尚未证明。`sensitivity_run_manifest.csv` 是原计划，不是结果。机组可用性已有九个经审计市场点，多机组同时停运和真实GO机会成本仍待校准。
 - 3.625、3.75和4倍全日备用需求的不可行原因已由 `diagnose_high_demand_capacity` 核验：时段0区域3直接正备用容量上限为126 MW，三个需求档均超过该上限。人工应核对容量证书及对应 `*_status.json`，不得继续将其写为“原因待查”。完整 SCED 对偶价有限差分校核仍未完成。两倍和三倍需求点已通过导出CSV的逐样本迁移归属、目的端逐时配套与预算平衡独立交叉检查，70 MW 与 105 MW 的 `diag_demand2_fixed`、`diag_demand3_bw1_fixed` 均已另完成双状态独立鲁棒网络复算；其余未列入汇总表的工况仍需复核。
 - GO真实增发成本与市场效率按相同服务质量和资源成本口径复算。当前GO利润为报价成本代理。
 - 核对 `refs/ch6_experiments/migration_energy_provenance.md`、本地 `pdfs/07_bits_migration_network_energy.pdf` 与稿件6.1.3节：双端合计0.0025 kWh/GB来自合成费用反推，非文献实测或设备标定。跨区域迁移论文的0.001 kWh/GB属平均700 km骨干网估计，0.00003 kWh/GB属新建专线模型估计；不能把不同系统边界的数值直接当作本研究系数的校准区间。具体设备和链路仍待实测。
