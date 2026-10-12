@@ -406,7 +406,7 @@ $$
 C_{\mathrm{risk},m}^{\mathrm{inc}}(x^c;x^0)=\kappa_m\left[\mathcal R_m(x^c)-\mathcal R_m(x^0)\right],\qquad \kappa_m\ge0\quad(\text{元/任务}).\tag{46}
 $$
 
-$\kappa_m$ 表示任务逾期的合同赔偿或业务损失单价。该式比较两种计划各自的尾部风险，允许迁移降低风险时形成负的成本增量；两种计划的 CVaR 分别按式（45）求得最小值，不能以未最小化的辅助表达式作差。增量截止风险成本以元计量；第五章对全部建模中心的调用计划施加总体任务风险约束，以任务计量。
+$\kappa_m$ 表示任务逾期的合同赔偿或业务损失单价。数据中心参与需求响应时，任务延迟可能触发服务协议惩罚，已有研究以惩罚系数建模[56]；但其响应时间惩罚与本文按未完成任务样本 CVaR 计价的口径不同，不能直接移用数值。本算例取 $\theta=0.9$、$\kappa_m=0.00005$ 元/未完成任务，属于待合同与业务日志标定的研究设定。该式比较两种计划各自的尾部风险，允许迁移降低风险时形成负的成本增量；两种计划的 CVaR 分别按式（45）求得最小值，不能以未最小化的辅助表达式作差。增量截止风险成本以元计量；第五章对全部建模中心的调用计划施加总体任务风险约束，以任务计量。
 
 DCO 按自身容量递增的可行计划序列 $x^{(0)},\ldots,x^{(K_m)}$ 评估报价，$x^{(0)}=x^0$。每个新增档位 $k\in\mathcal K_m=\{1,\ldots,K_m\}$ 登记其物理迁移路径 $(u_{m,k},v_{m,k})$ 和服务时段 $t_k$，其源端净备用增量 $\Delta d_{m,k}>0$ 以 MW 计量；其他申报量保持固定，完整区间计划仍满足任务与迁移约束。由成本增量形成单位成本，再映射为非递减申报价：
 
@@ -1540,3 +1540,5 @@ CRVRC-3 未中标不能仅以数据中心报价解释。其可行报价的中位
 [54] Chen, Min, Ciwei Gao, Mohammad Shahidehpour, and Zuyi Li. 2021. “Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets.” *IEEE Transactions on Smart Grid* 12 (4): 3056–3069. https://doi.org/10.1109/TSG.2021.3053433.
 
 [55] Zhang, Yingbo, Hangxin Li, and Shengwei Wang. 2025. “Decarbonizing Data Centers through Regional Bits Migration: A Comprehensive Assessment of China's ‘Eastern Data, Western Computing’ Initiative and Its Global Implications.” *Applied Energy* 392: 126020. https://doi.org/10.1016/j.apenergy.2025.126020. 开放正式版及本地全文见第六章文献清单。
+
+[56] Zhao, Mengmeng, and Xiaoying Wang. 2021. “A Synthetic Approach for Datacenter Power Consumption Regulation towards Specific Targets in Smart Grid Environment.” *Energies* 14 (9): 2602. https://doi.org/10.3390/en14092602. 开放全文见第六章文献清单；本文不直接采用其惩罚系数数值。

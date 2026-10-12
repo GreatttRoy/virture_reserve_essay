@@ -1,0 +1,17 @@
+{
+  "title": "A Synthetic Approach for Datacenter Power Consumption Regulation towards Specific Targets in Smart Grid Environment",
+  "authors": ["Mengmeng Zhao", "Xiaoying Wang"],
+  "doi": "10.3390/en14092602",
+  "article_url": "https://www.mdpi.com/1996-1073/14/9/2602",
+  "download_url": "https://psecommunity.org/wp-content/plugins/wpor/includes/file/2304/LAPSE-2023.32061-1v1.pdf",
+  "journal": "Energies",
+  "volume": "14",
+  "issue": "9",
+  "article_number": "2602",
+  "year": 2021,
+  "pages": 25,
+  "bytes": 4808235,
+  "sha256": "d2b5f695d511ead391e920fa7e44cf0b51438b706676e33d7805cd2824339283",
+  "version_note": "Open CC BY publisher-formatted PDF mirrored in PSE Community; publisher direct PDF returned HTTP 403",
+  "relevant_evidence": "Section 3.6.2 models a penalty for delayed task execution using a coefficient and discusses SLA deadline violations. It does not provide the Chapter 6 coefficient 0.00005 CNY/task, and its response-time penalty has a different unit and loss definition from the Chapter 6 sample CVaR of unfinished tasks."
+}
