@@ -35,6 +35,8 @@ def main():
     parser.add_argument('--run-id',default='diag_demand3p5_fixed')
     parser.add_argument('--time-limit',type=float,default=180.)
     parser.add_argument('--epsilon-MW',type=float,default=.01)
+    parser.add_argument('--service-window',action='store_true',
+                        help='Audit every t=40..47 and write a separate service-window CSV')
     args=parser.parse_args()
     if args.run_id!='diag_demand3p5_fixed':
         parser.error('This source-checked audit currently supports diag_demand3p5_fixed only')
@@ -52,7 +54,7 @@ def main():
             not exported_csv_matches(price_path,status['export_sha256']['prices'])):
         raise ValueError('Audited complete S3 result and price hash required')
     prices=pd.read_csv(price_path).set_index(['region','t','direction'])
-    samples=[(3,40,'up'),(3,42,'up'),(3,47,'up')]
+    samples=[(3,t,'up') for t in (range(40,48) if args.service_window else (40,42,47))]
     saved=read_solution(solution_path)
     progress=Progress(3+len(samples),'完整SCED备用价格有限差分')
     progress.step(f'载入{len(saved)}个变量值与{len(samples)}个价格检查点')
@@ -88,6 +90,7 @@ def main():
         if abs(base-status['SCED_objective_CNY'])>max(1.,1e-6*abs(base)):
             raise ValueError(f'Rebuilt objective {base:.6f} differs from exported SCED')
         progress.step(f'基准SCED目标{base:.2f}元，与已导出值对账')
+        model.Params.OutputFlag=0
         for region,t,direction in samples:
             constraint=model.getConstrByName(f'reserve_{direction}_{region}_{t}')
             if constraint is None:
@@ -134,10 +137,12 @@ def main():
                              if exported_inside and rebuilt_inside else 'NEEDS_REVIEW'))
             progress.step(f'区域{region}时段{t}：双向差分[{backward_price:.2f}, {forward_price:.2f}]，'
                           f'导出对偶{exported_price:.2f}元/MWh')
-    result_path=RESULTS/f'{tag}_full_SCED_price_finite_difference.csv'
+    stem=(f'{tag}_full_SCED_price_service_window' if args.service_window
+          else f'{tag}_full_SCED_price_finite_difference')
+    result_path=RESULTS/f'{stem}.csv'
     write_csv(result_path,rows)
     result_path.write_bytes(result_path.read_bytes().replace(b'\r\n',b'\n'))
-    manifest=RESULTS/f'{tag}_full_SCED_price_finite_difference_manifest.csv'
+    manifest=RESULTS/f'{stem}_manifest.csv'
     from .common import ROOT
     sources=[status_path,price_path,solution_path,RESULTS/'DCO_offer_candidates.csv',
              RESULTS/'task_samples.csv',RESULTS/'calibrated_generator_candidates.json',

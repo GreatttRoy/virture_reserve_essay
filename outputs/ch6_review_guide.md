@@ -12,6 +12,8 @@
 
 **完整SCED价格双向差分：** 先看 `outputs/Figures/ch6/full_SCED_price_degeneracy.png`，再查 `diag_demand3p5_fixed_full_SCED_price_finite_difference.csv` 及两份来源manifest。程序固定原SCED保存的2328个整数选择，重建147,521变量、467,883约束的96时段LP；目标与原结果一致。区域3的40、42、47时段分别扰动正备用需求±0.01 MW，三点左侧差分均约230、右侧均约302元/MWh；原导出价230/302/302元/MWh均在局部区间内，但重新求解在47时段给出263.06元/MWh。人工须核对目标复算、上下调方向、0.25 h单位换算和图中方块/圆点；这些结果证明局部价格存在退化或拐点，不证明任意价格选择下成员收益相同。图中的成员收益只对应原导出的一组对偶价，正式市场应用需要约定退化价格选取规则。
 
+**完整服务时窗的成员收益包络：** 看 `outputs/Figures/ch6/price_envelope_member_incentives.png`、`diag_demand3p5_fixed_full_SCED_price_service_window.csv`、`diag_demand3p5_fixed_price_envelope_periods.csv` 和 `diag_demand3p5_fixed_price_envelope_members.csv`，逐份核对来源manifest。时段40—47各自±0.01 MW扰动的左/右斜率均为230/302元/MWh；保持原中标量和按报价成本贡献确定的分配权重，CRVRC-1的DCO相对DR差额为−779.22至+148.78元，符号未定；CRVRC-2为−3188.16至−2948.92元，仍为负。GO报价成本代理利润：CRVRC-1为+196.72至+1860.73元，CRVRC-2为−70.90至+337.86元；双边代理剩余空间分别为−582.50至+2009.50元、−3259.06至−2611.06元。逐时区间独立求和只给保守外包络，未证明端点能同时实现；不可把上端正值写成必然可获利润，也不可把GO报价代理称真实成本。此审计仅覆盖3.5倍需求S3，图13跨工况结算支付差额仍只对应原选定对偶价。
+
 **CVaR目标区间逐对检验：** 查 `outputs/results/ch6/risk_pairwise_objective_bounds.csv` 及同名前缀来源清单。五档共10组差额区间均跨零，核对每组下界是否等于高风险档SCUC下界减低风险档SCED可行目标、上界是否反向相减；因此图S4不能宣称任意两档严格降本。各档报价已重估，跨档比较不是固定报价下单独改变CVaR约束的实验。
 
 **归一化变量与目标：** 查 `outputs/results/ch6/normalized_variable_inventory.csv`、`normalized_variable_inventory_audit.json`。完整S3、3.5倍备用需求模型应有147,521变量、467,883约束，22类变量无遗漏；机组/网络及报价容量按100 MW、队列/迁移/CVaR按10万个任务，二元选择和风电参与率无量纲。已导出SCUC目标乘1万元应还原为3,947,647.55元。清单只覆盖变量名、域和声明的换算，人工仍须对照 `scaling.py`、`joint_model.py`、`task_queue.py`、`robust_network.py` 逐式检查系数与对偶价格的单位。
