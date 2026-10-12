@@ -1,0 +1,22 @@
+{
+  "source_run_id": "diag_demand3p5_fixed",
+  "target_run_id": "demand_window_plus5",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3.5,
+    "service_window_reserve_extra_MW": 5
+  },
+  "source_solution_sha256": "5ffca0647827f1a2e19c152a1e19aa53ab0524c1f28c3182ab5b1f56831d3541",
+  "source_status_sha256": "24cba6c4c26f0f7c15dcfab1e287e7c80ce91c031b6461f4f9f24597d2cff9d9",
+  "legacy_source_task_hash_missing": true,
+  "target_status_sha256": "a3d81c21afca878a797c639f4bfc7d8f5b5bd3a3c83bac76b8da51b61ac23913",
+  "solver_status": 2,
+  "runtime_s": 48.10702610015869,
+  "fixed_integer_variables": 2328,
+  "variable_count": 147521,
+  "constraint_count": 467883,
+  "time_limit_s": 90.0,
+  "result_quality": "FIXED_INTEGER_LP_OPTIMAL",
+  "objective_CNY": 3950530.338533085,
+  "solution_file": "logs/ch6/demand_window_plus5_fixed_integer_start.sol",
+  "solution_sha256": "4d228ff2afed7aea62cf8631881ff875f6634a3bac351e9b3b2824fa2cd8b726"
+}

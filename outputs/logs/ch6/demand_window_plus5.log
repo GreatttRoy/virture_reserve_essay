@@ -1,0 +1,82 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 09:02:31 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/demand_window_plus5.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Read solution from file outputs/logs/ch6/diag_demand3p5_fixed_incumbent.sol
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+FeasibilityTol  1e-09
+MIPGap  0.001
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0x7aa83725
+Model has 6716 linear objective coefficients
+Variable types: 145193 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint reserve_up_3_40 by 0.050000000
+
+Presolve removed 81935 rows and 63759 columns (presolve time = 5s)...
+Presolve removed 193962 rows and 64652 columns (presolve time = 10s)...
+Presolve removed 195938 rows and 66968 columns (presolve time = 15s)...
+Presolve removed 198025 rows and 67505 columns (presolve time = 20s)...
+Presolve removed 198000 rows and 67456 columns
+Presolve time: 20.60s
+Presolved: 269883 rows, 80065 columns, 2736554 nonzeros
+Variable types: 78842 continuous, 1223 integer (1223 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Elapsed ordering time = 5s
+Elapsed ordering time = 7s
+Elapsed ordering time = 10s
+Elapsed ordering time = 10s
+Elapsed ordering time = 14s
+Elapsed ordering time = 15s
+Ordering time: 16.82s
+
+Barrier statistics:
+ Dense cols : 1657
+ AA' NZ     : 6.956e+06
+ Factor NZ  : 2.025e+08 (roughly 1.8 GB of memory)
+ Factor Ops : 3.654e+11 (roughly 3 seconds per iteration)
+ Threads    : 1
+
+Barrier performed 0 iterations in 41.27 seconds (52.25 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 1.35s
+
+Solved with primal simplex
+
+Root relaxation: objective 3.944859e+02, 141370 iterations, 19.62 seconds (25.03 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  394.48589    0  276          -  394.48589      -     -  120s
+
+Explored 1 nodes (181690 simplex iterations) in 120.06 seconds (193.52 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 0
+
+Time limit reached
+Best objective -, best bound 3.944858881911e+02, gap -
+
+User-callback calls 9317, time in user-callback 0.02 sec

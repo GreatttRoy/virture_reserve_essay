@@ -10,7 +10,7 @@ import math
 
 SUPPORTED = {'bandwidth_factor', 'destination_reserve_factor',
              'reserve_demand_factor', 'markup_factor', 'migration_energy_factor',
-             'generator_outage'}
+             'generator_outage', 'service_window_reserve_extra_MW'}
 
 
 def transform_inputs(base, changes):
@@ -53,6 +53,14 @@ def transform_inputs(base, changes):
         source_regions = {m['source_region'] for m in data['consortia'].values()}
         data['reserve_up_MW'] = {k: v*f if k[0] in source_regions else v
                                  for k, v in data['reserve_up_MW'].items()}
+    if 'service_window_reserve_extra_MW' in factors:
+        extra=factors['service_window_reserve_extra_MW']
+        source_regions={m['source_region'] for m in data['consortia'].values()}
+        windows={t for member_windows in data['delivery_windows'].values()
+                 for window in member_windows for t in window}
+        data['reserve_up_MW']={key: value+extra if key[0] in source_regions and key[1] in windows else value
+                               for key,value in data['reserve_up_MW'].items()}
+        data['service_window_reserve_extra_MW']=extra
     if 'markup_factor' in factors:
         data['markup'] = {m: value*factors['markup_factor'] for m, value in data['markup'].items()}
     return data
