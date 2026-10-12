@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "run_id": "migration_energy_2",
+  "scope": "Independent CSV evaluation of exact affine wind-box constraints in base 0 and joint-reserve c states; excludes economic settlement and task attribution, audited separately",
+  "periods": 96,
+  "samples": 21,
+  "states": [
+    "0",
+    "c"
+  ],
+  "wind_buses": 1,
+  "generators": 8,
+  "lines": 20,
+  "shared": {
+    "mu_sum_error": 2.220446049250313e-16,
+    "mu_bound_violation": 0.0,
+    "mu_repeat_error": 0.0,
+    "on_repeat_error": 0.0,
+    "base_power_repeat_error_MW": 0.0
+  },
+  "observed": {
+    "0": {
+      "balance_error_MW": 3.126388037344441e-13,
+      "line_violation_MW": 1.7763568394002505e-14,
+      "reserve_response_violation_MW": 2.1316282072803006e-14,
+      "generator_limit_violation_MW": 1.4210854715202004e-14,
+      "ramp_violation_MW": 2.842170943040401e-14
+    },
+    "c": {
+      "balance_error_MW": 8.032685627767933e-12,
+      "line_violation_MW": 5.3290705182007514e-14,
+      "reserve_response_violation_MW": 2.2382096176443156e-13,
+      "generator_limit_violation_MW": 2.2737367544323206e-13,
+      "ramp_violation_MW": 2.2737367544323206e-13
+    }
+  },
+  "export_line_ending_provenance": {
+    "dispatch": "LF_normalized_after_solve_original_CRLF_hash_verified",
+    "recourse": "LF_normalized_after_solve_original_CRLF_hash_verified",
+    "task_trajectory": "LF_normalized_after_solve_original_CRLF_hash_verified"
+  },
+  "input_sha256": {
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+  },
+  "export_sha256": {
+    "migration_energy_2_dispatch.csv": "6977ff3d00e764b92ed5ee7b26e0207f9881c4da44ddab58822ac8e1dc1d7841",
+    "migration_energy_2_recourse.csv": "68b32d76970bd3be8adf0bf6746b60eba2fd6c7ea30a6687e02adc308c76d721",
+    "migration_energy_2_task_trajectory.csv": "c7495e23cef2bf6aa25b6a5cbbbe91a4f38a6f09cb3a8f11896c68b3d0bb713f",
+    "migration_energy_2_status.json": "b35f6973da30749404258318396486a29ac467eb0d2280c46e61f5f01500202d",
+    "migration_energy_2_independent_audit.json": "385c059aa9f50361cf1a598595a7aa9575df36f1d40d15a30c23678bbecf65e0"
+  }
+}

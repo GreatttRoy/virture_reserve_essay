@@ -8,7 +8,7 @@
 
 **高需求成员消融图：**先看 `outputs/Figures/ch6/membership_high_demand_contrast.png`，再核对 `membership_high_demand_metrics.csv`、`membership_high_demand_cost_interval.csv` 和 `membership_high_demand_manifest.csv`。需求为基准的3.5倍；全部八种成员集合均有固定整数SCED、输入哈希和独立CSV审计。图中斜线柱 `C2+C3*` 为90秒限时有解、MIP间隙0.1912%，其他七组达到0.1%阈值；人工须核对它未被标为达阈值的最优结果。八组中标量依次为0、45、36、0、45、45、36、45 MWh。零成员对三成员采购目标差额4,841.66元，保守降幅下界899.66元；其余成员组相对零成员的差额均未超出保守界，核对误差线是否跨零。再看 `membership_scheduling_control.csv` 与 `members_none_flex_d3p5_independent_audit.json`：放开无成员中心本地处理时序后，标称采购目标未变，但间隙区间仍跨零。人工还应核对各组 `*_member_economics.csv`：仅CRVRC-1时DCO相对DR为+512.85元，加入CRVRC-2后为−253.41元，三成员时为−438.74元。GO成本仅为报价代理；采购目标下降尚不能直接称为社会效率提高。暖启动文件哈希见各状态JSON；同一路径暖启动与输出覆盖已由程序禁止。
 
-**双状态风电盒网络独立审计：** `python -m code_ch6.audit_joint_robust_box --run-id diag_demand3p5_fixed` 只读取现有导出、不启动求解。核对 `diag_baseline_bw0p1_fixed`（S2基准）、`diag_demand1_fixed`（S3基准）、`diag_demand3_bw1_fixed`（105 MW）、`diag_demand3p5_fixed`（122.5 MW）的 `*_robust_box_audit.json` 均为 PASS；四组均覆盖21样本×96时段×正常0和调用c两状态、8机组及20线路，最大超限量低于1e-6 MW。三份导出CSV的求解时SHA256与当前Git中的LF文本不同；审计仅接受精确LF→CRLF还原后哈希匹配，来源字段有记录。物理输入以当前文件复核并保存哈希。这四组通过不代表其余扫描档位已完成同项审计，亦不证明GO真实成本。
+**双状态风电盒网络独立审计：** `python -m code_ch6.audit_joint_robust_box --run-id diag_demand3p5_fixed` 只读取现有导出、不启动求解。核对 `diag_baseline_bw0p1_fixed`（S2基准）、`diag_demand1_fixed`（S3基准）、`diag_demand3_bw1_fixed`（105 MW）、`diag_demand3p5_fixed`（122.5 MW）的 `*_robust_box_audit.json` 均为 PASS；四组均覆盖21样本×96时段×正常0和调用c两状态、8机组及20线路，最大超限量低于1e-6 MW。三份导出CSV的求解时SHA256与当前Git中的LF文本不同；审计仅接受精确LF→CRLF还原后哈希匹配，来源字段有记录。物理输入以当前文件复核并保存哈希。另外 15 组需求、带宽、配套上限、报价加成及迁移能耗档位也已通过；逐组最大残差见 `outputs/results/ch6/joint_robust_box_audit_summary.csv`。该表仅包含已审计的 19 组，不代表其他任务负载、截止、风险、停运及成员消融档位完成同项审计，亦不证明 GO 真实成本。
 
 **采购目标与资源成本代理分解：**看 `outputs/Figures/ch6/membership_cost_decomposition.png`，逐项核对 `membership_cost_decomposition.csv` 和同名manifest。八组均须由 `dispatch.csv` 的出力、直接/配套备用与机组参数重建SCED目标，对账误差小于$10^{-4}$元。三成员相对零成员的模型燃料+启机费用低2,784.67元，直接备用报价项低12,619.76元，配套机组和数据中心报价项合计高10,562.77元，采购目标净低4,841.66元。人工应特别核对：迁移电耗已进入数据中心负荷及机组发电成本，成员表的迁移电费只用于私人收益核算，不能在系统资源成本中重复相加；报价项不是经测量的真实机会成本，不能把此图写成社会福利已提高的证明。
 
@@ -65,7 +65,7 @@
 
 - 高备用需求下八种联合体成员集合已完成同口径出清及审计；仍需补齐基准需求下全部成员集合的对照。内生 S1 已按事件下调限制完成 SCUC、固定整数 SCED 与 CSV 审计，能与 S0 作同输入采购目标比较；基准需求下全部成员集合的对照及其他未解敏感性仍须补齐，不能据此称四场景及全章全部闭环。
 - 尚未完成的敏感性维度、2×2联合对照的最后一个点及物理机组停运；`sensitivity_run_manifest.csv` 是原计划，不是结果。
-- 四倍需求不可行冲突解释；完整 SCED 对偶价有限差分校核。两倍和三倍需求点已通过导出CSV的逐样本迁移归属、目的端逐时配套与预算平衡独立交叉检查，其中105 MW的 `diag_demand3_bw1_fixed` 已另完成双状态独立鲁棒网络复算；70 MW工况仍未完成。
+- 四倍需求不可行冲突解释；完整 SCED 对偶价有限差分校核。两倍和三倍需求点已通过导出CSV的逐样本迁移归属、目的端逐时配套与预算平衡独立交叉检查，70 MW 与 105 MW 的 `diag_demand2_fixed`、`diag_demand3_bw1_fixed` 均已另完成双状态独立鲁棒网络复算；其余未列入汇总表的工况仍需复核。
 - GO真实增发成本与市场效率按相同服务质量和资源成本口径复算。当前GO利润为报价成本代理。
 - 全部正式图的人工视觉检查；已删除的服务器旧五图口径错误，不能恢复后用于正文。
 - 中文稿第六章现为结果支持下的框架草稿。交稿前应检查图号、表号、全文引文、正文其他章节对旧确定性算例的叙述，并使结论与最终扫描一致。

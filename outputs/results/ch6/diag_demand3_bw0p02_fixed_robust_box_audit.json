@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "run_id": "diag_demand3_bw0p02_fixed",
+  "scope": "Independent CSV evaluation of exact affine wind-box constraints in base 0 and joint-reserve c states; excludes economic settlement and task attribution, audited separately",
+  "periods": 96,
+  "samples": 21,
+  "states": [
+    "0",
+    "c"
+  ],
+  "wind_buses": 1,
+  "generators": 8,
+  "lines": 20,
+  "shared": {
+    "mu_sum_error": 2.220446049250313e-16,
+    "mu_bound_violation": 0.0,
+    "mu_repeat_error": 0.0,
+    "on_repeat_error": 0.0,
+    "base_power_repeat_error_MW": 0.0
+  },
+  "observed": {
+    "0": {
+      "balance_error_MW": 3.410605131648481e-13,
+      "line_violation_MW": 4.263256414560601e-14,
+      "reserve_response_violation_MW": 1.4210854715202004e-14,
+      "generator_limit_violation_MW": 1.4210854715202004e-14,
+      "ramp_violation_MW": 2.842170943040401e-14
+    },
+    "c": {
+      "balance_error_MW": 2.4726887204451486e-12,
+      "line_violation_MW": 4.263256414560601e-14,
+      "reserve_response_violation_MW": 6.359357485052897e-13,
+      "generator_limit_violation_MW": 1.4210854715202004e-14,
+      "ramp_violation_MW": 6.536993168992922e-13
+    }
+  },
+  "export_line_ending_provenance": {
+    "dispatch": "original_bytes",
+    "recourse": "original_bytes",
+    "task_trajectory": "original_bytes"
+  },
+  "input_sha256": {
+    "network_buses.csv": "803d03885f40302d9e423f62c011f01ff048d16d4ff74a7f2916e447e9a1d3ed",
+    "network_branches.csv": "76a12221e23fe91f8a23d90e96ef228316fe77f4287587370b7f7759d8f17cc0",
+    "network_ptdf.csv": "6c5f8aa1a1560e68bf07f8740ab0485624f9685afb9a86ed8868a0ba750cc9dd",
+    "wind_box.csv": "e1a0592ef0d1d1df6bfb7be4ac212310c751f6320394d632450c6f6cd47354c1",
+    "centers.csv": "0808c6fe08fb8c3eef565608e167ddd8e0bc8bdcf41b77b2f7f3e7ea09c0efb8",
+    "calibrated_generator_candidates.json": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd"
+  },
+  "export_sha256": {
+    "diag_demand3_bw0p02_fixed_dispatch.csv": "339448e52d9803941a5d2ebb8f49dc55e8e9e0a1f645866be6ee2173d012726f",
+    "diag_demand3_bw0p02_fixed_recourse.csv": "1b55c417283c991f3889a1d2e3ace2ec7eecccd91dfd6e0587c706b24cc13dbe",
+    "diag_demand3_bw0p02_fixed_task_trajectory.csv": "00625f8f91b4b09e5b5e52a795a228f6e6b9d93d7b33e340ae1fc9353c1fc8e3",
+    "diag_demand3_bw0p02_fixed_status.json": "78cb59f47f289e219dd58ebe531f16089303e8e16d093cef4f62d35f6d898d07",
+    "diag_demand3_bw0p02_fixed_independent_audit.json": "5548e942b5d8dd3a631bfddf4a5956c3fa60c382057b53d641dcc7786118d756"
+  }
+}
