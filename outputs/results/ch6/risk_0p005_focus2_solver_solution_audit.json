@@ -1,0 +1,28 @@
+{
+  "run_id": "risk_0p005_focus2",
+  "model_fingerprint": -1547649450,
+  "variables": 147521,
+  "rows": 467883,
+  "nonzeros": 7557243,
+  "max_integer_choice_difference": 0.0,
+  "solutions": [
+    {
+      "kind": "incumbent",
+      "model_objective_normalized": 385.74262736084796,
+      "max_row_violation_normalized": 4.831690603168681e-13,
+      "max_row_name": "R82545",
+      "rows_above_1e_6": 0,
+      "max_bound_violation_normalized": 0.0,
+      "max_integer_violation": 0.0
+    },
+    {
+      "kind": "SCED",
+      "model_objective_normalized": 347.1303575938326,
+      "max_row_violation_normalized": 5.115907697472721e-13,
+      "max_row_name": "R82736",
+      "rows_above_1e_6": 0,
+      "max_bound_violation_normalized": 0.0,
+      "max_integer_violation": 0.0
+    }
+  ]
+}

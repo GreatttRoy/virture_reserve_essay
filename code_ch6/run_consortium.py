@@ -57,6 +57,8 @@ def main():
         active_members=changes['active_consortia']
     if sum(k in changes for k in ('task_load_factor','deadline_period','risk_limit_fraction'))>1:
         parser.error('Combined task-load, deadline and CVaR changes need a separately prepared joint case')
+    if 'risk_limit_fraction' in changes and changes.get('reserve_demand_factor')!=3.5:
+        parser.error('Chapter 6 CVaR sensitivity holds reserve_demand_factor fixed at 3.5')
     if any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')) and args.scenario!='S3':
         parser.error('Case-specific DCO revaluation is currently prepared for S3 only')
     if args.input_case_id and not any(k in changes for k in ('migration_energy_factor','task_load_factor','deadline_period','risk_limit_fraction')):
