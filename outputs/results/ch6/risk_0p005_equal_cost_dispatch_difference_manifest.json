@@ -1,0 +1,26 @@
+{
+  "runs": [
+    "risk_0p005",
+    "risk_0p005_focus2_d3p5"
+  ],
+  "summary_sha256": "c922f19a5defe4d6024c4f9bff452fa432f647dc13f6dfffd481d9c18ddc4c1c",
+  "prices_sha256": "ab6d49809cfaa47b993a546791d4dd7a4f8355f453f3694a59b9f7260275e51a",
+  "source_sha256": {
+    "risk_0p005_reserve.csv": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+    "risk_0p005_focus2_d3p5_reserve.csv": "5c8be488bcf6d71d9741aa8a2f87f65b51f13754b6637d62204e96b647ae5b4b",
+    "risk_0p005_awards.csv": "b41b48fbea2e6cf7cf3c85a81b23f6bd2575daf903d954a770e0c022fd7ddb93",
+    "risk_0p005_focus2_d3p5_awards.csv": "320347205ced3e7a36b85cab245f9d121e85199facf77888ffffc7c7474a7adc",
+    "risk_0p005_prices.csv": "ca775c9ade91bc58c1157ee8fef0db72d3be5cf2eaca833ff85f9990937d7500",
+    "risk_0p005_focus2_d3p5_prices.csv": "5f49d58d009934ed39432fe0667a05bc4037a71e3ffba7c791accef9031ac0d1",
+    "risk_0p005_dispatch.csv": "53b10dd1951ea45a495361669bf05af38ccd209b8434c589ed8976d3b2710ff9",
+    "risk_0p005_focus2_d3p5_dispatch.csv": "494acae4a4fe6e1584ad0201305a679f26cfe7e6fc7f04ea74014d3d8eaee634",
+    "risk_0p005_deadline_losses.csv": "65911a2af433314712cf9dd801a3576f6d48cb07c652523efb5e05e4003a11d5",
+    "risk_0p005_focus2_d3p5_deadline_losses.csv": "f2082e9ee17a2d4ed93338a968231f102824bad8223ac8e654107a930d495d28",
+    "risk_0p005_period_settlement.csv": "9e561f218f6acff0461fcf45f7980fa2b561b405fba0256e51cd2250e2bb0a38",
+    "risk_0p005_focus2_d3p5_period_settlement.csv": "d8dbc98f5bb7124d582ea475b4c62026de6bf46f99f8ed2d57df4570272e3747",
+    "risk_0p005_status.json": "8245530d45ba7bd7b9a2654b9baa446e80bbebdb25103521220f5ee23a1b5f79",
+    "risk_0p005_robust_box_audit.json": "a0777e84d87001c84cb10321486b86fe85168dff22f7bf2e178193a698c80831",
+    "risk_0p005_focus2_d3p5_status.json": "3c7aabd271be88e39de2f909bd9efc5c122ce5768cbdb5c1b7a86ba5e7da21c9",
+    "risk_0p005_focus2_d3p5_robust_box_audit.json": "7cda15e32befe8aecdee93886c3c6e8634dcf2188cb532b682b83787ae0f6982"
+  }
+}
