@@ -39,6 +39,8 @@
 
 **2 倍任务量的不可行诊断。** 复核 `taskload2p0_network_d1_diagnostic.json`、`taskload2p0_network_d3p5_diagnostic.json` 中的 `peak_nominal_net_load_MW`、`total_regional_up_requirement_MW`、`total_generator_pmax_MW`。固定无迁移轨迹在时段 41 的聚合装机余量缺口分别为 1.92 和 89.42 MW，能证明该固定轨迹不可行，不能单独证明可迁移任务的联合模型不可行。独立复算的 `task_load_2p0_iis_status.json` 再次报告联合模型状态 3；`outputs/logs/ch6/task_load_2p0_iis.log` 的 60 秒 IIS 搜索仅得到非最小冲突集，不应据此宣称已定位具体成因。22 MB 的非最小 `.ilp` 保留在本机诊断区，不作为论文图表或归因依据。
 
+**CRVRC-3未中标的报价竞争力诊断。** 看 `outputs/Figures/ch6/member_entry_quote_price_diagnostic.png`（同名PDF）、`member_entry_quote_price_diagnostic.csv`及图表manifest。A1/A2/A5的正备用报价200/181/314元/MWh可由 `generator_source_Cai_A1_A2.csv` 与 `calibrated_generator_candidates.json` 对照；当前区域3服务时段出清价为230—302元/MWh。人工核对 `diag_demand3p5_fixed_prices.csv`、`*_reserve.csv`、报价候选CSV和机组来源表。A5的314元/MWh高于当前最高价12元/MWh，只是竞争劣势的已观察诊断；不得将其写为CRVRC-3未中标的唯一原因或调低报价后的反事实结论，报价也不是GO真实增发成本。
+
 **市场效率三种口径。** 运行 `python -m code_ch6.analyze_resource_cost_proxy` 后，核对 `membership_cost_decomposition.csv` 的八组采购目标对账、机组燃料启机成本代理、常规备用结算、联合体结算及相对零成员的差额。价格来自各组 `*_prices.csv`，常规备用容量来自 `*_dispatch.csv`，联合体结算逐时与 `*_reserve.csv` 和 `*_period_settlement.csv` 对账；来源哈希见 `membership_cost_decomposition_manifest.csv`。`market_efficiency_three_metrics.png` 及 PDF 仅展示三成员相对零成员的三个不同降幅：4,841.66、11,197.48、2,784.67 元。人工应特别检查联合体支付未与目的端机组配套报价重复计入，迁移电费未在物理运行费用中重复叠加；结算支付是转移，不可据其下降单独声称社会效率提高。图表哈希见 `market_efficiency_three_metrics_manifest.csv`。
 
 **市场效率文献核对。** `refs/ch6_experiments/market_efficiency_note.md` 对应中文稿参考文献[53]、[54]及本地两篇全文。投稿前核对虚拟链文献的出版版本与本地作者预印本差异，并确认“社会福利”“参与激励”的引述只用于定义和机制说明；两篇文献的市场产品与本文备用联合体不完全相同，不能代替本算例的真实成本与服务质量检验。
