@@ -1,0 +1,34 @@
+{
+  "scenario": "S2",
+  "run_id": "S2_d3p5_boundfocus",
+  "input_case_id": "S2_d3p5_boundfocus",
+  "sensitivity_changes": {
+    "reserve_demand_factor": 3.5
+  },
+  "active_consortia": [
+    "CRVRC-1",
+    "CRVRC-2",
+    "CRVRC-3"
+  ],
+  "inactive_center_policy": "baseline",
+  "bandwidth_factor": 0.1,
+  "solver_status": 9,
+  "sol_count": 2,
+  "time_limit_s": 120.0,
+  "mip_focus": 3,
+  "SCUC_runtime_s": 120.10068798065186,
+  "variables": 147521,
+  "constraints": 467883,
+  "offer_file": "DCO_offer_candidates.csv",
+  "offer_sha256": "ba08fdf777f2a6b44986aaeddaef2db4e8ad4716bfff8d8efab26f45bedad6f4",
+  "task_samples_file": "task_samples.csv",
+  "task_samples_sha256": "dcfc3c5ca3ab2f8c5ab3b5fbe8e2b4126d2e9445984f641e1844526b628eac7e",
+  "dr_metrics_file": "DR_pool_metrics.csv",
+  "dr_metrics_sha256": "18b55079f27490594de90097e411278b029c97d8732d815ed29c742a9e605062",
+  "calibrated_generators_sha256": "893712930a6608f619f9dd89fb351b24e481a8f5a70e7ea33efad9ac372e60cd",
+  "global_CVaR_limit_tasks": null,
+  "risk_manifest_sha256": null,
+  "mip_start_file": "outputs/logs/ch6/S2_d3p5_incumbent.sol",
+  "mip_start_sha256": "1fd3136536cb649374cda186aaf989466667eb3f7e7e9b7cdcd3e76d7ce1ece8",
+  "exports_complete": false
+}

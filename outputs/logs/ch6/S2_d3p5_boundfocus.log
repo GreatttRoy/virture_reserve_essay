@@ -1,0 +1,131 @@
+
+Gurobi 13.0.1 (mac64[arm]) logging started Mon Oct 12 09:35:03 2026
+
+Set parameter LogFile to value "/Users/roy/virture_reserve_essay/outputs/logs/ch6/S2_d3p5_boundfocus.log"
+Warning for adding constraints: zero or small (< 1e-13) coefficients, ignored
+Read solution from file outputs/logs/ch6/S2_d3p5_incumbent.sol
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+FeasibilityTol  1e-09
+MIPGap  0.001
+MIPFocus  3
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0xb08be612
+Model has 6716 linear objective coefficients
+Variable types: 145193 continuous, 2328 integer (2328 binary)
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Loaded user MIP start with objective 394.959
+
+Presolve removed 69333 rows and 50000 columns (presolve time = 5s)...
+Presolve removed 192631 rows and 64148 columns (presolve time = 10s)...
+Presolve removed 209278 rows and 64652 columns (presolve time = 15s)...
+Presolve removed 210391 rows and 65660 columns (presolve time = 20s)...
+Presolve removed 211252 rows and 66416 columns (presolve time = 25s)...
+Presolve removed 212786 rows and 67379 columns (presolve time = 31s)...
+Presolve removed 212976 rows and 67456 columns
+Presolve time: 33.86s
+Presolved: 254907 rows, 80065 columns, 2135785 nonzeros
+Variable types: 78842 continuous, 1223 integer (1223 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root relaxation presolve removed 25769 rows and 111 columns
+Root relaxation presolved: 229138 rows, 104067 columns, 1894771 nonzeros
+
+Root barrier log...
+
+Elapsed ordering time = 5s
+Elapsed ordering time = 6s
+Elapsed ordering time = 9s
+Elapsed ordering time = 10s
+Elapsed ordering time = 12s
+Ordering time: 14.76s
+
+Barrier statistics:
+ Dense cols : 1497
+ AA' NZ     : 5.827e+06
+ Factor NZ  : 1.963e+08 (roughly 1.7 GB of memory)
+ Factor Ops : 3.610e+11 (roughly 1 second per iteration)
+ Threads    : 2
+
+Barrier performed 0 iterations in 54.84 seconds (173.76 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 0.35s
+
+Solved with primal simplex
+
+Root relaxation: objective 3.944435e+02, 138470 iterations, 20.55 seconds (36.66 work units)
+Total elapsed time = 72.70s (DegenMoves)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  394.44355    0  275  394.95879  394.44355  0.13%     -  120s
+
+Explored 1 nodes (175112 simplex iterations) in 120.09 seconds (323.84 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 394.959 394.959 
+
+Time limit reached
+Best objective 3.949587910056e+02, best bound 3.944435467596e+02, gap 0.1305%
+
+User-callback calls 24377, time in user-callback 0.04 sec
+Set parameter TimeLimit to value 900
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (mac64[arm] - Darwin 25.5.0 25F80)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  900
+FeasibilityTol  1e-09
+MIPGap  0
+MIPFocus  3
+Threads  4
+
+Optimize a model with 467883 rows, 147521 columns and 7557243 nonzeros (Min)
+Model fingerprint: 0x5e14b0a8
+Model has 6716 linear objective coefficients
+Coefficient statistics:
+  Matrix range     [2e-06, 2e+00]
+  Objective range  [4e-02, 1e+00]
+  Bounds range     [2e-02, 1e+00]
+  RHS range        [4e-18, 2e+02]
+
+Presolve removed 154073 rows and 77142 columns
+Presolve time: 3.74s
+Presolved: 69264 rows, 383553 columns, 3698943 nonzeros
+
+Concurrent LP optimizer: dual simplex and barrier
+Showing barrier log only...
+
+Ordering time: 3.46s
+
+Barrier statistics:
+ Dense cols : 20
+ Free vars  : 5484
+ AA' NZ     : 3.318e+06
+ Factor NZ  : 6.651e+07 (roughly 700 MB of memory)
+ Factor Ops : 1.317e+11 (roughly 1 second per iteration)
+ Threads    : 3
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -2.14335065e+06  4.93084016e+02  1.35e+03 2.50e+00  5.68e+02     9s
+   1  -1.57958924e+06  1.11842900e+04  5.24e+02 1.14e+01  3.43e+02    10s

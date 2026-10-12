@@ -1,0 +1,12 @@
+{
+  "run_id": "S2_d3p5_boundfocus",
+  "classification": "INTERRUPTED_AFTER_SCUC_BEFORE_SCED",
+  "source_log": "outputs/logs/ch6/S2_d3p5_boundfocus.log",
+  "source_log_sha256": "5e9c0a93741525548cb1438fad89c48b811438786f408ec05d0ffcffc13cd013",
+  "SCUC_feasible_objective_CNY": 3949587.910056,
+  "SCUC_best_bound_CNY": 3944435.467596,
+  "SCUC_gap_percent": 0.1305,
+  "SCED_completed": false,
+  "reason": "120 s MIPFocus=3 trial did not improve S2 lower bound; duplicate SCED interrupted to respect local runtime budget",
+  "comparison": "Do not replace audited S2_d3p5 interval with this weaker bound"
+}

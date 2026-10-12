@@ -27,6 +27,8 @@ def main():
     parser.add_argument('--mip-start',type=Path,help='Existing Gurobi .sol file used only as a candidate MIP start')
     parser.add_argument('--export-time-limited-incumbent',action='store_true',
                         help='If time expires with a feasible MIP solution, export fixed-integer SCED with the MIP gap clearly recorded')
+    parser.add_argument('--bound-only',action='store_true',
+                        help='Save the SCUC incumbent and bound without repeating fixed-integer SCED; diagnostic only')
     parser.add_argument('--skip-iis',action='store_true',help='Skip the time-consuming IIS attempt after a proven-infeasible diagnostic run')
     parser.add_argument('--validate-only',action='store_true',help='Check case-specific task/DR/offer provenance without solving')
     args=parser.parse_args();tag=args.run_id or args.scenario
@@ -170,6 +172,17 @@ def main():
                 write_json(RESULTS/f'{tag}_status.json',status)
             return
         status.update(objective_CNY=m.ObjVal*s.money_CNY,best_bound_CNY=m.ObjBound*s.money_CNY,gap=m.MIPGap)
+        # Persist the solver certificate before any arrival audit or lengthy
+        # fixed-integer SCED so an interrupted diagnostic retains its bound.
+        write_json(RESULTS/f'{tag}_status.json',status)
+        if args.bound_only:
+            m.write(str(LOGS/f'{tag}_incumbent.sol'))
+            status.update(result_quality='BOUND_ONLY_DIAGNOSTIC',
+                          next_action='COMPARE_SCED_FROM_AN_EARLIER_AUDITED_RUN',
+                          exports_complete=False)
+            write_json(RESULTS/f'{tag}_status.json',status)
+            progress.step(f'仅保存SCUC界与整数可行解，gap={m.MIPGap:.4%}；不重算SCED')
+            return
         try:
             migration_rows=audit_arrivals(result['communication'])
         except ValueError as exc:
