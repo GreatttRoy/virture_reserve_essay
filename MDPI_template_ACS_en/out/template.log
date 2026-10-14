@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.4)  12 OCT 2026 15:53
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.4)  14 OCT 2026 14:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1174,23 +1174,26 @@ File: Figures/figure-1.png Graphic file (type bmp)
 File: Figures/figure-2.png Graphic file (type bmp)
 <Figures/figure-2.png>
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 282.
+(Font)              scaled to size 9.37807pt on input line 287.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 282.
+(Font)              scaled to size 7.29405pt on input line 287.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 282.
+(Font)              scaled to size 9.37807pt on input line 287.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 282.
+(Font)              scaled to size 7.29405pt on input line 287.
+
+
+[8]
 File: Figures/figure-3.png Graphic file (type bmp)
 <Figures/figure-3.png>
 
 
-[8]
-
 [9]
 
 [10]
-Underfull \hbox (badness 10000) in paragraph at lines 422--422
+
+[11]
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
 []|$\OML/zplm/m/it/10 ^^U[]$ \T1/ppl/m/n/10 of tra-di-tional sup-plier units
  []
 
@@ -1200,7 +1203,7 @@ File: Figures/figure-5.png Graphic file (type bmp)
 <Figures/figure-5.png>
 
 
-[11]
+[12]
 File: Figures/figure-6.png Graphic file (type bmp)
 <Figures/figure-6.png>
 File: Figures/figure-7.png Graphic file (type bmp)
@@ -1209,29 +1212,29 @@ File: Figures/figure-8.png Graphic file (type bmp)
 <Figures/figure-8.png>
 
 
-[12]
+[13]
 File: Figures/figure-9.png Graphic file (type bmp)
 <Figures/figure-9.png>
 File: Figures/figure-10.png Graphic file (type bmp)
 <Figures/figure-10.png>
 
 
-[13]
-Underfull \hbox (badness 10000) in paragraph at lines 519--519
+[14]
+Underfull \hbox (badness 10000) in paragraph at lines 524--524
 
  []
 
 
 
-[14]
-
 [15]
 
-[16] (out/template.bbl
+[16]
 
-[17])
+[17] (out/template.bbl
 
-[18] 
+[18])
+
+[19] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (out/template.aux)
  ***********
@@ -1239,15 +1242,15 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `template.out' has not changed.
-(rerunfilecheck)             Checksum: 1372B432ED58C3BB44661F239B15D1A1;7115.
+(rerunfilecheck)             Checksum: 40510AEF6B95038430D8331D21267C98;7254.
  ) 
 Here is how much of TeX's memory you used:
- 33624 strings out of 473832
- 626305 string characters out of 5733159
+ 33621 strings out of 473832
+ 626251 string characters out of 5733159
  1113086 words of memory out of 5000000
- 56101 multiletter control sequences out of 15000+600000
+ 56098 multiletter control sequences out of 15000+600000
  605892 words of font info for 134 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 123i,18n,121p,1397b,862s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 123i,18n,121p,1116b,862s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on out/template.pdf (18 pages).
+Output written on out/template.pdf (19 pages).

@@ -114,23 +114,11 @@ Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.T.; Nguyen, H.D.
 \newblock {\em Sustainable Energy, Grids and Networks} {\bf 2023}, {\em 34},~101007.
 \newblock {\url{https://doi.org/10.1016/j.segan.2023.101007}}.
 
-\bibitem[Wu et~al.(2023)Wu, Chen, Wang, Zhou, Li, and Xia]{wu2023}
-Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q.
-\newblock Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination.
-\newblock {\em IEEE Transactions on Network Science and Engineering} {\bf 2023}, {\em 10},~1766--1778.
-\newblock {\url{https://doi.org/10.1109/TNSE.2023.3234445}}.
-
-\bibitem[Wang et~al.(2024)Wang, Zhang, Liu, Huang, Zhu, Yu, and Zhou]{wang2024market}
-Wang, Z.; Zhang, J.; Liu, J.; Huang, J.; Zhu, G.; Yu, C.; Zhou, H.
-\newblock Data Association Load Uncertainty and Risk Aversion in Electricity Markets with Data Center Participation in the Demand Response.
-\newblock {\em Energy Reports} {\bf 2024}, {\em 11},~483--497.
-\newblock {\url{https://doi.org/10.1016/j.egyr.2023.12.012}}.
-
-\bibitem[Sun et~al.(2020)Sun, Chen, Liu, Yang, and Yang]{sun2020}
-Sun, J.; Chen, M.; Liu, H.; Yang, Q.; Yang, Z.
-\newblock Workload Transfer Strategy of Urban Neighboring Data Centers With Market Power in Local Electricity Market.
-\newblock {\em IEEE Transactions on Smart Grid} {\bf 2020}, {\em 11},~3083--3094.
-\newblock {\url{https://doi.org/10.1109/TSG.2020.2967803}}.
+\bibitem[Brenner et~al.(2026)Brenner, Roald, and Amin]{brenner2026}
+Brenner, A.; Roald, L.; Amin, S.
+\newblock Strategic Data Center Load Shifting: Implications for Market Efficiency and Transmission Value.
+\newblock In Proceedings of the 2026 IEEE Power \& Energy Society General Meeting (PESGM), Montreal, QC, Canada,  19--23 July 2026; pp. 1--5.
+\newblock {\url{https://doi.org/10.1109/PESGM58988.2026.11693176}}.
 
 \bibitem[Mei et~al.(2023)Mei, Tan, Liu, Trivedi, and Srinivasan]{mei2023}
 Mei, S.; Tan, Q.; Liu, Y.; Trivedi, A.; Srinivasan, D.
@@ -150,6 +138,12 @@ Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M.
 \newblock {\em International Journal of Electrical Power \& Energy Systems} {\bf 2023}, {\em 151},~109101.
 \newblock {\url{https://doi.org/10.1016/j.ijepes.2023.109101}}.
 
+\bibitem[Wu et~al.(2023)Wu, Chen, Wang, Zhou, Li, and Xia]{wu2023}
+Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q.
+\newblock Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination.
+\newblock {\em IEEE Transactions on Network Science and Engineering} {\bf 2023}, {\em 10},~1766--1778.
+\newblock {\url{https://doi.org/10.1109/TNSE.2023.3234445}}.
+
 \bibitem[Gao et~al.(2025)Gao, Yang, Tian, Zhang, and Wang]{gao2025}
 Gao, D.; Yang, S.; Tian, X.; Zhang, J.; Wang, X.
 \newblock Collaborative Optimal Scheduling of Port Logistics-Energy Flow Considering Reserve Services in Electricity Market.
@@ -164,8 +158,8 @@ Zou, P.; Cui, X.; He, X.; Jing, Z.; Zhang, C.; Cheng, X.; Sun, T.; Ye, W.
 
 \bibitem[Zhang(2021)]{zhang2021thesis}
 Zhang, P.
-\newblock Optimization Operation Method of Virtual Data Center Clusters Considering Demand Response.
-\newblock PhD thesis, North China Electric Power University, Beijing, China,  2021.
+\newblock Research on Optimal Operation Method of Virtual Data Center Cluster Considering Demand Response.
+\newblock Master's thesis, North China Electric Power University, Beijing, China,  2021.
 \newblock In Chinese.
 
 \end{thebibliography}

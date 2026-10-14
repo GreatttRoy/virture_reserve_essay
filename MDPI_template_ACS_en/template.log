@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.4)  8 OCT 2026 02:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.4)  14 OCT 2026 14:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1429,104 +1429,107 @@ ips/cm-super/cm-super-t1.enc} <./Definitions/logo-mdpi-eps-converted-to.pdf> <.
 [5]
 
 [6]
-<Figures/figure-1.png, id=253, 383.9946pt x 494.8086pt>
+<Figures/figure-1.png, id=246, 383.9946pt x 494.8086pt>
 File: Figures/figure-1.png Graphic file (type png)
 <use Figures/figure-1.png>
-Package pdftex.def Info: Figures/figure-1.png  used on input line 266.
+Package pdftex.def Info: Figures/figure-1.png  used on input line 269.
 (pdftex.def)             Requested size: 261.78082pt x 337.3261pt.
-<Figures/figure-2.png, id=256, 462.2871pt x 460.8417pt>
+
+
+[7]
+<Figures/figure-2.png, id=259, 462.2871pt x 460.8417pt>
 File: Figures/figure-2.png Graphic file (type png)
 <use Figures/figure-2.png>
-Package pdftex.def Info: Figures/figure-2.png  used on input line 283.
+Package pdftex.def Info: Figures/figure-2.png  used on input line 286.
 (pdftex.def)             Requested size: 312.98259pt x 312.00403pt.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 284.
+(Font)              scaled to size 9.37807pt on input line 287.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 284.
+(Font)              scaled to size 7.29405pt on input line 287.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 284.
+(Font)              scaled to size 9.37807pt on input line 287.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 284.
+(Font)              scaled to size 7.29405pt on input line 287.
 
 
-[7 <./Figures/figure-1.png>]
-<Figures/figure-3.png, id=267, 462.2871pt x 533.3526pt>
+[8 <./Figures/figure-1.png>]
+<Figures/figure-3.png, id=269, 462.2871pt x 533.3526pt>
 File: Figures/figure-3.png Graphic file (type png)
 <use Figures/figure-3.png>
-Package pdftex.def Info: Figures/figure-3.png  used on input line 293.
+Package pdftex.def Info: Figures/figure-3.png  used on input line 296.
 (pdftex.def)             Requested size: 312.98259pt x 361.09613pt.
 
 
-[8 <./Figures/figure-2.png>]
+[9 <./Figures/figure-2.png>]
 
-[9 <./Figures/figure-3.png>]
+[10 <./Figures/figure-3.png>]
 
-[10]
-Underfull \hbox (badness 10000) in paragraph at lines 424--424
+[11]
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
 []|$\OML/zplm/m/it/10 ^^U[]$ \T1/ppl/m/n/10 (+20) of tra-di-tional sup-plier un
 its
  []
 
-<Figures/figure-4.png, id=311, 735.4677pt x 448.5558pt>
+<Figures/figure-4.png, id=313, 735.4677pt x 448.5558pt>
 File: Figures/figure-4.png Graphic file (type png)
 <use Figures/figure-4.png>
-Package pdftex.def Info: Figures/figure-4.png  used on input line 433.
+Package pdftex.def Info: Figures/figure-4.png  used on input line 436.
 (pdftex.def)             Requested size: 327.20915pt x 199.56221pt.
-<Figures/figure-5.png, id=312, 991.7853pt x 413.1435pt>
+<Figures/figure-5.png, id=314, 991.7853pt x 413.1435pt>
 File: Figures/figure-5.png Graphic file (type png)
 <use Figures/figure-5.png>
-Package pdftex.def Info: Figures/figure-5.png  used on input line 439.
+Package pdftex.def Info: Figures/figure-5.png  used on input line 442.
 (pdftex.def)             Requested size: 327.19936pt x 136.29994pt.
 
 
-[11 <./Figures/figure-4.png>]
-<Figures/figure-6.png, id=322, 926.0196pt x 413.1435pt>
+[12 <./Figures/figure-4.png>]
+<Figures/figure-6.png, id=324, 926.0196pt x 413.1435pt>
 File: Figures/figure-6.png Graphic file (type png)
 <use Figures/figure-6.png>
-Package pdftex.def Info: Figures/figure-6.png  used on input line 445.
+Package pdftex.def Info: Figures/figure-6.png  used on input line 448.
 (pdftex.def)             Requested size: 327.20616pt x 145.98297pt.
-<Figures/figure-7.png, id=325, 857.604pt x 510.2262pt>
+<Figures/figure-7.png, id=327, 857.604pt x 510.2262pt>
 File: Figures/figure-7.png Graphic file (type png)
 <use Figures/figure-7.png>
-Package pdftex.def Info: Figures/figure-7.png  used on input line 455.
+Package pdftex.def Info: Figures/figure-7.png  used on input line 458.
 (pdftex.def)             Requested size: 327.2015pt x 194.6665pt.
-<Figures/figure-8.png, id=326, 991.7853pt x 413.1435pt>
+<Figures/figure-8.png, id=328, 991.7853pt x 413.1435pt>
 File: Figures/figure-8.png Graphic file (type png)
 <use Figures/figure-8.png>
-Package pdftex.def Info: Figures/figure-8.png  used on input line 461.
+Package pdftex.def Info: Figures/figure-8.png  used on input line 464.
 (pdftex.def)             Requested size: 327.19936pt x 136.29994pt.
 
 
-[12 <./Figures/figure-5.png> <./Figures/figure-6.png> <./Figures/figure-7.png>]
-<Figures/figure-9.png, id=340, 857.604pt x 504.2037pt>
+[13 <./Figures/figure-5.png> <./Figures/figure-6.png> <./Figures/figure-7.png>]
+<Figures/figure-9.png, id=343, 857.604pt x 504.2037pt>
 File: Figures/figure-9.png Graphic file (type png)
 <use Figures/figure-9.png>
-Package pdftex.def Info: Figures/figure-9.png  used on input line 473.
+Package pdftex.def Info: Figures/figure-9.png  used on input line 476.
 (pdftex.def)             Requested size: 327.2015pt x 192.36874pt.
-<Figures/figure-10.png, id=341, 992.0262pt x 413.1435pt>
+<Figures/figure-10.png, id=344, 992.0262pt x 413.1435pt>
 File: Figures/figure-10.png Graphic file (type png)
 <use Figures/figure-10.png>
-Package pdftex.def Info: Figures/figure-10.png  used on input line 479.
+Package pdftex.def Info: Figures/figure-10.png  used on input line 482.
 (pdftex.def)             Requested size: 327.20314pt x 136.26842pt.
 
 
-[13 <./Figures/figure-8.png> <./Figures/figure-9.png> <./Figures/figure-10.png>
+[14 <./Figures/figure-8.png> <./Figures/figure-9.png> <./Figures/figure-10.png>
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
+Underfull \hbox (badness 10000) in paragraph at lines 524--524
 
  []
 
 
 
-[14]
-
 [15]
 
-[16] (./template.bbl
+[16]
 
-[17])
+[17] (./template.bbl
 
-[18] 
+[18])
+
+[19] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./template.aux)
  ***********
@@ -1534,16 +1537,16 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `template.out' has not changed.
-(rerunfilecheck)             Checksum: 5A3C0A3483007A119FB4D077AAB4E379;7083.
+(rerunfilecheck)             Checksum: 40510AEF6B95038430D8331D21267C98;7254.
  ) 
 Here is how much of TeX's memory you used:
- 34703 strings out of 473190
- 639096 string characters out of 5719980
- 1130623 words of memory out of 5000000
- 56784 multiletter control sequences out of 15000+600000
- 639617 words of font info for 421 fonts, out of 8000000 for 9000
+ 34693 strings out of 473190
+ 638892 string characters out of 5719980
+ 1130624 words of memory out of 5000000
+ 56778 multiletter control sequences out of 15000+600000
+ 639384 words of font info for 419 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,18n,121p,1093b,876s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 123i,18n,121p,1120b,874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb><d:/te
 xlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><d:/texlive/202
 5/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><d:/texlive/2025/texmf-d
@@ -1556,10 +1559,10 @@ fplmbi.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb><d
 ist/fonts/type1/urw/palatino/uplb8a.pfb><d:/texlive/2025/texmf-dist/fonts/type1
 /urw/palatino/uplbi8a.pfb><d:/texlive/2025/texmf-dist/fonts/type1/urw/palatino/
 uplr8a.pfb><d:/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on template.pdf (18 pages, 2116986 bytes).
+Output written on template.pdf (19 pages, 2120267 bytes).
 PDF statistics:
  531 PDF objects out of 1000 (max. 8388607)
- 453 compressed objects within 5 object streams
- 139 named destinations out of 1000 (max. 500000)
+ 452 compressed objects within 5 object streams
+ 138 named destinations out of 1000 (max. 500000)
  103713 words of extra memory for PDF output out of 106986 (max. 10000000)
 

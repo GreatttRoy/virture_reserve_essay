@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex template"] 1791397935.19181 "template.aux" "template.bbl" "template" 1791397947.8627 0
+["bibtex template"] 1791960588.12573 "template.aux" "template.bbl" "template" 1791960596.87321 0
   "./Definitions/mdpi.bst" 1790573662 25029 4afe8e0b352a18c39ff91c43fd26f4b2 ""
-  "./references.bib" 1791397088 10253 3c9568e907bfc3999f9f795d94ecdf4d ""
-  "template.aux" 1791397945 21013 5289763562665cba1a563b8b785661f1 "pdflatex"
+  "./references.bib" 1791960469 9764 3a3144fc8453cf2b7a05a9c3977927ec ""
+  "template.aux" 1791960595 20875 d801d9dd5eca4e0e9e41ba83c1ce8708 "pdflatex"
   (generated)
   "template.bbl"
   "template.blg"
   (rewritten before read)
-["pdflatex"] 1791397935.9951 "template.tex" "template.pdf" "template" 1791397947.86519 0
+["pdflatex"] 1791960588.6393 "template.tex" "template.pdf" "template" 1791960596.8741 0
   "Definitions/journalnames.tex" 1790573662 137891 0dba7e07499f357a4587ba636cf85b2d ""
   "Definitions/logo-mdpi.eps" 1790573662 563678 5cdc8f4064e4e6cc8ec19e9f9b0d5b7c ""
   "Definitions/logo-orcid.pdf" 1790573662 12671 39a20ba789123aa897c7efc569fb5270 ""
@@ -282,10 +282,10 @@
   "d:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1770194034 5512713 e2e6a6c037ab0e435732e63fdc2d5cc7 ""
   "d:/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1770194262 3346136 168d5397c0c6a5db41b1b315e5fdf412 ""
   "d:/texlive/2025/texmf.cnf" 1770194012 713 e69b156964470283e0530f5060668171 ""
-  "template.aux" 1791397945 21013 5289763562665cba1a563b8b785661f1 "pdflatex"
-  "template.bbl" 1791397935 11056 34363367bc4b3123593cc1179fac2da0 "bibtex template"
-  "template.out" 1791397945 7083 5a3c0a3483007a119fb4d077aab4e379 "pdflatex"
-  "template.tex" 1791397864 46983 a1e51042d68473c42ef4d81819a5006f ""
+  "template.aux" 1791960595 20875 d801d9dd5eca4e0e9e41ba83c1ce8708 "pdflatex"
+  "template.bbl" 1791960588 10340 e27cb9d53757fa4d1550c4309bd6eea0 "bibtex template"
+  "template.out" 1791960595 7254 40510aef6b95038430d8331d21267c98 "pdflatex"
+  "template.tex" 1791960469 50173 e2ab0e980b9b78be2aef96d9deacc515 ""
   (generated)
   "template.aux"
   "template.log"
