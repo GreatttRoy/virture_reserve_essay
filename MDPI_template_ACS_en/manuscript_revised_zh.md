@@ -312,9 +312,9 @@ DCO 与 GO 分别按拟申报容量提交数据中心迁移能力和机组运行
 | 恢复过程 | 数据中心再次具备申报能力：≤90 min（待运营测试）            | 机组再次具备申报能力：≤90 min（待运营测试）                                    |
 | 基线验证 | 数据中心功率记录间隔：≤1 min；结算时段：15 min             | 机组有功功率记录间隔：≤1 min；结算时段：15 min                                 |
 
-激活时间从指令下达起算，源端须完成检查点保存、任务传输和目的端加载，目的端还须具备相应算力、内存与存储。迁移耗时按 $S_{uv,t}/\overline B_{uv}+\tau_{\mathrm{prop},uv}+\tau_{\mathrm{aux},uv,t}$ 校核，其中 $\tau_{\mathrm{aux},uv,t}$ 为指令处理、检查点保存及加载等非传输环节的实测总耗时；并网机组的配套增发应先于或同步于迁入负荷增加。激活窗口参考 IESO 的时间等级，任务保存与异地恢复能力参考 NVIDIA 技术文件，具体性能以联合测试为准[34,47]。
+激活时间从指令下达起算，源端须完成检查点保存、任务传输和目的端加载，目的端还须具备相应算力、内存与存储。迁移耗时按 $S_{uv,t}/\overline B_{uv}+T_{\mathrm{prop},uv}+T_{\mathrm{aux},uv,t}$ 校核；$T_{\mathrm{prop},uv}$ 与 $T_{\mathrm{aux},uv,t}$ 分别为第二章传播时延及本章辅助环节耗时；并网机组的配套增发应先于或同步于迁入负荷增加。激活窗口参考 IESO 的时间等级，任务保存与异地恢复能力参考 NVIDIA 技术文件，具体性能以联合测试为准[34,47]。
 
-响应速度按实际功率变化核定：源端以关口净功率下降计量，不以 GPU 利用率代替；机组配套容量与其直接出售的常规正备用共同占用实测上爬坡能力及出力裕度，即 $r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le\min\{RU_g\tau_{\mathrm{resp}},P_g^{\max}-P_{g,t}\}$。表中的数据中心速率是本文筛选值，申报容量还须满足整个激活窗口的交付测试；机组爬坡核定参考 IESO 规则[48]。
+响应速度按实际功率变化核定：源端以关口净功率下降计量，不以 GPU 利用率代替；机组配套容量与其直接出售的常规正备用共同占用实测上爬坡能力及出力裕度，即 $r_{g,t}^{+}+R_{\mathrm{gen},g,t}\le\min\{RU_gT_{\mathrm{resp}},P_g^{\max}-P_{g,t}\}$，其中 $T_{\mathrm{resp}}$ 为备用响应时间。表中的数据中心速率是本文筛选值，申报容量还须满足整个激活窗口的交付测试；机组爬坡核定参考 IESO 规则[48]。
 
 持续时间从全量交付时起算，逐时段核验源端净削减及机组配套容量，不能仅核对累计电量。目的端处理量不得超过 $\overline p_{v,t}$，任务存量、到达时段与截止时间须支持持续迁移，名义样本满足 $H_{u,t_D,0}=0$；机组还须具备维持出力的燃料、供热和环保运行条件。交付时长参考 IESO；山西试行细则要求至少 2 h，本文的研究产品不据此认定符合山西市场准入[48,49]。
 
@@ -338,32 +338,32 @@ $$
 
 其中，$R_{{\mathrm{virtual}}}^{i \leftarrow j{\mathrm{*}}}\left( t \right)$为式（32）在式（5）—（23）、（26）—（31）及（33）—（36）约束下的最优值。
 
-联合体申报价格以提供服务所增加的资源成本为基础，并通过非递减申报规则形成容量档位报价。令 $\mathcal T=\{t_0,\ldots,t_D\}$ 为任务调度区间，$x^0$ 与 $x^c$ 分别为无迁移基线和虚拟备用调用计划，联合体的成本基准为
+联合体申报价格以提供服务所增加的资源成本为基础，并通过非递减申报规则形成容量档位报价。令 $\mathcal T=\{t_0,\ldots,t_D\}$ 为任务调度区间，$x=(q,p,y)$ 表示由任务队列量 $q$、处理速率 $p$ 和迁移速率 $y$ 组成的调度计划，各分量均沿用第二章的中心、任务层级与时段索引。$x^{\mathrm{base}}=(q^{\mathrm{base}},p^{\mathrm{base}},0)$ 为第二章定义的无迁移 FIFO 基线计划；$x^c=(q^c,p^c,y^c)$ 为虚拟备用调用计划，联合体的成本基准为
 
 $$
-C_{\mathrm{total},m}(x^c;x^0)=\sum_{\tau\in\mathcal T}\left[C_{\mathrm{mig},m,\tau}(x^c)+C_{\mathrm{gen},m,\tau}(x^c)\right]+C_{\mathrm{opp},m}^{\mathcal T}+C_{\mathrm{risk},m}^{\mathrm{inc}}(x^c;x^0).\tag{38}
+C_{\mathrm{total},m}(x^c;x^{\mathrm{base}})=\sum_{t\in\mathcal T}\left[C_{\mathrm{mig},m,t}(x^c)+C_{\mathrm{gen},m,t}(x^c)\right]+C_{\mathrm{opp},m}^{\mathcal T}+C_{\mathrm{risk},m}^{\mathrm{inc}}(x^c;x^{\mathrm{base}}).\tag{38}
 $$
 
-其中，$C_{\mathrm{mig},m,\tau}$、$C_{\mathrm{gen},m,\tau}$、$C_{\mathrm{opp},m}^{\mathcal T}$ 和 $C_{\mathrm{risk},m}^{\mathrm{inc}}$ 分别为迁移成本、目的端机组配套正备用采购费用、机会成本和增量截止风险成本，均以元计量。迁移成本包含检查点保存、打包、发送、接收和恢复所增加的设施侧用电费用，按实际发生时段的电价核算；机组配套正备用采购费用与机组直接出售的常规备用费用分别核算。机会成本采用同一数据中心资源池放弃的常规需求响应收益，与增量截止风险成本均在整个任务调度区间内计入一次；负的增量截止风险成本表示迁移改善任务完成情况所产生的成本抵减。
+其中，$C_{\mathrm{mig},m,t}$、$C_{\mathrm{gen},m,t}$、$C_{\mathrm{opp},m}^{\mathcal T}$ 和 $C_{\mathrm{risk},m}^{\mathrm{inc}}$ 分别为迁移成本、目的端机组配套正备用采购费用、机会成本和增量截止风险成本，均以元计量。迁移成本包含检查点保存、打包、发送、接收和恢复所增加的设施侧用电费用，按实际发生时段的电价核算；机组配套正备用采购费用与机组直接出售的常规备用费用分别核算。机会成本采用同一数据中心资源池放弃的常规需求响应收益，与增量截止风险成本均在整个任务调度区间内计入一次；负的增量截止风险成本表示迁移改善任务完成情况所产生的成本抵减。
 
 迁移成本按两侧数据中心的额外能耗计算：
 
 $$
-C_{\mathrm{mig},m,\tau}(x)
+C_{\mathrm{mig},m,t}(x)
 =\sum_{(u,v)\in\mathcal E_m}\left[
-\pi_{u,\tau}E_{\mathrm{send},uv,\tau}(x)
-+\pi_{v,\tau}E_{\mathrm{recv},uv,\tau}(x)\right].\tag{39}
+\pi_{u,t}E_{\mathrm{send},uv,t}(x)
++\pi_{v,t}E_{\mathrm{recv},uv,t}(x)\right].\tag{39}
 $$
 
-其中，$\mathcal E_m\subseteq\mathcal E$ 为联合体 $m$ 使用的迁移链路集合，$\pi_{u,\tau}$ 为数据中心 $u$ 在时段 $\tau$ 的购电价格（元/kWh）。迁移链路属于唯一联合体，额外能耗按物理链路核算；正常任务处理及日常通信能耗不重复计入。本文假设中间网络费用包含在固定通信套餐内，迁移不产生额外套餐收费，因此不另计中间网络能耗费用或迁移动作收费。
+其中，$\mathcal E_m\subseteq\mathcal E$ 为联合体 $m$ 使用的迁移链路集合，$\pi_{u,t}$ 为数据中心 $u$ 在时段 $t$ 的购电价格（元/kWh）。迁移链路属于唯一联合体，额外能耗按物理链路核算；正常任务处理及日常通信能耗不重复计入。本文假设中间网络费用包含在固定通信套餐内，迁移不产生额外套餐收费，因此不另计中间网络能耗费用或迁移动作收费。
 
 参考 De Maio 等对网络传输与虚拟机迁移能耗的建模思路[52]，本文以单位传输数据量表征两侧额外能耗，采用以下简化关系：
 
 $$
 \begin{aligned}
-\sum_{\tau\in\mathcal T}E_{\mathrm{send},uv,\tau}(x)
+\sum_{t\in\mathcal T}E_{\mathrm{send},uv,t}(x)
 &=\varepsilon_{\mathrm{send},uv}\sum_{t\in\mathcal T}S_{uv,t}(x),\\
-\sum_{\tau\in\mathcal T}E_{\mathrm{recv},uv,\tau}(x)
+\sum_{t\in\mathcal T}E_{\mathrm{recv},uv,t}(x)
 &=\varepsilon_{\mathrm{recv},uv}\sum_{t\in\mathcal T}S_{uv,t}(x).
 \end{aligned}\tag{40}
 $$
@@ -373,26 +373,26 @@ $$
 机会成本按同一成员中心集合的最优需求响应收益计算。以 $\boldsymbol\gamma$ 表示无跨区域迁移时的需求响应安排，其收益及方向互斥条件为
 
 $$
-\Pi_{\mathrm{DR},m}(\boldsymbol\gamma)=\sum_{\tau\in\mathcal T}\sum_{u\in\mathcal U_m}\left[\lambda_{\mathrm{DR},u,\tau}^{\downarrow}R_{\mathrm{DR},u,\tau}^{\downarrow}(\boldsymbol\gamma)+\lambda_{\mathrm{DR},u,\tau}^{\uparrow}R_{\mathrm{DR},u,\tau}^{\uparrow}(\boldsymbol\gamma)\right]\Delta t.\tag{41}
+\Pi_{\mathrm{DR},m}(\boldsymbol\gamma)=\sum_{t\in\mathcal T}\sum_{u\in\mathcal U_m}\left[\lambda_{\mathrm{DR},u,t}^{\downarrow}R_{\mathrm{DR},u,t}^{\downarrow}(\boldsymbol\gamma)+\lambda_{\mathrm{DR},u,t}^{\uparrow}R_{\mathrm{DR},u,t}^{\uparrow}(\boldsymbol\gamma)\right]\Delta t.\tag{41}
 $$
 
 $$
-\sum_{u\in\mathcal U_m}R_{\mathrm{DR},u,\tau}^{\downarrow}\le\overline R_{\mathrm{DR},m,\tau}^{\downarrow}b_{m,\tau},\qquad
-\sum_{u\in\mathcal U_m}R_{\mathrm{DR},u,\tau}^{\uparrow}\le\overline R_{\mathrm{DR},m,\tau}^{\uparrow}(1-b_{m,\tau}),\qquad b_{m,\tau}\in\{0,1\}.\tag{42}
+\sum_{u\in\mathcal U_m}R_{\mathrm{DR},u,t}^{\downarrow}\le\overline R_{\mathrm{DR},m,t}^{\downarrow}b_{m,t},\qquad
+\sum_{u\in\mathcal U_m}R_{\mathrm{DR},u,t}^{\uparrow}\le\overline R_{\mathrm{DR},m,t}^{\uparrow}(1-b_{m,t}),\qquad b_{m,t}\in\{0,1\}.\tag{42}
 $$
 
-这里，上、下调指数据中心用电负荷的调节方向；$R_{\mathrm{DR}}$ 及其上限以 MW 计量，$\lambda_{\mathrm{DR}}$ 为对应补偿价格（元/MWh）。$b_{m,\tau}=1$ 表示选择负荷下调，$b_{m,\tau}=0$ 表示选择负荷上调；同一资源池在同一时段只选择一个方向。两种方向仅用于评估被放弃的需求响应收益，虚拟备用产品仍为正向负荷备用。
+这里，上、下调指数据中心用电负荷的调节方向；$R_{\mathrm{DR}}$ 及其上限以 MW 计量，$\lambda_{\mathrm{DR}}$ 为对应补偿价格（元/MWh）。$b_{m,t}=1$ 表示选择负荷下调，$b_{m,t}=0$ 表示选择负荷上调；同一资源池在同一时段只选择一个方向。两种方向仅用于评估被放弃的需求响应收益，虚拟备用产品仍为正向负荷备用。
 
 $$
-C_{\mathrm{opp},m}^{\mathcal T}=V_{\mathrm{DR},m}^{0}=\max_{\boldsymbol\gamma\in\mathcal Z_{0,m}}\Pi_{\mathrm{DR},m}(\boldsymbol\gamma).\tag{43}
+C_{\mathrm{opp},m}^{\mathcal T}=V_{\mathrm{DR},m}^{\mathrm{base}}=\max_{\boldsymbol\gamma\in\mathcal Z_{0,m}}\Pi_{\mathrm{DR},m}(\boldsymbol\gamma).\tag{43}
 $$
 
 $\mathcal Z_{0,m}$ 保留同一任务与资源池的到达、队列、处理能力和截止约束，禁止跨区域迁移，并允许不参加需求响应。该基准单独优化；本文将资源池选择虚拟备用所放弃的最优需求响应收益作为区间机会成本，不同时执行该基准方案，也不再计入其需求响应收入。
 
-截止风险沿用式（21）的单中心损失，在同一任务样本下汇总两侧中心。以下以运行状态索引 $\sigma\in\{0,c\}$ 区分无迁移基线与虚拟备用调用，$x^\sigma$ 分别表示相应状态的计划 $x^0$ 与 $x^c$：
+截止风险沿用式（21）的单中心损失，在同一任务样本下汇总两侧中心。以下以运行状态索引 $\sigma\in\{\mathrm{base},c\}$ 区分无迁移基线与虚拟备用调用，$x^\sigma$ 分别表示相应状态的计划 $x^{\mathrm{base}}$ 与 $x^c$：
 
 $$
-H_{m,e}^{\sigma}=\sum_{u\in\mathcal U_m}H_{u,t_D,e}(x^\sigma),\qquad \sigma\in\{0,c\},\quad e=1,\ldots,L.\tag{44}
+H_{m,e}^{\sigma}=\sum_{u\in\mathcal U_m}H_{u,t_D,e}(x^\sigma),\qquad \sigma\in\{\mathrm{base},c\},\quad e=1,\ldots,L.\tag{44}
 $$
 
 成员中心的原有任务与迁入任务均纳入截止损失核算，每个中心仅计一次；在途任务归属源端，到达后由目的端统计。两种计划采用相同任务样本、截止时间、资源条件和可获得信息，基线遵循既定处理规则。对任一计划 $x$，令 $\mathcal R_m(x)$ 为两侧截止损失的样本 CVaR：
@@ -404,16 +404,16 @@ $$
 $\theta\in(0,1)$ 为置信水平，$\eta_m$ 和 $\zeta_{m,e}$ 分别为分位阈值与样本超额损失，均以任务计量；名义样本 $e=0$ 不参与风险样本平均。第三章据此计算参与虚拟备用的增量截止风险成本：
 
 $$
-C_{\mathrm{risk},m}^{\mathrm{inc}}(x^c;x^0)=\kappa_m\left[\mathcal R_m(x^c)-\mathcal R_m(x^0)\right],\qquad \kappa_m\ge0\quad(\text{元/任务}).\tag{46}
+C_{\mathrm{risk},m}^{\mathrm{inc}}(x^c;x^{\mathrm{base}})=\kappa_m\left[\mathcal R_m(x^c)-\mathcal R_m(x^{\mathrm{base}})\right],\qquad \kappa_m\ge0\quad(\text{元/任务}).\tag{46}
 $$
 
 $\kappa_m$ 表示任务逾期的合同赔偿或业务损失单价。数据中心参与需求响应时，任务延迟可能触发服务协议惩罚，已有研究以惩罚系数建模[56]；但其响应时间惩罚与本文按未完成任务样本 CVaR 计价的口径不同，不能直接移用数值。本算例取 $\theta=0.9$、$\kappa_m=0.00005$ 元/未完成任务，属于待合同与业务日志标定的研究设定。该式比较两种计划各自的尾部风险，允许迁移降低风险时形成负的成本增量；两种计划的 CVaR 分别按式（45）求得最小值，不能以未最小化的辅助表达式作差。增量截止风险成本以元计量；第五章对全部建模中心的调用计划施加总体任务风险约束，以任务计量。
 
-DCO 按自身容量递增的可行计划序列 $x^{(0)},\ldots,x^{(K_m)}$ 评估报价，$x^{(0)}=x^0$。每个新增档位 $k\in\mathcal K_m=\{1,\ldots,K_m\}$ 登记其物理迁移路径 $(u_{m,k},v_{m,k})$ 和服务时段 $t_k$，其源端净备用增量 $\Delta d_{m,k}>0$ 以 MW 计量；其他申报量保持固定，完整区间计划仍满足任务与迁移约束。由成本增量形成单位成本，再映射为非递减申报价：
+DCO 按自身容量递增的可行计划序列 $x^{(0)},\ldots,x^{(K_m)}$ 评估报价，$x^{(0)}=x^{\mathrm{base}}$。每个新增档位 $k\in\mathcal K_m=\{1,\ldots,K_m\}$ 登记其物理迁移路径 $(u_{m,k},v_{m,k})$ 和服务时段 $t_k$，其源端净备用增量 $\Delta d_{m,k}>0$ 以 MW 计量；其他申报量保持固定，完整区间计划仍满足任务与迁移约束。由成本增量形成单位成本，再映射为非递减申报价：
 
 $$
 \begin{aligned}
-\Delta C_{\mathrm{mig},m,k}&=\sum_{\tau\in\mathcal T}\left[C_{\mathrm{mig},m,\tau}(x^{(k)})-C_{\mathrm{mig},m,\tau}(x^{(k-1)})\right],\\
+\Delta C_{\mathrm{mig},m,k}&=\sum_{t\in\mathcal T}\left[C_{\mathrm{mig},m,t}(x^{(k)})-C_{\mathrm{mig},m,t}(x^{(k-1)})\right],\\
 \Delta C_{\mathrm{risk},m,k}&=\kappa_m\left[\mathcal R_m(x^{(k)})-\mathcal R_m(x^{(k-1)})\right],\\
 \widetilde\lambda_{\mathrm{DCO},m,k}&=\frac{\Delta C_{\mathrm{mig},m,k}+w_{m,k}C_{\mathrm{opp},m}^{\mathcal T}+\Delta C_{\mathrm{risk},m,k}}{\Delta d_{m,k}\Delta t},\\
 \lambda_{\mathrm{DCO},m,k}&=\max\{0,\widetilde\lambda_{\mathrm{DCO},m,1},\ldots,\widetilde\lambda_{\mathrm{DCO},m,k}\},\qquad w_{m,k}\ge0,\quad\sum_{k=1}^{K_m}w_{m,k}=1.
@@ -461,7 +461,7 @@ $$
 
 电能量与备用采用联合优化方式出清。确定机组组合等离散决策后，固定其取值，在原新能源不确定集和安全约束下求解电能量与备用联合安全约束经济调度（SCED）模型，根据分区备用需求约束的影子价格确定备用出清价格。同一区域、同一备用产品按统一价格结算。该价格反映给定申报、机组组合及安全约束下增加备用需求的边际采购成本，其与真实边际资源成本的一致性还取决于报价及成本模型。价格形成模型见第四章，求解方法见第五章。
 
-联合体按登记成员中心的基线与实测负荷核算交付量。区域 $a$ 的正向负荷备用价格记为 $\lambda_{\mathrm{clear},a}^{+}(t)$（元/MWh）。联合体 $m\in\mathcal M_a$ 按其提供源端正向备用服务的区域 $a$ 结算，中标容量为 $r_{m,t}$，目的端 GO 的收入按联合体内部分摊规则确定。DCO 事前登记源端功率基线 $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{IDC},u,t,0}(x^0)$；调用后按关口实测功率 $P^{\mathrm{meas}}_{m,t}$ 核定交付量，仅在 $r_{m,t}>0$ 且发生调用时计算偏差：
+联合体按登记成员中心的基线与实测负荷核算交付量。区域 $a$ 的正向负荷备用价格记为 $\lambda_{\mathrm{clear},a}^{+}(t)$（元/MWh）。联合体 $m\in\mathcal M_a$ 按其提供源端正向备用服务的区域 $a$ 结算，中标容量为 $r_{m,t}$，目的端 GO 的收入按联合体内部分摊规则确定。DCO 事前登记源端功率基线 $P^{\mathrm{base}}_{m,t}=\sum_{u\in\mathcal U_m^{\mathrm{src}}}P_{\mathrm{IDC},u,t,0}(x^{\mathrm{base}})$；调用后按关口实测功率 $P^{\mathrm{meas}}_{m,t}$ 核定交付量，仅在 $r_{m,t}>0$ 且发生调用时计算偏差：
 
 $$
 R^{\mathrm{meas}}_{m,t}=P^{\mathrm{base}}_{m,t}-P^{\mathrm{meas}}_{m,t},\qquad
@@ -561,7 +561,7 @@ $$
 
 $\mathcal N_a$ 为区域 $a$ 的节点集合，$\mathcal G_a=\bigcup_{n\in\mathcal N_a}\mathcal G_n$；$\mathcal U_n$ 仅按接入节点划分中心，与按区域划分的 $U_i$、$V_j$ 区分。无数据中心的节点固定功率取零。$\mathcal L$ 同时包含受监视的常规线路和联络线路，统一采用 $l$、$G_{l,n}$ 及潮流限额表示；若监视对象为多回联络线的合计潮流，其分布因子按指定方向求和，限额采用该合计潮流的限额。
 
-联合出清保持既定无迁移基线，并选择迁移调用计划。$P_{g,t}$ 为新能源预测出力和名义无迁移负荷下的机组计划出力，作为两种运行状态的共同基态；基态电能量出清采用 $x^0$；虚拟备用容量由 $x^0$ 与 $x^c$ 的功率差确定。考虑机组电能量费用、启动费用及各类备用采购费用，联合优化目标为
+联合出清保持既定无迁移基线，并选择迁移调用计划。$P_{g,t}$ 为新能源预测出力和名义无迁移负荷下的机组计划出力，作为两种运行状态的共同基态；基态电能量出清采用 $x^{\mathrm{base}}$；虚拟备用容量由 $x^{\mathrm{base}}$ 与 $x^c$ 的功率差确定。考虑机组电能量费用、启动费用及各类备用采购费用，联合优化目标为
 
 $$
 \min\ C_{\mathrm{market}}=\sum_{t\in\mathcal T}\left\{
@@ -578,7 +578,7 @@ $$
 
 $$
 \sum_{g\in\mathcal G}P_{g,t}+\sum_{n\in\mathcal N}\widehat W_{n,t}
-=\sum_{n\in\mathcal N}D_{n,t}(x^0),\tag{60}
+=\sum_{n\in\mathcal N}D_{n,t}(x^{\mathrm{base}}),\tag{60}
 $$
 
 机组运行与基态网络约束依次为
@@ -657,7 +657,7 @@ $$
 
 $$
 I_{n,t}^{0}=\sum_{g\in\mathcal G_n}P_{g,t}
-+\widehat W_{n,t}-D_{n,t}(x^0).\tag{79}
++\widehat W_{n,t}-D_{n,t}(x^{\mathrm{base}}).\tag{79}
 $$
 
 $$
@@ -708,7 +708,7 @@ $R_{\mathrm{bid},m,t}^{i\leftarrow j}$ 为联合体 $m$ 的申报容量。机组
 
 $$
 r_{m,t}\le\sum_{u\in\mathcal U_m^{\mathrm{src}}}
-\left[P_{\mathrm{IDC},u,t,e}(x^0)-P_{\mathrm{IDC},u,t,e}(x^c)\right],
+\left[P_{\mathrm{IDC},u,t,e}(x^{\mathrm{base}})-P_{\mathrm{IDC},u,t,e}(x^c)\right],
 \qquad m\in\mathcal M,\quad e=0,\ldots,L.\tag{84}
 $$
 
@@ -720,7 +720,7 @@ $$
 \begin{aligned}
 \Delta D_{m,t,e}^{\mathrm{dest}}
 &=\sum_{v\in\mathcal U_m^{\mathrm{dest}}}
-\left[P_{\mathrm{IDC},v,t,e}(x^c)-P_{\mathrm{IDC},v,t,e}(x^0)\right],\\
+\left[P_{\mathrm{IDC},v,t,e}(x^c)-P_{\mathrm{IDC},v,t,e}(x^{\mathrm{base}})\right],\\
 R_{\mathrm{consume},m,t,e}&\ge0,\qquad
 R_{\mathrm{consume},m,t,e}\ge\Delta D_{m,t,e}^{\mathrm{dest}},\\
 R_{\mathrm{consume},m,t,e}
@@ -790,7 +790,7 @@ $$
 \left\{\begin{aligned}
 \Delta I_{\mathrm{IDC},n,t,e}
 &=-\sum_{u\in\mathcal U_n}\left[P_{\mathrm{IDC},u,t,e}(x^c)
--P_{\mathrm{IDC},u,t,e}(x^0)\right],\\
+-P_{\mathrm{IDC},u,t,e}(x^{\mathrm{base}})\right],\\
 \Delta P_{g,t,e}^{c}
 &=P_{g,t,e}^{c}(\omega)-P_{g,t,e}^{0}(\omega)
 =\delta_{g,t,e}^{c,\xi}-\delta_{g,t,e}^{0,\xi}.
@@ -1438,7 +1438,7 @@ CRVRC-3 未中标不能仅以数据中心报价解释。其可行报价的中位
 | $H_{m,e}^{\sigma},H_{m,e}(x),\mathcal R_m(x),\eta_m,\zeta_{m,e}$ | 联合体两侧样本截止损失、给定计划的样本损失、样本 CVaR、分位阈值及超额损失 | tasks          |
 | $x,x^{(k)}$                                                      | 完整调度计划及构造第$k$ 档申报价的可行计划                              | 各分量单位     |
 | $\eta,z_e,q_e$                                                   | VaR 分位阈值、尾部超额损失及 Benders 损失下界（辅助变量）                 | tasks          |
-| $x^0,x^c,X,Y_e,\widetilde Y_e$                                   | 无迁移与调用计划、共同决策、原子问题变量及转换后非负变量                  | 各分量单位     |
+| $x^{\mathrm{base}},x^c,X,Y_e,\widetilde Y_e$                                   | 无迁移与调用计划、共同决策、原子问题变量及转换后非负变量                  | 各分量单位     |
 | $\bar p_{u,t,h}^{\sigma}$                                        | 按已观察任务到达历史确定的处理速率                                        | tasks/h        |
 | $\pi_{e,j_{\mathrm{cut}}},\rho_{e,j_{\mathrm{cut}}}$             | 最优性割对偶解及可行性割极射线                                            | 由对应约束确定 |
 | $\boldsymbol b^{*},\boldsymbol y$                                | 定价阶段固定的离散决策及待优化连续决策                                    | 各分量单位     |

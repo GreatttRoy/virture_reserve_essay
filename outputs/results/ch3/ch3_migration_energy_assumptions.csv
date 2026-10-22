@@ -1,0 +1,7 @@
+﻿代码符号,实际值,单位,计算口径
+P_send_extra_W,150.0,W,检查点/打包/发送的IT增量功率，工程假设
+P_recv_extra_W,120.0,W,接收/恢复的IT增量功率，工程假设
+B_eff_GB_s,1.0,GB/s,单迁移处理流传输时的有效吞吐量，工程假设
+PUE_mig,1.2,无量纲,迁移额外IT能耗对应的设施系数，工程假设
+epsilon_send,5e-05,kWh/GB,PUE_mig*P_send_extra_W/(B_eff_GB_s*3.6e6)
+epsilon_recv,4e-05,kWh/GB,PUE_mig*P_recv_extra_W/(B_eff_GB_s*3.6e6)

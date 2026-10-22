@@ -1,0 +1,19 @@
+﻿参数,实际值,单位,来源或适配说明
+源端处理能力,200000.0,tasks/h,code/params.py: SCENARIO2/u1
+目的端处理能力,180000.0,tasks/h,code/params.py: SCENARIO2/v1
+源端正常场景日均速率,50000.0,tasks/h,按u1.base_load缩放到达曲线
+目的端正常场景日均速率,60000.0,tasks/h,按v1.base_load缩放到达曲线
+源端功率系数,0.0005,MW/(tasks/h),code/params.py: u1.alpha，入口转为kW
+目的端功率系数,0.0004,MW/(tasks/h),code/params.py: v1.alpha，入口转为kW
+链路带宽,80000.0,GB/h,code/params.py: u1→v1.bandwidth
+单任务数据量,1.0,GB/task,code_ch6/experiment_inputs.py
+发送额外能耗,5e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
+接收额外能耗,4e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
+两端电价,0.6,元/kWh,code_ch6/generate_dco_offers.py
+目的端迁入任务计费系数,0.002,元/task,用户采纳推算值0.0003元/task；阿里云FC标准价0.00011元/CU，1vCPU+2GB执行10s，资源服务价值0.00143元/task×20%≈0.0003；20%为算例假设；https://help.aliyun.com/zh/functioncompute/pay-as-you-go-billing-methods；物理任务粒度尚待统一
+截止风险系数,0.002,元/task,用户采纳推算值0.002元/task；上述资源服务价值0.00143元/task×1.5≈0.002；1.5倍为算例假设，非文献实测罚金；https://link.springer.com/article/10.1007/s10586-025-05300-5；物理任务粒度尚待统一
+CVaR置信水平,0.9,无量纲,code_ch6/experiment_inputs.py
+联合体收益系数,0.5,元/MWh,code/params.py: LAMBDA_PROFIT
+调度时长,0.25,h,现有notebook保留
+逐批次截止窗口,4.0,时段,现有notebook保留
+机组总可用容量,30.0,MW,用户指定累计容量10/20/30MW（各段10MW）；单价200/230/270元/MWh
