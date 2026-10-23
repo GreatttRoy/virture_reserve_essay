@@ -1,0 +1,50 @@
+{
+  "valid_pod_hours": 4439,
+  "total_hours": 4440,
+  "source_issues": [
+    {
+      "day": 5,
+      "hour": 6,
+      "issue": "missing_valid_pod_hour",
+      "path": "",
+      "detail": "Do not fill with zero or schema-drift data"
+    },
+    {
+      "day": 141,
+      "hour": 0,
+      "issue": "unreadable_parquet",
+      "path": "/Volumes/卢嘉铭的三星/数据中心调节容量_阿里Trace数据/v2026/asi_opensource_pod_hourly/day=141/hour=00/part-000.parquet",
+      "detail": "Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file."
+    }
+  ],
+  "cluster_count": 17,
+  "gpu_models": [
+    "A10",
+    "A100",
+    "A30",
+    "A800",
+    "H20",
+    "H20-141GB",
+    "H800",
+    "L20",
+    "XPU-A",
+    "XPU-B",
+    "XPU-C",
+    "XPU-D",
+    "XPU-E"
+  ],
+  "pod_rows": 6569001580,
+  "gpu_pod_rows": 524624662,
+  "unknown_gpu_pods": 512013737,
+  "total_cluster_model_hours": 240800,
+  "cluster_model_hours_without_gpu_pods": 53916,
+  "cluster_model_hours_ratio_gt_1": 21766,
+  "interpretation": "Recorded GPU-hour occupancy; not SM utilization, measured overload, geographic datacenter identity, freely allocatable capacity, or migration feasibility.",
+  "window_definition": "Fixed ordered cluster pair must satisfy both thresholds in EVERY hour of the forward 1/2/4-hour window. Overlapping starts; missing or invalid hours exclude that pair-window.",
+  "primary_min_capacity_gpu": 100,
+  "capacity_floor_note": "Analysis choice, not an industry standard. Sensitivity floors 1/100/500 GPUs.",
+  "sources": [
+    "https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2026/README.md",
+    "https://raw.githubusercontent.com/alibaba/clusterdata/master/cluster-trace-gpu-v2026/docs/schema.md"
+  ]
+}
