@@ -10,7 +10,7 @@
 发送额外能耗,5e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
 接收额外能耗,4e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
 两端电价,0.6,元/kWh,code_ch6/generate_dco_offers.py
-目的端迁入任务计费系数,0.002,元/task,用户采纳推算值0.0003元/task；阿里云FC标准价0.00011元/CU，1vCPU+2GB执行10s，资源服务价值0.00143元/task×20%≈0.0003；20%为算例假设；https://help.aliyun.com/zh/functioncompute/pay-as-you-go-billing-methods；物理任务粒度尚待统一
+目的端迁入任务计费系数,0.002,元/task,当前算例采用首个统一参数块的kappa_idle；为工程假设，未进行任务粒度标定
 截止风险系数,0.002,元/task,用户采纳推算值0.002元/task；上述资源服务价值0.00143元/task×1.5≈0.002；1.5倍为算例假设，非文献实测罚金；https://link.springer.com/article/10.1007/s10586-025-05300-5；物理任务粒度尚待统一
 CVaR置信水平,0.9,无量纲,code_ch6/experiment_inputs.py
 联合体收益系数,0.5,元/MWh,code/params.py: LAMBDA_PROFIT

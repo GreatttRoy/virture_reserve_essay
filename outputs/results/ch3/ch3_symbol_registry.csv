@@ -7,18 +7,18 @@
 输入,"$a_{w,t,e}$",a_e,tasks,"(e,w,t)；尾部补零",params_34
 主算例输入,"$a_{w,t,e}$",a_e_34,tasks,"(4,2,96)；由到达曲线生成",主算例
 输入,$\widehat a$,a_hat,tasks,无扰动到达基准,主算例
-参数,$\pi_e$,pi_e / pi_e_34,无量纲,各0.25,params_34 / 主算例
-参数,"$\overline p_{w,t}$",p_bar / p_bar_34,tasks/h,源端200000；目的端180000,params_34 / 主算例
-参数,"$\alpha_{w,t}$",alpha,kW/(tasks/h),源端0.5；目的端0.4；等于0.0005/0.0004 MW/(tasks/h),params_34
+参数,$\pi_e$,pi_e / pi_e_34,无量纲,"[0.25, 0.25, 0.25, 0.25]",params_34 / 主算例
+参数,"$\overline p_{w,t}$",p_bar / p_bar_34,tasks/h,"[200000, 180000]",params_34 / 主算例
+参数,"$\alpha_{w,t}$",alpha,kW/(tasks/h),"[0.5, 0.4] kW/(tasks/h)",params_34
 参数,$\beta$,beta,kW,队列演示输入；备用差值中抵消,队列仿真
-参数,$s_u$,s,GB/task,1,params_34
-参数,$\overline B_{uv}$,B_bar,GB/h,u1→v1为80000；其他路径0,params_34
+参数,$s_u$,s,GB/task,1.0,params_34
+参数,$\overline B_{uv}$,B_bar,GB/h,"[[0.0, 80000.0], [0.0, 0.0]]",params_34
 集合,$\mathcal E_m$,E_m / E_mask,链路,u1→v1；列表/布尔掩码,params_34 / 接口
 集合,"$\mathcal U_m^{src},\mathcal U_m^{dest}$","U_src, U_dest",中心索引,[0]、[1],params_34
 集合,$\mathcal T_{res}$,T_res,时段索引,24～87；06:00～22:00,params_34
-参数,"$\varepsilon_{send,uv}$",epsilon_send,kWh/GB,0.00005；端点额外能耗工程估计,params_34 / 主算例
-参数,"$\varepsilon_{recv,uv}$",epsilon_recv,kWh/GB,0.00004；端点额外能耗工程估计,params_34 / 主算例
-参数,"$\pi_{w,t}$",pi_w_t,元/kWh,0.6；与场景概率pi_e区分,经济参数
+参数,"$\varepsilon_{send,uv}$",epsilon_send,kWh/GB,5e-05,params_34 / 主算例
+参数,"$\varepsilon_{recv,uv}$",epsilon_recv,kWh/GB,4e-05,params_34 / 主算例
+参数,"$\pi_{w,t}$",pi_w_t,元/kWh,0.6,经济参数
 参数,"$\overline R_{gen,g,t}$",R_gen_bar,kW,30000；表格与图转为30MW,params_34
 决策/输出,"$q^{N,(d)},q^{M,(d)}$","q_N, q_M / q_N_d, q_M_d",tasks,"求解器按(e,w,t0,t)；解数组按(e,w,t,d)",vars_34 / x_star_e
 决策/输出,"$r^{N,(d)},r^{M,(d)}$","r_N, r_M / r_N_d, r_M_d",tasks,同上；截止层剩余为0,vars_34 / x_star_e
@@ -41,21 +41,21 @@
 参数集合,$\mathcal X$的输入参数,params_34,字典,仅含参数、固定基线与派生表达式,主算例
 结果,$\mathbb E[J^*(a)]$,E_J_star,kWh,期望最优容量时长积；不是激活电量,x_star_e
 结果,$J^*(a_e)$,J_star_e,kWh,各场景最优容量时长积,x_star_e
-参数,"$\kappa_{m,t}^{idle}$",kappa_idle,元/task,0.0003；目的端当期迁入任务量计费,经济参数
-参数,$\kappa_m$,kappa_m,元/task,0.002；增量截止CVaR损失计费,经济参数
-参数,$\theta$,theta,无量纲,0.9；固定置信水平,经济参数
+参数,"$\kappa_{m,t}^{idle}$",kappa_idle,元/task,0.002；目的端当期迁入任务量计费,经济参数
+参数,$\kappa_m$,kappa_m,元/task,0.002,经济参数
+参数,$\theta$,theta,无量纲,0.9,经济参数
 辅助优化量,$\eta_m$,eta_m,tasks,样本CVaR阈值，在样本损失断点上优化,CVaR函数
 结果,$\mathcal R_m$,R_m / R_m_base,tasks,调用计划/基线的截止损失CVaR,B_total
 结果,"$Q_{m,t}^{idle}(x^c)$",Q_idle / Q_idle_mean,tasks,目的端当期迁入任务量；逐场景/概率加权,B_total
 费用,"$C_{mig},C_{gen},C_{opp},C_{risk}$","C_mig, C_gen, C_opp, C_risk",元/时段,式（37）—（42）；不与报价混用,费用函数
-收益系数,$\lambda_{profit}$的单位加成系数,lambda_profit_rate,元/MWh,0.5；乘R_bid_MW*Delta_t得到收益金额,经济参数
+收益系数,$\lambda_{profit}$的单位加成系数,lambda_profit_rate,元/MWh,0.5,经济参数
 收益金额,"$\lambda_{profit,m,t}$",lambda_profit,元/时段,式（36）相加的金额,费用函数
 费用,"$C_{total,m,t}^{(k)}$",C_total,元/时段,五项费用/收益金额之和,B_total
 分项费用,式（36）的五个分量,C_components / C_components_e,元/时段,"(k,t,c) / (k,e,t,c)",B_total
-参数,$R_{GO}^{(\nu)}$,R_GO,MW,增量容量10、10、10；累计边界10、20、30,B_GO档位字典
-参数,$\lambda_{GO}^{(\nu)}$,lambda_GO,元/MWh,200、230、270,B_GO档位字典
+参数,$R_{GO}^{(\nu)}$,R_GO,MW,"[10.0, 10.0, 10.0]",B_GO档位字典
+参数,$\lambda_{GO}^{(\nu)}$,lambda_GO,元/MWh,"[200.0, 230.0, 270.0]",B_GO档位字典
 机组曲线,"$\mathcal B_{GO,m,t}$",B_GO,档位列表,各项含R_GO和lambda_GO,主算例
-档位比例,$\rho_k$,rho_k / rho,无量纲,0.2、0.4、0.6、0.8、1.0,B_total / 逐档循环
+档位比例,$\rho_k$,rho_k / rho,无量纲,"[0.2, 0.4, 0.6, 0.8, 1.0]",B_total / 逐档循环
 档位计划,"$x^{c,(k)},x^{base}$",x_c_k / x_c / x_base,字典/列表,五档完整调度计划及无迁移基线,B_total
 报量上限,$R_{virtual}^{*}$,R_virtual_star_MW,MW,上游各场景净削减量汇总后概率加权,B_total
 报量,$R_{bid}^{(k)}$,R_bid_MW,MW,每档净削减量，式（35）约束,B_total
