@@ -1,19 +1,26 @@
-﻿参数,实际值,单位,来源或适配说明
-源端处理能力,200000.0,tasks/h,code/params.py: SCENARIO2/u1
-目的端处理能力,180000.0,tasks/h,code/params.py: SCENARIO2/v1
-源端正常场景日均速率,50000.0,tasks/h,按u1.base_load缩放到达曲线
-目的端正常场景日均速率,60000.0,tasks/h,按v1.base_load缩放到达曲线
-源端功率系数,0.0005,MW/(tasks/h),code/params.py: u1.alpha，入口转为kW
-目的端功率系数,0.0004,MW/(tasks/h),code/params.py: v1.alpha，入口转为kW
-链路带宽,80000.0,GB/h,code/params.py: u1→v1.bandwidth
-单任务数据量,1.0,GB/task,code_ch6/experiment_inputs.py
-发送额外能耗,5e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
-接收额外能耗,4e-05,kWh/GB,端点工程估计，见本单元格能耗假设表
-两端电价,0.6,元/kWh,code_ch6/generate_dco_offers.py
-目的端迁入任务计费系数,0.002,元/task,当前算例采用首个统一参数块的kappa_idle；为工程假设，未进行任务粒度标定
-截止风险系数,0.002,元/task,用户采纳推算值0.002元/task；上述资源服务价值0.00143元/task×1.5≈0.002；1.5倍为算例假设，非文献实测罚金；https://link.springer.com/article/10.1007/s10586-025-05300-5；物理任务粒度尚待统一
-CVaR置信水平,0.9,无量纲,code_ch6/experiment_inputs.py
-联合体收益系数,0.5,元/MWh,code/params.py: LAMBDA_PROFIT
-调度时长,0.25,h,现有notebook保留
-逐批次截止窗口,4.0,时段,现有notebook保留
-机组总可用容量,30.0,MW,用户指定累计容量10/20/30MW（各段10MW）；单价200/230/270元/MWh
+﻿论文符号,代码名称,取值,单位,来源与口径
+Δt,Delta_t,0.25,h,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+D,D,3,时段,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+p̄,p_bar,[3200000. 2880000.],tasks/h,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+α,alpha,[0.5 0.4],kW/(tasks/h),统一模型入口；u1/v1物理参数，p_bar为320万/288万
+B̄,B_bar,1280000.0,GB/h,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+s,s,1.0,GB/task,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+β,beta,0.0,kW,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+T_res,T_res,"[44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67
+ 68 69 70 71 72 73 74 75 76 77 78 79]",时段索引,统一模型入口；u1/v1物理参数，p_bar为320万/288万
+规模倍数,scale_factor,16.0,无量纲,两侧处理能力、到达量与带宽同比放大；α及迁移能耗系数不变
+ε_send,epsilon_send,5e-05,kWh/GB,150W×1.2/(1GB/s×3.6e6)；工程假设
+ε_recv,epsilon_recv,4e-05,kWh/GB,120W×1.2/(1GB/s×3.6e6)；工程假设
+ḡ,g_bar,0.0003,元/task,算例经济参数；收益金额只计一次
+κ,kappa_m,0.002,元/task,算例经济参数；收益金额只计一次
+θ,theta,0.9,无量纲,算例经济参数；收益金额只计一次
+"π_w,t",pi_w_t,0.6,元/kWh,算例经济参数；收益金额只计一次
+λ_profit,lambda_profit_rate,0.5,元/MWh,算例经济参数；收益金额只计一次
+B_GO,B_GO,"[{'R_GO': 10.0, 'lambda_GO': 200.0}, {'R_GO': 10.0, 'lambda_GO': 230.0}, {'R_GO': 10.0, 'lambda_GO': 270.0}, {'R_GO': 10.0, 'lambda_GO': 330.0}]",MW、元/MWh,算例经济参数；收益金额只计一次
+a_dest/a_src,destination_ratio,0.45,无量纲,逐点0.45倍，同形无独立噪声
+max(a_src/Δt)/p̄_src,peak_utilization,0.95,无量纲,四场景统一缩放，突增场景最高点95%
+π_e,pi_e,[0.25 0.25 0.25 0.25],无量纲,四场景等概率，运行决策各场景独立
+ρ_k,rho_k,[0.2 0.4 0.6 0.8 1. ],无量纲,逐τ能力的五档比例
+T_arr,n_arrival,96,时段,24小时；尾部不新增任务
+tail,tail_slots,8,时段,初始尾部长度；未清空则倍增重新求解
+seed,seed,20261021,整数,场景随机种子

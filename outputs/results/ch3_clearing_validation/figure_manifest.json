@@ -1,0 +1,10 @@
+[
+  "outputs/results/ch3_clearing_validation/regional_up_reserve_curves.png",
+  "outputs/results/ch3_clearing_validation/regional_up_reserve_curves.pdf",
+  "outputs/results/ch3_clearing_validation/regional_down_reserve_curves.png",
+  "outputs/results/ch3_clearing_validation/regional_down_reserve_curves.pdf",
+  "outputs/results/ch3_clearing_validation/regional_cost_comparison.png",
+  "outputs/results/ch3_clearing_validation/regional_cost_comparison.pdf",
+  "outputs/results/ch3_clearing_validation/benders_convergence.png",
+  "outputs/results/ch3_clearing_validation/benders_convergence.pdf"
+]
