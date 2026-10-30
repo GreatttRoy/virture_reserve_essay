@@ -13,6 +13,7 @@ description: 将数据中心任务队列、负荷迁移和虚拟备用报量报�
 - 开始实现、维护代码或验收：读 [公式转代码与代码规范](references/workflow-and-code-contract.md)。
 - 复用当前第2、3章：读 [两章实现对应与当前案例](references/ch2-ch3-case.md)；核对原式时再读 [两章原始公式与文字快照](references/ch2-ch3-source.md)。快照保留原式中的错误，不作为纠错后的执行规范。
 - 修改数值、报价档宽、情景或图表：同时读 [验收与结果文件约定](references/verification-and-artifacts.md)，以现场文件为最新依据。
+- 编写或更新参数扫描、折线图、热力图的仿真结论：读 [敏感性分析说明与异常归因](references/sensitivity-analysis-reporting.md)，结合原始调度、约束余量与结算解释趋势、瓶颈和特殊情况。
 
 ## 核心流程
 

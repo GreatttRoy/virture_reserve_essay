@@ -1,0 +1,4 @@
+formula,relation,implementation,verification
+38,joint = fixed DCO + a * GO + b * markup,make_offer,逐档报价及基准复现
+39/41/46/97,profit = sum(clear * award * DCO/(DCO+GO) - award * DCO) * dt,settle_dco,逐档利润及相邻点分解
+实验定义,saving = fixed S1 LP objective - S2 LP objective,run_price_sensitivity,不扣DR收益

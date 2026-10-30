@@ -1,0 +1,18 @@
+[
+  {
+    "figure": 15,
+    "caption": "区域1机组备用可用性对系统成本与数据中心净收益的影响（方案2）",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/area1_generator_availability.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/area1_generator_availability.pdf"
+    ]
+  },
+  {
+    "figure": 16,
+    "caption": "区域2机组备用可用性对系统成本与数据中心净收益的影响（方案2）",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/area2_generator_availability.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/area2_generator_availability.pdf"
+    ]
+  }
+]

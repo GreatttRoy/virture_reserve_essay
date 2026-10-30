@@ -1,0 +1,15 @@
+{
+  "full_notebook_completed": true,
+  "grid_cells": 128,
+  "feasible": 64,
+  "deadline_infeasible": 64,
+  "zero_capacity_cells": 16,
+  "calculation_checks": 2003,
+  "all_checks_passed": true,
+  "cost_components_max_residual_yuan": 4.18367562815547e-11,
+  "original_markdown_preserved": true,
+  "extrema_and_ties_verified": true,
+  "figure_count": 8,
+  "notebook_report_and_png_updated": true,
+  "metrics_sha256": "02a0e917daf512369097521b8e9e183b6ba055d425bbc1b6115a004234dc150c"
+}

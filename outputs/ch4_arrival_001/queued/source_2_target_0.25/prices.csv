@@ -1,0 +1,5 @@
+area,direction,demand_mw,clearing_price,cleared_mw
+1,up,20.8,210.0,20.8
+1,down,20.8,210.0,20.8
+2,up,35.2,320.0,35.2
+2,down,35.2,350.0,35.2

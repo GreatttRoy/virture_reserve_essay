@@ -1,0 +1,34 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "python_version": "3.10.0",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "seed": 20261030,
+  "sample_count": 100,
+  "negative_resamples": 40,
+  "applied_capacity": 14000.0,
+  "applied_risk_base": 0.2,
+  "calibration_recommendation": [
+    14000.0,
+    0.2
+  ],
+  "profit_reference": {
+    "configured": 19.0,
+    "reference_cost_median": 171.96350010478886,
+    "actual_fraction": 0.11048856291260663,
+    "reference_fraction": 0.1,
+    "reference_value": 17.0
+  },
+  "all_passed": true,
+  "calculation_passed": true,
+  "experiment_targets_passed": true,
+  "input_hashes": {
+    "ch6_workspace/01_source_data/raw_measurements/数据中心 24 点电功率曲线/中国电信股份有限公司肇庆分公司.csv": "d55dcea10f4b3f6c8586c67159ba135ea185ebca246e7085dcff3ca1101d81b3",
+    "data/数据中心 24 点电功率曲线/东莞市欧珀通信科技有限公司.csv": "7fa55abb6f5da4ec0ec41b36f771a5b281b8c203df76f4007be395aab662f843",
+    "纯出清模型验证.ipynb": "f4a546ef135b369f0417f221a6e656ca9e98001adeee4c9da55dfd06c6938492",
+    "src/ch3_simulation.py": "4fd58dfe07b28be0d21d1f720c25b24058cffc458c1c32eebd48838edcc04e57"
+  }
+}

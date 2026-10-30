@@ -1,0 +1,5 @@
+scheme,multiplier,area,direction,demand_mw,offered_mw,available_mw,awarded_mw
+S2,1.0,1,up,20.8,90.0,90.0,20.8
+S2,1.0,1,down,20.8,90.0,77.15999999999963,20.8
+S2,1.0,2,up,35.2,90.0,90.0,35.2
+S2,1.0,2,down,35.2,90.0,47.84000000000033,35.2

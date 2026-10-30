@@ -1,0 +1,257 @@
+check,passed,value,bandwidth_gb_h
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),5.0
+电力LP最优且线性,True,2,5.0
+带宽约束,True,5.0,5.0
+中标不超过可用容量,True,5.0,5.0
+配套容量保持不变,True,30.0,5.0
+配套G2出力余量,True,200.0,5.0
+G2普通备用和响应为零,True,固定S2身份,5.0
+九场景线路安全,True,347.12352870925025,5.0
+容量逐层队列守恒,True,式9—13,5.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,5.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",5.0
+迁移5GB总体守恒,True,1.8189894035458565e-12,5.0
+迁移5GB分层守恒,True,"['queue_residual', 'formula13_residual']",5.0
+CVaR独立排序复核,True,2.842170943040401e-14,5.0
+相邻报价回算DCO总成本,True,式34—35,5.0
+分成收入守恒,True,式46,5.0
+中标备用成本回算优化目标,True,217027.20306804005,5.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),10.0
+电力LP最优且线性,True,2,10.0
+带宽约束,True,10.0,10.0
+中标不超过可用容量,True,10.0,10.0
+配套容量保持不变,True,30.0,10.0
+配套G2出力余量,True,200.0,10.0
+G2普通备用和响应为零,True,固定S2身份,10.0
+九场景线路安全,True,347.12352870925025,10.0
+容量逐层队列守恒,True,式9—13,10.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,10.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",10.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,10.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",10.0
+CVaR独立排序复核,True,2.842170943040401e-14,10.0
+相邻报价回算DCO总成本,True,式34—35,10.0
+分成收入守恒,True,式46,10.0
+中标备用成本回算优化目标,True,216228.52613608004,10.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),15.0
+电力LP最优且线性,True,2,15.0
+带宽约束,True,15.0,15.0
+中标不超过可用容量,True,15.0,15.0
+配套容量保持不变,True,30.0,15.0
+配套G2出力余量,True,200.0,15.0
+G2普通备用和响应为零,True,固定S2身份,15.0
+九场景线路安全,True,347.1375396258011,15.0
+容量逐层队列守恒,True,式9—13,15.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,15.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",15.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,15.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",15.0
+迁移15GB总体守恒,True,1.8189894035458565e-12,15.0
+迁移15GB分层守恒,True,"['queue_residual', 'formula13_residual']",15.0
+CVaR独立排序复核,True,2.842170943040401e-14,15.0
+相邻报价回算DCO总成本,True,式34—35,15.0
+分成收入守恒,True,式46,15.0
+中标备用成本回算优化目标,True,215481.84920412002,15.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),20.0
+电力LP最优且线性,True,2,20.0
+带宽约束,True,20.0,20.0
+中标不超过可用容量,True,20.0,20.0
+配套容量保持不变,True,30.0,20.0
+配套G2出力余量,True,200.0,20.0
+G2普通备用和响应为零,True,固定S2身份,20.0
+九场景线路安全,True,347.1375396258011,20.0
+容量逐层队列守恒,True,式9—13,20.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,20.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",20.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,20.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",20.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,20.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",20.0
+CVaR独立排序复核,True,2.842170943040401e-14,20.0
+相邻报价回算DCO总成本,True,式34—35,20.0
+分成收入守恒,True,式46,20.0
+中标备用成本回算优化目标,True,214786.16113712793,20.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),30.0
+电力LP最优且线性,True,2,30.0
+带宽约束,True,30.0,30.0
+中标不超过可用容量,True,30.0,30.0
+配套容量保持不变,True,30.0,30.0
+配套G2出力余量,True,200.0,30.0
+G2普通备用和响应为零,True,固定S2身份,30.0
+九场景线路安全,True,347.12352870925025,30.0
+容量逐层队列守恒,True,式9—13,30.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,30.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",30.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,30.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",30.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,30.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",30.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,30.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",30.0
+CVaR独立排序复核,True,2.842170943040401e-14,30.0
+相邻报价回算DCO总成本,True,式34—35,30.0
+分成收入守恒,True,式46,30.0
+中标备用成本回算优化目标,True,213651.28372855645,30.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),40.0
+电力LP最优且线性,True,2,40.0
+带宽约束,True,30.0,40.0
+中标不超过可用容量,True,30.0,40.0
+配套容量保持不变,True,30.0,40.0
+配套G2出力余量,True,200.0,40.0
+G2普通备用和响应为零,True,固定S2身份,40.0
+九场景线路安全,True,347.12352870925025,40.0
+容量逐层队列守恒,True,式9—13,40.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,40.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",40.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,40.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",40.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,40.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",40.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,40.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",40.0
+CVaR独立排序复核,True,2.842170943040401e-14,40.0
+相邻报价回算DCO总成本,True,式34—35,40.0
+分成收入守恒,True,式46,40.0
+中标备用成本回算优化目标,True,213651.28372855645,40.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),60.0
+电力LP最优且线性,True,2,60.0
+带宽约束,True,30.0,60.0
+中标不超过可用容量,True,30.0,60.0
+配套容量保持不变,True,30.0,60.0
+配套G2出力余量,True,200.0,60.0
+G2普通备用和响应为零,True,固定S2身份,60.0
+九场景线路安全,True,347.12352870925025,60.0
+容量逐层队列守恒,True,式9—13,60.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,60.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",60.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,60.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",60.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,60.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",60.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,60.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",60.0
+CVaR独立排序复核,True,2.842170943040401e-14,60.0
+相邻报价回算DCO总成本,True,式34—35,60.0
+分成收入守恒,True,式46,60.0
+中标备用成本回算优化目标,True,213651.28372855645,60.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),100.0
+电力LP最优且线性,True,2,100.0
+带宽约束,True,30.0,100.0
+中标不超过可用容量,True,30.0,100.0
+配套容量保持不变,True,30.0,100.0
+配套G2出力余量,True,200.0,100.0
+G2普通备用和响应为零,True,固定S2身份,100.0
+九场景线路安全,True,347.12352870925025,100.0
+容量逐层队列守恒,True,式9—13,100.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,100.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",100.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,100.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",100.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,100.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",100.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,100.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",100.0
+CVaR独立排序复核,True,2.842170943040401e-14,100.0
+相邻报价回算DCO总成本,True,式34—35,100.0
+分成收入守恒,True,式46,100.0
+中标备用成本回算优化目标,True,213651.28372855645,100.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),200.0
+电力LP最优且线性,True,2,200.0
+带宽约束,True,30.0,200.0
+中标不超过可用容量,True,30.0,200.0
+配套容量保持不变,True,30.0,200.0
+配套G2出力余量,True,200.0,200.0
+G2普通备用和响应为零,True,固定S2身份,200.0
+九场景线路安全,True,347.12352870925025,200.0
+容量逐层队列守恒,True,式9—13,200.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,200.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",200.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,200.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",200.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,200.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",200.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,200.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",200.0
+CVaR独立排序复核,True,2.842170943040401e-14,200.0
+相邻报价回算DCO总成本,True,式34—35,200.0
+分成收入守恒,True,式46,200.0
+中标备用成本回算优化目标,True,213651.28372855645,200.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),500.0
+电力LP最优且线性,True,2,500.0
+带宽约束,True,30.0,500.0
+中标不超过可用容量,True,30.0,500.0
+配套容量保持不变,True,30.0,500.0
+配套G2出力余量,True,200.0,500.0
+G2普通备用和响应为零,True,固定S2身份,500.0
+九场景线路安全,True,347.12352870925025,500.0
+容量逐层队列守恒,True,式9—13,500.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,500.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",500.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,500.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",500.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,500.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",500.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,500.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",500.0
+CVaR独立排序复核,True,2.842170943040401e-14,500.0
+相邻报价回算DCO总成本,True,式34—35,500.0
+分成收入守恒,True,式46,500.0
+中标备用成本回算优化目标,True,213651.28372855645,500.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),1000.0
+电力LP最优且线性,True,2,1000.0
+带宽约束,True,30.0,1000.0
+中标不超过可用容量,True,30.0,1000.0
+配套容量保持不变,True,30.0,1000.0
+配套G2出力余量,True,200.0,1000.0
+G2普通备用和响应为零,True,固定S2身份,1000.0
+九场景线路安全,True,347.12352870925025,1000.0
+容量逐层队列守恒,True,式9—13,1000.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,1000.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",1000.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,1000.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",1000.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,1000.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",1000.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,1000.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",1000.0
+CVaR独立排序复核,True,2.842170943040401e-14,1000.0
+相邻报价回算DCO总成本,True,式34—35,1000.0
+分成收入守恒,True,式46,1000.0
+中标备用成本回算优化目标,True,213651.28372855645,1000.0
+容量LP最优,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),2000.0
+电力LP最优且线性,True,2,2000.0
+带宽约束,True,30.0,2000.0
+中标不超过可用容量,True,30.0,2000.0
+配套容量保持不变,True,30.0,2000.0
+配套G2出力余量,True,200.0,2000.0
+G2普通备用和响应为零,True,固定S2身份,2000.0
+九场景线路安全,True,347.12352870925025,2000.0
+容量逐层队列守恒,True,式9—13,2000.0
+迁移0GB总体守恒,True,1.8189894035458565e-12,2000.0
+迁移0GB分层守恒,True,"['queue_residual', 'formula13_residual']",2000.0
+迁移10GB总体守恒,True,1.8189894035458565e-12,2000.0
+迁移10GB分层守恒,True,"['queue_residual', 'formula13_residual']",2000.0
+迁移20GB总体守恒,True,1.8189894035458565e-12,2000.0
+迁移20GB分层守恒,True,"['queue_residual', 'formula13_residual']",2000.0
+迁移30GB总体守恒,True,1.8189894035458565e-12,2000.0
+迁移30GB分层守恒,True,"['queue_residual', 'formula13_residual']",2000.0
+CVaR独立排序复核,True,2.842170943040401e-14,2000.0
+相邻报价回算DCO总成本,True,式34—35,2000.0
+分成收入守恒,True,式46,2000.0
+中标备用成本回算优化目标,True,213651.28372855645,2000.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,30.0
+完整档位端点还原原S2净收益,True,301.19830611610246,30.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,40.0
+完整档位端点还原原S2净收益,True,301.19830611610246,40.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,60.0
+完整档位端点还原原S2净收益,True,301.19830611610246,60.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,100.0
+完整档位端点还原原S2净收益,True,301.19830611610246,100.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,200.0
+完整档位端点还原原S2净收益,True,301.19830611610246,200.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,500.0
+完整档位端点还原原S2净收益,True,301.19830611610246,500.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,1000.0
+完整档位端点还原原S2净收益,True,301.19830611610246,1000.0
+完整档位端点还原原S2调度成本,True,213651.28372855645,2000.0
+完整档位端点还原原S2净收益,True,301.19830611610246,2000.0

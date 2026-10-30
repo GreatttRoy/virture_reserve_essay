@@ -1,0 +1,4 @@
+segment,increment_mw,lambda_dco,lambda_go,lambda_profit,lambda_joint,awarded_mw,clearing_price,phi_dco,consortium_revenue,dco_revenue,go_revenue,dco_bid_cost,scheme,multiplier,profit_markup_yuan,profit_spread_yuan,profit_yuan
+1,10.0,11.664613608000256,285.0,95.0,391.66461360800025,0.0,350.0,0.039319194379594496,0.0,0.0,0.0,0.0,S2,1.0,0.0,-0.0,0.0
+2,10.0,11.96350010478891,304.0,95.0,410.9635001047889,0.0,350.0,0.037863551014029245,0.0,0.0,0.0,0.0,S2,1.0,0.0,-0.0,0.0
+3,10.0,12.712259142850186,342.0,95.0,449.7122591428502,0.0,350.0,0.03583822891706342,0.0,0.0,0.0,0.0,S2,1.0,0.0,-0.0,0.0

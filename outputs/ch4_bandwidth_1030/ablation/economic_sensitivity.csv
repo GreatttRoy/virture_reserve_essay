@@ -1,0 +1,2 @@
+risk_base,g,dr_price,dr_total_cap,dr_delivered_mw,dr_gross,dr_risk,dr_net,dco_income,dco_bid_cost,dco_bid_profit,S1_comparison_cost,S2_comparison_cost,net_cost_saving,income_advantage,cost_target_passed,income_target_passed,dr_optimality_verified,dr_implementation_gap
+20.0,5.0,35.0,13.2,6.6,231.0,0.0,231.0,664.6020346725004,363.40372855639794,301.19830611610246,216994.88000000003,213651.28372855645,3343.596271443588,70.19830611610246,True,True,True,0.0

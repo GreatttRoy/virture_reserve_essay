@@ -1,0 +1,50 @@
+﻿check,passed,evidence,category
+公式7输入逆映射,True,2.842170943040401e-14,calculation
+baseline:公式9—13逐层残差,True,0.0,calculation
+baseline:source:逐小时守恒,True,0.0,calculation
+baseline:source:公式15,True,13134.673291000001,calculation
+baseline:source:队列非负,True,0.0,calculation
+baseline:target:逐小时守恒,True,0.0,calculation
+baseline:target:公式15,True,21281.526209000003,calculation
+baseline:target:队列非负,True,0.0,calculation
+baseline:迁移收支及带宽,True,406.2270090000002,calculation
+baseline:最终清空且总到达等于总完成,True,5.820766091346741e-11,calculation
+baseline:迁入任务当小时处理且不再迁移,True,迁入当小时执行、目标无迁出,calculation
+overload:公式9—13逐层残差,True,1.8189894035458565e-12,calculation
+overload:source:逐小时守恒,True,1.4551915228366852e-11,calculation
+overload:source:公式15,True,13134.673291000001,calculation
+overload:source:队列非负,True,0.0,calculation
+overload:target:逐小时守恒,True,0.0,calculation
+overload:target:公式15,True,35344.19183333333,calculation
+overload:target:队列非负,True,0.0,calculation
+overload:迁移收支及带宽,True,5000.0,calculation
+overload:最终清空且总到达等于总完成,True,1.1641532182693481e-10,calculation
+overload:迁入任务当小时处理且不再迁移,True,迁入当小时执行、目标无迁出,calculation
+基础组无逾期,True,0.0,calculation
+超载组真实逾期,True,25119.39931333319,calculation
+逾期继续留队,True,d>4存在实际完成量,calculation
+跨日任务清空,True,26,calculation
+immediate:带宽容量非递减,True,"[0.0, 25.0, 50.0, 75.0, 100.0, 118.841804, 118.841804, 118.841804, 118.841804, 118.841804, 118.841804]",calculation
+immediate:源侧倍率非递减,True,0.0,calculation
+当小时处理:目标倍率非递增,True,平台允许存在,calculation
+queued:带宽容量非递减,True,"[0.0, 25.0, 50.0, 75.0, 100.0, 118.841804, 118.841804, 118.841804, 118.841804, 118.841804, 118.841804]",calculation
+queued:源侧倍率非递减,True,0.0,calculation
+允许排队:目标倍率不改变公式容量,True,0.0,calculation
+逐小时LP约束满足,True,0.0,calculation
+容量分层公式9—13残差,True,逐时逐层检查,calculation
+带宽对比:约束满足且较小带宽容量不超过较大带宽,True,小带宽最优容量范围 0.000～50.000 MW,calculation
+截止口径:迁入任务处理年龄不超过4,True,4,calculation
+截止口径:每小时目标处理不超空闲能力,True,0.0,calculation
+截止口径:迁入任务全部按时完成,True,0.0,calculation
+截止口径:规划约束满足,True,0.0,calculation
+截止口径:容量不超过无期限排队口径,True,0.0,calculation
+截止边界:d=4必须当时完成而d=0可以等待,True,"[0.0, 1.0]",calculation
+immediate:零带宽,True,0.0,calculation
+immediate:零机组备用,True,0.0,calculation
+queued:零带宽,True,0.0,calculation
+queued:零机组备用,True,0.0,calculation
+目标无空闲:当小时容量为零、排队口径可正,True,"[0.0, 50.0]",calculation
+源侧无任务则零迁移,True,两口径均为0,calculation
+正机组备用成为有效瓶颈,True,10.0,calculation
+截止边界和首次逾期不重复计量,True,d=4末剩1首次逾期，d=5完成1，不丢弃、不重复计数,calculation
+全部已使用公式数值审计,True,0.0,calculation

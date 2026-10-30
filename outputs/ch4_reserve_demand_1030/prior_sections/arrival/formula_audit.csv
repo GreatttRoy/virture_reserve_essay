@@ -1,0 +1,7 @@
+formula_id,execution_relation,implementation
+7—15,到达及样本同比放缩、处理能力固定；逐批次队列守恒,nominal_state；simulate_policy
+1、18—24,带宽/源任务/目标即刻空闲/配套和节点容量上限,compute_max_reserve
+第三章预测接收LP,截止可行基线与最大可申报边界；100样本共同源侧上限,solve_admission；_deadline_cap
+28—38,同格点无迁移基线增量成本和相邻成本差报价,compute_offer_curve；build_offers
+46、97,逐档实际中标分成收入减DCO报价成本,settle_dco
+第四章联合目标,固定电网负荷下S2电能量和正负备用联合优化,add_energy；add_recourse

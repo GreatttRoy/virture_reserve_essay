@@ -1,0 +1,13 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "cases": 14,
+  "feasible": 10,
+  "calculation_checks": 183,
+  "all_calculation_passed": true,
+  "original_baseline_reproduced": true
+}

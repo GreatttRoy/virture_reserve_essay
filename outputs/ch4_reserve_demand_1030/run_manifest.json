@@ -1,0 +1,45 @@
+{
+  "config": {
+    "output_dir": "outputs/ch4_reserve_demand_1030",
+    "multipliers": [
+      0.5,
+      0.7,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "plot_multipliers": [
+      0.5,
+      0.7,
+      1.0,
+      1.5
+    ],
+    "mode": "queued",
+    "tolerance": 1e-05,
+    "price_epsilon_mw": 0.0001,
+    "price_tolerance": 0.001,
+    "curve_initial_points": 41,
+    "curve_multiplier_tolerance": 1e-05,
+    "curve_max_depth": 20
+  },
+  "base_demand_mw": {
+    "1": 20.8,
+    "2": 35.2
+  },
+  "dt_hours": 1.0,
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "scope": "两区域正负备用需求同比放缩；风电误差及其他输入固定",
+  "offer_sha256": "1268857312871b47a82ceb6bc175421d33f39cf1c1cec303f1039527782cc275",
+  "code_sha256": "660e763996470cdc6d716abafecb9c807f51889dbd00529fcfcdb471f2f702de",
+  "common_input_sha256": "b03377eecdf9cf86c680f09a38e106114e54136e2d60c5e449af5a2de48b0a49",
+  "gurobi_version": [
+    13,
+    0,
+    1
+  ],
+  "all_passed": true
+}

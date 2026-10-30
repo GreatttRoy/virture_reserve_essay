@@ -1,0 +1,6 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "calculation_passed": true,
+  "experiment_targets_passed": true,
+  "code_sha256": "25c00c5601c3f0af15b6cd8e093921f2bfe32779c5988b3da1fa5f8c0f79ddfe"
+}

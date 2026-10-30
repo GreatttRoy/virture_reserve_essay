@@ -1,0 +1,16 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "calculation_passed": false,
+  "experiment_targets_passed": false,
+  "common_input_sha256": "7b17b0fc23ae60f5e6427a864cbf2298e7abfeaeb84d34dc63cc6895c0842909",
+  "source_hashes": {
+    "【1029】数据中心建模和虚拟备用报量报价.ipynb": "d299e6f69dde6a5961ce1cd2791dfaba5d79a0bf76cb2e8c3ee5a7dd6a2fa1b9",
+    "纯出清模型验证.ipynb": "27c5572a8093397a549b4de339cbfc2086b767ec43655d0c56ad9c472458caf7"
+  },
+  "code_sha256": "e13f01abf61b7542721792a942bdcc3c4b49fbd76fbc6d24b91867a3fc003d10"
+}

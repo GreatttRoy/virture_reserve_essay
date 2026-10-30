@@ -1,0 +1,160 @@
+check,passed,detail
+S1_0.5_LP残差,True,0.0
+S1_0.5_成本加总,True,"{'scheme': 'S1', 'multiplier': 0.5, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 201649.88000000003, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 7376.0, 'down_reserve_cost_yuan': 7376.0, 'reserve_cost_yuan': 14752.0, 'reserve_payment_yuan': 15152.0, 'dco_revenue_yuan': nan, 'dco_bid_cost_yuan': nan, 'dco_profit_yuan': nan, 'profit_markup_yuan': nan, 'profit_spread_yuan': nan, 'virtual_award_mw': 0.0}"
+S1_0.5_区域需求,True,逐区域正负备用
+S1_0.5_场景网络,True,346.8856106051257
+S1_0.5_能量平衡,True,790.0
+S1_0.5_G1_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.5_G2_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 10.0, 'down_mw': 10.0, 'negative_share': 0.846153846153846, 'positive_share': 1.0}"
+S1_0.5_G3_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 0.40000000000000036, 'down_mw': 0.40000000000000036, 'negative_share': 0.15384615384615397, 'positive_share': 0.0}"
+S1_0.5_G6_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 2, 'power_mw': 100.0, 'up_mw': 10.0, 'down_mw': 10.0, 'negative_share': 1.0, 'positive_share': 1.0}"
+S1_0.5_G8_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.5_G9_容量,True,"{'scheme': 'S1', 'multiplier': 0.5, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 7.600000000000001, 'down_mw': 7.600000000000001, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.5_1_up_对偶核验,True,"[169.9999999254942, 169.9999999254942]"
+S1_0.5_1_down_对偶核验,True,"[169.9999999254942, 169.9999999254942]"
+S1_0.5_2_up_对偶核验,True,"[329.9999999580905, 329.9999999580905]"
+S1_0.5_2_down_对偶核验,True,"[329.9999999580905, 329.9999999580905]"
+S1_0.7_LP残差,True,0.0
+S1_0.7_成本加总,True,"{'scheme': 'S1', 'multiplier': 0.7, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 207803.48000000007, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 10452.8, 'down_reserve_cost_yuan': 10452.8, 'reserve_cost_yuan': 20905.6, 'reserve_payment_yuan': 21705.6, 'dco_revenue_yuan': nan, 'dco_bid_cost_yuan': nan, 'dco_profit_yuan': nan, 'profit_markup_yuan': nan, 'profit_spread_yuan': nan, 'virtual_award_mw': 0.0}"
+S1_0.7_区域需求,True,逐区域正负备用
+S1_0.7_场景网络,True,346.8856106051257
+S1_0.7_能量平衡,True,790.0
+S1_0.7_G1_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.7_G2_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 1, 'power_mw': 200.0, 'up_mw': 10.0, 'down_mw': 10.0, 'negative_share': 0.0, 'positive_share': 1.0}"
+S1_0.7_G3_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 1, 'power_mw': 200.0, 'up_mw': 4.559999999999999, 'down_mw': 4.559999999999999, 'negative_share': 1.0, 'positive_share': 0.0}"
+S1_0.7_G6_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 2, 'power_mw': 100.0, 'up_mw': 14.64, 'down_mw': 14.64, 'negative_share': 1.0, 'positive_share': 1.0}"
+S1_0.7_G8_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.7_G9_容量,True,"{'scheme': 'S1', 'multiplier': 0.7, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 10.0, 'down_mw': 10.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_0.7_1_up_对偶核验,True,"[170.0000002165325, 169.9999999254942]"
+S1_0.7_1_down_对偶核验,True,"[170.0000002165325, 169.9999999254942]"
+S1_0.7_2_up_对偶核验,True,"[340.0000001420267, 339.9999998509884]"
+S1_0.7_2_down_对偶核验,True,"[340.0000001420267, 339.9999998509884]"
+S1_1.0_LP残差,True,0.0
+S1_1.0_成本加总,True,"{'scheme': 'S1', 'multiplier': 1.0, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 217225.88000000003, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 15164.0, 'down_reserve_cost_yuan': 15164.0, 'reserve_cost_yuan': 30328.0, 'reserve_payment_yuan': 32128.0, 'dco_revenue_yuan': nan, 'dco_bid_cost_yuan': nan, 'dco_profit_yuan': nan, 'profit_markup_yuan': nan, 'profit_spread_yuan': nan, 'virtual_award_mw': 0.0}"
+S1_1.0_区域需求,True,逐区域正负备用
+S1_1.0_场景网络,True,346.8856106051257
+S1_1.0_能量平衡,True,790.0
+S1_1.0_G1_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_1.0_G2_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 1, 'power_mw': 200.0, 'up_mw': 10.8, 'down_mw': 10.8, 'negative_share': 0.0, 'positive_share': 1.0}"
+S1_1.0_G3_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 1, 'power_mw': 200.0, 'up_mw': 10.0, 'down_mw': 10.0, 'negative_share': 1.0, 'positive_share': 0.0}"
+S1_1.0_G6_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 2, 'power_mw': 100.0, 'up_mw': 20.0, 'down_mw': 20.0, 'negative_share': 1.0, 'positive_share': 1.0}"
+S1_1.0_G8_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_1.0_G9_容量,True,"{'scheme': 'S1', 'multiplier': 1.0, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 15.200000000000003, 'down_mw': 15.200000000000003, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_1倍目标复现,True,217225.88000000003
+S1_1倍V10复现,True,0.0
+S1_1倍区域价格复现,True,四项区域价格
+S1_1.0_1_up_对偶核验,True,"[180.0000001094304, 180.0000001094304]"
+S1_1.0_1_down_对偶核验,True,"[180.0000001094304, 180.0000001094304]"
+S1_1.0_2_up_对偶核验,True,"[350.0000000349246, 350.0000000349246]"
+S1_1.0_2_down_对偶核验,True,"[350.0000000349246, 350.0000000349246]"
+S1_1.5_LP残差,True,0.0
+S1_1.5_成本加总,True,"{'scheme': 'S1', 'multiplier': 1.5, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 234187.48000000007, 'energy_cost_yuan': 186947.48000000007, 'up_reserve_cost_yuan': 23620.0, 'down_reserve_cost_yuan': 23620.0, 'reserve_cost_yuan': 47240.0, 'reserve_payment_yuan': 53568.0, 'dco_revenue_yuan': nan, 'dco_bid_cost_yuan': nan, 'dco_profit_yuan': nan, 'profit_markup_yuan': nan, 'profit_spread_yuan': nan, 'virtual_award_mw': 0.0}"
+S1_1.5_区域需求,True,逐区域正负备用
+S1_1.5_场景网络,True,347.24974308470485
+S1_1.5_能量平衡,True,790.0
+S1_1.5_G1_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_1.5_G2_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 20.0, 'down_mw': 20.0, 'negative_share': 1.0, 'positive_share': 0.0}"
+S1_1.5_G3_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 11.200000000000003, 'down_mw': 11.200000000000003, 'negative_share': 0.0, 'positive_share': 1.0}"
+S1_1.5_G6_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 2, 'power_mw': 95.04000000000032, 'up_mw': 30.0, 'down_mw': 30.0, 'negative_share': 0.0, 'positive_share': 1.0}"
+S1_1.5_G8_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 1, 'power_mw': 17.15999999999974, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S1_1.5_G9_容量,True,"{'scheme': 'S1', 'multiplier': 1.5, 'area': 2, 'power_mw': 22.800000000000004, 'up_mw': 22.800000000000004, 'down_mw': 22.800000000000004, 'negative_share': 1.0, 'positive_share': 0.0}"
+S1_1.5_1_up_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S1_1.5_1_down_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S1_1.5_2_up_对偶核验,True,"[389.9999998975545, 389.9999998975545]"
+S1_1.5_2_down_对偶核验,True,"[400.00000037252903, 399.9999994994141]"
+S2_0.5_LP残差,True,0.0
+S2_0.5_成本加总,True,"{'scheme': 'S2', 'multiplier': 0.5, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 199415.84873687642, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 5033.968736876399, 'down_reserve_cost_yuan': 7484.0, 'reserve_cost_yuan': 12517.968736876399, 'reserve_payment_yuan': 13120.957601844286, 'dco_revenue_yuan': 238.75471841451923, 'dco_bid_cost_yuan': 207.56873687639828, 'dco_profit_yuan': 31.18598153812097, 'profit_markup_yuan': 23.755008927813975, 'profit_spread_yuan': 7.430972610306985, 'virtual_award_mw': 17.6}"
+S2_0.5_区域需求,True,逐区域正负备用
+S2_0.5_场景网络,True,347.1375396258011
+S2_0.5_能量平衡,True,790.0
+S2_0.5_G1_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.5_G2_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.5_G3_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 10.4, 'down_mw': 10.4, 'negative_share': 1.0, 'positive_share': 1.0}"
+S2_0.5_G6_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 2, 'power_mw': 100.0, 'up_mw': 0.0, 'down_mw': 10.0, 'negative_share': 0.0, 'positive_share': 1.0}"
+S2_0.5_G8_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.5_G9_容量,True,"{'scheme': 'S2', 'multiplier': 0.5, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 0.0, 'down_mw': 7.600000000000001, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.5_逐档利润分解,True,31.18598153812097
+S2_0.5_1_up_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S2_0.5_1_down_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S2_0.5_2_up_对偶核验,True,"[190.96350006293505, 190.96350035397336]"
+S2_0.5_2_down_对偶核验,True,"[329.9999999580905, 329.9999999580905]"
+S2_0.7_LP残差,True,0.0
+S2_0.7_成本加总,True,"{'scheme': 'S2', 'multiplier': 0.7, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 204806.90601955075, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 7265.026019550716, 'down_reserve_cost_yuan': 10644.0, 'reserve_cost_yuan': 17909.026019550714, 'reserve_payment_yuan': 19126.99006527983, 'dco_revenue_yuan': 364.8456624015308, 'dco_bid_cost_yuan': 295.2660195507165, 'dco_profit_yuan': 69.57964285081425, 'profit_markup_yuan': 32.742872867611126, 'profit_spread_yuan': 36.836769983203155, 'virtual_award_mw': 24.64}"
+S2_0.7_区域需求,True,逐区域正负备用
+S2_0.7_场景网络,True,347.1375396258011
+S2_0.7_能量平衡,True,790.0
+S2_0.7_G1_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.7_G2_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 1, 'power_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.7_G3_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 1, 'power_mw': 200.0, 'up_mw': 14.559999999999999, 'down_mw': 14.559999999999999, 'negative_share': 1.0, 'positive_share': 1.0}"
+S2_0.7_G6_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 2, 'power_mw': 100.0, 'up_mw': 0.0, 'down_mw': 14.64, 'negative_share': 0.0, 'positive_share': 1.0}"
+S2_0.7_G8_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.7_G9_容量,True,"{'scheme': 'S2', 'multiplier': 0.7, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 0.0, 'down_mw': 10.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_0.7_逐档利润分解,True,69.57964285081425
+S2_0.7_1_up_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S2_0.7_1_down_对偶核验,True,"[190.0000000023283, 190.0000000023283]"
+S2_0.7_2_up_对偶核验,True,"[211.71225904254243, 211.71225904254243]"
+S2_0.7_2_down_对偶核验,True,"[340.0000001420267, 339.9999998509884]"
+S2_1.0_LP残差,True,0.0
+S2_1.0_成本加总,True,"{'scheme': 'S2', 'multiplier': 1.0, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 213651.28372855642, 'energy_cost_yuan': 186897.88000000003, 'up_reserve_cost_yuan': 11265.403728556395, 'down_reserve_cost_yuan': 15488.0, 'reserve_cost_yuan': 26753.403728556397, 'reserve_payment_yuan': 32320.0, 'dco_revenue_yuan': 664.6020346724928, 'dco_bid_cost_yuan': 363.4037285563935, 'dco_profit_yuan': 301.1983061160992, 'profit_markup_yuan': 39.460745808679256, 'profit_spread_yuan': 261.73756030742, 'virtual_award_mw': 30.0}"
+S2_1.0_区域需求,True,逐区域正负备用
+S2_1.0_场景网络,True,347.12352870925025
+S2_1.0_能量平衡,True,790.0
+S2_1.0_G1_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 1, 'power_mw': 255.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.0_G2_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 1, 'power_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.0_G3_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 1, 'power_mw': 200.0, 'up_mw': 20.8, 'down_mw': 20.8, 'negative_share': 1.0, 'positive_share': 1.0}"
+S2_1.0_G6_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 2, 'power_mw': 100.0, 'up_mw': 5.200000000000003, 'down_mw': 20.0, 'negative_share': 1.0, 'positive_share': 1.0}"
+S2_1.0_G8_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 1, 'power_mw': 17.159999999999627, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.0_G9_容量,True,"{'scheme': 'S2', 'multiplier': 1.0, 'area': 2, 'power_mw': 17.840000000000327, 'up_mw': 0.0, 'down_mw': 15.200000000000003, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.0_逐档利润分解,True,301.1983061160992
+S2_1倍目标复现,True,213651.28372855642
+S2_1倍V10复现,True,30.0
+S2_1倍区域价格复现,True,四项区域价格
+S2_1.0_1_up_对偶核验,True,"[210.00000007916242, 210.00000007916242]"
+S2_1.0_1_down_对偶核验,True,"[210.00000007916242, 210.00000007916242]"
+S2_1.0_2_up_对偶核验,True,"[320.0000000651926, 320.0000000651926]"
+S2_1.0_2_down_对偶核验,True,"[350.0000000349246, 350.0000000349246]"
+S2_1.5_LP残差,True,0.0
+S2_1.5_成本加总,True,"{'scheme': 'S2', 'multiplier': 1.5, 'status': 'optimal', 'solver_status': 2, 'system_cost_yuan': 230452.88372855645, 'energy_cost_yuan': 186947.48000000007, 'up_reserve_cost_yuan': 19249.403728556397, 'down_reserve_cost_yuan': 24256.0, 'reserve_cost_yuan': 43505.4037285564, 'reserve_payment_yuan': 52800.0, 'dco_revenue_yuan': 706.1396618395236, 'dco_bid_cost_yuan': 363.4037285563935, 'dco_profit_yuan': 342.73593328312995, 'profit_markup_yuan': 39.460745808679256, 'profit_spread_yuan': 303.2751874744507, 'virtual_award_mw': 30.0}"
+S2_1.5_区域需求,True,逐区域正负备用
+S2_1.5_场景网络,True,346.76501289531717
+S2_1.5_能量平衡,True,790.0
+S2_1.5_G1_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 1, 'power_mw': 255.0, 'up_mw': 1.2000000000000028, 'down_mw': 1.2000000000000028, 'negative_share': 0.4615384615384626, 'positive_share': 0.4615384615384626}"
+S2_1.5_G2_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.5_G3_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 1, 'power_mw': 200.0, 'up_mw': 30.0, 'down_mw': 30.0, 'negative_share': 0.5384615384615374, 'positive_share': 0.5384615384615374}"
+S2_1.5_G6_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 2, 'power_mw': 95.04000000000032, 'up_mw': 12.800000000000004, 'down_mw': 30.0, 'negative_share': 0.859236744872264, 'positive_share': 1.0}"
+S2_1.5_G8_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 1, 'power_mw': 17.15999999999974, 'up_mw': 0.0, 'down_mw': 0.0, 'negative_share': 0.0, 'positive_share': 0.0}"
+S2_1.5_G9_容量,True,"{'scheme': 'S2', 'multiplier': 1.5, 'area': 2, 'power_mw': 22.800000000000004, 'up_mw': 10.0, 'down_mw': 22.800000000000004, 'negative_share': 0.14076325512773602, 'positive_share': 0.0}"
+S2_1.5_逐档利润分解,True,342.73593328312995
+S2_1.5_1_up_对偶核验,True,"[219.99999997206032, 219.99999997206032]"
+S2_1.5_1_down_对偶核验,True,"[219.99999997206032, 219.99999997206032]"
+S2_1.5_2_up_对偶核验,True,"[340.0000001420267, 340.0000001420267]"
+S2_1.5_2_down_对偶核验,True,"[400.00000037252903, 399.9999994994141]"
+S2_断点0.56817932_1_up_左右导数,True,"[189.99999999571378, 189.99999999571378]"
+S2_断点0.56817932_1_down_左右导数,True,"[189.99999999571378, 189.99999999571378]"
+S2_断点0.56817932_2_up_左右导数,True,"[190.96350012081197, 209.12188781287773]"
+S2_断点0.56817932_2_down_左右导数,True,"[330.00000001431374, 338.75155362362744]"
+S2_断点0.85227356_1_up_左右导数,True,"[189.99999999571378, 189.99999999571378]"
+S2_断点0.85227356_1_down_左右导数,True,"[189.99999999571378, 189.99999999571378]"
+S2_断点0.85227356_2_up_左右导数,True,"[216.21864036867254, 320.000000018891]"
+S2_断点0.85227356_2_down_左右导数,True,"[340.41614877754574, 350.0000000051593]"
+S2_断点0.96153870_1_up_左右导数,True,"[190.13871629299086, 209.9999999865593]"
+S2_断点0.96153870_1_down_左右导数,True,"[190.13871629299086, 209.9999999865593]"
+S2_断点0.96153870_2_up_左右导数,True,"[320.000000018891, 319.9999999775503]"
+S2_断点0.96153870_2_down_左右导数,True,"[350.0000000051593, 350.0000000051593]"
+S2_断点1.07500305_1_up_左右导数,True,"[210.00000002789997, 209.9999999865593]"
+S2_断点1.07500305_1_down_左右导数,True,"[210.00000002789997, 209.9999999865593]"
+S2_断点1.07500305_2_up_左右导数,True,"[320.000000018891, 319.9999999775503]"
+S2_断点1.07500305_2_down_左右导数,True,"[351.5258788618005, 360.0000000419227]"
+S2_断点1.13636169_1_up_左右导数,True,"[209.9999999865593, 210.00000002789997]"
+S2_断点1.13636169_1_down_左右导数,True,"[209.9999999865593, 210.00000002789997]"
+S2_断点1.13636169_2_up_左右导数,True,"[319.9999999775503, 329.0289861400775]"
+S2_断点1.13636169_2_down_左右导数,True,"[360.0000000419227, 378.0579722842958]"
+S2_断点1.42045593_1_up_左右导数,True,"[209.9999999865593, 209.9999999865593]"
+S2_断点1.42045593_1_down_左右导数,True,"[209.9999999865593, 209.9999999865593]"
+S2_断点1.42045593_2_up_左右导数,True,"[330.6935813353365, 340.00000000973654]"
+S2_断点1.42045593_2_down_左右导数,True,"[381.3871626748137, 399.9999999822731]"
+S2_断点1.44230652_1_up_左右导数,True,"[209.9999999865593, 219.65320932147068]"
+S2_断点1.44230652_1_down_左右导数,True,"[209.9999999865593, 219.65320932147068]"
+S2_断点1.44230652_2_up_左右导数,True,"[340.00000000973654, 340.00000000973654]"
+S2_断点1.44230652_2_down_左右导数,True,"[399.9999998995917, 400.0000000236137]"
+全部主图情景可行,True,S1和S2四个需求点

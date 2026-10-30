@@ -1,0 +1,13 @@
+{
+  "output_dir": "outputs/ch4_bandwidth_1030/bandwidth",
+  "bandwidth_gb_h": [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+  ],
+  "mode": "queued",
+  "offer_step_mw": 10.0,
+  "tolerance": 1e-05
+}

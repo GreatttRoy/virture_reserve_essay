@@ -1,0 +1,29 @@
+[
+  {
+    "figure": 12,
+    "name": "bandwidth_capacity",
+    "caption": "可申报虚拟备用容量 / MW",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_capacity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_capacity.pdf"
+    ]
+  },
+  {
+    "figure": 13,
+    "name": "bandwidth_system_cost",
+    "caption": "全系统调度成本 / 元",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 14,
+    "name": "bandwidth_dco_profit",
+    "caption": "数据中心净收益 / 元",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_dco_profit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1030/bandwidth_heatmap/bandwidth_dco_profit.pdf"
+    ]
+  }
+]

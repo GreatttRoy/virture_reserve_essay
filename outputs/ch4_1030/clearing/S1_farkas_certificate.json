@@ -15,10 +15,10 @@
     "G8": 17.159999999999627,
     "G9": 17.840000000000327
   },
-  "feasible_cut_slack": 99.2,
+  "feasible_cut_slack": 94.8,
   "status": "infeasible",
-  "proof": 0.7999999999999972,
-  "solver_reported_proof": 30.799999999999997,
+  "proof": 5.200000000000003,
+  "solver_reported_proof": 35.2,
   "ray": {
     "G1": 0.0,
     "G2": 0.0,

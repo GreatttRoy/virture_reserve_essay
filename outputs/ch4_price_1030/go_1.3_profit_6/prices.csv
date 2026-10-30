@@ -1,0 +1,5 @@
+scheme,multiplier,area,direction,demand_mw,cleared_mw,status,price
+S2,1.0,1,up,20.8,20.8,optimal,210.0
+S2,1.0,1,down,20.8,20.8,optimal,210.0
+S2,1.0,2,up,35.2,35.2,optimal,333.9635001047889
+S2,1.0,2,down,35.2,35.2,optimal,350.0

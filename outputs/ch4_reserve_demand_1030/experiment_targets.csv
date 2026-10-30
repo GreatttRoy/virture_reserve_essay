@@ -1,0 +1,14 @@
+scheme,metric,nondecreasing,first_value,last_value
+S1,system_cost_yuan,True,201649.88000000003,234187.48000000007
+S1,reserve_cost_yuan,True,14752.0,47240.0
+S1,area1_down_price,True,170.0,190.0
+S1,area1_up_price,True,170.0,190.0
+S1,area2_down_price,True,330.0,400.0
+S1,area2_up_price,True,330.0,390.0
+S2,system_cost_yuan,True,199415.84873687642,230452.88372855645
+S2,reserve_cost_yuan,True,12517.968736876399,43505.4037285564
+S2,dco_profit_yuan,True,31.18598153812097,342.73593328312995
+S2,area1_down_price,True,190.0,220.0
+S2,area1_up_price,True,190.0,220.0
+S2,area2_down_price,True,330.0,400.0
+S2,area2_up_price,True,190.96350010478892,340.0

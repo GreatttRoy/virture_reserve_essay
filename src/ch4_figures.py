@@ -23,7 +23,7 @@ def plot_results(result,first_figure=1):
         for i,v in enumerate(values):ax.annotate(f'{v:,.2f}',(i,v),xytext=(0,6 if v>=0 else -15),textcoords='offset points',ha='center',fontsize=10)
         ax.set(title=title,ylabel=ylabel);ax.grid(axis='y',alpha=.2);ax.margins(y=.22)
     f=result['finance'];fig,ax=plt.subplots(figsize=(7.5,5),layout='constrained')
-    bars(ax,f.main_bar_income,'数据中心利润对比（主实验 g=5）','数据中心利润 / 元')
+    bars(ax,f.main_bar_income,f"数据中心利润对比（g={result['parameters']['opportunity_profit_per_task']:g}元/等效任务）",'数据中心利润 / 元')
     ax.set_xticks([0,1],['方案 1\n需求响应：补偿 − 风险','方案 2\n虚拟备用：分成收入 − DCO报价成本'])
     save(fig,'dc_income_comparison','S1为需求响应净收益；S2为公式（97）分成收入减逐档中标DCO报价成本。')
     fig,axes=plt.subplots(1,3,figsize=(14,4.5),layout='constrained')
@@ -54,7 +54,7 @@ def plot_results(result,first_figure=1):
     axes[1].bar(x,risk.net_cost_saving,color=PLOT['colors'][1]);axes[1].axhline(0,color='black',lw=.8)
     axes[1].set(ylabel='方案1比较成本 − 方案2成本 / 元',title='扣DR后的成本节省')
     for ax in axes:ax.set_xticks(x,[f'{v:g}' for v in risk.risk_base]);ax.set_xlabel('风险基值 / 元/(等效任务·逾期小时)');ax.grid(axis='y',alpha=.2)
-    save(fig,'risk_sensitivity','仅第四章独立情景，保留g=5，不替换原章节风险参数。')
+    save(fig,'risk_sensitivity','第四章风险情景沿用显式机会利润配置，不替换原章节风险参数。')
     n=result['network'];util=n.groupby(['line','scheme']).utilization.max().unstack()
     fig,axes=plt.subplots(1,2,figsize=(14,4.5),layout='constrained')
     for scheme,color in zip(['S1','S2'],PLOT['colors']):axes[0].plot(util.index,util[scheme]*100,'o-',label=scheme,color=color)
@@ -71,6 +71,9 @@ def plot_results(result,first_figure=1):
 
 def write_report(r):
     out=r['output_dir'];s=r['ratios'].set_index('metric');f=r['finance'].set_index('scheme')
+    clearing=json.loads((out/'clearing/simulation_parameters.json').read_text())
+    source_load=clearing['load_mw'][9]
+    fixed_load=r['parameters']['beta'][0]
     passing=r['economy'].query('cost_target_passed and income_target_passed and dr_optimality_verified')
     network=r['network_cases'];pairs=network.pivot(index=['line','factor'],columns='scheme',values='feasible')
     rescued=int(((~pairs.S1)&pairs.S2).sum())
@@ -109,7 +112,7 @@ DR的因果执行与LP收益上界差为 {r['dr']['causal_implementation_gap']:.
 
 按本次要求，节点9火电G9各档电能量和正、负备用报价在节点6机组对应档位上各加50元/(MW·h)。区域1风电由节点3移至节点4，原始预测数据与误差幅值不变；节点3新增G3火电，电能量、备用报价、初始出力及物理上限均复制节点2机组，且在两方案均参加普通备用。G9的初始出力50 MW仍为实验假设，出力范围0—500 MW、单时段爬坡100 MW沿用现有机组的算例参数。区域正、负备用需求分别为风电预测出力的0.8倍；风电误差区间仍为预测值的±10%，并非同步扩大至±80%。
 
-节点10基线功率30 MW中含迁出侧固定功耗β=10 MW；按第二章功耗映射，仅20 MW可由任务暂停削减。完整LP及Benders均施加此上限，第三章输出的三档30 MW报价曲线本身不变。未实施该限制的初次试算中标30 MW但违反可削减功率检查，不作为有效出清结果；节点与原始数据中心功率曲线存在尺度映射的局限。
+节点10基线功率{source_load:g} MW中含迁出侧固定功耗β={fixed_load:g} MW；按第二章功耗映射，可由任务暂停削减的上限为{source_load-fixed_load:g} MW。完整LP及Benders均施加此上限。节点负荷与原始数据中心功率曲线存在尺度映射的局限，主实验报价容量与物理可削减容量分别检查。
 
 `clearing/reserve_segments.csv` 同时保留 `offered_mw` 原始报价档宽与 `network_deliverable_mw` 在当前基准出力下受机组上下限约束后的档宽；区域备用供给曲线按后者绘制。它是固定基准出力的容量诊断，不是重新联合优化后的边际成本曲线。V10第三档因节点可削减上限不计入当前可交付供给；原始完整报价曲线仍单独展示。
 

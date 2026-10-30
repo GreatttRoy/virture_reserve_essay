@@ -1,0 +1,19 @@
+{
+  "full_notebook_completed": true,
+  "original_model_markdown_unchanged": true,
+  "sensitivity_cells": 55,
+  "sensitivity_checks": 1206,
+  "sensitivity_all_passed": true,
+  "unit_scaling_checks": 25,
+  "unit_scaling_max_error": 7.911893362688716e-12,
+  "chapter2_compatibility": {
+    "alpha1": {
+      "checks": 49,
+      "passed": true
+    },
+    "alpha001_narrow": {
+      "checks": 49,
+      "passed": true
+    }
+  }
+}

@@ -67,7 +67,7 @@
     "virtual_fixed_load_mw": 10.0,
     "g9_initial_power_mw": 50.0,
     "g9_bid_adder_yuan": 10.0,
-    "reserve_demand_wind_factor": 0.7,
+    "reserve_demand_wind_factor": 0.8,
     "reserve_resource_sets": {
       "S1": {
         "ordinary_thermal": [

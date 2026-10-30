@@ -1,0 +1,74 @@
+[
+  {
+    "figure": 15,
+    "name": "immediate_system_cost_yuan",
+    "caption": "当小时执行：系统调度成本；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_system_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_system_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 16,
+    "name": "immediate_up_reserve_cost_yuan",
+    "caption": "当小时执行：正备用出清成本；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_up_reserve_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_up_reserve_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 17,
+    "name": "immediate_dco_profit_yuan",
+    "caption": "当小时执行：数据中心利润；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_dco_profit_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_dco_profit_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 18,
+    "name": "queued_system_cost_yuan",
+    "caption": "允许排队：系统调度成本；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_system_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_system_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 19,
+    "name": "queued_up_reserve_cost_yuan",
+    "caption": "允许排队：正备用出清成本；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_up_reserve_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_up_reserve_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 20,
+    "name": "queued_dco_profit_yuan",
+    "caption": "允许排队：数据中心利润；灰色为截止不可行",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_dco_profit_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_dco_profit_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 21,
+    "name": "immediate_extrema_curves",
+    "caption": "当小时执行成本最大/最小点的V10报价及两区域正备用出清曲线",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_extrema_curves.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/immediate_extrema_curves.pdf"
+    ]
+  },
+  {
+    "figure": 22,
+    "name": "queued_extrema_curves",
+    "caption": "允许排队成本最大/最小点的V10报价及两区域正备用出清曲线",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_extrema_curves.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/prior_sections/arrival/queued_extrema_curves.pdf"
+    ]
+  }
+]

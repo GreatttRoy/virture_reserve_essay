@@ -1,0 +1,2 @@
+scheme,resource,award_mw,chosen_negative_deviation,min_negative_deviation,max_negative_deviation,comparison
+S2,V10,30.0,0.0,0.0,1.0,固定全部机组基准出力及每个资源中标档位，仅优化偏差参与系数；不改变主方案出清结果

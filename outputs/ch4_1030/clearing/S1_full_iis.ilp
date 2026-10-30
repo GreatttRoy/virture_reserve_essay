@@ -1,0 +1,18 @@
+\ Model S1_extensive_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x3b41e3dfa54fe8a9
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq8_ramp_down_G2: - p[G2] <= -200
+ eq8_ramp_down_G3: - p[G3] <= -200
+ eq2_balance: p[G1] + p[G2] + p[G3] + p[G6] + p[G8] + p[G9] = 770.56
+ eq10_tie_schedule: - p[G6] - p[G9] = -117.84
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G9] free
+End

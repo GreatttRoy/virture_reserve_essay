@@ -1,0 +1,1516 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "当前源文件未被本轮修改_【1029】数据中心建模和虚拟备用报量报价.ipynb",
+      "passed": true
+    },
+    {
+      "check": "当前源文件未被本轮修改_纯出清模型验证.ipynb",
+      "passed": true
+    },
+    {
+      "check": "18个方案情景全部保留",
+      "passed": true
+    },
+    {
+      "check": "不可行保留空值",
+      "passed": true
+    },
+    {
+      "check": "原有Markdown逐单元完整",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.5_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_0.7_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.0_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G2_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S1_1.5_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_up_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_down_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_独立利润",
+      "passed": true
+    },
+    {
+      "check": "S2_0.5_逐档利润恒等式",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_up_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_down_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_独立利润",
+      "passed": true
+    },
+    {
+      "check": "S2_0.7_逐档利润恒等式",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_up_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_down_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_独立利润",
+      "passed": true
+    },
+    {
+      "check": "S2_1.0_逐档利润恒等式",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_独立能量费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_up_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_独立备用费用",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_G1_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_G3_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_G6_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_G8_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_G9_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_down_V10_逐段容量",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_统一价支付",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_0_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_0_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_0_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_1_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_1_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_1_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_2_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_2_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_2_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_3_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_3_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_3_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_4_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_4_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_4_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_基准联络计划",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_5_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_5_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_5_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_6_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_6_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_6_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_7_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_7_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_7_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_8_响应能量平衡",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_8_节点相角潮流",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_8_线路安全",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_独立利润",
+      "passed": true
+    },
+    {
+      "check": "S2_1.5_逐档利润恒等式",
+      "passed": true
+    },
+    {
+      "check": "全部图号连续",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s2_quantity_price_steps.png",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s2_quantity_price_steps.pdf",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s1_system_cost.png",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s1_system_cost.pdf",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s2_system_cost.png",
+      "passed": true
+    },
+    {
+      "check": "图件非空_s2_system_cost.pdf",
+      "passed": true
+    },
+    {
+      "check": "执行完整",
+      "passed": true
+    },
+    {
+      "check": "全部代码单元有执行记录",
+      "passed": true
+    },
+    {
+      "check": "笔记本无错误输出",
+      "passed": true
+    },
+    {
+      "check": "6.2.4展示三幅图",
+      "passed": true
+    },
+    {
+      "check": "计算代码与执行清单一致",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "notebook_sha256": "f4f21fcaea3750ada6ecb0747ecd6392f6c56a858a6e38cb3c45bb481b8c42cf",
+  "source_code_sha256": "660e763996470cdc6d716abafecb9c807f51889dbd00529fcfcdb471f2f702de"
+}

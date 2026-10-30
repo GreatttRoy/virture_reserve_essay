@@ -1,0 +1,10 @@
+[
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_up_reserve_curves.png",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_up_reserve_curves.pdf",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_down_reserve_curves.png",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_down_reserve_curves.pdf",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_cost_comparison.png",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/regional_cost_comparison.pdf",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/benders_convergence.png",
+  "outputs/ch4_bandwidth_2000/ablation/clearing/benders_convergence.pdf"
+]

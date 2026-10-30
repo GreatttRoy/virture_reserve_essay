@@ -1,0 +1,5 @@
+formula_id,execution_relation,authority,implementation,verification
+22 / 实验配套可交付规则,配套支撑容量不超申报；配套基准出力+支撑<=500MW,原容量约束与用户确认的配套余量规则,compute_case,配套容量与出力余量
+34—38,DCO相邻成本差不变；GO按替代机组自身曲线重建；联合价=DCO+GO+固定利润,原式及用户确认的替换报价,case_inputs / build_offers,联合报价与GO逐档回算
+46 / 97,按实际中标与成本贡献分成；净收益=分成收入-中标DCO报价成本,原式,settle_dco / compute_case,分成守恒与相邻收益归因
+实验身份规则,每点独立单台退出普通/配套备用，仍保留电能量；替代配套不参与普通备用,用户确认,case_inputs / select_reserve_sets,单台退出、输入不变与身份互斥

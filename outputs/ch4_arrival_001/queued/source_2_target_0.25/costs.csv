@@ -1,0 +1,5 @@
+mode,migration_tasks,migration_gb,reserve_mw,admission_ratio,baseline_admission_ratio,additional_rejected,opportunity_source,opportunity_target,opportunity_cost,migration_source,migration_target,migration_cost,risk_cost,dco_cost,generator_cost,total_cost,final_hour,max_total_balance,cvar_independent_error,peak_generator_diagnostic_mw
+queued,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33,4.0745362639427185e-10,2.9103830456733704e-11,0.0
+queued,1000.0,1000.0,10.0,1.0,1.0,0.0,0.0,0.0,0.0,8.0,8.0,16.0,0.0,16.0,1500.0,1516.0,33,4.0745362639427185e-10,2.9103830456733704e-11,10.0
+queued,2000.0,2000.0,20.0,1.0,1.0,0.0,0.0,0.0,0.0,16.0,16.0,32.0,0.0,32.0,3100.0,3132.0,33,4.0745362639427185e-10,2.9103830456733704e-11,20.0
+queued,3000.0,3000.0,30.0,1.0,1.0,0.0,0.0,0.0,0.0,24.0,24.0,48.0,0.0,48.0,4900.0,4948.0,33,4.0745362639427185e-10,2.9103830456733704e-11,30.0

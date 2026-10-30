@@ -1,0 +1,12 @@
+\ Model S2_without_G9_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xeeaa5811fa3e0020
+Minimize
+ 
+Subject To
+ eq45_no_virtual_down_V10: r[V10,down] = 0
+ eq1112_requirement_2_down: r[G6,down] + r[V10,down] >= 35.2
+Bounds
+ -infinity <= r[G6,down] <= 30
+ r[V10,down] free
+End

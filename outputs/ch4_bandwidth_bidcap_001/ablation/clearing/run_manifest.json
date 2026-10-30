@@ -1,0 +1,16 @@
+{
+  "python_executable": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi_version": [
+    13,
+    0,
+    1
+  ],
+  "common_input_sha256": "b03377eecdf9cf86c680f09a38e106114e54136e2d60c5e449af5a2de48b0a49",
+  "all_validation_checks_passed": true,
+  "benders_iterations": {
+    "S1": 2,
+    "S2": 2
+  },
+  "scenario_count_per_scheme": 9,
+  "output_directory": "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing"
+}

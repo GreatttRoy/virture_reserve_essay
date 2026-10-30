@@ -1,0 +1,3 @@
+scheme,total_cost,energy_cost,up_reserve_cost,down_reserve_cost,virtual_award_mw,virtual_deficit_participation,common_input_sha256,virtual_switch
+S1,217225.88000000003,186897.88,15164.0,15164.0,0.0,0.0,b03377eecdf9cf86c680f09a38e106114e54136e2d60c5e449af5a2de48b0a49,0
+S2,213651.28372855642,186897.88,11265.403728556394,15488.0,30.0,0.0,b03377eecdf9cf86c680f09a38e106114e54136e2d60c5e449af5a2de48b0a49,1

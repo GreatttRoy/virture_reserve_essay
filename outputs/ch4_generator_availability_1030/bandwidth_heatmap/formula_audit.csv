@@ -1,0 +1,7 @@
+formula_id,execution_relation,implementation,units
+1—2,sΣy≤B；S=sΣyΔt,compute_max_reserve；simulate_policy,GB/h，GB
+7、9—15,功率逆映射和逐批次队列守恒；统一任务标定,load_inputs；simulate_policy,MW，任务，任务/h
+18—24,物理容量；G2配套容量随纵轴上限变化,compute_max_reserve,MW
+28—38,机会/风险/迁移成本，相邻累计成本差形成增量报价,compute_offer_curve；build_offers,元，元/(MW·h)
+46、97,按成本贡献分成；按实际中标档扣DCO报价成本,settle_dco,元
+第四章目标与容量约束,动态V10档数和上限；电能量/正负备用联合优化,add_recourse；compute_bandwidth_case,MW，元

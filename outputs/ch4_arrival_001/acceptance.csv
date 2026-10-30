@@ -1,0 +1,2004 @@
+check,passed,evidence,mode,source_scale,target_scale
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.25]",immediate,0.25,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.25,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.25,0.25
+容量LP约束满足,True,0.0,immediate,0.25,0.25
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,immediate,0.25,0.25
+容量不超过带宽与报量和节点限制,True,27.871631309333097,immediate,0.25,0.25
+零容量和空报价对应,True,3,immediate,0.25,0.25
+电能量与正负备用分项还原系统目标,True,213590.00722166564,immediate,0.25,0.25
+网络九场景安全,True,347.12352870925025,immediate,0.25,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.25,0.25
+实际中标G2配套容量及出力余量,True,27.871631309333097,immediate,0.25,0.25
+中标不超过申报容量,True,27.871631309333097,immediate,0.25,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.25,0.25
+CVaR独立排序复核,True,0.0,immediate,0.25,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,0.25,0.25
+0GB任务守恒,True,0.0,immediate,0.25,0.25
+0GB逐层守恒,True,独立批次残差,immediate,0.25,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,0.25,0.25
+0GB尾部清空,True,23,immediate,0.25,0.25
+0GB目标名义预测截止,True,0.0,immediate,0.25,0.25
+1000GB任务守恒,True,1.4551915228366852e-11,immediate,0.25,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,0.25,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,0.25,0.25
+1000GB尾部清空,True,23,immediate,0.25,0.25
+1000GB目标名义预测截止,True,0.0,immediate,0.25,0.25
+2000GB任务守恒,True,1.4551915228366852e-11,immediate,0.25,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,0.25,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,0.25,0.25
+2000GB尾部清空,True,23,immediate,0.25,0.25
+2000GB目标名义预测截止,True,0.0,immediate,0.25,0.25
+2787.16GB任务守恒,True,2.9103830456733704e-11,immediate,0.25,0.25
+2787.16GB逐层守恒,True,独立批次残差,immediate,0.25,0.25
+2787.16GB处理能力及非负,True,逐小时审计,immediate,0.25,0.25
+2787.16GB尾部清空,True,23,immediate,0.25,0.25
+2787.16GB目标名义预测截止,True,0.0,immediate,0.25,0.25
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.5]",immediate,0.25,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.25,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.25,0.5
+容量LP约束满足,True,0.0,immediate,0.25,0.5
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,immediate,0.25,0.5
+容量不超过带宽与报量和节点限制,True,27.871631309333097,immediate,0.25,0.5
+零容量和空报价对应,True,3,immediate,0.25,0.5
+电能量与正负备用分项还原系统目标,True,213590.00722166564,immediate,0.25,0.5
+网络九场景安全,True,347.12352870925025,immediate,0.25,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.25,0.5
+实际中标G2配套容量及出力余量,True,27.871631309333097,immediate,0.25,0.5
+中标不超过申报容量,True,27.871631309333097,immediate,0.25,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.25,0.5
+CVaR独立排序复核,True,0.0,immediate,0.25,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,0.25,0.5
+0GB任务守恒,True,0.0,immediate,0.25,0.5
+0GB逐层守恒,True,独立批次残差,immediate,0.25,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,0.25,0.5
+0GB尾部清空,True,23,immediate,0.25,0.5
+0GB目标名义预测截止,True,0.0,immediate,0.25,0.5
+1000GB任务守恒,True,0.0,immediate,0.25,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,0.25,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,0.25,0.5
+1000GB尾部清空,True,23,immediate,0.25,0.5
+1000GB目标名义预测截止,True,0.0,immediate,0.25,0.5
+2000GB任务守恒,True,2.9103830456733704e-11,immediate,0.25,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,0.25,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,0.25,0.5
+2000GB尾部清空,True,23,immediate,0.25,0.5
+2000GB目标名义预测截止,True,0.0,immediate,0.25,0.5
+2787.16GB任务守恒,True,2.9103830456733704e-11,immediate,0.25,0.5
+2787.16GB逐层守恒,True,独立批次残差,immediate,0.25,0.5
+2787.16GB处理能力及非负,True,逐小时审计,immediate,0.25,0.5
+2787.16GB尾部清空,True,23,immediate,0.25,0.5
+2787.16GB目标名义预测截止,True,0.0,immediate,0.25,0.5
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.75]",immediate,0.25,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.25,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.25,0.75
+容量LP约束满足,True,0.0,immediate,0.25,0.75
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,immediate,0.25,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.25,0.75
+零容量和空报价对应,True,0,immediate,0.25,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.25,0.75
+网络九场景安全,True,347.12352870925025,immediate,0.25,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.25,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.25,0.75
+中标不超过申报容量,True,0.0,immediate,0.25,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.25,0.75
+CVaR独立排序复核,True,0.0,immediate,0.25,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,0.25,0.75
+0GB任务守恒,True,5.820766091346741e-11,immediate,0.25,0.75
+0GB逐层守恒,True,独立批次残差,immediate,0.25,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,0.25,0.75
+0GB尾部清空,True,23,immediate,0.25,0.75
+0GB目标名义预测截止,True,0.0,immediate,0.25,0.75
+到达曲线和全部样本等比例放缩,True,"[0.25, 1.0]",immediate,0.25,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.25,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,0.25,1.0
+容量LP约束满足,True,0.0,immediate,0.25,1.0
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,immediate,0.25,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.25,1.0
+零容量和空报价对应,True,0,immediate,0.25,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.25,1.0
+网络九场景安全,True,347.12352870925025,immediate,0.25,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.25,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.25,1.0
+中标不超过申报容量,True,0.0,immediate,0.25,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.25,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,immediate,0.25,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,0.25,1.0
+0GB任务守恒,True,1.1641532182693481e-10,immediate,0.25,1.0
+0GB逐层守恒,True,独立批次残差,immediate,0.25,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,0.25,1.0
+0GB尾部清空,True,23,immediate,0.25,1.0
+0GB目标名义预测截止,True,0.0,immediate,0.25,1.0
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.25]",immediate,0.5,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.5,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.5,0.25
+容量LP约束满足,True,0.0,immediate,0.5,0.25
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,immediate,0.5,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,0.5,0.25
+零容量和空报价对应,True,3,immediate,0.5,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,0.5,0.25
+网络九场景安全,True,347.12352870925025,immediate,0.5,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.5,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,0.5,0.25
+中标不超过申报容量,True,30.0,immediate,0.5,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.5,0.25
+CVaR独立排序复核,True,0.0,immediate,0.5,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,0.5,0.25
+0GB任务守恒,True,0.0,immediate,0.5,0.25
+0GB逐层守恒,True,独立批次残差,immediate,0.5,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,0.5,0.25
+0GB尾部清空,True,23,immediate,0.5,0.25
+0GB目标名义预测截止,True,0.0,immediate,0.5,0.25
+1000GB任务守恒,True,0.0,immediate,0.5,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,0.5,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.25
+1000GB尾部清空,True,23,immediate,0.5,0.25
+1000GB目标名义预测截止,True,0.0,immediate,0.5,0.25
+2000GB任务守恒,True,0.0,immediate,0.5,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,0.5,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.25
+2000GB尾部清空,True,23,immediate,0.5,0.25
+2000GB目标名义预测截止,True,0.0,immediate,0.5,0.25
+3000GB任务守恒,True,2.9103830456733704e-11,immediate,0.5,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,0.5,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.25
+3000GB尾部清空,True,23,immediate,0.5,0.25
+3000GB目标名义预测截止,True,0.0,immediate,0.5,0.25
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.5]",immediate,0.5,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.5,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.5,0.5
+容量LP约束满足,True,0.0,immediate,0.5,0.5
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,immediate,0.5,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,0.5,0.5
+零容量和空报价对应,True,3,immediate,0.5,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,0.5,0.5
+网络九场景安全,True,347.12352870925025,immediate,0.5,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.5,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,0.5,0.5
+中标不超过申报容量,True,30.0,immediate,0.5,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.5,0.5
+CVaR独立排序复核,True,0.0,immediate,0.5,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,0.5,0.5
+0GB任务守恒,True,0.0,immediate,0.5,0.5
+0GB逐层守恒,True,独立批次残差,immediate,0.5,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,0.5,0.5
+0GB尾部清空,True,23,immediate,0.5,0.5
+0GB目标名义预测截止,True,0.0,immediate,0.5,0.5
+1000GB任务守恒,True,0.0,immediate,0.5,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,0.5,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.5
+1000GB尾部清空,True,23,immediate,0.5,0.5
+1000GB目标名义预测截止,True,0.0,immediate,0.5,0.5
+2000GB任务守恒,True,2.9103830456733704e-11,immediate,0.5,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,0.5,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.5
+2000GB尾部清空,True,23,immediate,0.5,0.5
+2000GB目标名义预测截止,True,0.0,immediate,0.5,0.5
+3000GB任务守恒,True,2.9103830456733704e-11,immediate,0.5,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,0.5,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,0.5,0.5
+3000GB尾部清空,True,23,immediate,0.5,0.5
+3000GB目标名义预测截止,True,0.0,immediate,0.5,0.5
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.75]",immediate,0.5,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.5,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.5,0.75
+容量LP约束满足,True,0.0,immediate,0.5,0.75
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,immediate,0.5,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.5,0.75
+零容量和空报价对应,True,0,immediate,0.5,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.5,0.75
+网络九场景安全,True,347.12352870925025,immediate,0.5,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.5,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.5,0.75
+中标不超过申报容量,True,0.0,immediate,0.5,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.5,0.75
+CVaR独立排序复核,True,0.0,immediate,0.5,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,0.5,0.75
+0GB任务守恒,True,1.1641532182693481e-10,immediate,0.5,0.75
+0GB逐层守恒,True,独立批次残差,immediate,0.5,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,0.5,0.75
+0GB尾部清空,True,23,immediate,0.5,0.75
+0GB目标名义预测截止,True,0.0,immediate,0.5,0.75
+到达曲线和全部样本等比例放缩,True,"[0.5, 1.0]",immediate,0.5,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.5,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,0.5,1.0
+容量LP约束满足,True,0.0,immediate,0.5,1.0
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,immediate,0.5,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.5,1.0
+零容量和空报价对应,True,0,immediate,0.5,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.5,1.0
+网络九场景安全,True,347.12352870925025,immediate,0.5,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.5,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.5,1.0
+中标不超过申报容量,True,0.0,immediate,0.5,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.5,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,immediate,0.5,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,0.5,1.0
+0GB任务守恒,True,1.1641532182693481e-10,immediate,0.5,1.0
+0GB逐层守恒,True,独立批次残差,immediate,0.5,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,0.5,1.0
+0GB尾部清空,True,23,immediate,0.5,1.0
+0GB目标名义预测截止,True,0.0,immediate,0.5,1.0
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.25]",immediate,0.75,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.75,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.75,0.25
+容量LP约束满足,True,0.0,immediate,0.75,0.25
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,immediate,0.75,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,0.75,0.25
+零容量和空报价对应,True,3,immediate,0.75,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,0.75,0.25
+网络九场景安全,True,347.12352870925025,immediate,0.75,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.75,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,0.75,0.25
+中标不超过申报容量,True,30.0,immediate,0.75,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.75,0.25
+CVaR独立排序复核,True,0.0,immediate,0.75,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,0.75,0.25
+0GB任务守恒,True,0.0,immediate,0.75,0.25
+0GB逐层守恒,True,独立批次残差,immediate,0.75,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,0.75,0.25
+0GB尾部清空,True,23,immediate,0.75,0.25
+0GB目标名义预测截止,True,0.0,immediate,0.75,0.25
+1000GB任务守恒,True,2.9103830456733704e-11,immediate,0.75,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,0.75,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.25
+1000GB尾部清空,True,23,immediate,0.75,0.25
+1000GB目标名义预测截止,True,0.0,immediate,0.75,0.25
+2000GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,0.75,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.25
+2000GB尾部清空,True,23,immediate,0.75,0.25
+2000GB目标名义预测截止,True,0.0,immediate,0.75,0.25
+3000GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,0.75,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.25
+3000GB尾部清空,True,23,immediate,0.75,0.25
+3000GB目标名义预测截止,True,0.0,immediate,0.75,0.25
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.5]",immediate,0.75,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.75,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.75,0.5
+容量LP约束满足,True,0.0,immediate,0.75,0.5
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,immediate,0.75,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,0.75,0.5
+零容量和空报价对应,True,3,immediate,0.75,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,0.75,0.5
+网络九场景安全,True,347.12352870925025,immediate,0.75,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.75,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,0.75,0.5
+中标不超过申报容量,True,30.0,immediate,0.75,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.75,0.5
+CVaR独立排序复核,True,0.0,immediate,0.75,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,0.75,0.5
+0GB任务守恒,True,0.0,immediate,0.75,0.5
+0GB逐层守恒,True,独立批次残差,immediate,0.75,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,0.75,0.5
+0GB尾部清空,True,23,immediate,0.75,0.5
+0GB目标名义预测截止,True,0.0,immediate,0.75,0.5
+1000GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,0.75,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.5
+1000GB尾部清空,True,23,immediate,0.75,0.5
+1000GB目标名义预测截止,True,0.0,immediate,0.75,0.5
+2000GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,0.75,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.5
+2000GB尾部清空,True,23,immediate,0.75,0.5
+2000GB目标名义预测截止,True,0.0,immediate,0.75,0.5
+3000GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,0.75,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,0.75,0.5
+3000GB尾部清空,True,23,immediate,0.75,0.5
+3000GB目标名义预测截止,True,0.0,immediate,0.75,0.5
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.75]",immediate,0.75,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.75,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,0.75,0.75
+容量LP约束满足,True,0.0,immediate,0.75,0.75
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,immediate,0.75,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.75,0.75
+零容量和空报价对应,True,0,immediate,0.75,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.75,0.75
+网络九场景安全,True,347.12352870925025,immediate,0.75,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.75,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.75,0.75
+中标不超过申报容量,True,0.0,immediate,0.75,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.75,0.75
+CVaR独立排序复核,True,0.0,immediate,0.75,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,0.75,0.75
+0GB任务守恒,True,5.820766091346741e-11,immediate,0.75,0.75
+0GB逐层守恒,True,独立批次残差,immediate,0.75,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,0.75,0.75
+0GB尾部清空,True,23,immediate,0.75,0.75
+0GB目标名义预测截止,True,0.0,immediate,0.75,0.75
+到达曲线和全部样本等比例放缩,True,"[0.75, 1.0]",immediate,0.75,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,0.75,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,0.75,1.0
+容量LP约束满足,True,0.0,immediate,0.75,1.0
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,immediate,0.75,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,0.75,1.0
+零容量和空报价对应,True,0,immediate,0.75,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,0.75,1.0
+网络九场景安全,True,347.12352870925025,immediate,0.75,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,0.75,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,0.75,1.0
+中标不超过申报容量,True,0.0,immediate,0.75,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,0.75,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,immediate,0.75,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,0.75,1.0
+0GB任务守恒,True,1.1641532182693481e-10,immediate,0.75,1.0
+0GB逐层守恒,True,独立批次残差,immediate,0.75,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,0.75,1.0
+0GB尾部清空,True,23,immediate,0.75,1.0
+0GB目标名义预测截止,True,0.0,immediate,0.75,1.0
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.25]",immediate,1.0,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.0,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.0,0.25
+容量LP约束满足,True,0.0,immediate,1.0,0.25
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,immediate,1.0,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.0,0.25
+零容量和空报价对应,True,3,immediate,1.0,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.0,0.25
+网络九场景安全,True,347.12352870925025,immediate,1.0,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.0,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.0,0.25
+中标不超过申报容量,True,30.0,immediate,1.0,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.0,0.25
+CVaR独立排序复核,True,0.0,immediate,1.0,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,1.0,0.25
+0GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.25
+0GB逐层守恒,True,独立批次残差,immediate,1.0,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,1.0,0.25
+0GB尾部清空,True,23,immediate,1.0,0.25
+0GB目标名义预测截止,True,0.0,immediate,1.0,0.25
+1000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,1.0,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.25
+1000GB尾部清空,True,23,immediate,1.0,0.25
+1000GB目标名义预测截止,True,0.0,immediate,1.0,0.25
+2000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,1.0,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.25
+2000GB尾部清空,True,23,immediate,1.0,0.25
+2000GB目标名义预测截止,True,0.0,immediate,1.0,0.25
+3000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,1.0,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.25
+3000GB尾部清空,True,23,immediate,1.0,0.25
+3000GB目标名义预测截止,True,0.0,immediate,1.0,0.25
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.5]",immediate,1.0,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.0,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.0,0.5
+容量LP约束满足,True,0.0,immediate,1.0,0.5
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,immediate,1.0,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.0,0.5
+零容量和空报价对应,True,3,immediate,1.0,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.0,0.5
+网络九场景安全,True,347.12352870925025,immediate,1.0,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.0,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.0,0.5
+中标不超过申报容量,True,30.0,immediate,1.0,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.0,0.5
+CVaR独立排序复核,True,0.0,immediate,1.0,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,1.0,0.5
+0GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.5
+0GB逐层守恒,True,独立批次残差,immediate,1.0,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,1.0,0.5
+0GB尾部清空,True,23,immediate,1.0,0.5
+0GB目标名义预测截止,True,0.0,immediate,1.0,0.5
+1000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,1.0,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.5
+1000GB尾部清空,True,23,immediate,1.0,0.5
+1000GB目标名义预测截止,True,0.0,immediate,1.0,0.5
+2000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,1.0,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.5
+2000GB尾部清空,True,23,immediate,1.0,0.5
+2000GB目标名义预测截止,True,0.0,immediate,1.0,0.5
+3000GB任务守恒,True,5.820766091346741e-11,immediate,1.0,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,1.0,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,1.0,0.5
+3000GB尾部清空,True,23,immediate,1.0,0.5
+3000GB目标名义预测截止,True,0.0,immediate,1.0,0.5
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.75]",immediate,1.0,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.0,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.0,0.75
+容量LP约束满足,True,0.0,immediate,1.0,0.75
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,immediate,1.0,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.0,0.75
+零容量和空报价对应,True,0,immediate,1.0,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.0,0.75
+网络九场景安全,True,347.12352870925025,immediate,1.0,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.0,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.0,0.75
+中标不超过申报容量,True,0.0,immediate,1.0,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.0,0.75
+CVaR独立排序复核,True,0.0,immediate,1.0,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,1.0,0.75
+0GB任务守恒,True,1.1641532182693481e-10,immediate,1.0,0.75
+0GB逐层守恒,True,独立批次残差,immediate,1.0,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,1.0,0.75
+0GB尾部清空,True,23,immediate,1.0,0.75
+0GB目标名义预测截止,True,0.0,immediate,1.0,0.75
+到达曲线和全部样本等比例放缩,True,"[1.0, 1.0]",immediate,1.0,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.0,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,1.0,1.0
+容量LP约束满足,True,0.0,immediate,1.0,1.0
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,immediate,1.0,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.0,1.0
+零容量和空报价对应,True,0,immediate,1.0,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.0,1.0
+网络九场景安全,True,347.12352870925025,immediate,1.0,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.0,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.0,1.0
+中标不超过申报容量,True,0.0,immediate,1.0,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.0,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,immediate,1.0,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,1.0,1.0
+0GB任务守恒,True,1.7462298274040222e-10,immediate,1.0,1.0
+0GB逐层守恒,True,独立批次残差,immediate,1.0,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,1.0,1.0
+0GB尾部清空,True,23,immediate,1.0,1.0
+0GB目标名义预测截止,True,0.0,immediate,1.0,1.0
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.25]",immediate,1.25,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.25,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.25,0.25
+容量LP约束满足,True,0.0,immediate,1.25,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.25,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.25,0.25
+零容量和空报价对应,True,3,immediate,1.25,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.25,0.25
+网络九场景安全,True,347.12352870925025,immediate,1.25,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.25,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.25,0.25
+中标不超过申报容量,True,30.0,immediate,1.25,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.25,0.25
+CVaR独立排序复核,True,0.0,immediate,1.25,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,1.25,0.25
+0GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.25
+0GB逐层守恒,True,独立批次残差,immediate,1.25,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,1.25,0.25
+0GB尾部清空,True,24,immediate,1.25,0.25
+0GB目标名义预测截止,True,0.0,immediate,1.25,0.25
+1000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,1.25,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.25
+1000GB尾部清空,True,24,immediate,1.25,0.25
+1000GB目标名义预测截止,True,0.0,immediate,1.25,0.25
+2000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,1.25,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.25
+2000GB尾部清空,True,24,immediate,1.25,0.25
+2000GB目标名义预测截止,True,0.0,immediate,1.25,0.25
+3000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,1.25,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.25
+3000GB尾部清空,True,24,immediate,1.25,0.25
+3000GB目标名义预测截止,True,0.0,immediate,1.25,0.25
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.5]",immediate,1.25,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.25,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.25,0.5
+容量LP约束满足,True,0.0,immediate,1.25,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.25,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.25,0.5
+零容量和空报价对应,True,3,immediate,1.25,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.25,0.5
+网络九场景安全,True,347.12352870925025,immediate,1.25,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.25,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.25,0.5
+中标不超过申报容量,True,30.0,immediate,1.25,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.25,0.5
+CVaR独立排序复核,True,0.0,immediate,1.25,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,1.25,0.5
+0GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.5
+0GB逐层守恒,True,独立批次残差,immediate,1.25,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,1.25,0.5
+0GB尾部清空,True,24,immediate,1.25,0.5
+0GB目标名义预测截止,True,0.0,immediate,1.25,0.5
+1000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,1.25,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.5
+1000GB尾部清空,True,24,immediate,1.25,0.5
+1000GB目标名义预测截止,True,0.0,immediate,1.25,0.5
+2000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,1.25,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.5
+2000GB尾部清空,True,24,immediate,1.25,0.5
+2000GB目标名义预测截止,True,0.0,immediate,1.25,0.5
+3000GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,1.25,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,1.25,0.5
+3000GB尾部清空,True,24,immediate,1.25,0.5
+3000GB目标名义预测截止,True,0.0,immediate,1.25,0.5
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.75]",immediate,1.25,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.25,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.25,0.75
+容量LP约束满足,True,0.0,immediate,1.25,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.25,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.25,0.75
+零容量和空报价对应,True,0,immediate,1.25,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.25,0.75
+网络九场景安全,True,347.12352870925025,immediate,1.25,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.25,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.25,0.75
+中标不超过申报容量,True,0.0,immediate,1.25,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.25,0.75
+CVaR独立排序复核,True,0.0,immediate,1.25,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,1.25,0.75
+0GB任务守恒,True,2.3283064365386963e-10,immediate,1.25,0.75
+0GB逐层守恒,True,独立批次残差,immediate,1.25,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,1.25,0.75
+0GB尾部清空,True,24,immediate,1.25,0.75
+0GB目标名义预测截止,True,0.0,immediate,1.25,0.75
+到达曲线和全部样本等比例放缩,True,"[1.25, 1.0]",immediate,1.25,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.25,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,1.25,1.0
+容量LP约束满足,True,0.0,immediate,1.25,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.25,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.25,1.0
+零容量和空报价对应,True,0,immediate,1.25,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.25,1.0
+网络九场景安全,True,347.12352870925025,immediate,1.25,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.25,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.25,1.0
+中标不超过申报容量,True,0.0,immediate,1.25,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.25,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,immediate,1.25,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,1.25,1.0
+0GB任务守恒,True,2.9103830456733704e-10,immediate,1.25,1.0
+0GB逐层守恒,True,独立批次残差,immediate,1.25,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,1.25,1.0
+0GB尾部清空,True,24,immediate,1.25,1.0
+0GB目标名义预测截止,True,0.0,immediate,1.25,1.0
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.25]",immediate,1.5,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.5,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.5,0.25
+容量LP约束满足,True,0.0,immediate,1.5,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,immediate,1.5,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.5,0.25
+零容量和空报价对应,True,3,immediate,1.5,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.5,0.25
+网络九场景安全,True,347.12352870925025,immediate,1.5,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.5,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.5,0.25
+中标不超过申报容量,True,30.0,immediate,1.5,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.5,0.25
+CVaR独立排序复核,True,0.0,immediate,1.5,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,1.5,0.25
+0GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.25
+0GB逐层守恒,True,独立批次残差,immediate,1.5,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,1.5,0.25
+0GB尾部清空,True,27,immediate,1.5,0.25
+0GB目标名义预测截止,True,0.0,immediate,1.5,0.25
+1000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,1.5,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.25
+1000GB尾部清空,True,27,immediate,1.5,0.25
+1000GB目标名义预测截止,True,0.0,immediate,1.5,0.25
+2000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,1.5,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.25
+2000GB尾部清空,True,27,immediate,1.5,0.25
+2000GB目标名义预测截止,True,0.0,immediate,1.5,0.25
+3000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,1.5,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.25
+3000GB尾部清空,True,27,immediate,1.5,0.25
+3000GB目标名义预测截止,True,0.0,immediate,1.5,0.25
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.5]",immediate,1.5,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.5,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.5,0.5
+容量LP约束满足,True,0.0,immediate,1.5,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,immediate,1.5,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.5,0.5
+零容量和空报价对应,True,3,immediate,1.5,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.5,0.5
+网络九场景安全,True,347.12352870925025,immediate,1.5,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.5,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.5,0.5
+中标不超过申报容量,True,30.0,immediate,1.5,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.5,0.5
+CVaR独立排序复核,True,0.0,immediate,1.5,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,1.5,0.5
+0GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.5
+0GB逐层守恒,True,独立批次残差,immediate,1.5,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,1.5,0.5
+0GB尾部清空,True,27,immediate,1.5,0.5
+0GB目标名义预测截止,True,0.0,immediate,1.5,0.5
+1000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,1.5,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.5
+1000GB尾部清空,True,27,immediate,1.5,0.5
+1000GB目标名义预测截止,True,0.0,immediate,1.5,0.5
+2000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,1.5,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.5
+2000GB尾部清空,True,27,immediate,1.5,0.5
+2000GB目标名义预测截止,True,0.0,immediate,1.5,0.5
+3000GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,1.5,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,1.5,0.5
+3000GB尾部清空,True,27,immediate,1.5,0.5
+3000GB目标名义预测截止,True,0.0,immediate,1.5,0.5
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.75]",immediate,1.5,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.5,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.5,0.75
+容量LP约束满足,True,0.0,immediate,1.5,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,immediate,1.5,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.5,0.75
+零容量和空报价对应,True,0,immediate,1.5,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.5,0.75
+网络九场景安全,True,347.12352870925025,immediate,1.5,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.5,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.5,0.75
+中标不超过申报容量,True,0.0,immediate,1.5,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.5,0.75
+CVaR独立排序复核,True,0.0,immediate,1.5,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,1.5,0.75
+0GB任务守恒,True,2.9103830456733704e-10,immediate,1.5,0.75
+0GB逐层守恒,True,独立批次残差,immediate,1.5,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,1.5,0.75
+0GB尾部清空,True,27,immediate,1.5,0.75
+0GB目标名义预测截止,True,0.0,immediate,1.5,0.75
+到达曲线和全部样本等比例放缩,True,"[1.5, 1.0]",immediate,1.5,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.5,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,1.5,1.0
+容量LP约束满足,True,0.0,immediate,1.5,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,immediate,1.5,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.5,1.0
+零容量和空报价对应,True,0,immediate,1.5,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.5,1.0
+网络九场景安全,True,347.12352870925025,immediate,1.5,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.5,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.5,1.0
+中标不超过申报容量,True,0.0,immediate,1.5,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.5,1.0
+CVaR独立排序复核,True,0.0,immediate,1.5,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,1.5,1.0
+0GB任务守恒,True,3.4924596548080444e-10,immediate,1.5,1.0
+0GB逐层守恒,True,独立批次残差,immediate,1.5,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,1.5,1.0
+0GB尾部清空,True,27,immediate,1.5,1.0
+0GB目标名义预测截止,True,0.0,immediate,1.5,1.0
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.25]",immediate,1.75,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.75,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.75,0.25
+容量LP约束满足,True,0.0,immediate,1.75,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.75,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.75,0.25
+零容量和空报价对应,True,3,immediate,1.75,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.75,0.25
+网络九场景安全,True,347.12352870925025,immediate,1.75,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.75,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.75,0.25
+中标不超过申报容量,True,30.0,immediate,1.75,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.75,0.25
+CVaR独立排序复核,True,5.820766091346741e-11,immediate,1.75,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,1.75,0.25
+0GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.25
+0GB逐层守恒,True,独立批次残差,immediate,1.75,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,1.75,0.25
+0GB尾部清空,True,30,immediate,1.75,0.25
+0GB目标名义预测截止,True,0.0,immediate,1.75,0.25
+1000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,1.75,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.25
+1000GB尾部清空,True,30,immediate,1.75,0.25
+1000GB目标名义预测截止,True,0.0,immediate,1.75,0.25
+2000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,1.75,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.25
+2000GB尾部清空,True,30,immediate,1.75,0.25
+2000GB目标名义预测截止,True,0.0,immediate,1.75,0.25
+3000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,1.75,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.25
+3000GB尾部清空,True,30,immediate,1.75,0.25
+3000GB目标名义预测截止,True,0.0,immediate,1.75,0.25
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.5]",immediate,1.75,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.75,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.75,0.5
+容量LP约束满足,True,0.0,immediate,1.75,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.75,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,1.75,0.5
+零容量和空报价对应,True,3,immediate,1.75,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,1.75,0.5
+网络九场景安全,True,347.12352870925025,immediate,1.75,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.75,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,1.75,0.5
+中标不超过申报容量,True,30.0,immediate,1.75,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.75,0.5
+CVaR独立排序复核,True,5.820766091346741e-11,immediate,1.75,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,1.75,0.5
+0GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.5
+0GB逐层守恒,True,独立批次残差,immediate,1.75,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,1.75,0.5
+0GB尾部清空,True,30,immediate,1.75,0.5
+0GB目标名义预测截止,True,0.0,immediate,1.75,0.5
+1000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,1.75,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.5
+1000GB尾部清空,True,30,immediate,1.75,0.5
+1000GB目标名义预测截止,True,0.0,immediate,1.75,0.5
+2000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,1.75,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.5
+2000GB尾部清空,True,30,immediate,1.75,0.5
+2000GB目标名义预测截止,True,0.0,immediate,1.75,0.5
+3000GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,1.75,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,1.75,0.5
+3000GB尾部清空,True,30,immediate,1.75,0.5
+3000GB目标名义预测截止,True,0.0,immediate,1.75,0.5
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.75]",immediate,1.75,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.75,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,1.75,0.75
+容量LP约束满足,True,0.0,immediate,1.75,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.75,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.75,0.75
+零容量和空报价对应,True,0,immediate,1.75,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.75,0.75
+网络九场景安全,True,347.12352870925025,immediate,1.75,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.75,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.75,0.75
+中标不超过申报容量,True,0.0,immediate,1.75,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.75,0.75
+CVaR独立排序复核,True,5.820766091346741e-11,immediate,1.75,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,1.75,0.75
+0GB任务守恒,True,3.4924596548080444e-10,immediate,1.75,0.75
+0GB逐层守恒,True,独立批次残差,immediate,1.75,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,1.75,0.75
+0GB尾部清空,True,30,immediate,1.75,0.75
+0GB目标名义预测截止,True,0.0,immediate,1.75,0.75
+到达曲线和全部样本等比例放缩,True,"[1.75, 1.0]",immediate,1.75,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,1.75,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,1.75,1.0
+容量LP约束满足,True,0.0,immediate,1.75,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,1.75,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,1.75,1.0
+零容量和空报价对应,True,0,immediate,1.75,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,1.75,1.0
+网络九场景安全,True,347.12352870925025,immediate,1.75,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,1.75,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,1.75,1.0
+中标不超过申报容量,True,0.0,immediate,1.75,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,1.75,1.0
+CVaR独立排序复核,True,2.9103830456733704e-11,immediate,1.75,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,1.75,1.0
+0GB任务守恒,True,4.656612873077393e-10,immediate,1.75,1.0
+0GB逐层守恒,True,独立批次残差,immediate,1.75,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,1.75,1.0
+0GB尾部清空,True,30,immediate,1.75,1.0
+0GB目标名义预测截止,True,0.0,immediate,1.75,1.0
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.25]",immediate,2.0,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,2.0,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,2.0,0.25
+容量LP约束满足,True,0.0,immediate,2.0,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,2.0,0.25
+容量不超过带宽与报量和节点限制,True,30.0,immediate,2.0,0.25
+零容量和空报价对应,True,3,immediate,2.0,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,2.0,0.25
+网络九场景安全,True,347.12352870925025,immediate,2.0,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,2.0,0.25
+实际中标G2配套容量及出力余量,True,30.0,immediate,2.0,0.25
+中标不超过申报容量,True,30.0,immediate,2.0,0.25
+DCO报价积分回算累计成本,True,相邻成本差,immediate,2.0,0.25
+CVaR独立排序复核,True,2.9103830456733704e-11,immediate,2.0,0.25
+分成收入守恒,True,DCO+GO=联合体,immediate,2.0,0.25
+0GB任务守恒,True,4.0745362639427185e-10,immediate,2.0,0.25
+0GB逐层守恒,True,独立批次残差,immediate,2.0,0.25
+0GB处理能力及非负,True,逐小时审计,immediate,2.0,0.25
+0GB尾部清空,True,33,immediate,2.0,0.25
+0GB目标名义预测截止,True,0.0,immediate,2.0,0.25
+1000GB任务守恒,True,4.0745362639427185e-10,immediate,2.0,0.25
+1000GB逐层守恒,True,独立批次残差,immediate,2.0,0.25
+1000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.25
+1000GB尾部清空,True,33,immediate,2.0,0.25
+1000GB目标名义预测截止,True,0.0,immediate,2.0,0.25
+2000GB任务守恒,True,4.0745362639427185e-10,immediate,2.0,0.25
+2000GB逐层守恒,True,独立批次残差,immediate,2.0,0.25
+2000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.25
+2000GB尾部清空,True,33,immediate,2.0,0.25
+2000GB目标名义预测截止,True,0.0,immediate,2.0,0.25
+3000GB任务守恒,True,4.0745362639427185e-10,immediate,2.0,0.25
+3000GB逐层守恒,True,独立批次残差,immediate,2.0,0.25
+3000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.25
+3000GB尾部清空,True,33,immediate,2.0,0.25
+3000GB目标名义预测截止,True,0.0,immediate,2.0,0.25
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.5]",immediate,2.0,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,2.0,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,2.0,0.5
+容量LP约束满足,True,0.0,immediate,2.0,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,2.0,0.5
+容量不超过带宽与报量和节点限制,True,30.0,immediate,2.0,0.5
+零容量和空报价对应,True,3,immediate,2.0,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,immediate,2.0,0.5
+网络九场景安全,True,347.12352870925025,immediate,2.0,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,2.0,0.5
+实际中标G2配套容量及出力余量,True,30.0,immediate,2.0,0.5
+中标不超过申报容量,True,30.0,immediate,2.0,0.5
+DCO报价积分回算累计成本,True,相邻成本差,immediate,2.0,0.5
+CVaR独立排序复核,True,2.9103830456733704e-11,immediate,2.0,0.5
+分成收入守恒,True,DCO+GO=联合体,immediate,2.0,0.5
+0GB任务守恒,True,4.656612873077393e-10,immediate,2.0,0.5
+0GB逐层守恒,True,独立批次残差,immediate,2.0,0.5
+0GB处理能力及非负,True,逐小时审计,immediate,2.0,0.5
+0GB尾部清空,True,33,immediate,2.0,0.5
+0GB目标名义预测截止,True,0.0,immediate,2.0,0.5
+1000GB任务守恒,True,4.656612873077393e-10,immediate,2.0,0.5
+1000GB逐层守恒,True,独立批次残差,immediate,2.0,0.5
+1000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.5
+1000GB尾部清空,True,33,immediate,2.0,0.5
+1000GB目标名义预测截止,True,0.0,immediate,2.0,0.5
+2000GB任务守恒,True,4.656612873077393e-10,immediate,2.0,0.5
+2000GB逐层守恒,True,独立批次残差,immediate,2.0,0.5
+2000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.5
+2000GB尾部清空,True,33,immediate,2.0,0.5
+2000GB目标名义预测截止,True,0.0,immediate,2.0,0.5
+3000GB任务守恒,True,4.656612873077393e-10,immediate,2.0,0.5
+3000GB逐层守恒,True,独立批次残差,immediate,2.0,0.5
+3000GB处理能力及非负,True,逐小时审计,immediate,2.0,0.5
+3000GB尾部清空,True,33,immediate,2.0,0.5
+3000GB目标名义预测截止,True,0.0,immediate,2.0,0.5
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.75]",immediate,2.0,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,2.0,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",immediate,2.0,0.75
+容量LP约束满足,True,0.0,immediate,2.0,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,2.0,0.75
+容量不超过带宽与报量和节点限制,True,0.0,immediate,2.0,0.75
+零容量和空报价对应,True,0,immediate,2.0,0.75
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,2.0,0.75
+网络九场景安全,True,347.12352870925025,immediate,2.0,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,2.0,0.75
+实际中标G2配套容量及出力余量,True,0.0,immediate,2.0,0.75
+中标不超过申报容量,True,0.0,immediate,2.0,0.75
+DCO报价积分回算累计成本,True,相邻成本差,immediate,2.0,0.75
+CVaR独立排序复核,True,2.9103830456733704e-11,immediate,2.0,0.75
+分成收入守恒,True,DCO+GO=联合体,immediate,2.0,0.75
+0GB任务守恒,True,4.656612873077393e-10,immediate,2.0,0.75
+0GB逐层守恒,True,独立批次残差,immediate,2.0,0.75
+0GB处理能力及非负,True,逐小时审计,immediate,2.0,0.75
+0GB尾部清空,True,33,immediate,2.0,0.75
+0GB目标名义预测截止,True,0.0,immediate,2.0,0.75
+到达曲线和全部样本等比例放缩,True,"[2.0, 1.0]",immediate,2.0,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",immediate,2.0,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",immediate,2.0,1.0
+容量LP约束满足,True,0.0,immediate,2.0,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,immediate,2.0,1.0
+容量不超过带宽与报量和节点限制,True,0.0,immediate,2.0,1.0
+零容量和空报价对应,True,0,immediate,2.0,1.0
+电能量与正负备用分项还原系统目标,True,217873.88000000003,immediate,2.0,1.0
+网络九场景安全,True,347.12352870925025,immediate,2.0,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",immediate,2.0,1.0
+实际中标G2配套容量及出力余量,True,0.0,immediate,2.0,1.0
+中标不超过申报容量,True,0.0,immediate,2.0,1.0
+DCO报价积分回算累计成本,True,相邻成本差,immediate,2.0,1.0
+CVaR独立排序复核,True,5.820766091346741e-11,immediate,2.0,1.0
+分成收入守恒,True,DCO+GO=联合体,immediate,2.0,1.0
+0GB任务守恒,True,4.656612873077393e-10,immediate,2.0,1.0
+0GB逐层守恒,True,独立批次残差,immediate,2.0,1.0
+0GB处理能力及非负,True,逐小时审计,immediate,2.0,1.0
+0GB尾部清空,True,33,immediate,2.0,1.0
+0GB目标名义预测截止,True,0.0,immediate,2.0,1.0
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.25]",queued,0.25,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.25,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.25,0.25
+容量LP约束满足,True,0.0,queued,0.25,0.25
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,queued,0.25,0.25
+容量不超过带宽与报量和节点限制,True,27.871631309333097,queued,0.25,0.25
+零容量和空报价对应,True,3,queued,0.25,0.25
+电能量与正负备用分项还原系统目标,True,213590.00722166564,queued,0.25,0.25
+网络九场景安全,True,347.12352870925025,queued,0.25,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.25,0.25
+实际中标G2配套容量及出力余量,True,27.871631309333097,queued,0.25,0.25
+中标不超过申报容量,True,27.871631309333097,queued,0.25,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.25,0.25
+CVaR独立排序复核,True,0.0,queued,0.25,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,0.25,0.25
+0GB任务守恒,True,0.0,queued,0.25,0.25
+0GB逐层守恒,True,独立批次残差,queued,0.25,0.25
+0GB处理能力及非负,True,逐小时审计,queued,0.25,0.25
+0GB尾部清空,True,23,queued,0.25,0.25
+0GB目标名义预测截止,True,0.0,queued,0.25,0.25
+1000GB任务守恒,True,1.4551915228366852e-11,queued,0.25,0.25
+1000GB逐层守恒,True,独立批次残差,queued,0.25,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,0.25,0.25
+1000GB尾部清空,True,23,queued,0.25,0.25
+1000GB目标名义预测截止,True,0.0,queued,0.25,0.25
+2000GB任务守恒,True,1.4551915228366852e-11,queued,0.25,0.25
+2000GB逐层守恒,True,独立批次残差,queued,0.25,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,0.25,0.25
+2000GB尾部清空,True,23,queued,0.25,0.25
+2000GB目标名义预测截止,True,0.0,queued,0.25,0.25
+2787.16GB任务守恒,True,2.9103830456733704e-11,queued,0.25,0.25
+2787.16GB逐层守恒,True,独立批次残差,queued,0.25,0.25
+2787.16GB处理能力及非负,True,逐小时审计,queued,0.25,0.25
+2787.16GB尾部清空,True,23,queued,0.25,0.25
+2787.16GB目标名义预测截止,True,0.0,queued,0.25,0.25
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.5]",queued,0.25,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.25,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.25,0.5
+容量LP约束满足,True,0.0,queued,0.25,0.5
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,queued,0.25,0.5
+容量不超过带宽与报量和节点限制,True,27.871631309333097,queued,0.25,0.5
+零容量和空报价对应,True,3,queued,0.25,0.5
+电能量与正负备用分项还原系统目标,True,213590.00722166564,queued,0.25,0.5
+网络九场景安全,True,347.12352870925025,queued,0.25,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.25,0.5
+实际中标G2配套容量及出力余量,True,27.871631309333097,queued,0.25,0.5
+中标不超过申报容量,True,27.871631309333097,queued,0.25,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.25,0.5
+CVaR独立排序复核,True,0.0,queued,0.25,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,0.25,0.5
+0GB任务守恒,True,0.0,queued,0.25,0.5
+0GB逐层守恒,True,独立批次残差,queued,0.25,0.5
+0GB处理能力及非负,True,逐小时审计,queued,0.25,0.5
+0GB尾部清空,True,23,queued,0.25,0.5
+0GB目标名义预测截止,True,0.0,queued,0.25,0.5
+1000GB任务守恒,True,0.0,queued,0.25,0.5
+1000GB逐层守恒,True,独立批次残差,queued,0.25,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,0.25,0.5
+1000GB尾部清空,True,23,queued,0.25,0.5
+1000GB目标名义预测截止,True,0.0,queued,0.25,0.5
+2000GB任务守恒,True,2.9103830456733704e-11,queued,0.25,0.5
+2000GB逐层守恒,True,独立批次残差,queued,0.25,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,0.25,0.5
+2000GB尾部清空,True,23,queued,0.25,0.5
+2000GB目标名义预测截止,True,0.0,queued,0.25,0.5
+2787.16GB任务守恒,True,2.9103830456733704e-11,queued,0.25,0.5
+2787.16GB逐层守恒,True,独立批次残差,queued,0.25,0.5
+2787.16GB处理能力及非负,True,逐小时审计,queued,0.25,0.5
+2787.16GB尾部清空,True,23,queued,0.25,0.5
+2787.16GB目标名义预测截止,True,0.0,queued,0.25,0.5
+到达曲线和全部样本等比例放缩,True,"[0.25, 0.75]",queued,0.25,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.25,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.25,0.75
+容量LP约束满足,True,0.0,queued,0.25,0.75
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,queued,0.25,0.75
+容量不超过带宽与报量和节点限制,True,27.871631309333097,queued,0.25,0.75
+零容量和空报价对应,True,3,queued,0.25,0.75
+电能量与正负备用分项还原系统目标,True,213590.00722166564,queued,0.25,0.75
+网络九场景安全,True,347.12352870925025,queued,0.25,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.25,0.75
+实际中标G2配套容量及出力余量,True,27.871631309333097,queued,0.25,0.75
+中标不超过申报容量,True,27.871631309333097,queued,0.25,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.25,0.75
+CVaR独立排序复核,True,0.0,queued,0.25,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,0.25,0.75
+0GB任务守恒,True,5.820766091346741e-11,queued,0.25,0.75
+0GB逐层守恒,True,独立批次残差,queued,0.25,0.75
+0GB处理能力及非负,True,逐小时审计,queued,0.25,0.75
+0GB尾部清空,True,23,queued,0.25,0.75
+0GB目标名义预测截止,True,0.0,queued,0.25,0.75
+1000GB任务守恒,True,5.820766091346741e-11,queued,0.25,0.75
+1000GB逐层守恒,True,独立批次残差,queued,0.25,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,0.25,0.75
+1000GB尾部清空,True,23,queued,0.25,0.75
+1000GB目标名义预测截止,True,0.0,queued,0.25,0.75
+2000GB任务守恒,True,5.820766091346741e-11,queued,0.25,0.75
+2000GB逐层守恒,True,独立批次残差,queued,0.25,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,0.25,0.75
+2000GB尾部清空,True,23,queued,0.25,0.75
+2000GB目标名义预测截止,True,0.0,queued,0.25,0.75
+2787.16GB任务守恒,True,5.820766091346741e-11,queued,0.25,0.75
+2787.16GB逐层守恒,True,独立批次残差,queued,0.25,0.75
+2787.16GB处理能力及非负,True,逐小时审计,queued,0.25,0.75
+2787.16GB尾部清空,True,23,queued,0.25,0.75
+2787.16GB目标名义预测截止,True,0.0,queued,0.25,0.75
+到达曲线和全部样本等比例放缩,True,"[0.25, 1.0]",queued,0.25,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.25,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,0.25,1.0
+容量LP约束满足,True,0.0,queued,0.25,1.0
+共同承诺不超过全部样本源侧可交付任务,True,27.871631309333097,queued,0.25,1.0
+容量不超过带宽与报量和节点限制,True,27.871631309333097,queued,0.25,1.0
+零容量和空报价对应,True,3,queued,0.25,1.0
+电能量与正负备用分项还原系统目标,True,213879.97413637963,queued,0.25,1.0
+网络九场景安全,True,347.12352870925025,queued,0.25,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.25,1.0
+实际中标G2配套容量及出力余量,True,27.871631309333097,queued,0.25,1.0
+中标不超过申报容量,True,27.871631309333097,queued,0.25,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.25,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,queued,0.25,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,0.25,1.0
+0GB任务守恒,True,1.1641532182693481e-10,queued,0.25,1.0
+0GB逐层守恒,True,独立批次残差,queued,0.25,1.0
+0GB处理能力及非负,True,逐小时审计,queued,0.25,1.0
+0GB尾部清空,True,23,queued,0.25,1.0
+0GB目标名义预测截止,True,0.0,queued,0.25,1.0
+1000GB任务守恒,True,1.1641532182693481e-10,queued,0.25,1.0
+1000GB逐层守恒,True,独立批次残差,queued,0.25,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,0.25,1.0
+1000GB尾部清空,True,23,queued,0.25,1.0
+1000GB目标名义预测截止,True,0.0,queued,0.25,1.0
+2000GB任务守恒,True,1.1641532182693481e-10,queued,0.25,1.0
+2000GB逐层守恒,True,独立批次残差,queued,0.25,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,0.25,1.0
+2000GB尾部清空,True,23,queued,0.25,1.0
+2000GB目标名义预测截止,True,0.0,queued,0.25,1.0
+2787.16GB任务守恒,True,1.1641532182693481e-10,queued,0.25,1.0
+2787.16GB逐层守恒,True,独立批次残差,queued,0.25,1.0
+2787.16GB处理能力及非负,True,逐小时审计,queued,0.25,1.0
+2787.16GB尾部清空,True,23,queued,0.25,1.0
+2787.16GB目标名义预测截止,True,0.0,queued,0.25,1.0
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.25]",queued,0.5,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.5,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.5,0.25
+容量LP约束满足,True,0.0,queued,0.5,0.25
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,queued,0.5,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.5,0.25
+零容量和空报价对应,True,3,queued,0.5,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.5,0.25
+网络九场景安全,True,347.12352870925025,queued,0.5,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.5,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,0.5,0.25
+中标不超过申报容量,True,30.0,queued,0.5,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.5,0.25
+CVaR独立排序复核,True,0.0,queued,0.5,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,0.5,0.25
+0GB任务守恒,True,0.0,queued,0.5,0.25
+0GB逐层守恒,True,独立批次残差,queued,0.5,0.25
+0GB处理能力及非负,True,逐小时审计,queued,0.5,0.25
+0GB尾部清空,True,23,queued,0.5,0.25
+0GB目标名义预测截止,True,0.0,queued,0.5,0.25
+1000GB任务守恒,True,0.0,queued,0.5,0.25
+1000GB逐层守恒,True,独立批次残差,queued,0.5,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,0.5,0.25
+1000GB尾部清空,True,23,queued,0.5,0.25
+1000GB目标名义预测截止,True,0.0,queued,0.5,0.25
+2000GB任务守恒,True,0.0,queued,0.5,0.25
+2000GB逐层守恒,True,独立批次残差,queued,0.5,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,0.5,0.25
+2000GB尾部清空,True,23,queued,0.5,0.25
+2000GB目标名义预测截止,True,0.0,queued,0.5,0.25
+3000GB任务守恒,True,2.9103830456733704e-11,queued,0.5,0.25
+3000GB逐层守恒,True,独立批次残差,queued,0.5,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,0.5,0.25
+3000GB尾部清空,True,23,queued,0.5,0.25
+3000GB目标名义预测截止,True,0.0,queued,0.5,0.25
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.5]",queued,0.5,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.5,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.5,0.5
+容量LP约束满足,True,0.0,queued,0.5,0.5
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,queued,0.5,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.5,0.5
+零容量和空报价对应,True,3,queued,0.5,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.5,0.5
+网络九场景安全,True,347.12352870925025,queued,0.5,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.5,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,0.5,0.5
+中标不超过申报容量,True,30.0,queued,0.5,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.5,0.5
+CVaR独立排序复核,True,0.0,queued,0.5,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,0.5,0.5
+0GB任务守恒,True,0.0,queued,0.5,0.5
+0GB逐层守恒,True,独立批次残差,queued,0.5,0.5
+0GB处理能力及非负,True,逐小时审计,queued,0.5,0.5
+0GB尾部清空,True,23,queued,0.5,0.5
+0GB目标名义预测截止,True,0.0,queued,0.5,0.5
+1000GB任务守恒,True,0.0,queued,0.5,0.5
+1000GB逐层守恒,True,独立批次残差,queued,0.5,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,0.5,0.5
+1000GB尾部清空,True,23,queued,0.5,0.5
+1000GB目标名义预测截止,True,0.0,queued,0.5,0.5
+2000GB任务守恒,True,2.9103830456733704e-11,queued,0.5,0.5
+2000GB逐层守恒,True,独立批次残差,queued,0.5,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,0.5,0.5
+2000GB尾部清空,True,23,queued,0.5,0.5
+2000GB目标名义预测截止,True,0.0,queued,0.5,0.5
+3000GB任务守恒,True,2.9103830456733704e-11,queued,0.5,0.5
+3000GB逐层守恒,True,独立批次残差,queued,0.5,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,0.5,0.5
+3000GB尾部清空,True,23,queued,0.5,0.5
+3000GB目标名义预测截止,True,0.0,queued,0.5,0.5
+到达曲线和全部样本等比例放缩,True,"[0.5, 0.75]",queued,0.5,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.5,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.5,0.75
+容量LP约束满足,True,0.0,queued,0.5,0.75
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,queued,0.5,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.5,0.75
+零容量和空报价对应,True,3,queued,0.5,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.5,0.75
+网络九场景安全,True,347.12352870925025,queued,0.5,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.5,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,0.5,0.75
+中标不超过申报容量,True,30.0,queued,0.5,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.5,0.75
+CVaR独立排序复核,True,0.0,queued,0.5,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,0.5,0.75
+0GB任务守恒,True,1.1641532182693481e-10,queued,0.5,0.75
+0GB逐层守恒,True,独立批次残差,queued,0.5,0.75
+0GB处理能力及非负,True,逐小时审计,queued,0.5,0.75
+0GB尾部清空,True,23,queued,0.5,0.75
+0GB目标名义预测截止,True,0.0,queued,0.5,0.75
+1000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,0.75
+1000GB逐层守恒,True,独立批次残差,queued,0.5,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,0.5,0.75
+1000GB尾部清空,True,23,queued,0.5,0.75
+1000GB目标名义预测截止,True,0.0,queued,0.5,0.75
+2000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,0.75
+2000GB逐层守恒,True,独立批次残差,queued,0.5,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,0.5,0.75
+2000GB尾部清空,True,23,queued,0.5,0.75
+2000GB目标名义预测截止,True,0.0,queued,0.5,0.75
+3000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,0.75
+3000GB逐层守恒,True,独立批次残差,queued,0.5,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,0.5,0.75
+3000GB尾部清空,True,23,queued,0.5,0.75
+3000GB目标名义预测截止,True,0.0,queued,0.5,0.75
+到达曲线和全部样本等比例放缩,True,"[0.5, 1.0]",queued,0.5,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.5,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,0.5,1.0
+容量LP约束满足,True,0.0,queued,0.5,1.0
+共同承诺不超过全部样本源侧可交付任务,True,55.74326261866619,queued,0.5,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.5,1.0
+零容量和空报价对应,True,3,queued,0.5,1.0
+电能量与正负备用分项还原系统目标,True,213651.28372855642,queued,0.5,1.0
+网络九场景安全,True,347.12352870925025,queued,0.5,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.5,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,0.5,1.0
+中标不超过申报容量,True,30.0,queued,0.5,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.5,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,queued,0.5,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,0.5,1.0
+0GB任务守恒,True,1.1641532182693481e-10,queued,0.5,1.0
+0GB逐层守恒,True,独立批次残差,queued,0.5,1.0
+0GB处理能力及非负,True,逐小时审计,queued,0.5,1.0
+0GB尾部清空,True,23,queued,0.5,1.0
+0GB目标名义预测截止,True,0.0,queued,0.5,1.0
+1000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,1.0
+1000GB逐层守恒,True,独立批次残差,queued,0.5,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,0.5,1.0
+1000GB尾部清空,True,23,queued,0.5,1.0
+1000GB目标名义预测截止,True,0.0,queued,0.5,1.0
+2000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,1.0
+2000GB逐层守恒,True,独立批次残差,queued,0.5,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,0.5,1.0
+2000GB尾部清空,True,23,queued,0.5,1.0
+2000GB目标名义预测截止,True,0.0,queued,0.5,1.0
+3000GB任务守恒,True,1.1641532182693481e-10,queued,0.5,1.0
+3000GB逐层守恒,True,独立批次残差,queued,0.5,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,0.5,1.0
+3000GB尾部清空,True,23,queued,0.5,1.0
+3000GB目标名义预测截止,True,0.0,queued,0.5,1.0
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.25]",queued,0.75,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.75,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.75,0.25
+容量LP约束满足,True,0.0,queued,0.75,0.25
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,queued,0.75,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.75,0.25
+零容量和空报价对应,True,3,queued,0.75,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.75,0.25
+网络九场景安全,True,347.12352870925025,queued,0.75,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.75,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,0.75,0.25
+中标不超过申报容量,True,30.0,queued,0.75,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.75,0.25
+CVaR独立排序复核,True,0.0,queued,0.75,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,0.75,0.25
+0GB任务守恒,True,0.0,queued,0.75,0.25
+0GB逐层守恒,True,独立批次残差,queued,0.75,0.25
+0GB处理能力及非负,True,逐小时审计,queued,0.75,0.25
+0GB尾部清空,True,23,queued,0.75,0.25
+0GB目标名义预测截止,True,0.0,queued,0.75,0.25
+1000GB任务守恒,True,2.9103830456733704e-11,queued,0.75,0.25
+1000GB逐层守恒,True,独立批次残差,queued,0.75,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,0.75,0.25
+1000GB尾部清空,True,23,queued,0.75,0.25
+1000GB目标名义预测截止,True,0.0,queued,0.75,0.25
+2000GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.25
+2000GB逐层守恒,True,独立批次残差,queued,0.75,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,0.75,0.25
+2000GB尾部清空,True,23,queued,0.75,0.25
+2000GB目标名义预测截止,True,0.0,queued,0.75,0.25
+3000GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.25
+3000GB逐层守恒,True,独立批次残差,queued,0.75,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,0.75,0.25
+3000GB尾部清空,True,23,queued,0.75,0.25
+3000GB目标名义预测截止,True,0.0,queued,0.75,0.25
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.5]",queued,0.75,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.75,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.75,0.5
+容量LP约束满足,True,0.0,queued,0.75,0.5
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,queued,0.75,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.75,0.5
+零容量和空报价对应,True,3,queued,0.75,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.75,0.5
+网络九场景安全,True,347.12352870925025,queued,0.75,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.75,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,0.75,0.5
+中标不超过申报容量,True,30.0,queued,0.75,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.75,0.5
+CVaR独立排序复核,True,0.0,queued,0.75,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,0.75,0.5
+0GB任务守恒,True,0.0,queued,0.75,0.5
+0GB逐层守恒,True,独立批次残差,queued,0.75,0.5
+0GB处理能力及非负,True,逐小时审计,queued,0.75,0.5
+0GB尾部清空,True,23,queued,0.75,0.5
+0GB目标名义预测截止,True,0.0,queued,0.75,0.5
+1000GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.5
+1000GB逐层守恒,True,独立批次残差,queued,0.75,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,0.75,0.5
+1000GB尾部清空,True,23,queued,0.75,0.5
+1000GB目标名义预测截止,True,0.0,queued,0.75,0.5
+2000GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.5
+2000GB逐层守恒,True,独立批次残差,queued,0.75,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,0.75,0.5
+2000GB尾部清空,True,23,queued,0.75,0.5
+2000GB目标名义预测截止,True,0.0,queued,0.75,0.5
+3000GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.5
+3000GB逐层守恒,True,独立批次残差,queued,0.75,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,0.75,0.5
+3000GB尾部清空,True,23,queued,0.75,0.5
+3000GB目标名义预测截止,True,0.0,queued,0.75,0.5
+到达曲线和全部样本等比例放缩,True,"[0.75, 0.75]",queued,0.75,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.75,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,0.75,0.75
+容量LP约束满足,True,0.0,queued,0.75,0.75
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,queued,0.75,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.75,0.75
+零容量和空报价对应,True,3,queued,0.75,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,0.75,0.75
+网络九场景安全,True,347.12352870925025,queued,0.75,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.75,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,0.75,0.75
+中标不超过申报容量,True,30.0,queued,0.75,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.75,0.75
+CVaR独立排序复核,True,0.0,queued,0.75,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,0.75,0.75
+0GB任务守恒,True,5.820766091346741e-11,queued,0.75,0.75
+0GB逐层守恒,True,独立批次残差,queued,0.75,0.75
+0GB处理能力及非负,True,逐小时审计,queued,0.75,0.75
+0GB尾部清空,True,23,queued,0.75,0.75
+0GB目标名义预测截止,True,0.0,queued,0.75,0.75
+1000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,0.75
+1000GB逐层守恒,True,独立批次残差,queued,0.75,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,0.75,0.75
+1000GB尾部清空,True,23,queued,0.75,0.75
+1000GB目标名义预测截止,True,0.0,queued,0.75,0.75
+2000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,0.75
+2000GB逐层守恒,True,独立批次残差,queued,0.75,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,0.75,0.75
+2000GB尾部清空,True,23,queued,0.75,0.75
+2000GB目标名义预测截止,True,0.0,queued,0.75,0.75
+3000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,0.75
+3000GB逐层守恒,True,独立批次残差,queued,0.75,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,0.75,0.75
+3000GB尾部清空,True,23,queued,0.75,0.75
+3000GB目标名义预测截止,True,0.0,queued,0.75,0.75
+到达曲线和全部样本等比例放缩,True,"[0.75, 1.0]",queued,0.75,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,0.75,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,0.75,1.0
+容量LP约束满足,True,0.0,queued,0.75,1.0
+共同承诺不超过全部样本源侧可交付任务,True,83.61489392799929,queued,0.75,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,0.75,1.0
+零容量和空报价对应,True,3,queued,0.75,1.0
+电能量与正负备用分项还原系统目标,True,213651.28372855642,queued,0.75,1.0
+网络九场景安全,True,347.12352870925025,queued,0.75,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,0.75,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,0.75,1.0
+中标不超过申报容量,True,30.0,queued,0.75,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,0.75,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,queued,0.75,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,0.75,1.0
+0GB任务守恒,True,1.1641532182693481e-10,queued,0.75,1.0
+0GB逐层守恒,True,独立批次残差,queued,0.75,1.0
+0GB处理能力及非负,True,逐小时审计,queued,0.75,1.0
+0GB尾部清空,True,23,queued,0.75,1.0
+0GB目标名义预测截止,True,0.0,queued,0.75,1.0
+1000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,1.0
+1000GB逐层守恒,True,独立批次残差,queued,0.75,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,0.75,1.0
+1000GB尾部清空,True,23,queued,0.75,1.0
+1000GB目标名义预测截止,True,0.0,queued,0.75,1.0
+2000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,1.0
+2000GB逐层守恒,True,独立批次残差,queued,0.75,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,0.75,1.0
+2000GB尾部清空,True,23,queued,0.75,1.0
+2000GB目标名义预测截止,True,0.0,queued,0.75,1.0
+3000GB任务守恒,True,1.1641532182693481e-10,queued,0.75,1.0
+3000GB逐层守恒,True,独立批次残差,queued,0.75,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,0.75,1.0
+3000GB尾部清空,True,23,queued,0.75,1.0
+3000GB目标名义预测截止,True,0.0,queued,0.75,1.0
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.25]",queued,1.0,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.0,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.0,0.25
+容量LP约束满足,True,0.0,queued,1.0,0.25
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,queued,1.0,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.0,0.25
+零容量和空报价对应,True,3,queued,1.0,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.0,0.25
+网络九场景安全,True,347.12352870925025,queued,1.0,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.0,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,1.0,0.25
+中标不超过申报容量,True,30.0,queued,1.0,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.0,0.25
+CVaR独立排序复核,True,0.0,queued,1.0,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,1.0,0.25
+0GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.25
+0GB逐层守恒,True,独立批次残差,queued,1.0,0.25
+0GB处理能力及非负,True,逐小时审计,queued,1.0,0.25
+0GB尾部清空,True,23,queued,1.0,0.25
+0GB目标名义预测截止,True,0.0,queued,1.0,0.25
+1000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.25
+1000GB逐层守恒,True,独立批次残差,queued,1.0,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,1.0,0.25
+1000GB尾部清空,True,23,queued,1.0,0.25
+1000GB目标名义预测截止,True,0.0,queued,1.0,0.25
+2000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.25
+2000GB逐层守恒,True,独立批次残差,queued,1.0,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,1.0,0.25
+2000GB尾部清空,True,23,queued,1.0,0.25
+2000GB目标名义预测截止,True,0.0,queued,1.0,0.25
+3000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.25
+3000GB逐层守恒,True,独立批次残差,queued,1.0,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,1.0,0.25
+3000GB尾部清空,True,23,queued,1.0,0.25
+3000GB目标名义预测截止,True,0.0,queued,1.0,0.25
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.5]",queued,1.0,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.0,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.0,0.5
+容量LP约束满足,True,0.0,queued,1.0,0.5
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,queued,1.0,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.0,0.5
+零容量和空报价对应,True,3,queued,1.0,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.0,0.5
+网络九场景安全,True,347.12352870925025,queued,1.0,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.0,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,1.0,0.5
+中标不超过申报容量,True,30.0,queued,1.0,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.0,0.5
+CVaR独立排序复核,True,0.0,queued,1.0,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,1.0,0.5
+0GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.5
+0GB逐层守恒,True,独立批次残差,queued,1.0,0.5
+0GB处理能力及非负,True,逐小时审计,queued,1.0,0.5
+0GB尾部清空,True,23,queued,1.0,0.5
+0GB目标名义预测截止,True,0.0,queued,1.0,0.5
+1000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.5
+1000GB逐层守恒,True,独立批次残差,queued,1.0,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,1.0,0.5
+1000GB尾部清空,True,23,queued,1.0,0.5
+1000GB目标名义预测截止,True,0.0,queued,1.0,0.5
+2000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.5
+2000GB逐层守恒,True,独立批次残差,queued,1.0,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,1.0,0.5
+2000GB尾部清空,True,23,queued,1.0,0.5
+2000GB目标名义预测截止,True,0.0,queued,1.0,0.5
+3000GB任务守恒,True,5.820766091346741e-11,queued,1.0,0.5
+3000GB逐层守恒,True,独立批次残差,queued,1.0,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,1.0,0.5
+3000GB尾部清空,True,23,queued,1.0,0.5
+3000GB目标名义预测截止,True,0.0,queued,1.0,0.5
+到达曲线和全部样本等比例放缩,True,"[1.0, 0.75]",queued,1.0,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.0,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.0,0.75
+容量LP约束满足,True,0.0,queued,1.0,0.75
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,queued,1.0,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.0,0.75
+零容量和空报价对应,True,3,queued,1.0,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.0,0.75
+网络九场景安全,True,347.12352870925025,queued,1.0,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.0,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,1.0,0.75
+中标不超过申报容量,True,30.0,queued,1.0,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.0,0.75
+CVaR独立排序复核,True,0.0,queued,1.0,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,1.0,0.75
+0GB任务守恒,True,1.1641532182693481e-10,queued,1.0,0.75
+0GB逐层守恒,True,独立批次残差,queued,1.0,0.75
+0GB处理能力及非负,True,逐小时审计,queued,1.0,0.75
+0GB尾部清空,True,23,queued,1.0,0.75
+0GB目标名义预测截止,True,0.0,queued,1.0,0.75
+1000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,0.75
+1000GB逐层守恒,True,独立批次残差,queued,1.0,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,1.0,0.75
+1000GB尾部清空,True,23,queued,1.0,0.75
+1000GB目标名义预测截止,True,0.0,queued,1.0,0.75
+2000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,0.75
+2000GB逐层守恒,True,独立批次残差,queued,1.0,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,1.0,0.75
+2000GB尾部清空,True,23,queued,1.0,0.75
+2000GB目标名义预测截止,True,0.0,queued,1.0,0.75
+3000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,0.75
+3000GB逐层守恒,True,独立批次残差,queued,1.0,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,1.0,0.75
+3000GB尾部清空,True,23,queued,1.0,0.75
+3000GB目标名义预测截止,True,0.0,queued,1.0,0.75
+到达曲线和全部样本等比例放缩,True,"[1.0, 1.0]",queued,1.0,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.0,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,1.0,1.0
+容量LP约束满足,True,0.0,queued,1.0,1.0
+共同承诺不超过全部样本源侧可交付任务,True,111.48652523733239,queued,1.0,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.0,1.0
+零容量和空报价对应,True,3,queued,1.0,1.0
+电能量与正负备用分项还原系统目标,True,213651.28372855642,queued,1.0,1.0
+网络九场景安全,True,347.12352870925025,queued,1.0,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.0,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,1.0,1.0
+中标不超过申报容量,True,30.0,queued,1.0,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.0,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,queued,1.0,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,1.0,1.0
+0GB任务守恒,True,1.7462298274040222e-10,queued,1.0,1.0
+0GB逐层守恒,True,独立批次残差,queued,1.0,1.0
+0GB处理能力及非负,True,逐小时审计,queued,1.0,1.0
+0GB尾部清空,True,23,queued,1.0,1.0
+0GB目标名义预测截止,True,0.0,queued,1.0,1.0
+1000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,1.0
+1000GB逐层守恒,True,独立批次残差,queued,1.0,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,1.0,1.0
+1000GB尾部清空,True,23,queued,1.0,1.0
+1000GB目标名义预测截止,True,0.0,queued,1.0,1.0
+2000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,1.0
+2000GB逐层守恒,True,独立批次残差,queued,1.0,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,1.0,1.0
+2000GB尾部清空,True,23,queued,1.0,1.0
+2000GB目标名义预测截止,True,0.0,queued,1.0,1.0
+3000GB任务守恒,True,1.1641532182693481e-10,queued,1.0,1.0
+3000GB逐层守恒,True,独立批次残差,queued,1.0,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,1.0,1.0
+3000GB尾部清空,True,23,queued,1.0,1.0
+3000GB目标名义预测截止,True,0.0,queued,1.0,1.0
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.25]",queued,1.25,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.25,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.25,0.25
+容量LP约束满足,True,0.0,queued,1.25,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.25,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.25,0.25
+零容量和空报价对应,True,3,queued,1.25,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.25,0.25
+网络九场景安全,True,347.12352870925025,queued,1.25,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.25,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,1.25,0.25
+中标不超过申报容量,True,30.0,queued,1.25,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.25,0.25
+CVaR独立排序复核,True,0.0,queued,1.25,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,1.25,0.25
+0GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.25
+0GB逐层守恒,True,独立批次残差,queued,1.25,0.25
+0GB处理能力及非负,True,逐小时审计,queued,1.25,0.25
+0GB尾部清空,True,24,queued,1.25,0.25
+0GB目标名义预测截止,True,0.0,queued,1.25,0.25
+1000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.25
+1000GB逐层守恒,True,独立批次残差,queued,1.25,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,1.25,0.25
+1000GB尾部清空,True,24,queued,1.25,0.25
+1000GB目标名义预测截止,True,0.0,queued,1.25,0.25
+2000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.25
+2000GB逐层守恒,True,独立批次残差,queued,1.25,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,1.25,0.25
+2000GB尾部清空,True,24,queued,1.25,0.25
+2000GB目标名义预测截止,True,0.0,queued,1.25,0.25
+3000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.25
+3000GB逐层守恒,True,独立批次残差,queued,1.25,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,1.25,0.25
+3000GB尾部清空,True,24,queued,1.25,0.25
+3000GB目标名义预测截止,True,0.0,queued,1.25,0.25
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.5]",queued,1.25,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.25,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.25,0.5
+容量LP约束满足,True,0.0,queued,1.25,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.25,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.25,0.5
+零容量和空报价对应,True,3,queued,1.25,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.25,0.5
+网络九场景安全,True,347.12352870925025,queued,1.25,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.25,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,1.25,0.5
+中标不超过申报容量,True,30.0,queued,1.25,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.25,0.5
+CVaR独立排序复核,True,0.0,queued,1.25,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,1.25,0.5
+0GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.5
+0GB逐层守恒,True,独立批次残差,queued,1.25,0.5
+0GB处理能力及非负,True,逐小时审计,queued,1.25,0.5
+0GB尾部清空,True,24,queued,1.25,0.5
+0GB目标名义预测截止,True,0.0,queued,1.25,0.5
+1000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.5
+1000GB逐层守恒,True,独立批次残差,queued,1.25,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,1.25,0.5
+1000GB尾部清空,True,24,queued,1.25,0.5
+1000GB目标名义预测截止,True,0.0,queued,1.25,0.5
+2000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.5
+2000GB逐层守恒,True,独立批次残差,queued,1.25,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,1.25,0.5
+2000GB尾部清空,True,24,queued,1.25,0.5
+2000GB目标名义预测截止,True,0.0,queued,1.25,0.5
+3000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.5
+3000GB逐层守恒,True,独立批次残差,queued,1.25,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,1.25,0.5
+3000GB尾部清空,True,24,queued,1.25,0.5
+3000GB目标名义预测截止,True,0.0,queued,1.25,0.5
+到达曲线和全部样本等比例放缩,True,"[1.25, 0.75]",queued,1.25,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.25,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.25,0.75
+容量LP约束满足,True,0.0,queued,1.25,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.25,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.25,0.75
+零容量和空报价对应,True,3,queued,1.25,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.25,0.75
+网络九场景安全,True,347.12352870925025,queued,1.25,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.25,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,1.25,0.75
+中标不超过申报容量,True,30.0,queued,1.25,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.25,0.75
+CVaR独立排序复核,True,0.0,queued,1.25,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,1.25,0.75
+0GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.75
+0GB逐层守恒,True,独立批次残差,queued,1.25,0.75
+0GB处理能力及非负,True,逐小时审计,queued,1.25,0.75
+0GB尾部清空,True,24,queued,1.25,0.75
+0GB目标名义预测截止,True,0.0,queued,1.25,0.75
+1000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.75
+1000GB逐层守恒,True,独立批次残差,queued,1.25,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,1.25,0.75
+1000GB尾部清空,True,24,queued,1.25,0.75
+1000GB目标名义预测截止,True,0.0,queued,1.25,0.75
+2000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.75
+2000GB逐层守恒,True,独立批次残差,queued,1.25,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,1.25,0.75
+2000GB尾部清空,True,24,queued,1.25,0.75
+2000GB目标名义预测截止,True,0.0,queued,1.25,0.75
+3000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,0.75
+3000GB逐层守恒,True,独立批次残差,queued,1.25,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,1.25,0.75
+3000GB尾部清空,True,24,queued,1.25,0.75
+3000GB目标名义预测截止,True,0.0,queued,1.25,0.75
+到达曲线和全部样本等比例放缩,True,"[1.25, 1.0]",queued,1.25,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.25,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,1.25,1.0
+容量LP约束满足,True,0.0,queued,1.25,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.25,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.25,1.0
+零容量和空报价对应,True,3,queued,1.25,1.0
+电能量与正负备用分项还原系统目标,True,213651.28372855645,queued,1.25,1.0
+网络九场景安全,True,347.12352870925025,queued,1.25,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.25,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,1.25,1.0
+中标不超过申报容量,True,30.0,queued,1.25,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.25,1.0
+CVaR独立排序复核,True,1.8189894035458565e-12,queued,1.25,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,1.25,1.0
+0GB任务守恒,True,2.9103830456733704e-10,queued,1.25,1.0
+0GB逐层守恒,True,独立批次残差,queued,1.25,1.0
+0GB处理能力及非负,True,逐小时审计,queued,1.25,1.0
+0GB尾部清空,True,24,queued,1.25,1.0
+0GB目标名义预测截止,True,0.0,queued,1.25,1.0
+1000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,1.0
+1000GB逐层守恒,True,独立批次残差,queued,1.25,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,1.25,1.0
+1000GB尾部清空,True,24,queued,1.25,1.0
+1000GB目标名义预测截止,True,0.0,queued,1.25,1.0
+2000GB任务守恒,True,2.9103830456733704e-10,queued,1.25,1.0
+2000GB逐层守恒,True,独立批次残差,queued,1.25,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,1.25,1.0
+2000GB尾部清空,True,24,queued,1.25,1.0
+2000GB目标名义预测截止,True,0.0,queued,1.25,1.0
+3000GB任务守恒,True,2.3283064365386963e-10,queued,1.25,1.0
+3000GB逐层守恒,True,独立批次残差,queued,1.25,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,1.25,1.0
+3000GB尾部清空,True,24,queued,1.25,1.0
+3000GB目标名义预测截止,True,0.0,queued,1.25,1.0
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.25]",queued,1.5,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.5,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.5,0.25
+容量LP约束满足,True,0.0,queued,1.5,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,queued,1.5,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.5,0.25
+零容量和空报价对应,True,3,queued,1.5,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.5,0.25
+网络九场景安全,True,347.12352870925025,queued,1.5,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.5,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,1.5,0.25
+中标不超过申报容量,True,30.0,queued,1.5,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.5,0.25
+CVaR独立排序复核,True,0.0,queued,1.5,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,1.5,0.25
+0GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.25
+0GB逐层守恒,True,独立批次残差,queued,1.5,0.25
+0GB处理能力及非负,True,逐小时审计,queued,1.5,0.25
+0GB尾部清空,True,27,queued,1.5,0.25
+0GB目标名义预测截止,True,0.0,queued,1.5,0.25
+1000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.25
+1000GB逐层守恒,True,独立批次残差,queued,1.5,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,1.5,0.25
+1000GB尾部清空,True,27,queued,1.5,0.25
+1000GB目标名义预测截止,True,0.0,queued,1.5,0.25
+2000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.25
+2000GB逐层守恒,True,独立批次残差,queued,1.5,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,1.5,0.25
+2000GB尾部清空,True,27,queued,1.5,0.25
+2000GB目标名义预测截止,True,0.0,queued,1.5,0.25
+3000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.25
+3000GB逐层守恒,True,独立批次残差,queued,1.5,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,1.5,0.25
+3000GB尾部清空,True,27,queued,1.5,0.25
+3000GB目标名义预测截止,True,0.0,queued,1.5,0.25
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.5]",queued,1.5,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.5,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.5,0.5
+容量LP约束满足,True,0.0,queued,1.5,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,queued,1.5,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.5,0.5
+零容量和空报价对应,True,3,queued,1.5,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.5,0.5
+网络九场景安全,True,347.12352870925025,queued,1.5,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.5,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,1.5,0.5
+中标不超过申报容量,True,30.0,queued,1.5,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.5,0.5
+CVaR独立排序复核,True,0.0,queued,1.5,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,1.5,0.5
+0GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.5
+0GB逐层守恒,True,独立批次残差,queued,1.5,0.5
+0GB处理能力及非负,True,逐小时审计,queued,1.5,0.5
+0GB尾部清空,True,27,queued,1.5,0.5
+0GB目标名义预测截止,True,0.0,queued,1.5,0.5
+1000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.5
+1000GB逐层守恒,True,独立批次残差,queued,1.5,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,1.5,0.5
+1000GB尾部清空,True,27,queued,1.5,0.5
+1000GB目标名义预测截止,True,0.0,queued,1.5,0.5
+2000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.5
+2000GB逐层守恒,True,独立批次残差,queued,1.5,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,1.5,0.5
+2000GB尾部清空,True,27,queued,1.5,0.5
+2000GB目标名义预测截止,True,0.0,queued,1.5,0.5
+3000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.5
+3000GB逐层守恒,True,独立批次残差,queued,1.5,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,1.5,0.5
+3000GB尾部清空,True,27,queued,1.5,0.5
+3000GB目标名义预测截止,True,0.0,queued,1.5,0.5
+到达曲线和全部样本等比例放缩,True,"[1.5, 0.75]",queued,1.5,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.5,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.5,0.75
+容量LP约束满足,True,0.0,queued,1.5,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,queued,1.5,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.5,0.75
+零容量和空报价对应,True,3,queued,1.5,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.5,0.75
+网络九场景安全,True,347.12352870925025,queued,1.5,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.5,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,1.5,0.75
+中标不超过申报容量,True,30.0,queued,1.5,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.5,0.75
+CVaR独立排序复核,True,0.0,queued,1.5,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,1.5,0.75
+0GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.75
+0GB逐层守恒,True,独立批次残差,queued,1.5,0.75
+0GB处理能力及非负,True,逐小时审计,queued,1.5,0.75
+0GB尾部清空,True,27,queued,1.5,0.75
+0GB目标名义预测截止,True,0.0,queued,1.5,0.75
+1000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.75
+1000GB逐层守恒,True,独立批次残差,queued,1.5,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,1.5,0.75
+1000GB尾部清空,True,27,queued,1.5,0.75
+1000GB目标名义预测截止,True,0.0,queued,1.5,0.75
+2000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.75
+2000GB逐层守恒,True,独立批次残差,queued,1.5,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,1.5,0.75
+2000GB尾部清空,True,27,queued,1.5,0.75
+2000GB目标名义预测截止,True,0.0,queued,1.5,0.75
+3000GB任务守恒,True,2.9103830456733704e-10,queued,1.5,0.75
+3000GB逐层守恒,True,独立批次残差,queued,1.5,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,1.5,0.75
+3000GB尾部清空,True,27,queued,1.5,0.75
+3000GB目标名义预测截止,True,0.0,queued,1.5,0.75
+到达曲线和全部样本等比例放缩,True,"[1.5, 1.0]",queued,1.5,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.5,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,1.5,1.0
+容量LP约束满足,True,0.0,queued,1.5,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291000001,queued,1.5,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.5,1.0
+零容量和空报价对应,True,3,queued,1.5,1.0
+电能量与正负备用分项还原系统目标,True,213627.61943110134,queued,1.5,1.0
+网络九场景安全,True,347.12352870925025,queued,1.5,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.5,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,1.5,1.0
+中标不超过申报容量,True,30.0,queued,1.5,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.5,1.0
+CVaR独立排序复核,True,0.0,queued,1.5,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,1.5,1.0
+0GB任务守恒,True,3.4924596548080444e-10,queued,1.5,1.0
+0GB逐层守恒,True,独立批次残差,queued,1.5,1.0
+0GB处理能力及非负,True,逐小时审计,queued,1.5,1.0
+0GB尾部清空,True,27,queued,1.5,1.0
+0GB目标名义预测截止,True,0.0,queued,1.5,1.0
+1000GB任务守恒,True,3.4924596548080444e-10,queued,1.5,1.0
+1000GB逐层守恒,True,独立批次残差,queued,1.5,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,1.5,1.0
+1000GB尾部清空,True,27,queued,1.5,1.0
+1000GB目标名义预测截止,True,0.0,queued,1.5,1.0
+2000GB任务守恒,True,3.4924596548080444e-10,queued,1.5,1.0
+2000GB逐层守恒,True,独立批次残差,queued,1.5,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,1.5,1.0
+2000GB尾部清空,True,27,queued,1.5,1.0
+2000GB目标名义预测截止,True,0.0,queued,1.5,1.0
+3000GB任务守恒,True,3.4924596548080444e-10,queued,1.5,1.0
+3000GB逐层守恒,True,独立批次残差,queued,1.5,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,1.5,1.0
+3000GB尾部清空,True,27,queued,1.5,1.0
+3000GB目标名义预测截止,True,0.0,queued,1.5,1.0
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.25]",queued,1.75,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.75,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.75,0.25
+容量LP约束满足,True,0.0,queued,1.75,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.75,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.75,0.25
+零容量和空报价对应,True,3,queued,1.75,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.75,0.25
+网络九场景安全,True,347.12352870925025,queued,1.75,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.75,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,1.75,0.25
+中标不超过申报容量,True,30.0,queued,1.75,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.75,0.25
+CVaR独立排序复核,True,5.820766091346741e-11,queued,1.75,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,1.75,0.25
+0GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.25
+0GB逐层守恒,True,独立批次残差,queued,1.75,0.25
+0GB处理能力及非负,True,逐小时审计,queued,1.75,0.25
+0GB尾部清空,True,30,queued,1.75,0.25
+0GB目标名义预测截止,True,0.0,queued,1.75,0.25
+1000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.25
+1000GB逐层守恒,True,独立批次残差,queued,1.75,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,1.75,0.25
+1000GB尾部清空,True,30,queued,1.75,0.25
+1000GB目标名义预测截止,True,0.0,queued,1.75,0.25
+2000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.25
+2000GB逐层守恒,True,独立批次残差,queued,1.75,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,1.75,0.25
+2000GB尾部清空,True,30,queued,1.75,0.25
+2000GB目标名义预测截止,True,0.0,queued,1.75,0.25
+3000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.25
+3000GB逐层守恒,True,独立批次残差,queued,1.75,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,1.75,0.25
+3000GB尾部清空,True,30,queued,1.75,0.25
+3000GB目标名义预测截止,True,0.0,queued,1.75,0.25
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.5]",queued,1.75,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.75,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.75,0.5
+容量LP约束满足,True,0.0,queued,1.75,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.75,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.75,0.5
+零容量和空报价对应,True,3,queued,1.75,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.75,0.5
+网络九场景安全,True,347.12352870925025,queued,1.75,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.75,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,1.75,0.5
+中标不超过申报容量,True,30.0,queued,1.75,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.75,0.5
+CVaR独立排序复核,True,5.820766091346741e-11,queued,1.75,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,1.75,0.5
+0GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.5
+0GB逐层守恒,True,独立批次残差,queued,1.75,0.5
+0GB处理能力及非负,True,逐小时审计,queued,1.75,0.5
+0GB尾部清空,True,30,queued,1.75,0.5
+0GB目标名义预测截止,True,0.0,queued,1.75,0.5
+1000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.5
+1000GB逐层守恒,True,独立批次残差,queued,1.75,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,1.75,0.5
+1000GB尾部清空,True,30,queued,1.75,0.5
+1000GB目标名义预测截止,True,0.0,queued,1.75,0.5
+2000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.5
+2000GB逐层守恒,True,独立批次残差,queued,1.75,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,1.75,0.5
+2000GB尾部清空,True,30,queued,1.75,0.5
+2000GB目标名义预测截止,True,0.0,queued,1.75,0.5
+3000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.5
+3000GB逐层守恒,True,独立批次残差,queued,1.75,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,1.75,0.5
+3000GB尾部清空,True,30,queued,1.75,0.5
+3000GB目标名义预测截止,True,0.0,queued,1.75,0.5
+到达曲线和全部样本等比例放缩,True,"[1.75, 0.75]",queued,1.75,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.75,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,1.75,0.75
+容量LP约束满足,True,0.0,queued,1.75,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.75,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.75,0.75
+零容量和空报价对应,True,3,queued,1.75,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,1.75,0.75
+网络九场景安全,True,347.12352870925025,queued,1.75,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.75,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,1.75,0.75
+中标不超过申报容量,True,30.0,queued,1.75,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.75,0.75
+CVaR独立排序复核,True,5.820766091346741e-11,queued,1.75,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,1.75,0.75
+0GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.75
+0GB逐层守恒,True,独立批次残差,queued,1.75,0.75
+0GB处理能力及非负,True,逐小时审计,queued,1.75,0.75
+0GB尾部清空,True,30,queued,1.75,0.75
+0GB目标名义预测截止,True,0.0,queued,1.75,0.75
+1000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.75
+1000GB逐层守恒,True,独立批次残差,queued,1.75,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,1.75,0.75
+1000GB尾部清空,True,30,queued,1.75,0.75
+1000GB目标名义预测截止,True,0.0,queued,1.75,0.75
+2000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.75
+2000GB逐层守恒,True,独立批次残差,queued,1.75,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,1.75,0.75
+2000GB尾部清空,True,30,queued,1.75,0.75
+2000GB目标名义预测截止,True,0.0,queued,1.75,0.75
+3000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,0.75
+3000GB逐层守恒,True,独立批次残差,queued,1.75,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,1.75,0.75
+3000GB尾部清空,True,30,queued,1.75,0.75
+3000GB目标名义预测截止,True,0.0,queued,1.75,0.75
+到达曲线和全部样本等比例放缩,True,"[1.75, 1.0]",queued,1.75,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,1.75,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,1.75,1.0
+容量LP约束满足,True,0.0,queued,1.75,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,1.75,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,1.75,1.0
+零容量和空报价对应,True,3,queued,1.75,1.0
+电能量与正负备用分项还原系统目标,True,213642.85207849726,queued,1.75,1.0
+网络九场景安全,True,347.12352870925025,queued,1.75,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,1.75,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,1.75,1.0
+中标不超过申报容量,True,30.0,queued,1.75,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,1.75,1.0
+CVaR独立排序复核,True,5.820766091346741e-11,queued,1.75,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,1.75,1.0
+0GB任务守恒,True,4.656612873077393e-10,queued,1.75,1.0
+0GB逐层守恒,True,独立批次残差,queued,1.75,1.0
+0GB处理能力及非负,True,逐小时审计,queued,1.75,1.0
+0GB尾部清空,True,30,queued,1.75,1.0
+0GB目标名义预测截止,True,0.0,queued,1.75,1.0
+1000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,1.0
+1000GB逐层守恒,True,独立批次残差,queued,1.75,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,1.75,1.0
+1000GB尾部清空,True,30,queued,1.75,1.0
+1000GB目标名义预测截止,True,0.0,queued,1.75,1.0
+2000GB任务守恒,True,4.656612873077393e-10,queued,1.75,1.0
+2000GB逐层守恒,True,独立批次残差,queued,1.75,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,1.75,1.0
+2000GB尾部清空,True,30,queued,1.75,1.0
+2000GB目标名义预测截止,True,0.0,queued,1.75,1.0
+3000GB任务守恒,True,3.4924596548080444e-10,queued,1.75,1.0
+3000GB逐层守恒,True,独立批次残差,queued,1.75,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,1.75,1.0
+3000GB尾部清空,True,30,queued,1.75,1.0
+3000GB目标名义预测截止,True,0.0,queued,1.75,1.0
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.25]",queued,2.0,0.25
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,2.0,0.25
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,2.0,0.25
+容量LP约束满足,True,0.0,queued,2.0,0.25
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,2.0,0.25
+容量不超过带宽与报量和节点限制,True,30.0,queued,2.0,0.25
+零容量和空报价对应,True,3,queued,2.0,0.25
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,2.0,0.25
+网络九场景安全,True,347.12352870925025,queued,2.0,0.25
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,2.0,0.25
+实际中标G2配套容量及出力余量,True,30.0,queued,2.0,0.25
+中标不超过申报容量,True,30.0,queued,2.0,0.25
+DCO报价积分回算累计成本,True,相邻成本差,queued,2.0,0.25
+CVaR独立排序复核,True,2.9103830456733704e-11,queued,2.0,0.25
+分成收入守恒,True,DCO+GO=联合体,queued,2.0,0.25
+0GB任务守恒,True,4.0745362639427185e-10,queued,2.0,0.25
+0GB逐层守恒,True,独立批次残差,queued,2.0,0.25
+0GB处理能力及非负,True,逐小时审计,queued,2.0,0.25
+0GB尾部清空,True,33,queued,2.0,0.25
+0GB目标名义预测截止,True,0.0,queued,2.0,0.25
+1000GB任务守恒,True,4.0745362639427185e-10,queued,2.0,0.25
+1000GB逐层守恒,True,独立批次残差,queued,2.0,0.25
+1000GB处理能力及非负,True,逐小时审计,queued,2.0,0.25
+1000GB尾部清空,True,33,queued,2.0,0.25
+1000GB目标名义预测截止,True,0.0,queued,2.0,0.25
+2000GB任务守恒,True,4.0745362639427185e-10,queued,2.0,0.25
+2000GB逐层守恒,True,独立批次残差,queued,2.0,0.25
+2000GB处理能力及非负,True,逐小时审计,queued,2.0,0.25
+2000GB尾部清空,True,33,queued,2.0,0.25
+2000GB目标名义预测截止,True,0.0,queued,2.0,0.25
+3000GB任务守恒,True,4.0745362639427185e-10,queued,2.0,0.25
+3000GB逐层守恒,True,独立批次残差,queued,2.0,0.25
+3000GB处理能力及非负,True,逐小时审计,queued,2.0,0.25
+3000GB尾部清空,True,33,queued,2.0,0.25
+3000GB目标名义预测截止,True,0.0,queued,2.0,0.25
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.5]",queued,2.0,0.5
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,2.0,0.5
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,2.0,0.5
+容量LP约束满足,True,0.0,queued,2.0,0.5
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,2.0,0.5
+容量不超过带宽与报量和节点限制,True,30.0,queued,2.0,0.5
+零容量和空报价对应,True,3,queued,2.0,0.5
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,2.0,0.5
+网络九场景安全,True,347.12352870925025,queued,2.0,0.5
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,2.0,0.5
+实际中标G2配套容量及出力余量,True,30.0,queued,2.0,0.5
+中标不超过申报容量,True,30.0,queued,2.0,0.5
+DCO报价积分回算累计成本,True,相邻成本差,queued,2.0,0.5
+CVaR独立排序复核,True,2.9103830456733704e-11,queued,2.0,0.5
+分成收入守恒,True,DCO+GO=联合体,queued,2.0,0.5
+0GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.5
+0GB逐层守恒,True,独立批次残差,queued,2.0,0.5
+0GB处理能力及非负,True,逐小时审计,queued,2.0,0.5
+0GB尾部清空,True,33,queued,2.0,0.5
+0GB目标名义预测截止,True,0.0,queued,2.0,0.5
+1000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.5
+1000GB逐层守恒,True,独立批次残差,queued,2.0,0.5
+1000GB处理能力及非负,True,逐小时审计,queued,2.0,0.5
+1000GB尾部清空,True,33,queued,2.0,0.5
+1000GB目标名义预测截止,True,0.0,queued,2.0,0.5
+2000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.5
+2000GB逐层守恒,True,独立批次残差,queued,2.0,0.5
+2000GB处理能力及非负,True,逐小时审计,queued,2.0,0.5
+2000GB尾部清空,True,33,queued,2.0,0.5
+2000GB目标名义预测截止,True,0.0,queued,2.0,0.5
+3000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.5
+3000GB逐层守恒,True,独立批次残差,queued,2.0,0.5
+3000GB处理能力及非负,True,逐小时审计,queued,2.0,0.5
+3000GB尾部清空,True,33,queued,2.0,0.5
+3000GB目标名义预测截止,True,0.0,queued,2.0,0.5
+到达曲线和全部样本等比例放缩,True,"[2.0, 0.75]",queued,2.0,0.75
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,2.0,0.75
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",queued,2.0,0.75
+容量LP约束满足,True,0.0,queued,2.0,0.75
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,2.0,0.75
+容量不超过带宽与报量和节点限制,True,30.0,queued,2.0,0.75
+零容量和空报价对应,True,3,queued,2.0,0.75
+电能量与正负备用分项还原系统目标,True,213335.88000000003,queued,2.0,0.75
+网络九场景安全,True,347.12352870925025,queued,2.0,0.75
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,2.0,0.75
+实际中标G2配套容量及出力余量,True,30.0,queued,2.0,0.75
+中标不超过申报容量,True,30.0,queued,2.0,0.75
+DCO报价积分回算累计成本,True,相邻成本差,queued,2.0,0.75
+CVaR独立排序复核,True,2.9103830456733704e-11,queued,2.0,0.75
+分成收入守恒,True,DCO+GO=联合体,queued,2.0,0.75
+0GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.75
+0GB逐层守恒,True,独立批次残差,queued,2.0,0.75
+0GB处理能力及非负,True,逐小时审计,queued,2.0,0.75
+0GB尾部清空,True,33,queued,2.0,0.75
+0GB目标名义预测截止,True,0.0,queued,2.0,0.75
+1000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.75
+1000GB逐层守恒,True,独立批次残差,queued,2.0,0.75
+1000GB处理能力及非负,True,逐小时审计,queued,2.0,0.75
+1000GB尾部清空,True,33,queued,2.0,0.75
+1000GB目标名义预测截止,True,0.0,queued,2.0,0.75
+2000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.75
+2000GB逐层守恒,True,独立批次残差,queued,2.0,0.75
+2000GB处理能力及非负,True,逐小时审计,queued,2.0,0.75
+2000GB尾部清空,True,33,queued,2.0,0.75
+2000GB目标名义预测截止,True,0.0,queued,2.0,0.75
+3000GB任务守恒,True,4.656612873077393e-10,queued,2.0,0.75
+3000GB逐层守恒,True,独立批次残差,queued,2.0,0.75
+3000GB处理能力及非负,True,逐小时审计,queued,2.0,0.75
+3000GB尾部清空,True,33,queued,2.0,0.75
+3000GB目标名义预测截止,True,0.0,queued,2.0,0.75
+到达曲线和全部样本等比例放缩,True,"[2.0, 1.0]",queued,2.0,1.0
+处理能力固定,True,"[13134.673291000001, 14000.0]",queued,2.0,1.0
+预测基线截止可行,True,"{'status': 'optimal', 'rho': 0.9936646036985786, 'objective': 0.9936646036985786, 'max_constraint_violation': 0.0}",queued,2.0,1.0
+容量LP约束满足,True,0.0,queued,2.0,1.0
+共同承诺不超过全部样本源侧可交付任务,True,131.34673291,queued,2.0,1.0
+容量不超过带宽与报量和节点限制,True,30.0,queued,2.0,1.0
+零容量和空报价对应,True,3,queued,2.0,1.0
+电能量与正负备用分项还原系统目标,True,213631.52720157517,queued,2.0,1.0
+网络九场景安全,True,347.12352870925025,queued,2.0,1.0
+G2保留能量且退出普通备用,True,"{'area': 1.0, 'energy_mw': 200.0, 'up_mw': 0.0, 'down_mw': 0.0, 'deficit_share': 0.0, 'surplus_share': 0.0}",queued,2.0,1.0
+实际中标G2配套容量及出力余量,True,30.0,queued,2.0,1.0
+中标不超过申报容量,True,30.0,queued,2.0,1.0
+DCO报价积分回算累计成本,True,相邻成本差,queued,2.0,1.0
+CVaR独立排序复核,True,5.820766091346741e-11,queued,2.0,1.0
+分成收入守恒,True,DCO+GO=联合体,queued,2.0,1.0
+0GB任务守恒,True,4.656612873077393e-10,queued,2.0,1.0
+0GB逐层守恒,True,独立批次残差,queued,2.0,1.0
+0GB处理能力及非负,True,逐小时审计,queued,2.0,1.0
+0GB尾部清空,True,33,queued,2.0,1.0
+0GB目标名义预测截止,True,0.0,queued,2.0,1.0
+1000GB任务守恒,True,4.656612873077393e-10,queued,2.0,1.0
+1000GB逐层守恒,True,独立批次残差,queued,2.0,1.0
+1000GB处理能力及非负,True,逐小时审计,queued,2.0,1.0
+1000GB尾部清空,True,33,queued,2.0,1.0
+1000GB目标名义预测截止,True,0.0,queued,2.0,1.0
+2000GB任务守恒,True,4.656612873077393e-10,queued,2.0,1.0
+2000GB逐层守恒,True,独立批次残差,queued,2.0,1.0
+2000GB处理能力及非负,True,逐小时审计,queued,2.0,1.0
+2000GB尾部清空,True,33,queued,2.0,1.0
+2000GB目标名义预测截止,True,0.0,queued,2.0,1.0
+3000GB任务守恒,True,4.656612873077393e-10,queued,2.0,1.0
+3000GB逐层守恒,True,独立批次残差,queued,2.0,1.0
+3000GB处理能力及非负,True,逐小时审计,queued,2.0,1.0
+3000GB尾部清空,True,33,queued,2.0,1.0
+3000GB目标名义预测截止,True,0.0,queued,2.0,1.0
+截止不可行格点不填造成本收益,True,64,,,
+格点数量完整,True,128,,,
+电网基线负荷未修改,True,固定电网负荷,,,

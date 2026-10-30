@@ -1,0 +1,10 @@
+\ Model S1_without_G9_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xd8241660b71e06a3
+Minimize
+ 
+Subject To
+ eq1112_requirement_2_up: r[G6,up] >= 35.2
+Bounds
+ -infinity <= r[G6,up] <= 30
+End

@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "outputs/ch4_bandwidth_bidcap_001/heatmap/metrics.csv": "85bd5d26ca68945fbf79513cb8bf3fc908e16214c6bb7130ac8c3acac8e83b85",
+    "outputs/ch4_bandwidth_bidcap_001/heatmap/cap_40/bandwidth_3000/settlement.csv": "201d4d60d42a1fbcce6c5813fe444a1c0ebf7562e50d7b61a0d7cf792511f657",
+    "outputs/ch4_bandwidth_bidcap_001/heatmap/cap_40/bandwidth_4000/settlement.csv": "068cfcd3e6647c2d40abf5dd547aa88e35557a138393719bc3110d9e02b76d2b",
+    "src/bandwidth_sensitivity.py": "97664138e087d77043469060ae2e3889b91f2bd2d702325b71e12f01fe500ac7",
+    "outputs/ch4_bandwidth_bidcap_001/heatmap/仿真说明与验算.md": "bf43914313def6cf2409b3b471cf848322639dd1f60ecae7c47c1b9e0209c3c6"
+  },
+  "unchanged_notebook_source": true,
+  "capacity_nondecreasing_both_axes": true,
+  "profit_effects_yuan": {
+    "price": -192.29602144684634,
+    "award_and_share": 47.725489992705256,
+    "cost": -43.73806790520143,
+    "total": -188.3085993593428
+  },
+  "method": "复用已完成的55格计算结果，未重新求解"
+}

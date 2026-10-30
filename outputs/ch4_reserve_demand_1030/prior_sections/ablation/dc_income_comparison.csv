@@ -1,0 +1,3 @@
+scheme,gross_income,risk_cost,opportunity_cost,migration_cost,incremental_cost,bid_price_cost,simulated_incremental_cost,net_income,net_income_by_simulated_cost,main_bar_income
+S1,231.0,0.0,0.0,0.0,0.0,,0.0,231.0,231.0,231.0
+S2,664.6020346724928,136.78100181158007,178.62272674481346,48.0,363.4037285563935,363.4037285563935,363.4037285563935,301.1983061160993,301.1983061160993,301.1983061160993

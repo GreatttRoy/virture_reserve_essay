@@ -1,0 +1,25 @@
+\ Model line3_f0.9_S1_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x23b0226382eedb3d
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq8_ramp_down_G2: - p[G2] <= -200
+ eq2_balance: p[G1] + p[G2] + p[G3] + p[G6] + p[G8] + p[G9] = 790
+ eq9_upper_2: 0.0273499369000162 p[G2] - 0.5320077431767871 p[G3]
+   - 0.1188340677295894 p[G6] - 0.1426746054707155 p[G8]
+   - 0.1380196789001971 p[G9] <= -126.5978787110901
+ eq10_tie_schedule: - p[G6] - p[G9] = -117.84
+ reserve_sum_G6_down: - reserve_segment[G6,down,0]
+   - reserve_segment[G6,down,1] - reserve_segment[G6,down,2] + r[G6,down]
+   = 0
+ eq4_footroom_G6: p[G6] - r[G6,down] >= 0
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G9] free
+ r[G6,down] free
+End

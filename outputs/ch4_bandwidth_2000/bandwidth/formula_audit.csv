@@ -1,0 +1,8 @@
+formula_id,execution_relation,units,implementation,verification
+1—2,sΣy≤B；S=sΣyΔt,GB/h、GB,compute_max_reserve；simulate_policy,带宽上限与逐层守恒
+9—15,迁移保留批次/年龄；源侧仅迁出原计划处理且未逾期任务,等效任务、任务/h,nominal_state；migration_layers；simulate_policy,独立逐层残差与尾部清空
+18—24,R=α_uΣy；α_vΣy≤固定G2配套30MW,MW,compute_max_reserve,容量LP最优、配套容量与G2出力余量
+28—33,机会成本+迁移附加能耗+联合风险正增量,元,compute_offer_curve,同预测/同样本、CVaR独立排序复核
+34—38,相邻累计成本差/(增量MW×Δt)，加配套GO边际成本与固定利润,元/(MW·h),build_offers,逐档积分还原DCO总成本；末档按真实宽度
+46、97,成本贡献比例分成收入−Σ中标容量×DCO报价×Δt,元,settle_dco,收入守恒与完整档位端点还原原S2
+第四章联合目标,电能量成本+正负备用中标档位报价成本,元,add_energy；add_recourse；compute_bandwidth_case,报价成本回算、最优状态、九场景网络安全

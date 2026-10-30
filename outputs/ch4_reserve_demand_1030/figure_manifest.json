@@ -1,0 +1,29 @@
+[
+  {
+    "figure": 23,
+    "name": "s2_quantity_price_steps",
+    "caption": "方案2备用量价阶梯与四档需求",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s2_quantity_price_steps.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s2_quantity_price_steps.pdf"
+    ]
+  },
+  {
+    "figure": 24,
+    "name": "s1_system_cost",
+    "caption": "方案1系统调度成本",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s1_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s1_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 25,
+    "name": "s2_system_cost",
+    "caption": "方案2系统调度成本",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s2_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1030/s2_system_cost.pdf"
+    ]
+  }
+]

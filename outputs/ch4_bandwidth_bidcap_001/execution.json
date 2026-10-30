@@ -1,0 +1,14 @@
+{
+  "input": "/Users/roy/virture_reserve_essay/【1030】总仿真至敏感性分析.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/【1030】总仿真至敏感性分析.ipynb",
+  "input_sha256": "8e72d9ac29bb531fd408203eb3e69f6504a3097d446269e92ce427e82d823b6f",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 17,
+  "code_cells": 18,
+  "wall_seconds": 130.68527095898753
+}

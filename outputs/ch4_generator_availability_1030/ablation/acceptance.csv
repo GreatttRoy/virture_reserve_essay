@@ -1,0 +1,33 @@
+check,passed,detail
+原LP与Benders等既有验证,True,87
+报价逐档直接接入,True,"[180.66461360800025, 190.96350010478892, 211.7122591428502]"
+主实验机会利润保持显式配置,True,0.05
+普通与配套火电申报前互斥,True,"{'S1': {'ordinary_thermal': ['G1', 'G2', 'G3', 'G6', 'G8', 'G9'], 'paired_thermal': [], 'virtual': [], 'eligible': ['G1', 'G2', 'G3', 'G6', 'G8', 'G9'], 'members': {1: ['G1', 'G2', 'G3', 'G8'], 2: ['G6', 'G9']}}, 'S2': {'ordinary_thermal': ['G1', 'G3', 'G6', 'G8', 'G9'], 'paired_thermal': ['G2'], 'virtual': ['V10'], 'eligible': ['G1', 'G3', 'G6', 'G8', 'G9', 'V10'], 'members': {1: ['G1', 'G3', 'G8'], 2: ['G6', 'G9', 'V10']}}}"
+S1普通包含G2且配套空集,True,"{'ordinary_thermal': ['G1', 'G2', 'G3', 'G6', 'G8', 'G9'], 'paired_thermal': [], 'virtual': [], 'eligible': ['G1', 'G2', 'G3', 'G6', 'G8', 'G9'], 'members': {1: ['G1', 'G2', 'G3', 'G8'], 2: ['G6', 'G9']}}"
+S2普通剔除G2且配套包含G2,True,"{'ordinary_thermal': ['G1', 'G3', 'G6', 'G8', 'G9'], 'paired_thermal': ['G2'], 'virtual': ['V10'], 'eligible': ['G1', 'G3', 'G6', 'G8', 'G9', 'V10'], 'members': {1: ['G1', 'G3', 'G8'], 2: ['G6', 'G9', 'V10']}}"
+S2的G2普通正负备用及参与系数均零,True,r+、r-、chi-、chi+
+S2的G2保留电能量出清,True,200.0
+区域需求与鲁棒响应约束不含退出机组,True,[]
+身份非出清变量且保持线性规划,True,外生集合；无二元、二次变量或约束
+配套GO与普通报价保持各自原值,True,"[[10.0, 150.0], [10.0, 160.0], [10.0, 180.0]]"
+公式46与分段求和一致,True,664.6020346724928
+公式97按中标档位计算DCO利润,True,"{'revenue': 664.6020346724928, 'bid_cost': 363.4037285563935, 'profit': 301.1983061160993}"
+式97报价成本与分段成本回算一致,True,363.4037285563935
+分成收入守恒,True,DCO+GO=联合体
+DR只扣一次联合风险,True,"{'reduction_mw': [6.6, 0.0], 'price': 35.0, 'cap_mw': [6.6, 6.6], 'gross_revenue': 231.0, 'risk_cost': 0.0, 'net_revenue': 231.0, 'lp_upper_bound': 231.0, 'causal_implementation_gap': 0.0, 'optimality_verified': True, 'max_residual': 8.731149137020111e-11, 'final_hour': 23}"
+DR零迁移,True,两个方向均为零
+DR逐层守恒,True,8.731149137020111e-11
+DR因果执行达到优化上界,True,0.0
+DR处理能力,True,源/目标逐时上限
+DR尾部清空,True,23
+DR各样本实际削减与承诺一致,True,"[6.6, 0.0]"
+DR执行非预见性,True,固定提前决策，不使用未来实际到达
+零DR成本收益边界,True,0.0
+实际中标配套容量无重复超售,True,"{'ordinary': 0.0, 'virtual_support': 30.0}"
+配套机组实际中标量满足火电出力上限,True,"{'energy_mw': 200.0, 'support_mw': 30.0, 'maximum_mw': 500}"
+实际中标不超过节点可削减计算负荷,True,30.0
+敏感性两方案相同线路参数,True,共同线路限值哈希
+敏感性可行解逐场景线路安全,True,4.263256414560601e-14
+线路敏感性未申报资源响应均为零,True,0.0
+源文件未修改:【1029】数据中心建模和虚拟备用报量报价.ipynb,True,f07c076e0da996599614b395f1168e7bc4fcb62b661b60c8cbb1d798d46ac05a
+源文件未修改:纯出清模型验证.ipynb,True,f4a546ef135b369f0417f221a6e656ca9e98001adeee4c9da55dfd06c6938492

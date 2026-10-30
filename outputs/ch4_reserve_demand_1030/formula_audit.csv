@@ -1,0 +1,5 @@
+formula,execution,authority,implementation,verification
+(11)-(12),"R[a,d] = multiplier * baseline_requirement[a]",用户授权需求敏感性,compute_demand_case/add_recourse,需求满足及微扰对偶核验
+联合目标,energy_cost + up_reserve_bid_cost + down_reserve_bid_cost,原消融LP,compute_demand_case,逐段费用回算
+"(46),(97)",sum(phi_k * clearing_price * award_k * dt - lambda_dco_k * award_k * dt),原分成与利润公式,settle_dco,独立逐档利润回算
+(97)代数分解,profit = phi * award * dt * (lambda_profit + clearing_price - lambda_joint),原公式代数恒等式,compute_demand_case,逐档分解之和等于净收益

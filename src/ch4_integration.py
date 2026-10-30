@@ -13,11 +13,13 @@ from src.ch3_simulation import take_edf, empirical_cvar, new_model
 
 
 def select_reserve_sets(config, scheme, thermal, virtual, area):
-    """报量报价前确定身份；普通/配套火电互斥，全部火电仍参与电能量。"""
+    """普通、配套、仅电能量身份互斥；energy_only_thermal缺省为空。"""
     chosen=copy.deepcopy(config['reserve_resource_sets'][scheme])
     ordinary=chosen['ordinary_thermal'];paired=chosen['paired_thermal'];active_virtual=chosen['virtual']
-    if len(set(ordinary+paired))!=len(ordinary+paired) or set(ordinary+paired)!=set(thermal):
-        raise ValueError('普通与配套火电须互斥并覆盖本算例全部火电机组')
+    energy_only=chosen.get('energy_only_thermal', [])
+    identities=ordinary+paired+energy_only
+    if len(set(identities))!=len(identities) or set(identities)!=set(thermal):
+        raise ValueError('普通、配套与仅电能量火电须互斥并覆盖全部火电机组')
     if not set(active_virtual)<=set(virtual):raise ValueError('虚拟备用集合包含未知资源')
     eligible=ordinary+active_virtual
     return dict(**chosen,eligible=eligible,members={a:[g for g in eligible if area[g]==a] for a in (1,2)})
@@ -178,7 +180,9 @@ def settle_dco(offer,result,area,dt):
             lambda_go=row.lambda_go,lambda_profit=row.lambda_profit,lambda_joint=row.lambda_joint,
             awarded_mw=award,clearing_price=price,phi_dco=phi,consortium_revenue=revenue,
             dco_revenue=phi*revenue,go_revenue=(1-phi)*revenue,dco_bid_cost=award*row.lambda_dco*dt))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows,columns=['segment','increment_mw','lambda_dco','lambda_go','lambda_profit',
+        'lambda_joint','awarded_mw','clearing_price','phi_dco','consortium_revenue',
+        'dco_revenue','go_revenue','dco_bid_cost'])
 
 
 def network_diagnostics(ns,full=None):
@@ -186,7 +190,7 @@ def network_diagnostics(ns,full=None):
     full=ns['FULL'] if full is None else full
     rows=[]
     for scheme,result in full.items():
-        chosen=ns['reserve_sets'](0 if scheme=='S1' else 1)
+        chosen=result['reserve_sets'] if 'reserve_sets' in result else ns['reserve_sets'](0 if scheme=='S1' else 1)
         base=ns['WIND']-ns['LOAD'];base=base.copy()
         for g,v in result['p'].items():base[ns['BUS'][g]-1]+=v.X
         for idx,ws in enumerate(ns['SCENARIOS']):
@@ -386,7 +390,7 @@ def run_integration(ns,chapter3,config):
     def check(name,value,detail):checks.append(dict(check=name,passed=bool(value),detail=str(detail)))
     check('原LP与Benders等既有验证',ns['report']['all_passed'],len(ns['AUDITS']))
     check('报价逐档直接接入',np.allclose(offer.lambda_joint,ns['RESERVE_PRICE']['V10']),offer.lambda_joint.tolist())
-    check('主实验g保持5',p['opportunity_profit_per_task']==config['expected_g'],p['opportunity_profit_per_task'])
+    check('主实验机会利润保持显式配置',p['opportunity_profit_per_task']==config['expected_g'],p['opportunity_profit_per_task'])
     check('普通与配套火电申报前互斥',all(not(set(z['ordinary_thermal'])&set(z['paired_thermal'])) for z in set_definitions.values()),set_definitions)
     check('S1普通包含G2且配套空集','G2' in set_definitions['S1']['ordinary_thermal'] and not set_definitions['S1']['paired_thermal'],set_definitions['S1'])
     check('S2普通剔除G2且配套包含G2','G2' not in set_definitions['S2']['ordinary_thermal'] and 'G2' in set_definitions['S2']['paired_thermal'],set_definitions['S2'])

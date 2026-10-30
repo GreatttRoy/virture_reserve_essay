@@ -1,0 +1,7 @@
+target,passed
+容量随带宽非递减,True
+系统成本随带宽非递增,True
+DCO净收益随带宽非递减,True
+可申报档位数增加,True
+备用需求捕捉到全部可用档位,True
+最高三个带宽点三项指标稳定,True

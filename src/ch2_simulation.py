@@ -381,8 +381,8 @@ def verify_experiments(parameters, arrivals, inputs, runs, capacity):
     """有物理意义的边界及守恒验收；任一失败即停止交付。"""
     tol = parameters["tolerance"]
     checks = []
-    def check(name, passed, evidence):
-        checks.append(dict(check=name, passed=bool(passed), evidence=str(evidence)))
+    def check(name, passed, evidence, category='calculation'):
+        checks.append(dict(check=name, passed=bool(passed), evidence=str(evidence), category=category))
     check("公式7输入逆映射", np.max(abs(inputs.power_mw-inputs.reconstructed_power_mw)) <= tol,
           np.max(abs(inputs.power_mw-inputs.reconstructed_power_mw)))
     for name, run in runs.items():
@@ -407,11 +407,13 @@ def verify_experiments(parameters, arrivals, inputs, runs, capacity):
     for mode in MODES:
         b = capacity["bandwidth"].query("mode == @mode").sort_values("bandwidth_gb_h")
         diff = np.diff(b.max_reserve_mw)
-        check(f"{mode}:带宽非递减且有增长和平台", (diff>=-tol).all() and (diff>tol).any() and (abs(diff)<=tol).any(), b.max_reserve_mw.tolist())
+        check(f"{mode}:带宽容量非递减", (diff>=-tol).all(), b.max_reserve_mw.tolist())
+        check(f"{mode}:扫描范围内有增长和平台", (diff>tol).any() and (abs(diff)<=tol).any(), b.max_reserve_mw.tolist(), 'experiment')
         h = capacity["heatmap"].query("mode == @mode").pivot(index="target_scale", columns="source_scale", values="max_reserve_mw").sort_index().sort_index(axis=1)
         check(f"{mode}:源侧倍率非递减", (np.diff(h.to_numpy(),axis=1)>=-tol).all(), np.diff(h.to_numpy(),axis=1).min())
         if mode == "immediate":
-            check("当小时处理:目标倍率非递增且存在变化", (np.diff(h.to_numpy(),axis=0)<=tol).all() and (np.diff(h.to_numpy(),axis=0)<-tol).any(), "平台允许存在")
+            check("当小时处理:目标倍率非递增", (np.diff(h.to_numpy(),axis=0)<=tol).all(), "平台允许存在")
+            check("当小时处理:目标倍率变化可观察", (np.diff(h.to_numpy(),axis=0)<-tol).any(), "带宽过小时可无变化", 'experiment')
         else:
             check("允许排队:目标倍率不改变公式容量", np.max(np.ptp(h.to_numpy(),axis=0)) <= tol, np.max(np.ptp(h.to_numpy(),axis=0)))
     check("逐小时LP约束满足", capacity["hourly"].max_constraint_violation.max() <= tol, capacity["hourly"].max_constraint_violation.max())
@@ -472,7 +474,14 @@ def verify_experiments(parameters, arrivals, inputs, runs, capacity):
     empty["pre"][0] = 0.
     empty["baseline_processed"][0] = 0.
     check("源侧无任务则零迁移", all(compute_max_reserve(parameters,empty,m)["max_reserve_mw"]<=tol for m in MODES), "两口径均为0")
-    limited = compute_max_reserve({**parameters,"generator_reserve_mw":10.},snapshot,"queued")
+    # 独立边界例：为10MW配套备用提供充足源侧任务、处理能力及带宽。
+    # 不依赖主工况带宽是否足够；alpha变化不能使边界测试误判为物理失败。
+    rate = 20./parameters['alpha'][1]
+    toy_base = np.array([[rate*parameters['dt']], [0.]])
+    toy_parameters = {**parameters, 'generator_reserve_mw':10.,
+                      'bandwidth_gb_h':rate*parameters['task_size_gb'],
+                      'processing_limits':[max(parameters['processing_limits'][0],rate), parameters['processing_limits'][1]]}
+    limited = compute_max_reserve(toy_parameters,dict(pre=toy_base.copy(),baseline_processed=toy_base.copy(),arrivals=np.zeros(2)),"queued")
     check("正机组备用成为有效瓶颈", abs(limited["capacity_consumed_mw"]-10.)<=tol,limited["capacity_consumed_mw"])
     # 独立小例：源侧首小时6任务、能力1任务/h，第4年龄末余1逾期，第5年龄完成。
     toy = np.zeros((2,6))
@@ -557,7 +566,9 @@ def run_experiments(parameters, root):
     capacity = run_capacity_experiments(parameters, arrivals, {name:r["scales"] for name,r in runs.items()})
     checks = verify_experiments(parameters, arrivals, inputs, runs, capacity)
     audit = audit_formulas(parameters,runs,capacity)
-    checks.loc[len(checks)] = ["全部已使用公式数值审计",bool(audit.violation.max()<=parameters["tolerance"]),str(audit.violation.max())]
+    checks.loc[len(checks)] = ["全部已使用公式数值审计",bool(audit.violation.max()<=parameters["tolerance"]),str(audit.violation.max()),'calculation']
+    targets = checks.query("category == 'experiment'").copy()
+    checks = checks.query("category == 'calculation'").copy()
     (out/"parameters.json").write_text(json.dumps({**parameters,"selected_overload_factor":overload["scales"][0]},ensure_ascii=False,indent=2))
     save_csv(inputs,out/"input_conversion.csv")
     save_csv(trials,out/"overload_calibration.csv")
@@ -569,8 +580,9 @@ def run_experiments(parameters, root):
     residuals = pd.concat([r["layers"].assign(experiment="queue") for r in runs.values()] + [capacity["layers"].assign(experiment="capacity")],ignore_index=True)
     save_csv(residuals[["experiment","scenario","hour","center","age","queue_residual","formula13_residual"]],out/"formula_residuals.csv")
     save_csv(checks,out/"acceptance.csv")
+    save_csv(targets,out/"experiment_targets.csv")
     save_csv(audit,out/"formula_audit.csv")
     if not checks.passed.all():
         raise AssertionError(checks.loc[~checks.passed].to_string(index=False))
     return dict(parameters=parameters, inputs=inputs, arrivals=arrivals, runs=runs,
-                capacity=capacity, calibration=trials, checks=checks, output_dir=out)
+                capacity=capacity, calibration=trials, checks=checks, targets=targets, output_dir=out)

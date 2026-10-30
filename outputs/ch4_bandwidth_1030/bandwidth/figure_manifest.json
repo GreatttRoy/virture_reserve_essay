@@ -1,0 +1,29 @@
+[
+  {
+    "figure": 12,
+    "name": "bandwidth_capacity",
+    "caption": "带宽对虚拟备用可用容量的影响",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_capacity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_capacity.pdf"
+    ]
+  },
+  {
+    "figure": 13,
+    "name": "bandwidth_system_cost",
+    "caption": "带宽对全系统调度成本的影响",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 14,
+    "name": "bandwidth_dco_profit",
+    "caption": "带宽对数据中心净收益的影响",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_dco_profit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_1030/bandwidth/bandwidth_dco_profit.pdf"
+    ]
+  }
+]

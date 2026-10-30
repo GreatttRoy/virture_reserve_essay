@@ -1,0 +1,118 @@
+[
+  {
+    "figure": 1,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing/clearing_bid_curves.png"
+    ],
+    "name": "clearing_bid_curves"
+  },
+  {
+    "figure": 2,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing/regional_up_reserve_curves.png"
+    ],
+    "name": "regional_up_reserve_curves"
+  },
+  {
+    "figure": 3,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing/regional_down_reserve_curves.png"
+    ],
+    "name": "regional_down_reserve_curves"
+  },
+  {
+    "figure": 4,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing/regional_cost_comparison.png"
+    ],
+    "name": "regional_cost_comparison"
+  },
+  {
+    "figure": 5,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/clearing/benders_convergence.png"
+    ],
+    "name": "benders_convergence"
+  },
+  {
+    "figure": 6,
+    "name": "dc_income_comparison",
+    "caption": "S1为需求响应净收益；S2为公式（97）分成收入减逐档中标DCO报价成本。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dc_income_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dc_income_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 7,
+    "name": "dc_gross_cost_net",
+    "caption": "方案2增量成本为各中标档位DCO报价成本；实际中标量的独立模拟成本另列于结果表。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dc_gross_cost_net.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dc_gross_cost_net.pdf"
+    ]
+  },
+  {
+    "figure": 8,
+    "name": "cost_comparison",
+    "caption": "电力采购成本与扣除需求响应收益的比较成本分开报告。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/cost_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/cost_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 9,
+    "name": "dr_sensitivity",
+    "caption": "同时展示未达标情景，不裁去不利结果。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dr_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/dr_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 10,
+    "name": "risk_sensitivity",
+    "caption": "第四章风险情景沿用显式机会利润配置，不替换原章节风险参数。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/risk_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/risk_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 11,
+    "name": "network_congestion_audit",
+    "caption": "基准不预设拥堵；收紧试验同时保留两方案不可行状态。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/network_congestion_audit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/ablation/network_congestion_audit.pdf"
+    ]
+  },
+  {
+    "figure": 12,
+    "name": "bandwidth_capacity",
+    "caption": "可申报虚拟备用容量 / MW",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_capacity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_capacity.pdf"
+    ]
+  },
+  {
+    "figure": 13,
+    "name": "bandwidth_system_cost",
+    "caption": "全系统调度成本 / 元",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 14,
+    "name": "bandwidth_dco_profit",
+    "caption": "数据中心净收益 / 元",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_dco_profit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_bandwidth_bidcap_001/heatmap/bandwidth_dco_profit.pdf"
+    ]
+  }
+]

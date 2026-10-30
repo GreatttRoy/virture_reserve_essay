@@ -1,0 +1,195 @@
+{
+  "S1_2": {
+    "constraints": [
+      "eq1112_requirement_2_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G6,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G9,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S1_3": {
+    "constraints": [
+      "eq1112_requirement_2_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G6,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G9,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S1_5": {
+    "constraints": [
+      "eq1112_requirement_2_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G6,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G9,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S1_10": {
+    "constraints": [
+      "eq1112_requirement_1_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G1,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G2,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G3,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G8,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S1_15": {
+    "constraints": [
+      "eq1112_requirement_1_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G1,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G2,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G3,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G8,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S2_2": {
+    "constraints": [
+      "eq45_no_virtual_down_V10",
+      "eq1112_requirement_2_down"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G6,down]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G9,down]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S2_3": {
+    "constraints": [
+      "eq1112_requirement_2_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G6,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G9,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[V10,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S2_5": {
+    "constraints": [
+      "eq1112_requirement_1_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G1,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G3,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G8,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S2_10": {
+    "constraints": [
+      "eq1112_requirement_1_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G1,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G3,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G8,up]",
+        "value": 30.0
+      }
+    ]
+  },
+  "S2_15": {
+    "constraints": [
+      "eq1112_requirement_1_up"
+    ],
+    "lower_bounds": [],
+    "upper_bounds": [
+      {
+        "variable": "r[G1,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G3,up]",
+        "value": 30.0
+      },
+      {
+        "variable": "r[G8,up]",
+        "value": 30.0
+      }
+    ]
+  }
+}

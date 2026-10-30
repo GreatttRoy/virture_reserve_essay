@@ -1,0 +1,5 @@
+area,direction,price_yuan_mwh,requirement_mw,slack_mw
+1,up,180.0,20.8,-0.0
+1,down,180.0,20.8,-0.0
+2,up,350.0,35.2,-0.0
+2,down,350.0,35.2,-0.0

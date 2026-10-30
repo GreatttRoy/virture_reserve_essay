@@ -1,0 +1,187 @@
+check,passed,detail,category
+等概率正态非负采样,True,"(100, 2, 24)",calculation
+固定种子可重现,True,20261030,calculation
+标准差口径,True,[308.50264653 873.25218537],calculation
+immediate_opportunity_cost_非递减,True,14.885227228733868,experiment
+immediate_risk_cost_非递减,True,10.276306791263778,experiment
+immediate_migration_cost_非递减,True,4.0,experiment
+immediate_机会风险可观察,True,"{'opportunity_cost': 178.62272674481346, 'risk_cost': 136.78100181158007}",experiment
+immediate_lambda_dco_非递减,True,"[11.66461360800005, 11.963500104788839, 12.712259142850462]",experiment
+immediate_lambda_joint_非递减,True,"[180.66461360800005, 190.96350010478884, 211.71225914285046]",experiment
+immediate_DCO明显上升,True,"{'relative_rise': 0.08981399384990296, 'jumps': [0.2988864967887892, 0.7487590380616229]}",experiment
+immediate_联合体180至230区间,True,"[180.66461360800005, 211.71225914285046]",experiment
+immediate_零迁移增量为零,True,相同基线,calculation
+immediate_CVaR尾部均值复核,True,3.637978807091713e-12,calculation
+immediate_采用GO曲线,True,"[150.0, 160.0, 180.0]",calculation
+immediate_式38,True,逐档相加,calculation
+immediate_式35成本回算,True,相邻增量累计恢复总DCO成本,calculation
+immediate_逐小时机组容量诊断,True,30.0,calculation
+immediate_预测接收比例不增加,True,"[0.9936646036985786, 0.9903055574800279, 0.9869465112614774, 0.9835874650429268, 0.9802284188243762, 0.9768693726058257, 0.9735103263872752, 0.9701512801687247, 0.9667922339501739, 0.9634331877316235, 0.9600741415130729, 0.9567150952945224, 0.9533560490759718]",calculation
+immediate_0_任务守恒,True,1.7462298274040222e-10,calculation
+immediate_0_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+immediate_0_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_0_清空且不丢逾期任务,True,23,calculation
+immediate_0_预测截止保障,True,0.0,calculation
+immediate_250_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_250_清空且不丢逾期任务,True,23,calculation
+immediate_250_预测截止保障,True,0.0,calculation
+immediate_500_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_500_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_500_清空且不丢逾期任务,True,23,calculation
+immediate_500_预测截止保障,True,0.0,calculation
+immediate_750_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_750_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_750_清空且不丢逾期任务,True,23,calculation
+immediate_750_预测截止保障,True,0.0,calculation
+immediate_1000_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_1000_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+immediate_1000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_1000_清空且不丢逾期任务,True,23,calculation
+immediate_1000_预测截止保障,True,0.0,calculation
+immediate_1250_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_1250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_1250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_1250_清空且不丢逾期任务,True,23,calculation
+immediate_1250_预测截止保障,True,0.0,calculation
+immediate_1500_任务守恒,True,2.3283064365386963e-10,calculation
+immediate_1500_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_1500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_1500_清空且不丢逾期任务,True,23,calculation
+immediate_1500_预测截止保障,True,0.0,calculation
+immediate_1750_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_1750_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_1750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_1750_清空且不丢逾期任务,True,23,calculation
+immediate_1750_预测截止保障,True,0.0,calculation
+immediate_2000_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_2000_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_2000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_2000_清空且不丢逾期任务,True,23,calculation
+immediate_2000_预测截止保障,True,0.0,calculation
+immediate_2250_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_2250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_2250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_2250_清空且不丢逾期任务,True,23,calculation
+immediate_2250_预测截止保障,True,0.0,calculation
+immediate_2500_任务守恒,True,1.7462298274040222e-10,calculation
+immediate_2500_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+immediate_2500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_2500_清空且不丢逾期任务,True,23,calculation
+immediate_2500_预测截止保障,True,0.0,calculation
+immediate_2750_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_2750_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+immediate_2750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_2750_清空且不丢逾期任务,True,23,calculation
+immediate_2750_预测截止保障,True,0.0,calculation
+immediate_3000_任务守恒,True,1.1641532182693481e-10,calculation
+immediate_3000_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+immediate_3000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+immediate_3000_清空且不丢逾期任务,True,23,calculation
+immediate_3000_预测截止保障,True,0.0,calculation
+immediate_源侧实际卸载,True,3000.0,calculation
+immediate_源侧含迁移能耗净卸载,True,29.940000000000005,calculation
+immediate_完整覆盖到达日,True,最后小时23,calculation
+queued_opportunity_cost_非递减,True,14.885227228734351,experiment
+queued_risk_cost_非递减,True,10.276306791263778,experiment
+queued_migration_cost_非递减,True,4.0,experiment
+queued_机会风险可观察,True,"{'opportunity_cost': 178.62272674481346, 'risk_cost': 136.78100181158007}",experiment
+queued_lambda_dco_非递减,True,"[11.664613608000256, 11.96350010478891, 12.712259142850186]",experiment
+queued_lambda_joint_非递减,True,"[180.66461360800025, 190.96350010478892, 211.7122591428502]",experiment
+queued_DCO明显上升,True,"{'relative_rise': 0.08981399384986011, 'jumps': [0.2988864967886542, 0.7487590380612765]}",experiment
+queued_联合体180至230区间,True,"[180.66461360800025, 211.7122591428502]",experiment
+queued_零迁移增量为零,True,相同基线,calculation
+queued_CVaR尾部均值复核,True,3.637978807091713e-12,calculation
+queued_采用GO曲线,True,"[150.0, 160.0, 180.0]",calculation
+queued_式38,True,逐档相加,calculation
+queued_式35成本回算,True,相邻增量累计恢复总DCO成本,calculation
+queued_逐小时机组容量诊断,True,30.0,calculation
+queued_预测接收比例不增加,True,"[0.9936646036985786, 0.9903055574800279, 0.9869465112614774, 0.9835874650429268, 0.9802284188243763, 0.9768693726058257, 0.9735103263872751, 0.9701512801687245, 0.966792233950174, 0.9634331877316235, 0.9600741415130729, 0.9567150952945224, 0.9533560490759718]",calculation
+queued_0_任务守恒,True,1.7462298274040222e-10,calculation
+queued_0_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+queued_0_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_0_清空且不丢逾期任务,True,23,calculation
+queued_0_预测截止保障,True,0.0,calculation
+queued_250_任务守恒,True,1.1641532182693481e-10,calculation
+queued_250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_250_清空且不丢逾期任务,True,23,calculation
+queued_250_预测截止保障,True,0.0,calculation
+queued_500_任务守恒,True,1.1641532182693481e-10,calculation
+queued_500_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_500_清空且不丢逾期任务,True,23,calculation
+queued_500_预测截止保障,True,0.0,calculation
+queued_750_任务守恒,True,1.1641532182693481e-10,calculation
+queued_750_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_750_清空且不丢逾期任务,True,23,calculation
+queued_750_预测截止保障,True,0.0,calculation
+queued_1000_任务守恒,True,1.1641532182693481e-10,calculation
+queued_1000_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_1000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_1000_清空且不丢逾期任务,True,23,calculation
+queued_1000_预测截止保障,True,0.0,calculation
+queued_1250_任务守恒,True,1.1641532182693481e-10,calculation
+queued_1250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_1250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_1250_清空且不丢逾期任务,True,23,calculation
+queued_1250_预测截止保障,True,0.0,calculation
+queued_1500_任务守恒,True,1.1641532182693481e-10,calculation
+queued_1500_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+queued_1500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_1500_清空且不丢逾期任务,True,23,calculation
+queued_1500_预测截止保障,True,0.0,calculation
+queued_1750_任务守恒,True,1.1641532182693481e-10,calculation
+queued_1750_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+queued_1750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_1750_清空且不丢逾期任务,True,23,calculation
+queued_1750_预测截止保障,True,0.0,calculation
+queued_2000_任务守恒,True,1.1641532182693481e-10,calculation
+queued_2000_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_2000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_2000_清空且不丢逾期任务,True,23,calculation
+queued_2000_预测截止保障,True,0.0,calculation
+queued_2250_任务守恒,True,1.1641532182693481e-10,calculation
+queued_2250_公式9至13,True,"{'queue_residual': 1.8189894035458565e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_2250_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_2250_清空且不丢逾期任务,True,23,calculation
+queued_2250_预测截止保障,True,0.0,calculation
+queued_2500_任务守恒,True,1.7462298274040222e-10,calculation
+queued_2500_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+queued_2500_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_2500_清空且不丢逾期任务,True,23,calculation
+queued_2500_预测截止保障,True,0.0,calculation
+queued_2750_任务守恒,True,1.1641532182693481e-10,calculation
+queued_2750_公式9至13,True,"{'queue_residual': 0.0, 'formula13_residual': 0.0}",calculation
+queued_2750_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_2750_清空且不丢逾期任务,True,23,calculation
+queued_2750_预测截止保障,True,0.0,calculation
+queued_3000_任务守恒,True,1.1641532182693481e-10,calculation
+queued_3000_公式9至13,True,"{'queue_residual': 3.637978807091713e-12, 'formula13_residual': 1.8189894035458565e-12}",calculation
+queued_3000_处理带宽迁移守恒,True,处理上限已逐小时断言,calculation
+queued_3000_清空且不丢逾期任务,True,23,calculation
+queued_3000_预测截止保障,True,0.0,calculation
+queued_源侧实际卸载,True,3000.0,calculation
+queued_源侧含迁移能耗净卸载,True,29.940000000000005,calculation
+queued_完整覆盖到达日,True,最后小时23,calculation
+主实验两方式风险如实相同,True,当前140任务/h工况；一般工况不强制两模式相同,experiment
+补充压力工况排队降低风险,True,"{'immediate': 271.7098118798353, 'queued': 172.53237255722635}",experiment
+补充_immediate_联合体180至230区间,True,"[182.23798476985786, 223.45198135050364]",experiment
+补充_immediate_DCO与联合体非递减,True,"{'lambda_dco': [13.23798476985786, 16.554988874910737, 24.45198135050365], 'lambda_joint': [182.23798476985786, 195.55498887491075, 223.45198135050364]}",experiment
+补充_immediate_处理时间口径,True,0.0,calculation
+补充_queued_联合体180至230区间,True,"[180.2379847698579, 217.53423741824275]",experiment
+补充_queued_DCO与联合体非递减,True,"{'lambda_dco': [11.237984769857897, 14.5549888749107, 18.534237418242764], 'lambda_joint': [180.2379847698579, 193.5549888749107, 217.53423741824275]}",experiment
+补充_queued_实际发生等待,True,300000.0,experiment
+零带宽拒绝正迁移,True,式1约束边界,calculation
+零机组拒绝正迁移,True,generator_cost不可行分支,calculation
+充足算力全部接收,True,"{'status': 'optimal', 'rho': 1.0, 'objective': 1.0, 'max_constraint_violation': 0.0}",calculation
+无随机误差预测无逾期,True,0.0,calculation
+跨日逾期继续处理并清空,True,29,calculation
+未来扰动不改变此前调度,True,固定接收比例后，只揭示当前到达,calculation
+源侧机会成本为零,True,公式30只含目标侧,calculation
+利润项严格使用配置常数,True,19.0,calculation
+修改利润仅平移联合报价,True,以同一调度成本重建报价，源侧容量与DCO/GO成本不变,calculation
