@@ -1,0 +1,6 @@
+source_id,parameter,value,unit,kind
+aliyun_fc,standard_price_yuan_CU,0.00011,元/CU,公开标准价格
+aliyun_fc,ampere_active_CU,1.8,CU/(GB显存·秒),公开计费系数
+nvidia_a10,memory,24.0,GB显存,厂商规格
+nvidia_a10,board_power,150.0,W,厂商规格
+volc_sla,compensation_multipliers,2 / 5 / 10,超出可用性标准的不可用时长倍数,官方检索可核实；仅支撑递增结构，不等价于任务逾期费率

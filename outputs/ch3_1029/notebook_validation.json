@@ -1,0 +1,23 @@
+{
+  "markdown_unchanged": true,
+  "original_markdown_cells": 4,
+  "kernel": "ch3_gurobi",
+  "chapter2_passed": 49,
+  "chapter2_total": 49,
+  "chapter3_passed": 186,
+  "chapter3_total": 186,
+  "figure_numbers": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "execution_errors": [],
+  "wall_seconds": 13.346482038497925,
+  "all_passed": true
+}

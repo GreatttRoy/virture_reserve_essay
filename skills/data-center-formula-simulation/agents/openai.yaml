@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据中心公式到仿真"
+  short_description: "将数据中心与虚拟备用公式落成可复现仿真，维护公式映射、代码规范与验收"
+  default_prompt: "使用 $data-center-formula-simulation，根据公式范围、数据来源、参数设置、预期效果和代码规范实现仿真并验收。"

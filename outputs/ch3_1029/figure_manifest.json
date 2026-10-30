@@ -1,0 +1,47 @@
+[
+  {
+    "number": 13,
+    "stem": "opportunity_cost",
+    "title": "恢复期新增拒绝对应的机会成本"
+  },
+  {
+    "number": 14,
+    "stem": "risk_cost",
+    "title": "恢复全过程风险成本：联合体整体计算，中心诊断单列"
+  },
+  {
+    "number": 15,
+    "stem": "migration_cost",
+    "title": "发送与接收附加能耗成本"
+  },
+  {
+    "number": 16,
+    "stem": "arrival_samples",
+    "title": "等概率正态误差采样与24小时预测曲线"
+  },
+  {
+    "number": 17,
+    "stem": "offer_curves",
+    "title": "DCO、GO与联合体阶梯报价（下排为DCO实际价格放大）"
+  },
+  {
+    "number": 18,
+    "stem": "offer_curves_by_capacity",
+    "title": "按累计申报备用容量展示阶梯报价（下排为DCO实际价格放大）"
+  },
+  {
+    "number": 19,
+    "stem": "migration_to_reserve",
+    "title": "迁移量与源侧申报容量"
+  },
+  {
+    "number": 20,
+    "stem": "migration_execution_timing",
+    "title": "30 GB迁入批次的实际处理时序：总成本相同仍可有不同执行时刻"
+  },
+  {
+    "number": 21,
+    "stem": "comparison_pressure",
+    "title": "补充压力工况两种处理方式比较"
+  }
+]
