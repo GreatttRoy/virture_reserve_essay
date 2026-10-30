@@ -1,0 +1,56 @@
+[
+  {
+    "figure": 27,
+    "name": "dc_income_comparison",
+    "caption": "主图遵循用户指定的两种原式口径，风险仅扣一次；双方净收益另图比较。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_income_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_income_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 28,
+    "name": "dc_gross_cost_net",
+    "caption": "方案2增量成本按实际中标量重新运行第三章成本计算；收入与利润分列。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_gross_cost_net.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_gross_cost_net.pdf"
+    ]
+  },
+  {
+    "figure": 29,
+    "name": "cost_comparison",
+    "caption": "电力采购成本与扣除需求响应收益的比较成本分开报告。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/cost_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/cost_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 30,
+    "name": "dr_sensitivity",
+    "caption": "同时展示未达标情景，不裁去不利结果。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dr_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dr_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 31,
+    "name": "risk_sensitivity",
+    "caption": "仅第四章独立情景，保留g=5，不替换原章节风险参数。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/risk_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/risk_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 32,
+    "name": "network_congestion_audit",
+    "caption": "基准不预设拥堵；收紧试验同时保留两方案不可行状态。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/network_congestion_audit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/network_congestion_audit.pdf"
+    ]
+  }
+]

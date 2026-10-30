@@ -1,0 +1,14 @@
+{
+  "input": "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/numbering_check.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/numbering_check_executed.ipynb",
+  "input_sha256": "94ce8e305ae9586b43af8add2a66f73b774c24b315f749406ca1c47d3a0acfe6",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 15,
+  "code_cells": 17,
+  "wall_seconds": 73.07201075000921
+}

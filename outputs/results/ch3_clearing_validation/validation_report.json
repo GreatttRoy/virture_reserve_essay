@@ -53,22 +53,22 @@
     {
       "check": "S1_demand_1_up",
       "passed": true,
-      "detail": 160.0
+      "detail": 180.0
     },
     {
       "check": "S1_demand_1_down",
       "passed": true,
-      "detail": 160.0
+      "detail": 180.0
     },
     {
       "check": "S1_demand_2_up",
       "passed": true,
-      "detail": 340.0
+      "detail": 380.0
     },
     {
       "check": "S1_demand_2_down",
       "passed": true,
-      "detail": 340.0
+      "detail": 380.0
     },
     {
       "check": "S1_scenario_0",
@@ -218,8 +218,8 @@
       "check": "S1_benders_objective",
       "passed": true,
       "detail": {
-        "full": 197986.28,
-        "benders": 197986.28
+        "full": 205914.28,
+        "benders": 205914.28
       }
     },
     {
@@ -235,12 +235,12 @@
     {
       "check": "S1_optimality_cut_0",
       "passed": true,
-      "detail": 11072.0
+      "detail": 19000.0
     },
     {
       "check": "S1_optimality_cut_1",
       "passed": true,
-      "detail": 11072.0
+      "detail": 19000.0
     },
     {
       "check": "S1_farkas_trigger",
@@ -250,12 +250,12 @@
     {
       "check": "S1_farkas_excludes_trial",
       "passed": true,
-      "detail": 13.2
+      "detail": 22.0
     },
     {
       "check": "S1_farkas_retains_feasible",
       "passed": true,
-      "detail": 74.64000000000033
+      "detail": 65.84000000000033
     },
     {
       "check": "S2_base_balance",
@@ -309,22 +309,22 @@
     {
       "check": "S2_demand_1_up",
       "passed": true,
-      "detail": 160.0
+      "detail": 180.0
     },
     {
       "check": "S2_demand_1_down",
       "passed": true,
-      "detail": 160.0
+      "detail": 180.0
     },
     {
       "check": "S2_demand_2_up",
       "passed": true,
-      "detail": 200.0
+      "detail": 230.0
     },
     {
       "check": "S2_demand_2_down",
       "passed": true,
-      "detail": 340.0
+      "detail": 380.0
     },
     {
       "check": "S2_scenario_0",
@@ -474,8 +474,8 @@
       "check": "S2_benders_objective",
       "passed": true,
       "detail": {
-        "full": 196138.28,
-        "benders": 196138.28
+        "full": 202814.28,
+        "benders": 202814.28
       }
     },
     {
@@ -491,12 +491,12 @@
     {
       "check": "S2_optimality_cut_0",
       "passed": true,
-      "detail": 9224.0
+      "detail": 15900.0
     },
     {
       "check": "S2_optimality_cut_1",
       "passed": true,
-      "detail": 9224.0
+      "detail": 15900.0
     },
     {
       "check": "S2_farkas_trigger",
@@ -506,12 +506,12 @@
     {
       "check": "S2_farkas_excludes_trial",
       "passed": true,
-      "detail": 13.2
+      "detail": 22.0
     },
     {
       "check": "S2_farkas_retains_feasible",
       "passed": true,
-      "detail": 74.64000000000033
+      "detail": 65.84000000000033
     },
     {
       "check": "S1_price_1_up",
@@ -520,9 +520,9 @@
         "scheme": "S1",
         "area": 1,
         "direction": "up",
-        "dual_price": 160.0,
-        "left_slope": 160.00000000349246,
-        "right_slope": 160.00000000349246,
+        "dual_price": 180.0,
+        "left_slope": 179.99999999301508,
+        "right_slope": 179.99999999301508,
         "passed": true
       }
     },
@@ -533,9 +533,9 @@
         "scheme": "S1",
         "area": 1,
         "direction": "down",
-        "dual_price": 160.0,
-        "left_slope": 160.00000000349246,
-        "right_slope": 160.00000000349246,
+        "dual_price": 180.0,
+        "left_slope": 179.99999999301508,
+        "right_slope": 179.99999999301508,
         "passed": true
       }
     },
@@ -546,9 +546,9 @@
         "scheme": "S1",
         "area": 2,
         "direction": "up",
-        "dual_price": 340.0,
-        "left_slope": 339.99999999650754,
-        "right_slope": 339.99999999650754,
+        "dual_price": 380.0,
+        "left_slope": 380.0000000046566,
+        "right_slope": 380.0000000046566,
         "passed": true
       }
     },
@@ -559,9 +559,9 @@
         "scheme": "S1",
         "area": 2,
         "direction": "down",
-        "dual_price": 340.0,
-        "left_slope": 339.99999999650754,
-        "right_slope": 339.99999999650754,
+        "dual_price": 380.0,
+        "left_slope": 380.0000000046566,
+        "right_slope": 380.0000000046566,
         "passed": true
       }
     },
@@ -572,9 +572,9 @@
         "scheme": "S2",
         "area": 1,
         "direction": "up",
-        "dual_price": 160.0,
-        "left_slope": 160.00000000349246,
-        "right_slope": 160.00000000349246,
+        "dual_price": 180.0,
+        "left_slope": 179.99999999301508,
+        "right_slope": 179.99999999301508,
         "passed": true
       }
     },
@@ -585,9 +585,9 @@
         "scheme": "S2",
         "area": 1,
         "direction": "down",
-        "dual_price": 160.0,
-        "left_slope": 160.00000000349246,
-        "right_slope": 160.00000000349246,
+        "dual_price": 180.0,
+        "left_slope": 179.99999999301508,
+        "right_slope": 179.99999999301508,
         "passed": true
       }
     },
@@ -598,9 +598,9 @@
         "scheme": "S2",
         "area": 2,
         "direction": "up",
-        "dual_price": 200.0,
-        "left_slope": 200.00000001164153,
-        "right_slope": 200.00000001164153,
+        "dual_price": 230.0,
+        "left_slope": 230.00000001047738,
+        "right_slope": 230.00000001047738,
         "passed": true
       }
     },
@@ -611,21 +611,21 @@
         "scheme": "S2",
         "area": 2,
         "direction": "down",
-        "dual_price": 340.0,
-        "left_slope": 339.99999999650754,
-        "right_slope": 339.99999999650754,
+        "dual_price": 380.0,
+        "left_slope": 380.0000000046566,
+        "right_slope": 380.0000000046566,
         "passed": true
       }
     },
     {
       "check": "S1_cost_reconciliation",
       "passed": true,
-      "detail": 197986.28
+      "detail": 205914.28
     },
     {
       "check": "S2_cost_reconciliation",
       "passed": true,
-      "detail": 196138.28
+      "detail": 202814.28
     },
     {
       "check": "S1_virtual_zero",
@@ -636,22 +636,22 @@
       "check": "S2_virtual_active",
       "passed": true,
       "detail": {
-        "award": 13.2,
+        "award": 22.0,
         "tau": 1.0
       }
     },
     {
       "check": "strict_cost_reduction",
       "passed": true,
-      "detail": 1848.0
+      "detail": 3100.0
     },
     {
       "check": "same_common_inputs",
       "passed": true,
-      "detail": "343b4b05b8201c34094637f189732e5dd60296f6b987b9802b92c2f728c89281"
+      "detail": "335c4c82e20921422c04acf5fcafb8fc417bff309d427e1af8260dd5e57a4f1c"
     }
   ],
-  "saving_yuan": 1848.0,
-  "saving_percent": 0.9333980112157266,
+  "saving_yuan": 3100.0,
+  "saving_percent": 1.505480824350793,
   "interpretation": "报价口径的单时段联合调度成本；不包含未建模的任务迁移成本、反弹负荷或多时段恢复约束。"
 }

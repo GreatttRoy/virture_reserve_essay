@@ -1,0 +1,12 @@
+parameter,value,unit,basis
+G9 energy bid,364/404/424/444/464,元/(MW·h),用户更正：各档以节点6机组对应报价加50元/(MW·h)
+G9 reserve bid (up/down),370/390/430,元/(MW·h),用户更正：各档以节点6机组对应报价加50元/(MW·h)
+G9 initial power,50,MW,工程假设，沿用现有区域2机组G6初值；非实测
+G9 physical bounds,0—500; ramp 100,MW; MW/时段,沿用现有机组算例设置；非实测
+reserve requirement,0.8*wind forecast,MW,用户指定；与±0.1预测误差区间分开
+V10 deliverable capacity,30-10=20,MW,节点10基线30 MW减迁出侧第二章固定功耗β10 MW；节点映射假设
+DR power cap,6.6 per center,MW,沿用既有独立DR假设，不等于本轮区域备用需求
+G3 energy bid,181/221/271/331/401,元/(MW·h),用户指定复制节点2机组
+G3 reserve bid (up/down),160/180/200,元/(MW·h),用户指定复制节点2普通备用报价
+G3 initial power,300,MW,复制节点2初始出力，算例假设，非实测
+Area1 wind node,4,IEEE14节点,用户指定从节点3迁移到节点4，原始预测数据、误差及需求系数保持不变

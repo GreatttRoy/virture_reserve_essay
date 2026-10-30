@@ -1,0 +1,12 @@
+\ Model S1_extensive_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xeeaa5811fa3e0020
+Minimize
+ 
+Subject To
+ eq44_virtual_switch_V10: r[V10,up] <= 0
+ eq1112_requirement_2_up: r[G6,up] + r[V10,up] >= 35.2
+Bounds
+ -infinity <= r[G6,up] <= 30
+ r[V10,up] free
+End

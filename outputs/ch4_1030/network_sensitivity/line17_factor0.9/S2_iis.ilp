@@ -1,0 +1,42 @@
+\ Model line17_f0.9_S2_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xc9b9c4fb1a20d49c
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G2: - p[G2] <= -200
+ eq8_ramp_down_G3: - p[G3] <= -200
+ eq10_tie_schedule: - p[G6] - p[G9] = -87.84
+ eq4_footroom_G8: p[G8] - r[G8,down] >= 0
+ eq23_down_cover_G8: - r[G8,down] + 2.6 tau[G8,+] <= 0
+ eq4_footroom_G9: p[G9] - r[G9,down] >= 0
+ eq45_no_virtual_down_V10: r[V10,down] = 0
+ eq17_participation_1_+: tau[G1,+] + tau[G3,+] + tau[G8,+] = 1
+ eq1112_requirement_2_down: r[G6,down] + r[G9,down] + r[V10,down] >= 35.2
+ eq17_participation_2_-: tau[G6,-] + tau[G9,-] + tau[V10,-] = 1
+ eq3031_split_2_16_1: 0.00713719412018345 tau[G3,+]
+   + 0.079716660943674 tau[G8,+] + yplus_2_16_1 + yminus_2_16_1
+   = 0.0116964219451485
+ eq3031_split_2_16_2: - 0.1307199082488697 tau[G6,-]
+   + 0.1163044269733926 tau[G9,-] + 0.0724035366411295 tau[V10,-]
+   + yplus_2_16_2 + yminus_2_16_2 = -0.2367112138549553
+ eq29_robust_upper_2_16: 0.00185981393829529 p[G2]
+   + 0.00713719412018345 p[G3] - 0.1307199082488697 p[G6]
+   + 0.079716660943674 p[G8] + 0.1163044269733926 p[G9] + 2.6 yplus_2_16_1
+   - 4.4 yminus_2_16_2 <= -7.938730802880027
+Bounds
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G9] free
+ -infinity <= r[G6,down] <= 30
+ r[G8,down] free
+ r[G9,down] free
+ r[V10,down] free
+ tau[G3,+] free
+ tau[G6,-] free
+ tau[G8,+] free
+ yplus_2_16_1 free
+ -infinity <= yminus_2_16_1 <= 0
+ yminus_2_16_2 free
+End

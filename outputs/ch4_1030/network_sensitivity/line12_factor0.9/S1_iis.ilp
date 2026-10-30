@@ -1,0 +1,25 @@
+\ Model line12_f0.9_S1_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x96de11dfe65faaf2
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq7_ramp_up_G8: p[G8] <= 200
+ eq2_balance: p[G1] + p[G2] + p[G6] + p[G8] = 760
+ eq10_tie_schedule: - p[G6] = -87.84
+ eq17_participation_2_-: tau[G6,-] = 1
+ eq3031_split_0_11_2: 0.029061510081883 tau[G6,-] + yplus_0_11_2
+   + yminus_0_11_2 = -0.1696935459265395
+ eq29_robust_upper_0_11: - 4.1347184405376335e-04 p[G2]
+   + 0.029061510081883 p[G6] - 0.0177225227338598 p[G8] - 2.6 yminus_0_11_1
+   - 4.4 yminus_0_11_2 <= -0.583870427810627
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G6] free
+ p[G8] free
+ tau[G6,-] free
+ -infinity <= yminus_0_11_1 <= 0
+ yminus_0_11_2 free
+End

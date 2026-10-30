@@ -1,0 +1,18 @@
+/opt/anaconda3/envs/env_gurobi/lib/python3.10/site-packages/astroid/interpreter/_import/util.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/opt/anaconda3/envs/env_gurobi/lib/python3.10/site-packages/astroid/interpreter/_import/util.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+{
+  "input": "/Users/roy/virture_reserve_essay/【1030】总仿真.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/【1030】总仿真.ipynb",
+  "input_sha256": "1c2f3339c4c7d0aafbb820676d4d8f89f7ca922aaecb2cadedde8a9126039b0b",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 16,
+  "code_cells": 17,
+  "wall_seconds": 46.51045941701159
+}

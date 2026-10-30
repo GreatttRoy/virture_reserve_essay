@@ -207,13 +207,13 @@ Subject To
  eq45_no_virtual_down_V10: r[V10,down] = 0
  eq24_up_cover_V10: - r[V10,up] + 4.4 tau[V10,-] <= 0
  eq23_down_cover_V10: - r[V10,down] + 4.4 tau[V10,+] <= 0
- eq1112_requirement_1_up: r[G1,up] + r[G2,up] + r[G8,up] + r[V2,up] >= 7.8
+ eq1112_requirement_1_up: r[G1,up] + r[G2,up] + r[G8,up] + r[V2,up] >= 13
  eq1112_requirement_1_down: r[G1,down] + r[G2,down] + r[G8,down]
-   + r[V2,down] >= 7.8
+   + r[V2,down] >= 13
  eq17_participation_1_-: tau[G1,-] + tau[G2,-] + tau[G8,-] + tau[V2,-] = 1
  eq17_participation_1_+: tau[G1,+] + tau[G2,+] + tau[G8,+] + tau[V2,+] = 1
- eq1112_requirement_2_up: r[G6,up] + r[V10,up] >= 13.2
- eq1112_requirement_2_down: r[G6,down] + r[V10,down] >= 13.2
+ eq1112_requirement_2_up: r[G6,up] + r[V10,up] >= 22
+ eq1112_requirement_2_down: r[G6,down] + r[V10,down] >= 22
  eq17_participation_2_-: tau[G6,-] + tau[V10,-] = 1
  eq17_participation_2_+: tau[G6,+] + tau[V10,+] = 1
  eq3031_split_0_0_1: - 0.8380186496174302 tau[G2,-]

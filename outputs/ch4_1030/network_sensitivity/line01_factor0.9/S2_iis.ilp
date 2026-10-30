@@ -1,0 +1,23 @@
+\ Model line1_f0.9_S2_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xb51060901ad5d922
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq8_ramp_down_G3: - p[G3] <= -200
+ energy_sum_G6: - energy_segment[G6,0] - energy_segment[G6,1]
+   - energy_segment[G6,2] - energy_segment[G6,3] - energy_segment[G6,4]
+   + p[G6] = 0
+ eq2_balance: p[G1] + p[G2] + p[G3] + p[G6] + p[G8] + p[G9] = 790
+ eq9_upper_0: - 0.8380186496174302 p[G2] - 0.7465116864925999 p[G3]
+   - 0.6291429864884627 p[G6] - 0.6572532539083934 p[G8]
+   - 0.6517646515900116 p[G9] <= -417.7944073876084
+ eq10_tie_schedule: - p[G6] - p[G9] = -117.84
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G9] free
+End

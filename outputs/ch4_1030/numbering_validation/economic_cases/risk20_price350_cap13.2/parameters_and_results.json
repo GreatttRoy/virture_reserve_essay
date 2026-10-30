@@ -1,0 +1,19 @@
+{
+  "reduction_mw": [
+    6.6,
+    6.6
+  ],
+  "price": 350.0,
+  "cap_mw": [
+    6.6,
+    6.6
+  ],
+  "gross_revenue": 4620.0,
+  "risk_cost": 277.1999999999994,
+  "net_revenue": 4342.8,
+  "lp_upper_bound": 4342.8,
+  "causal_implementation_gap": 0.0,
+  "optimality_verified": true,
+  "max_residual": 9.094947017729282e-13,
+  "final_hour": 23
+}

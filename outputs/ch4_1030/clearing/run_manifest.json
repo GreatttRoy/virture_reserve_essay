@@ -1,0 +1,16 @@
+{
+  "python_executable": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi_version": [
+    13,
+    0,
+    1
+  ],
+  "common_input_sha256": "c5e2c135d613ab421337440f9a6a2e6b3a3a2e7afe7f498a648fdbc4034b998e",
+  "all_validation_checks_passed": true,
+  "benders_iterations": {
+    "S1": 2,
+    "S2": 2
+  },
+  "scenario_count_per_scheme": 9,
+  "output_directory": "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing"
+}

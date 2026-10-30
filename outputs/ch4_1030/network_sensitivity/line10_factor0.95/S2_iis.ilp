@@ -1,0 +1,28 @@
+\ Model line10_f0.95_S2_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x5b79793d44878664
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq8_ramp_down_G2: - p[G2] <= -200
+ eq8_ramp_down_G3: - p[G3] <= -200
+ eq2_balance: p[G1] + p[G2] + p[G3] + p[G6] + p[G8] + p[G9] = 760
+ eq9_upper_9: - 0.00467497351525849 p[G2] - 0.017940608357683 p[G3]
+   - 0.6714122330212121 p[G6] - 0.2003820226114147 p[G8]
+   - 0.2923518877949113 p[G9] <= -68.51888664476333
+ eq10_tie_schedule: - p[G6] - p[G9] = -87.84
+ eq4_footroom_G9: p[G9] - r[G9,down] >= 0
+ eq45_no_virtual_down_V10: r[V10,down] = 0
+ eq1112_requirement_2_down: r[G6,down] + r[G9,down] + r[V10,down] >= 30.8
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G8] free
+ p[G9] free
+ -infinity <= r[G6,down] <= 30
+ r[G9,down] free
+ r[V10,down] free
+End

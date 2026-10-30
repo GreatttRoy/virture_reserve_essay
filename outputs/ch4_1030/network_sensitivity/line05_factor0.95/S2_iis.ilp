@@ -1,0 +1,21 @@
+\ Model line5_f0.95_S2_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xfe565ca64032a7a8
+Minimize
+ 
+Subject To
+ eq8_ramp_down_G1: - p[G1] <= -255
+ eq8_ramp_down_G2: - p[G2] <= -200
+ eq8_ramp_down_G3: - p[G3] <= -200
+ eq2_balance: p[G1] + p[G2] + p[G3] + p[G6] + p[G8] + p[G9] = 790
+ eq9_upper_4: 0.0773938527060904 p[G2] - 0.0711234009369873 p[G3]
+   - 0.2616146640389408 p[G6] - 0.2159912538216727 p[G8]
+   - 0.224899342505078 p[G9] <= -36.19392170491501
+ eq10_tie_schedule: - p[G6] - p[G9] = -117.84
+Bounds
+ p[G1] free
+ p[G2] free
+ p[G3] free
+ p[G6] free
+ p[G8] free
+End

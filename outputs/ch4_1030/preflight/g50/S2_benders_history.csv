@@ -1,0 +1,3 @@
+scheme,iteration,lower_bound,upper_bound,relative_gap,subproblem_status
+S2,1,186914.28,196823.3553343248,0.050345017833342005,optimal
+S2,2,196823.3553343248,196823.3553343248,0.0,optimal

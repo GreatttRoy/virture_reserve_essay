@@ -113,8 +113,8 @@ Subject To
  eq9_lower_19: - 0.00185981393829529 p[G2] + 0.1307199082488698 p[G6]
    - 0.079716660943674 p[G8] >= -527.3824264169662
  eq10_tie_schedule: - p[G6] = -87.84
- eq42_optimality_cut_1: theta >= 11072
- eq42_optimality_cut_2: theta >= 11072
+ eq42_optimality_cut_1: theta >= 19000
+ eq42_optimality_cut_2: theta >= 19000
 Bounds
  energy_segment[G1,0] <= 100
  energy_segment[G1,1] <= 100

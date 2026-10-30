@@ -5,7 +5,7 @@
     0,
     1
   ],
-  "common_input_sha256": "343b4b05b8201c34094637f189732e5dd60296f6b987b9802b92c2f728c89281",
+  "common_input_sha256": "335c4c82e20921422c04acf5fcafb8fc417bff309d427e1af8260dd5e57a4f1c",
   "all_validation_checks_passed": true,
   "benders_iterations": {
     "S1": 2,

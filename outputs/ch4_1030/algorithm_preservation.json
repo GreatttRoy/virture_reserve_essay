@@ -1,0 +1,25 @@
+{
+  "functions": [
+    "new_model",
+    "base_flows",
+    "add_energy",
+    "add_recourse",
+    "solve_full",
+    "solve_subproblem",
+    "run_benders"
+  ],
+  "preserved_functions": [
+    "new_model",
+    "base_flows",
+    "add_energy",
+    "solve_full",
+    "run_benders"
+  ],
+  "authorized_modified_functions": [
+    "add_recourse",
+    "solve_subproblem"
+  ],
+  "modification": "互斥参与集合；迁出侧固定功耗不计入可削减基线；根据原始行及界重建Farkas证书；G9及备用需求为配置参数。",
+  "source_code_identical": false,
+  "formula_number_offset": 47
+}

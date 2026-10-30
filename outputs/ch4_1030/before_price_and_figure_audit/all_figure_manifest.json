@@ -1,0 +1,91 @@
+[
+  {
+    "figure": 1,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing/clearing_bid_curves.png"
+    ],
+    "name": "clearing_bid_curves"
+  },
+  {
+    "figure": 2,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing/regional_up_reserve_curves.png"
+    ],
+    "name": "regional_up_reserve_curves"
+  },
+  {
+    "figure": 3,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing/regional_down_reserve_curves.png"
+    ],
+    "name": "regional_down_reserve_curves"
+  },
+  {
+    "figure": 4,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing/regional_cost_comparison.png"
+    ],
+    "name": "regional_cost_comparison"
+  },
+  {
+    "figure": 5,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/clearing/benders_convergence.png"
+    ],
+    "name": "benders_convergence"
+  },
+  {
+    "figure": 6,
+    "name": "dc_income_comparison",
+    "caption": "主图遵循用户指定的两种原式口径，风险仅扣一次；双方净收益另图比较。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dc_income_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dc_income_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 7,
+    "name": "dc_gross_cost_net",
+    "caption": "方案2增量成本按实际中标量重新运行第三章成本计算；收入与利润分列。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dc_gross_cost_net.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dc_gross_cost_net.pdf"
+    ]
+  },
+  {
+    "figure": 8,
+    "name": "cost_comparison",
+    "caption": "电力采购成本与扣除需求响应收益的比较成本分开报告。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/cost_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/cost_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 9,
+    "name": "dr_sensitivity",
+    "caption": "同时展示未达标情景，不裁去不利结果。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dr_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/dr_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 10,
+    "name": "risk_sensitivity",
+    "caption": "仅第四章独立情景，保留g=5，不替换原章节风险参数。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/risk_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/risk_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 11,
+    "name": "network_congestion_audit",
+    "caption": "基准不预设拥堵；收紧试验同时保留两方案不可行状态。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/network_congestion_audit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/network_congestion_audit.pdf"
+    ]
+  }
+]

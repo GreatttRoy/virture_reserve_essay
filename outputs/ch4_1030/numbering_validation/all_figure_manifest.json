@@ -1,0 +1,238 @@
+[
+  {
+    "figure": 1,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/input_baseline_curves.png"
+    ],
+    "name": "input_baseline_curves"
+  },
+  {
+    "figure": 2,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/baseline_day_flows.png"
+    ],
+    "name": "baseline_day_flows"
+  },
+  {
+    "figure": 3,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/baseline_day_queues.png"
+    ],
+    "name": "baseline_day_queues"
+  },
+  {
+    "figure": 4,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/overload_day_flows.png"
+    ],
+    "name": "overload_day_flows"
+  },
+  {
+    "figure": 5,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/overload_day_queues.png"
+    ],
+    "name": "overload_day_queues"
+  },
+  {
+    "figure": 6,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/overload_drain_queues.png"
+    ],
+    "name": "overload_drain_queues"
+  },
+  {
+    "figure": 7,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_immediate_bandwidth.png"
+    ],
+    "name": "capacity_immediate_bandwidth"
+  },
+  {
+    "figure": 8,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_immediate_heatmap.png"
+    ],
+    "name": "capacity_immediate_heatmap"
+  },
+  {
+    "figure": 9,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_immediate_comparison_heatmap.png"
+    ],
+    "name": "capacity_immediate_comparison_heatmap"
+  },
+  {
+    "figure": 10,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_queued_bandwidth.png"
+    ],
+    "name": "capacity_queued_bandwidth"
+  },
+  {
+    "figure": 11,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_queued_heatmap.png"
+    ],
+    "name": "capacity_queued_heatmap"
+  },
+  {
+    "figure": 12,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch2/capacity_deadline_heatmap.png"
+    ],
+    "name": "capacity_deadline_heatmap"
+  },
+  {
+    "figure": 13,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/opportunity_cost.png"
+    ],
+    "name": "opportunity_cost"
+  },
+  {
+    "figure": 14,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/risk_cost.png"
+    ],
+    "name": "risk_cost"
+  },
+  {
+    "figure": 15,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/migration_cost.png"
+    ],
+    "name": "migration_cost"
+  },
+  {
+    "figure": 16,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/arrival_samples.png"
+    ],
+    "name": "arrival_samples"
+  },
+  {
+    "figure": 17,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/offer_curves.png"
+    ],
+    "name": "offer_curves"
+  },
+  {
+    "figure": 18,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/offer_curves_by_capacity.png"
+    ],
+    "name": "offer_curves_by_capacity"
+  },
+  {
+    "figure": 19,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/migration_to_reserve.png"
+    ],
+    "name": "migration_to_reserve"
+  },
+  {
+    "figure": 20,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/migration_execution_timing.png"
+    ],
+    "name": "migration_execution_timing"
+  },
+  {
+    "figure": 21,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/ch3/comparison_pressure.png"
+    ],
+    "name": "comparison_pressure"
+  },
+  {
+    "figure": 22,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/clearing/clearing_bid_curves.png"
+    ],
+    "name": "clearing_bid_curves"
+  },
+  {
+    "figure": 23,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/clearing/regional_up_reserve_curves.png"
+    ],
+    "name": "regional_up_reserve_curves"
+  },
+  {
+    "figure": 24,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/clearing/regional_down_reserve_curves.png"
+    ],
+    "name": "regional_down_reserve_curves"
+  },
+  {
+    "figure": 25,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/clearing/regional_cost_comparison.png"
+    ],
+    "name": "regional_cost_comparison"
+  },
+  {
+    "figure": 26,
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/clearing/benders_convergence.png"
+    ],
+    "name": "benders_convergence"
+  },
+  {
+    "figure": 27,
+    "name": "dc_income_comparison",
+    "caption": "主图遵循用户指定的两种原式口径，风险仅扣一次；双方净收益另图比较。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_income_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_income_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 28,
+    "name": "dc_gross_cost_net",
+    "caption": "方案2增量成本按实际中标量重新运行第三章成本计算；收入与利润分列。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_gross_cost_net.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dc_gross_cost_net.pdf"
+    ]
+  },
+  {
+    "figure": 29,
+    "name": "cost_comparison",
+    "caption": "电力采购成本与扣除需求响应收益的比较成本分开报告。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/cost_comparison.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/cost_comparison.pdf"
+    ]
+  },
+  {
+    "figure": 30,
+    "name": "dr_sensitivity",
+    "caption": "同时展示未达标情景，不裁去不利结果。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dr_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/dr_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 31,
+    "name": "risk_sensitivity",
+    "caption": "仅第四章独立情景，保留g=5，不替换原章节风险参数。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/risk_sensitivity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/risk_sensitivity.pdf"
+    ]
+  },
+  {
+    "figure": 32,
+    "name": "network_congestion_audit",
+    "caption": "基准不预设拥堵；收紧试验同时保留两方案不可行状态。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/network_congestion_audit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_1030/numbering_validation/network_congestion_audit.pdf"
+    ]
+  }
+]

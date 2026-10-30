@@ -1,0 +1,24 @@
+check,passed,detail,category
+immediate_opportunity_cost_非递减,True,14.885227228733868,experiment
+immediate_risk_cost_非递减,True,10.276306791263607,experiment
+immediate_migration_cost_非递减,True,4.0,experiment
+immediate_机会风险可观察,True,"{'opportunity_cost': 178.62272674481292, 'risk_cost': 136.78100181158499}",experiment
+immediate_lambda_dco_非递减,True,"[11.664613608000584, 11.963500104788817, 12.71225914285039]",experiment
+immediate_lambda_joint_非递减,True,"[180.6646136080006, 190.9635001047888, 211.7122591428504]",experiment
+immediate_DCO明显上升,True,"{'relative_rise': 0.08981399384984701, 'jumps': [0.2988864967882332, 0.7487590380615732]}",experiment
+immediate_联合体180至230区间,True,"[180.6646136080006, 211.7122591428504]",experiment
+queued_opportunity_cost_非递减,True,14.885227228733385,experiment
+queued_risk_cost_非递减,True,10.276306791263607,experiment
+queued_migration_cost_非递减,True,4.0,experiment
+queued_机会风险可观察,True,"{'opportunity_cost': 178.62272674481292, 'risk_cost': 136.78100181158499}",experiment
+queued_lambda_dco_非递减,True,"[11.664613608000641, 11.96350010478876, 12.71225914285039]",experiment
+queued_lambda_joint_非递减,True,"[180.66461360800065, 190.96350010478875, 211.7122591428504]",experiment
+queued_DCO明显上升,True,"{'relative_rise': 0.08981399384984168, 'jumps': [0.2988864967881195, 0.74875903806163]}",experiment
+queued_联合体180至230区间,True,"[180.66461360800065, 211.7122591428504]",experiment
+主实验两方式风险如实相同,True,当前140任务/h工况；一般工况不强制两模式相同,experiment
+补充压力工况排队降低风险,True,"{'immediate': 271.7098118798319, 'queued': 172.53237255722354}",experiment
+补充_immediate_联合体180至230区间,True,"[182.2379847698575, 223.45198135050336]",experiment
+补充_immediate_DCO与联合体非递减,True,"{'lambda_dco': [13.237984769857501, 16.55498887491109, 24.45198135050337], 'lambda_joint': [182.2379847698575, 195.5549888749111, 223.45198135050336]}",experiment
+补充_queued_联合体180至230区间,True,"[180.2379847698575, 217.53423741824247]",experiment
+补充_queued_DCO与联合体非递减,True,"{'lambda_dco': [11.237984769857501, 14.554988874911146, 18.53423741824248], 'lambda_joint': [180.2379847698575, 193.55498887491115, 217.53423741824247]}",experiment
+补充_queued_实际发生等待,True,3000.0,experiment
