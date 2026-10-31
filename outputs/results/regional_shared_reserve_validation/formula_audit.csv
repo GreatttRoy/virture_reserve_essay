@@ -1,0 +1,10 @@
+formula_id,execution_relation,implementation,authority
+1—9,基准电能量、资源裕度与线路限额,add_energy / add_recourse,原模型保留
+10、10a,基准及响应后断面上下限,add_energy / add_recourse,用户接纳；±150 MW为本次验证假设
+11—12、12a,跨区容量采购与不重复分配,add_recourse: allocation,用户接纳
+16—19,全网资源响应各服务区域偏差,add_recourse: chi,用户接纳；19同步索引
+23—24,区域容量分配的端点覆盖,add_recourse: eq23 / eq24,用户接纳
+25—32,跨区响应的线路鲁棒约束,add_recourse: coefficients / eq29 / eq32,用户接纳
+32a—32c,调用后断面鲁棒约束,add_recourse: eq32b / eq32c,用户接纳
+33—43,含跨区及断面安全的Benders分解,solve_subproblem / run_benders,子问题随已接纳公式同步
+44—45,出清前固定集合、虚拟容量与无负备用,reserve_sets / add_recourse: eq44 / eq45,按用户要求参照总仿真本移除开关

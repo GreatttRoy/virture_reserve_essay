@@ -1,0 +1,13 @@
+scheme,resource,bus,energy_participant,ordinary_thermal,paired_thermal,active_virtual,reserve_eligible
+S1,G1,1,True,True,False,False,True
+S1,G2,2,True,True,False,False,True
+S1,G6,6,True,True,False,False,True
+S1,G8,8,True,True,False,False,True
+S1,V2,2,False,False,False,False,False
+S1,V10,10,False,False,False,False,False
+S2,G1,1,True,True,False,False,True
+S2,G2,2,True,False,True,False,False
+S2,G6,6,True,True,False,False,True
+S2,G8,8,True,True,False,False,True
+S2,V2,2,False,False,False,False,False
+S2,V10,10,False,False,False,True,True

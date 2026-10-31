@@ -1,0 +1,127 @@
+{
+  "python_executable": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi_version": [
+    13,
+    0,
+    1
+  ],
+  "common_input_sha256": "aefe75c89ce01fa0a6a4592670990ea559671245143a4741b6a227eee137abcb",
+  "all_validation_checks_passed": true,
+  "benders_iterations": {
+    "S1": 3,
+    "S2": 2
+  },
+  "scenario_count_per_scheme": 9,
+  "output_directory": "/Users/roy/virture_reserve_essay/outputs/results/regional_shared_reserve_validation",
+  "assumptions": {
+    "reserve_resource_sets": {
+      "S1": {
+        "ordinary_thermal": [
+          "G1",
+          "G2",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [],
+        "virtual": []
+      },
+      "S2": {
+        "ordinary_thermal": [
+          "G1",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [
+          "G2"
+        ],
+        "virtual": [
+          "V10"
+        ]
+      }
+    },
+    "output_dir": "outputs/results/regional_shared_reserve_validation",
+    "tie_bounds_mw": [
+      -150.0,
+      150.0
+    ],
+    "comparison_tie_bounds_mw": [
+      -500.0,
+      500.0
+    ],
+    "line_limit_mw": 500.0,
+    "dt_hours": 1.0,
+    "feasibility_tolerance": 1e-06,
+    "uncertainty_fraction": 0.1,
+    "reserve_requirement_fraction": 0.5,
+    "load_multiplier": 3.2,
+    "dc10_baseline_mw": 30.0,
+    "thermal_max_mw": 500.0,
+    "ramp_mw": 100.0,
+    "energy_segment_mw": 100.0,
+    "reserve_segment_mw": 10.0,
+    "initial_power_mw": {
+      "G1": 355.0,
+      "G2": 300.0,
+      "G6": 50.0,
+      "G8": 100.0
+    },
+    "energy_prices": {
+      "G1": [
+        223,
+        253,
+        283,
+        313,
+        343
+      ],
+      "G2": [
+        181,
+        221,
+        271,
+        331,
+        401
+      ],
+      "G6": [
+        314,
+        354,
+        374,
+        394,
+        414
+      ],
+      "G8": [
+        242,
+        272,
+        312,
+        362,
+        422
+      ]
+    },
+    "reserve_prices": {
+      "G1": [
+        220,
+        240,
+        280
+      ],
+      "G6": [
+        320,
+        340,
+        380
+      ],
+      "G8": [
+        230,
+        250,
+        280
+      ],
+      "V2": [
+        180,
+        200,
+        230
+      ]
+    },
+    "price_perturbation_mw": 0.001,
+    "benders_max_iter": 500,
+    "benders_tolerance": 1e-06,
+    "solver_feasibility_tolerance": 1e-08,
+    "solver_optimality_tolerance": 1e-08
+  },
+  "notebook": "【区域共享备用存在阻塞】纯出清模型验证.ipynb"
+}

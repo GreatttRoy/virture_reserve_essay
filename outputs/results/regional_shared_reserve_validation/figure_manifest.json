@@ -1,0 +1,12 @@
+[
+  "outputs/results/regional_shared_reserve_validation/clearing_bid_curves.png",
+  "outputs/results/regional_shared_reserve_validation/clearing_bid_curves.pdf",
+  "outputs/results/regional_shared_reserve_validation/reserve_allocation_by_service_area.png",
+  "outputs/results/regional_shared_reserve_validation/reserve_allocation_by_service_area.pdf",
+  "outputs/results/regional_shared_reserve_validation/scenario_tie_flows.png",
+  "outputs/results/regional_shared_reserve_validation/scenario_tie_flows.pdf",
+  "outputs/results/regional_shared_reserve_validation/regional_cost_comparison.png",
+  "outputs/results/regional_shared_reserve_validation/regional_cost_comparison.pdf",
+  "outputs/results/regional_shared_reserve_validation/benders_convergence.png",
+  "outputs/results/regional_shared_reserve_validation/benders_convergence.pdf"
+]

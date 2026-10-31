@@ -1,0 +1,1477 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "S1_disjoint_thermal_identities",
+      "passed": true,
+      "detail": {
+        "ordinary_thermal": [
+          "G1",
+          "G2",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [],
+        "virtual": [],
+        "eligible": [
+          "G1",
+          "G2",
+          "G6",
+          "G8"
+        ]
+      }
+    },
+    {
+      "check": "S1_all_energy_thermal",
+      "passed": true,
+      "detail": "G2始终保留电能量变量"
+    },
+    {
+      "check": "S1_r_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G2",
+        "G6",
+        "G8"
+      ]
+    },
+    {
+      "check": "S1_q_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G2",
+        "G6",
+        "G8"
+      ]
+    },
+    {
+      "check": "S1_chi_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G2",
+        "G6",
+        "G8"
+      ]
+    },
+    {
+      "check": "S1_allocation_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G2",
+        "G6",
+        "G8"
+      ]
+    },
+    {
+      "check": "S1_identity_definition",
+      "passed": true,
+      "detail": {
+        "ordinary_thermal": [
+          "G1",
+          "G2",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [],
+        "virtual": [],
+        "eligible": [
+          "G1",
+          "G2",
+          "G6",
+          "G8"
+        ]
+      }
+    },
+    {
+      "check": "S1_base_balance",
+      "passed": true,
+      "detail": -1.4210854715202004e-14
+    },
+    {
+      "check": "S1_base_tie_bounds",
+      "passed": true,
+      "detail": 145.59999999999985
+    },
+    {
+      "check": "S1_base_line_limits",
+      "passed": true,
+      "detail": 182.68358535107453
+    },
+    {
+      "check": "S1_source_virtual_disabled",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_virtual_down",
+      "passed": true,
+      "detail": "虚拟负备用及各区域对应系数为零"
+    },
+    {
+      "check": "S1_normalization_1_-",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S1_normalization_1_+",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S1_normalization_2_-",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S1_normalization_2_+",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S1_thermal_limits_G1",
+      "passed": true,
+      "detail": 255.0
+    },
+    {
+      "check": "S1_thermal_limits_G2",
+      "passed": true,
+      "detail": 300.0
+    },
+    {
+      "check": "S1_thermal_limits_G6",
+      "passed": true,
+      "detail": 92.24000000000032
+    },
+    {
+      "check": "S1_thermal_limits_G8",
+      "passed": true,
+      "detail": 112.75999999999965
+    },
+    {
+      "check": "S1_no_double_count_G1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G1_up",
+      "passed": true,
+      "detail": 4.999999999999998
+    },
+    {
+      "check": "S1_allocated_cover_G1_1_up",
+      "passed": true,
+      "detail": 2.6
+    },
+    {
+      "check": "S1_allocated_cover_G1_2_up",
+      "passed": true,
+      "detail": 2.3999999999999986
+    },
+    {
+      "check": "S1_no_double_count_G1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G1_down",
+      "passed": true,
+      "detail": 5.000000000000002
+    },
+    {
+      "check": "S1_allocated_cover_G1_1_down",
+      "passed": true,
+      "detail": 0.6000000000000014
+    },
+    {
+      "check": "S1_allocated_cover_G1_2_down",
+      "passed": true,
+      "detail": 4.4
+    },
+    {
+      "check": "S1_no_double_count_G2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G2_up",
+      "passed": true,
+      "detail": 30.0
+    },
+    {
+      "check": "S1_allocated_cover_G2_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G2_2_up",
+      "passed": true,
+      "detail": 2.0000000000000018
+    },
+    {
+      "check": "S1_no_double_count_G2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G2_down",
+      "passed": true,
+      "detail": 30.0
+    },
+    {
+      "check": "S1_allocated_cover_G2_1_down",
+      "passed": true,
+      "detail": 1.9999999999999987
+    },
+    {
+      "check": "S1_allocated_cover_G2_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_G6_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G6_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G6_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G6_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_G6_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G6_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G6_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G6_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_G8_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G8_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G8_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G8_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_G8_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_G8_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G8_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_G8_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_V2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_V2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V2_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V2_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_V2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_V2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V2_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V2_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_V10_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_V10_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V10_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V10_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_no_double_count_V10_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_sum_response_capacity_V10_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V10_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_allocated_cover_V10_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_demand_1_up",
+      "passed": true,
+      "detail": 13.0
+    },
+    {
+      "check": "S1_demand_1_down",
+      "passed": true,
+      "detail": 13.0
+    },
+    {
+      "check": "S1_demand_2_up",
+      "passed": true,
+      "detail": 22.0
+    },
+    {
+      "check": "S1_demand_2_down",
+      "passed": true,
+      "detail": 22.0
+    },
+    {
+      "check": "S1_scenario_0",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 0,
+        "W1_mw": -2.6,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 3.552713678800501e-14,
+        "area_balance_residual_mw": 2.5579538487363607e-13,
+        "max_abs_flow_mw": 184.65625802309634,
+        "flow_crosscheck_residual_mw": 1.9895196601282805e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 149.9999999999999,
+        "tie_change_mw": 4.400000000000034,
+        "tie_margin_mw": 1.1368683772161603e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_1",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 1,
+        "W1_mw": -2.6,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 1.4210854715202004e-14,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 184.06680548333418,
+        "flow_crosscheck_residual_mw": 1.4210854715202004e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 145.59999999999985,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 4.400000000000148,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_2",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 2,
+        "W1_mw": -2.6,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 4.973799150320701e-14,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 183.53205281737203,
+        "flow_crosscheck_residual_mw": 1.7053025658242404e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 141.19999999999985,
+        "tie_change_mw": -4.400000000000006,
+        "tie_margin_mw": 8.800000000000153,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_3",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 3,
+        "W1_mw": 0.0,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 3.552713678800501e-14,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 183.2730378908367,
+        "flow_crosscheck_residual_mw": 2.2737367544323206e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 149.99999999999986,
+        "tie_change_mw": 4.400000000000006,
+        "tie_margin_mw": 1.4210854715202004e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_4",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 4,
+        "W1_mw": 0.0,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 1.4210854715202004e-14,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 182.68358535107453,
+        "flow_crosscheck_residual_mw": 2.5579538487363607e-13,
+        "affine_flow_residual_mw": 0.0,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 145.59999999999985,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 4.400000000000148,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_5",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 5,
+        "W1_mw": 0.0,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 4.973799150320701e-14,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 182.14883268511238,
+        "flow_crosscheck_residual_mw": 1.1368683772161603e-13,
+        "affine_flow_residual_mw": 7.105427357601002e-15,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 141.19999999999985,
+        "tie_change_mw": -4.400000000000006,
+        "tie_margin_mw": 8.800000000000153,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_6",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 6,
+        "W1_mw": 2.6,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 2.1316282072803006e-14,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 181.83511788477702,
+        "flow_crosscheck_residual_mw": 1.4210854715202004e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 149.9999999999999,
+        "tie_change_mw": 4.400000000000034,
+        "tie_margin_mw": 1.1368683772161603e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_7",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 7,
+        "W1_mw": 2.6,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 4.263256414560601e-14,
+        "area_balance_residual_mw": 1.7053025658242404e-13,
+        "max_abs_flow_mw": 181.24566534501483,
+        "flow_crosscheck_residual_mw": 1.1368683772161603e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 145.59999999999985,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 4.400000000000148,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_scenario_8",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "scenario": 8,
+        "W1_mw": 2.6,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 7.105427357601002e-15,
+        "area_balance_residual_mw": 1.7053025658242404e-13,
+        "max_abs_flow_mw": 180.71091267905268,
+        "flow_crosscheck_residual_mw": 1.4210854715202004e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 145.59999999999985,
+        "actual_tie_mw": 141.19999999999985,
+        "tie_change_mw": -4.400000000000006,
+        "tie_margin_mw": 8.800000000000153,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S1_benders_objective",
+      "passed": true,
+      "detail": {
+        "full": 200099.08000000002,
+        "benders": 200099.08000000002
+      }
+    },
+    {
+      "check": "S1_benders_valid_bounds",
+      "passed": true,
+      "detail": "全部迭代界有效"
+    },
+    {
+      "check": "S1_benders_monotone",
+      "passed": true,
+      "detail": "下界不降，上界不升"
+    },
+    {
+      "check": "S1_optimality_cut_0",
+      "passed": true,
+      "detail": 13000.0
+    },
+    {
+      "check": "S1_optimality_cut_1",
+      "passed": true,
+      "detail": 13000.0
+    },
+    {
+      "check": "S1_optimality_cut_2",
+      "passed": true,
+      "detail": 13000.0
+    },
+    {
+      "check": "S1_farkas_trigger",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "check": "S1_farkas_excludes_trial",
+      "passed": true,
+      "detail": 87.8400000000004
+    },
+    {
+      "check": "S1_farkas_retains_feasible",
+      "passed": true,
+      "detail": 4.400000000000006
+    },
+    {
+      "check": "S2_disjoint_thermal_identities",
+      "passed": true,
+      "detail": {
+        "ordinary_thermal": [
+          "G1",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [
+          "G2"
+        ],
+        "virtual": [
+          "V10"
+        ],
+        "eligible": [
+          "G1",
+          "G6",
+          "G8",
+          "V10"
+        ]
+      }
+    },
+    {
+      "check": "S2_all_energy_thermal",
+      "passed": true,
+      "detail": "G2始终保留电能量变量"
+    },
+    {
+      "check": "S2_r_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G6",
+        "G8",
+        "V10"
+      ]
+    },
+    {
+      "check": "S2_q_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G6",
+        "G8",
+        "V10"
+      ]
+    },
+    {
+      "check": "S2_chi_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G6",
+        "G8",
+        "V10"
+      ]
+    },
+    {
+      "check": "S2_allocation_only_eligible",
+      "passed": true,
+      "detail": [
+        "G1",
+        "G6",
+        "G8",
+        "V10"
+      ]
+    },
+    {
+      "check": "S2_identity_definition",
+      "passed": true,
+      "detail": {
+        "ordinary_thermal": [
+          "G1",
+          "G6",
+          "G8"
+        ],
+        "paired_thermal": [
+          "G2"
+        ],
+        "virtual": [
+          "V10"
+        ],
+        "eligible": [
+          "G1",
+          "G6",
+          "G8",
+          "V10"
+        ]
+      }
+    },
+    {
+      "check": "S2_G2_no_ordinary_reserve",
+      "passed": true,
+      "detail": "无G2普通备用变量"
+    },
+    {
+      "check": "S2_base_balance",
+      "passed": true,
+      "detail": -1.4210854715202004e-14
+    },
+    {
+      "check": "S2_base_tie_bounds",
+      "passed": true,
+      "detail": 149.99999999999983
+    },
+    {
+      "check": "S2_base_line_limits",
+      "passed": true,
+      "detail": 182.57868698501358
+    },
+    {
+      "check": "S2_source_virtual_disabled",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_virtual_down",
+      "passed": true,
+      "detail": "虚拟负备用及各区域对应系数为零"
+    },
+    {
+      "check": "S2_normalization_1_-",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S2_normalization_1_+",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S2_normalization_2_-",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S2_normalization_2_+",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "check": "S2_thermal_limits_G1",
+      "passed": true,
+      "detail": 255.0
+    },
+    {
+      "check": "S2_thermal_limits_G2",
+      "passed": true,
+      "detail": 300.0
+    },
+    {
+      "check": "S2_thermal_limits_G6",
+      "passed": true,
+      "detail": 87.84000000000033
+    },
+    {
+      "check": "S2_thermal_limits_G8",
+      "passed": true,
+      "detail": 117.15999999999963
+    },
+    {
+      "check": "S2_no_double_count_G1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G1_up",
+      "passed": true,
+      "detail": 10.0
+    },
+    {
+      "check": "S2_allocated_cover_G1_1_up",
+      "passed": true,
+      "detail": 2.6
+    },
+    {
+      "check": "S2_allocated_cover_G1_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G1_down",
+      "passed": true,
+      "detail": 20.0
+    },
+    {
+      "check": "S2_allocated_cover_G1_1_down",
+      "passed": true,
+      "detail": 2.6
+    },
+    {
+      "check": "S2_allocated_cover_G1_2_down",
+      "passed": true,
+      "detail": 4.4
+    },
+    {
+      "check": "S2_no_double_count_G2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G2_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G2_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G2_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G2_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G6_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G6_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G6_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G6_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G6_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G6_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G6_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G6_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G8_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G8_up",
+      "passed": true,
+      "detail": 3.0
+    },
+    {
+      "check": "S2_allocated_cover_G8_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G8_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_G8_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_G8_down",
+      "passed": true,
+      "detail": 15.0
+    },
+    {
+      "check": "S2_allocated_cover_G8_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_G8_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_V2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_V2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V2_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V2_2_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_V2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_V2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V2_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V2_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_no_double_count_V10_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_V10_up",
+      "passed": true,
+      "detail": 22.0
+    },
+    {
+      "check": "S2_allocated_cover_V10_1_up",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V10_2_up",
+      "passed": true,
+      "detail": 4.4
+    },
+    {
+      "check": "S2_no_double_count_V10_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_sum_response_capacity_V10_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V10_1_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_allocated_cover_V10_2_down",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S2_demand_1_up",
+      "passed": true,
+      "detail": 13.0
+    },
+    {
+      "check": "S2_demand_1_down",
+      "passed": true,
+      "detail": 13.0
+    },
+    {
+      "check": "S2_demand_2_up",
+      "passed": true,
+      "detail": 22.0
+    },
+    {
+      "check": "S2_demand_2_down",
+      "passed": true,
+      "detail": 22.0
+    },
+    {
+      "check": "S2_scenario_0",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 0,
+        "W1_mw": -2.6,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 7.105427357601002e-15,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 183.90437563625628,
+        "flow_crosscheck_residual_mw": 1.4210854715202004e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999986,
+        "tie_change_mw": 2.842170943040401e-14,
+        "tie_margin_mw": 1.4210854715202004e-13,
+        "dc10_actual_load_mw": 25.6,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_1",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 1,
+        "W1_mw": -2.6,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 1.4210854715202004e-14,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 183.96190711727323,
+        "flow_crosscheck_residual_mw": 1.1368683772161603e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999983,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 1.7053025658242404e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_2",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 2,
+        "W1_mw": -2.6,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 4.973799150320701e-14,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 183.42715445131108,
+        "flow_crosscheck_residual_mw": 1.1368683772161603e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 145.59999999999982,
+        "tie_change_mw": -4.400000000000006,
+        "tie_margin_mw": 4.400000000000176,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_3",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 3,
+        "W1_mw": 0.0,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 7.105427357601002e-15,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 182.52115550399662,
+        "flow_crosscheck_residual_mw": 2.2737367544323206e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999986,
+        "tie_change_mw": 2.842170943040401e-14,
+        "tie_margin_mw": 1.4210854715202004e-13,
+        "dc10_actual_load_mw": 25.6,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_4",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 4,
+        "W1_mw": 0.0,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 1.4210854715202004e-14,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 182.57868698501358,
+        "flow_crosscheck_residual_mw": 1.9895196601282805e-13,
+        "affine_flow_residual_mw": 0.0,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999983,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 1.7053025658242404e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_5",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 5,
+        "W1_mw": 0.0,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 4.973799150320701e-14,
+        "area_balance_residual_mw": 2.2737367544323206e-13,
+        "max_abs_flow_mw": 182.04393431905143,
+        "flow_crosscheck_residual_mw": 2.5579538487363607e-13,
+        "affine_flow_residual_mw": 3.552713678800501e-15,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 145.59999999999982,
+        "tie_change_mw": -4.400000000000006,
+        "tie_margin_mw": 4.400000000000176,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_6",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 6,
+        "W1_mw": 2.6,
+        "W2_mw": -4.4,
+        "total_balance_residual_mw": 4.973799150320701e-14,
+        "area_balance_residual_mw": 1.7053025658242404e-13,
+        "max_abs_flow_mw": 181.13793537173697,
+        "flow_crosscheck_residual_mw": 1.7053025658242404e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999986,
+        "tie_change_mw": 2.842170943040401e-14,
+        "tie_margin_mw": 1.4210854715202004e-13,
+        "dc10_actual_load_mw": 25.6,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_7",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 7,
+        "W1_mw": 2.6,
+        "W2_mw": 0.0,
+        "total_balance_residual_mw": 4.263256414560601e-14,
+        "area_balance_residual_mw": 1.7053025658242404e-13,
+        "max_abs_flow_mw": 181.19546685275392,
+        "flow_crosscheck_residual_mw": 1.7053025658242404e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 149.99999999999983,
+        "tie_change_mw": 0.0,
+        "tie_margin_mw": 1.7053025658242404e-13,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_scenario_8",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "scenario": 8,
+        "W1_mw": 2.6,
+        "W2_mw": 4.4,
+        "total_balance_residual_mw": 7.105427357601002e-15,
+        "area_balance_residual_mw": 1.9895196601282805e-13,
+        "max_abs_flow_mw": 180.66071418679178,
+        "flow_crosscheck_residual_mw": 1.7053025658242404e-13,
+        "affine_flow_residual_mw": 2.842170943040401e-14,
+        "base_tie_mw": 149.99999999999983,
+        "actual_tie_mw": 145.59999999999985,
+        "tie_change_mw": -4.399999999999977,
+        "tie_margin_mw": 4.400000000000148,
+        "dc10_actual_load_mw": 30.0,
+        "deployment_within_award": true
+      }
+    },
+    {
+      "check": "S2_benders_objective",
+      "passed": true,
+      "detail": {
+        "full": 202214.28,
+        "benders": 202214.28
+      }
+    },
+    {
+      "check": "S2_benders_valid_bounds",
+      "passed": true,
+      "detail": "全部迭代界有效"
+    },
+    {
+      "check": "S2_benders_monotone",
+      "passed": true,
+      "detail": "下界不降，上界不升"
+    },
+    {
+      "check": "S2_optimality_cut_0",
+      "passed": true,
+      "detail": 15300.0
+    },
+    {
+      "check": "S2_optimality_cut_1",
+      "passed": true,
+      "detail": 15300.0
+    },
+    {
+      "check": "S2_farkas_trigger",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "check": "S2_farkas_excludes_trial",
+      "passed": true,
+      "detail": 87.8400000000004
+    },
+    {
+      "check": "S2_farkas_retains_feasible",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "S1_price_1_up",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "area": 1,
+        "direction": "up",
+        "dual_price": 220.0,
+        "left_slope": 220.00000000116415,
+        "right_slope": 220.00000000116415,
+        "passed": true
+      }
+    },
+    {
+      "check": "S1_price_1_down",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "area": 1,
+        "direction": "down",
+        "dual_price": 220.0,
+        "left_slope": 220.00000000116415,
+        "right_slope": 220.00000000116415,
+        "passed": true
+      }
+    },
+    {
+      "check": "S1_price_2_up",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "area": 2,
+        "direction": "up",
+        "dual_price": 220.0,
+        "left_slope": 220.00000000116415,
+        "right_slope": 220.00000000116415,
+        "passed": true
+      }
+    },
+    {
+      "check": "S1_price_2_down",
+      "passed": true,
+      "detail": {
+        "scheme": "S1",
+        "area": 2,
+        "direction": "down",
+        "dual_price": 220.0,
+        "left_slope": 220.00000000116415,
+        "right_slope": 220.00000000116415,
+        "passed": true
+      }
+    },
+    {
+      "check": "S2_price_1_up",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "area": 1,
+        "direction": "up",
+        "dual_price": 230.0,
+        "left_slope": 230.00000001047738,
+        "right_slope": 230.00000001047738,
+        "passed": true
+      }
+    },
+    {
+      "check": "S2_price_1_down",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "area": 1,
+        "direction": "down",
+        "dual_price": 250.0,
+        "left_slope": 250.0,
+        "right_slope": 250.0,
+        "passed": true
+      }
+    },
+    {
+      "check": "S2_price_2_up",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "area": 2,
+        "direction": "up",
+        "dual_price": 230.0,
+        "left_slope": 230.00000001047738,
+        "right_slope": 230.00000001047738,
+        "passed": true
+      }
+    },
+    {
+      "check": "S2_price_2_down",
+      "passed": true,
+      "detail": {
+        "scheme": "S2",
+        "area": 2,
+        "direction": "down",
+        "dual_price": 250.0,
+        "left_slope": 250.0,
+        "right_slope": 250.0,
+        "passed": true
+      }
+    },
+    {
+      "check": "S1_sharing_not_more_expensive",
+      "passed": true,
+      "detail": "共享包含本地方案"
+    },
+    {
+      "check": "S1_relaxed_not_more_expensive",
+      "passed": true,
+      "detail": "放宽断面包含原方案"
+    },
+    {
+      "check": "S2_sharing_not_more_expensive",
+      "passed": true,
+      "detail": "共享包含本地方案"
+    },
+    {
+      "check": "S2_relaxed_not_more_expensive",
+      "passed": true,
+      "detail": "放宽断面包含原方案"
+    },
+    {
+      "check": "S1_cost_reconciliation",
+      "passed": true,
+      "detail": 200099.08000000002
+    },
+    {
+      "check": "S2_cost_reconciliation",
+      "passed": true,
+      "detail": 202214.28
+    },
+    {
+      "check": "S1_virtual_absent",
+      "passed": true,
+      "detail": "虚拟资源不进入变量域"
+    },
+    {
+      "check": "same_common_inputs",
+      "passed": true,
+      "detail": "aefe75c89ce01fa0a6a4592670990ea559671245143a4741b6a227eee137abcb"
+    }
+  ],
+  "saving_yuan": -2115.1999999999825,
+  "saving_percent": -1.057076324388889,
+  "resource_sets": {
+    "S1": {
+      "ordinary_thermal": [
+        "G1",
+        "G2",
+        "G6",
+        "G8"
+      ],
+      "paired_thermal": [],
+      "virtual": []
+    },
+    "S2": {
+      "ordinary_thermal": [
+        "G1",
+        "G6",
+        "G8"
+      ],
+      "paired_thermal": [
+        "G2"
+      ],
+      "virtual": [
+        "V10"
+      ]
+    }
+  },
+  "interpretation": "单时段DC模型；全网备用分区分配；按10%风电误差区间验证线路与断面可交付性，不代表全部中标容量满额同时调用的可交付保证。"
+}

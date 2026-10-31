@@ -1,0 +1,25 @@
+{
+  "S1": {
+    "ordinary_thermal": [
+      "G1",
+      "G2",
+      "G6",
+      "G8"
+    ],
+    "paired_thermal": [],
+    "virtual": []
+  },
+  "S2": {
+    "ordinary_thermal": [
+      "G1",
+      "G6",
+      "G8"
+    ],
+    "paired_thermal": [
+      "G2"
+    ],
+    "virtual": [
+      "V10"
+    ]
+  }
+}

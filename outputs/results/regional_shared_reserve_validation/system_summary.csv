@@ -1,0 +1,3 @@
+scheme,total_cost,energy_cost,up_reserve_cost,down_reserve_cost,virtual_award_mw,remote_allocated_capacity_mw,max_remote_actual_response_mw,base_tie_mw,min_actual_tie_mw,max_actual_tie_mw,min_tie_margin_mw,common_input_sha256,ordinary_thermal,paired_thermal,active_virtual
+S1,200099.08000000002,187099.08000000002,6500.0,6500.0,0.0,44.0,4.4,145.59999999999985,141.19999999999985,149.9999999999999,1.1368683772161603e-13,aefe75c89ce01fa0a6a4592670990ea559671245143a4741b6a227eee137abcb,"G1,G2,G6,G8",,
+S2,202214.28,186914.28,7150.0,8150.0,22.0,22.0,4.4,149.99999999999983,145.59999999999982,149.99999999999986,1.4210854715202004e-13,aefe75c89ce01fa0a6a4592670990ea559671245143a4741b6a227eee137abcb,"G1,G6,G8",G2,V10
