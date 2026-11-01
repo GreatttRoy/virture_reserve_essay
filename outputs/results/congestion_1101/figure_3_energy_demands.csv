@@ -1,0 +1,5 @@
+kind,area,demand_mw
+area_gross_load,1,503.9
+area_gross_load,2,266.8
+system_gross_load,0,770.7
+system_thermal_requirement,0,530.7

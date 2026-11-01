@@ -1,0 +1,38 @@
+[
+  {
+    "figure": 1,
+    "file": "outputs/results/congestion_1101/figure_1_transfer.png",
+    "sha256": "4923db8f596ed5aadbda141094c65603fa7f48b440b41598988fc7e7f87404fb",
+    "review": "已检查标题、单位、图例、需求线、分配和图序"
+  },
+  {
+    "figure": 2,
+    "file": "outputs/results/congestion_1101/figure_2_node_prices.png",
+    "sha256": "9474d80b39a0d3f8b3f0f5dbc4f0b4b6509e1481ec996f111a5fb7a9fbc840ef",
+    "review": "已检查标题、单位、图例、需求线、分配和图序"
+  },
+  {
+    "figure": 3,
+    "file": "outputs/results/congestion_1101/figure_3_energy_steps.png",
+    "sha256": "bd392385f77366997629d3483a9d7856737a2a1319f23e3aeae350461438a17c",
+    "review": "已检查区域1蓝色圆点虚线和区域2橙色三角点线；同价重叠时交错标记可见。"
+  },
+  {
+    "figure": 4,
+    "file": "outputs/results/congestion_1101/figure_4_reserve_steps.png",
+    "sha256": "deeb14d645fdee7687185f8aecdb7cbe6ac2c8ec02d9a3584a964900554308a4",
+    "review": "已检查区域1蓝色圆点虚线和区域2橙色三角点线；同价重叠时交错标记可见。"
+  },
+  {
+    "figure": 5,
+    "file": "outputs/results/congestion_1101/figure_5_cost.png",
+    "sha256": "9c49204b0be24f9c2822a651cc2ff9db494a102423f4270147af60dc20b95006",
+    "review": "已检查标题、单位、图例、需求线、分配和图序"
+  },
+  {
+    "figure": 6,
+    "file": "outputs/results/congestion_1101/figure_6_benders.png",
+    "sha256": "2405207ff28b1e0a30f7c24af83c935ab4b8715e4e7fdb899b5a9cdf39671114",
+    "review": "已检查标题、单位、图例、需求线、分配和图序"
+  }
+]

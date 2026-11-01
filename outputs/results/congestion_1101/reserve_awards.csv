@@ -1,0 +1,17 @@
+scheme,resource,area,direction,reserve_mw
+S1,G1,1,up,0.0
+S1,G1,1,down,0.0
+S1,G2,1,up,20.97699197084869
+S1,G2,1,down,19.0
+S1,G6,2,up,20.0
+S1,G6,2,down,0.0
+S1,G8,1,up,24.52300802915131
+S1,G8,1,down,0.0
+S2,G1,1,up,20.0
+S2,G1,1,down,10.0
+S2,G6,2,up,0.0
+S2,G6,2,down,0.0
+S2,G8,1,up,15.5
+S2,G8,1,down,9.0
+S2,V10,2,up,30.0
+S2,V10,2,down,0.0

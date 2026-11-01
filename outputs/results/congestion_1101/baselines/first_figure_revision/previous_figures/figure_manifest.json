@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "title": "联络线潮流与跨区输送",
+    "files": [
+      "outputs/results/congestion_1101/figure_1_transfer.png",
+      "outputs/results/congestion_1101/figure_1_transfer.pdf"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "电能量报价、中标及节点价格",
+    "files": [
+      "outputs/results/congestion_1101/figure_2_energy_steps.png",
+      "outputs/results/congestion_1101/figure_2_energy_steps.pdf"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "正负备用报价、分配与边际价格",
+    "files": [
+      "outputs/results/congestion_1101/figure_3_reserve_steps.png",
+      "outputs/results/congestion_1101/figure_3_reserve_steps.pdf"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "区域与全系统联合调度成本",
+    "files": [
+      "outputs/results/congestion_1101/figure_4_cost.png",
+      "outputs/results/congestion_1101/figure_4_cost.pdf"
+    ]
+  },
+  {
+    "number": 5,
+    "title": "两方案Benders收敛",
+    "files": [
+      "outputs/results/congestion_1101/figure_5_benders.png",
+      "outputs/results/congestion_1101/figure_5_benders.pdf"
+    ]
+  }
+]

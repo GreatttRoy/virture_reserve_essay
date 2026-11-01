@@ -1,0 +1,125 @@
+formula_id,original_relation,execution_relation,implementation,verification,authority,symbols_units
+1,"\begin{array}{r}
+\min\sum_{g \in \mathcal{G}}^{}\left\lbrack F(P_{g}) + R(r_{g}^{+}) + R(r_{g}^{-}) \right\rbrack\#(1)
+\end{array}",分段报价乘中标容量乘时长；电能量只遍历全部火电，备用遍历本方案资源,add_energy / add_recourse,成本分项回算,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+2,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}P_{g} + \sum_{g \in \mathcal{G}}^{}w_{g}^{w} = \sum_{g \in \mathcal{G}}^{}{\widetilde{d}}_{g}:\lambda\#(2)
+\end{array}",基准W=0，w^w解释为预测值；lambda不额外限制非负,add_energy:eq2_balance,基准及场景功率守恒,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+3,"\begin{array}{r}
+P_{g} + r_{g}^{+} \leq P_{g}^{\max},\#\forall g(3)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+4,"\begin{array}{r}
+P_{g} - r_{g}^{-} \geq P_{g}^{\min},\#\forall g(4)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+5,"\begin{array}{r}
+0 \leq r_{g}^{+} \leq min(R_{g}^{+},P_{g}^{up}),\#\forall g(5)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+6,"\begin{array}{r}
+0 \leq r_{g}^{-} \leq min(R_{g}^{-},P_{g}^{down}),\#\forall g(6)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+7,"\begin{array}{r}
+r_{g}^{-} = 0,\#\forall g \in \mathcal{G}^{V}(7)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+8,"\begin{array}{r}
+P_{g} - P_{g,0} \leq P_{g}^{up},\#\ \ \ \ \forall g\ \ \ \ (8)
+\end{array}",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+9,"P_{g,0} - P_{g} \leq P_{g}^{down},\quad\ \ \ \ \ \forall g\ \ \ (9)",火电出力空间与爬坡；虚拟资源用可削减基线限额且无负备用,add_energy / add_recourse,资源容量及调用后出力残差,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+10,"\begin{array}{r}
+P_{f}^{\min} \leq \sum_{g \in \mathcal{G}}^{}{G_{f - g}\left( P_{g} + w_{g}^{w} - {\widetilde{d}}_{g} \right)} \leq P_{f}^{\max}:{\overline{\mu}}_{f}^{},{\underline{\mu}}_{f}^{}\quad\#\forall f\ \ \ (10)
+\end{array}",基准节点PTDF安全；线路与断面分别设独立双向限额,add_energy:eq10 / supplement_base_section,PTDF与相角法复核,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+11,"\pi_{g}^{E} = \lambda - \sum_{f \in F}^{}G_{f - g}\left( {\overline{\mu}}_{f}^{+} - {\underline{\mu}}_{f}^{+} + {\overline{\mu}}_{f}^{-} - {\underline{\mu}}_{f}^{-} \right),\ \forall g\ (11)",汇总基准、鲁棒及独立断面全部负荷相关行的乘子；按dt换算价格,solve:energy_price,节点负荷双向微扰,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+12,"\begin{array}{r}
+\sum_{{g \in G}_{}}^{}r_{ga}^{+} \geq R_{a}^{+}\ :\ \rho_{a}^{+}\#\forall a\ \ \ (12)
+\end{array}",按服务区域采购，容量跨区域分配求和等于资源总量,add_recourse:eq12 / eq13 / eq14,需求覆盖和不重复分配,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+13,"\begin{array}{r}
+\sum_{{g \in G}_{}}^{}r_{ga}^{-}, \geq R_{a}^{-}\ :\ \rho_{a}^{-}\#\ \ \ \forall a\ (13)
+\end{array}",按服务区域采购，容量跨区域分配求和等于资源总量,add_recourse:eq12 / eq13 / eq14,需求覆盖和不重复分配,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+14,"\begin{array}{r}
+\sum_{a \in A}^{}{r_{ga}^{+} = r_{g}^{+}},\ \sum_{a \in A}^{}{r_{ga}^{-} = r_{g}^{-}}\#\forall g(14)
+\end{array}",按服务区域采购，容量跨区域分配求和等于资源总量,add_recourse:eq12 / eq13 / eq14,需求覆盖和不重复分配,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+15,"\begin{array}{r}
+p_{g}^{w} = p_{g} - \sum_{a \in A}^{}{\chi_{g}W_{a}},\#\forall a\ \ \ \ (15)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+16,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}\chi_{g} = 1,\#\forall g\ \ \ (16)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+17,"\begin{array}{r}
+0 \leq \chi_{g} \leq 1,\quad\#\forall g\ \ \ (17)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+18,"\begin{array}{r}
+ - r_{g}^{+} \leq \chi_{g}W_{a} \leq r_{g}^{-},\quad\#\forall g,\ \ \ \forall a(18)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+19,"\begin{array}{r}
+P_{g}^{\min} \leq \sum_{g \in \mathcal{G}}^{}{G_{f - g}\left( p_{g}^{w} + w_{g}^{w} - {\widetilde{d}}_{g} \right)} \leq P_{g}^{\max},\quad\#\forall l,\ \ \ (19)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+20,"\begin{array}{r}
+ - r_{g}^{+} \leq \chi_{g}W_{a} \leq 0,\quad\#\forall g \in \mathcal{G}^{V}\ \ \ (20)
+\end{array}","补全chi[g,a,sigma]；按新能源偏差方向分别归一；实际偏差加响应进入潮流，不叠加全量备用",add_recourse / scenarios,九个偏差顶点与资源响应重构,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+21,"\pi_{a}^{R +} = \frac{\rho_{a}^{+}}{\Delta t},\pi_{a}^{R -} = \frac{\rho_{a}^{-}}{\Delta t},\ \forall a\ (21)",原>=需求行Pi/dt为需求边际价，不等同于资源增发边际价,solve:reserve_price,区域需求双向微扰及左右导数,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+22,"\begin{array}{r}
+w_{g}^{w} = {\widetilde{w}}_{g} + W_{g},\quad W_{g} \in \left\lbrack W_{g,min},W_{g,max} \right\rbrack\#(22)
+\end{array}",误差在各区域内聚合；每区域一个风电节点；端点响应由该服务区域分配容量覆盖,prepare / add_recourse:eq24 / eq25,偏差上下端点容量覆盖,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+23,"\begin{array}{r}
+W_{a} = \sum_{g \in \mathcal{G}}^{}W_{g},W_{a} \in \left\lbrack \sum_{g \in \mathcal{G}}^{}W_{g,min},\sum_{g \in \mathcal{G}}^{}W_{g,max} \right\rbrack\#\forall a\ (23)
+\end{array}",误差在各区域内聚合；每区域一个风电节点；端点响应由该服务区域分配容量覆盖,prepare / add_recourse:eq24 / eq25,偏差上下端点容量覆盖,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+24,"\begin{array}{r}
+\chi_{g}\sum_{g \in \mathcal{G}}^{}W_{g,max} \leq r_{g}^{-},\quad\#\forall a\ \ \ (24)
+\end{array}",误差在各区域内聚合；每区域一个风电节点；端点响应由该服务区域分配容量覆盖,prepare / add_recourse:eq24 / eq25,偏差上下端点容量覆盖,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+25,"\begin{array}{r}
+\chi_{g}\sum_{g \in \mathcal{G}}^{}W_{g,min} \geq - r_{g}^{+},\quad\#\forall a\ \ \ (25)
+\end{array}",误差在各区域内聚合；每区域一个风电节点；端点响应由该服务区域分配容量覆盖,prepare / add_recourse:eq24 / eq25,偏差上下端点容量覆盖,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+26,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( P_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) + G_{f - g}\left( - \chi_{g}W_{a} + W_{g} \right) \right\rbrack \leq P_{f}^{\max}\#\ \ \forall a\ \ \ (26)
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+27,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( p_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack + \sum_{g \in \mathcal{G}}^{}\left\lbrack \left( - \sum_{h \in \mathcal{G}}^{}{G_{f - h}\chi_{h}} + G_{f - g} \right)W_{g} \right\rbrack \leq P_{f}^{\max}\#\forall a(27)
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+28,"\begin{array}{r}
+A_{l,g} = - \sum_{h \in \mathcal{G}}^{}{G_{f - h}\chi_{h}} + G_{f - g},\ \#\forall a\ \ \ \ (28)
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+29,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}\left( y_{f,g +}W_{g,max} + y_{f,g -}W_{g,min} \right) \leq P_{g}^{\max} - \sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( p_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack\ \ \#(29)
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+30,"\begin{array}{r}
+y_{f,g +} \geq 0,y_{f,g +} \geq A_{f,g}\ \#
+\end{array}\ (30)",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+31,"\begin{array}{r}
+y_{f,g -} \leq 0,y_{f,g -} \leq A_{f,g}\ \ \#(31)
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+32,"\begin{array}{r}
+\sum_{g \in \mathcal{G}}^{}\left( y_{f,g +}W_{g,min} + y_{f,g -}W_{g,max} \right) \geq P_{l}^{\min} - \sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( p_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack\ (32) \\
+
+\end{array}",按四个偏差符号区间由平衡潮流推导系数；统一线路下标；参考1030本采用y+ + y-=A的等价有符号分解,add_recourse:eq2932 / eq3031,顶点潮流与原始节点响应独立校验,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+33,"\begin{array}{r}
+SP:\min\quad\sum_{g \in \mathcal{G}}^{}{R(r_{g}^{+}) + R(r_{g}^{-})}\ \#\ (33)
+\end{array}",固定p的备用LP；全部x依赖通过无界出力复制变量的固定等式进入,benders:add_recourse / fix,完整LP与分解目标一致,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+34,"\begin{array}{r}
+\min q^{T}y\ \ \#(34)\ 
+\end{array}",固定p的备用LP；全部x依赖通过无界出力复制变量的固定等式进入,benders:add_recourse / fix,完整LP与分解目标一致,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+35,"\begin{array}{r}
+s.t.Wy = b - Tx,\quad y \geq 0\ \ \#(35)
+\end{array}",固定p的备用LP；全部x依赖通过无界出力复制变量的固定等式进入,benders:add_recourse / fix,完整LP与分解目标一致,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+36,"\begin{array}{r}
+\max_{\lambda}\lambda^{T}(b - Tx)\ \#\ (36)
+\end{array}",固定p的备用LP；全部x依赖通过无界出力复制变量的固定等式进入,benders:add_recourse / fix,完整LP与分解目标一致,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+37,"\begin{array}{r}
+s.t.W^{T}\lambda \leq q\ \ \#(37)
+\end{array}",固定p的备用LP；全部x依赖通过无界出力复制变量的固定等式进入,benders:add_recourse / fix,完整LP与分解目标一致,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+38,"\begin{array}{r}
+\theta \geq \lambda_{P}^{T}(b - Tx)\ \#\ (38)
+\end{array}",最优固定等式Pi为子问题次梯度,benders:optimality,完整LP最优点满足全部最优性割,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+39,"\begin{array}{r}
+\lambda_{P}^{T}b \leq \theta + \lambda_{P}^{T}Tx\ \ \#(39)
+\end{array}",最优固定等式Pi为子问题次梯度,benders:optimality,完整LP最优点满足全部最优性割,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+40,"\begin{array}{r}
+\lambda_{R}^{T}(b - Tx) \leq 0\ \ \#(40)
+\end{array}",用原始行和实际变量界重构Farkas证书,benders:feasibility,割排除不可行点且不排除完整LP最优点,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+41,"\begin{array}{r}
+MP:\min{\quad\sum_{g \in \mathcal{G}}^{}\left\lbrack F(P_{g}) \right\rbrack} + \theta\#\ \ (41)
+\end{array}",主问题包含基准网络约束作为有效强化；追加最优性割和可行性割,benders / add_energy,上下界单调及最终间隙,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+42,"\begin{array}{r}
+\lambda_{P}^{T}b \leq \theta + \lambda_{P}^{T}Tx\ \#\ (42)
+\end{array}",主问题包含基准网络约束作为有效强化；追加最优性割和可行性割,benders / add_energy,上下界单调及最终间隙,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)
+43,"\begin{array}{r}
+\lambda_{R}^{T}(b - Tx) \leq 0\ \ \#(43)
+\end{array}",主问题包含基准网络约束作为有效强化；追加最优性割和可行性割,benders / add_energy,上下界单调及最终间隙,本轮用户确认的执行适配；原Markdown不改,功率/容量MW；费用元；时长h；边际价格元/(MW·h)

@@ -1,0 +1,47 @@
+[
+  {
+    "check": "相同资源集合标签不影响结果",
+    "passed": true,
+    "detail": "(141355.1478650487, 141355.1478650487)"
+  },
+  {
+    "check": "零偏差无实际备用调用",
+    "passed": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "低采购需求仍覆盖同时负偏差",
+    "passed": true,
+    "detail": "(64.5, 64.0)"
+  },
+  {
+    "check": "放宽网络能量同价",
+    "passed": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "不足的本地容量与封锁网络判不可行",
+    "passed": true,
+    "detail": "3"
+  },
+  {
+    "check": "S1_Benders目标一致",
+    "passed": true,
+    "detail": "(141355.1478650487, 141355.1478650487)"
+  },
+  {
+    "check": "S1_Farkas割1保留已知可行最优点",
+    "passed": true,
+    "detail": "191.99670106542726"
+  },
+  {
+    "check": "S2_Benders目标一致",
+    "passed": true,
+    "detail": "(140329.39999999997, 140329.39999999997)"
+  },
+  {
+    "check": "S2_Farkas割1保留已知可行最优点",
+    "passed": true,
+    "detail": "2.8787861065521136"
+  }
+]

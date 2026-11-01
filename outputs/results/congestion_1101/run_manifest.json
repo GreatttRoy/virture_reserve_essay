@@ -1,0 +1,25 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "input_sha256": "d808f7ddcb276ce8b24a97d2d8a045dd336491548dbfcdd805aba048067fc4e3",
+  "source_sha256": {
+    "/Users/roy/virture_reserve_essay/【1031 加入阻塞】纯出清模型验证.ipynb": "14a7dde087da494c23d35d7405f911ccff14675aecea002d99a88e24b8722f69",
+    "/Users/roy/virture_reserve_essay/src/congestion_clearing.py": "f9834f3ac56d0f78c971eeda634c9fd753a0fd149fd9d479f4290c8b6d703d52",
+    "/Users/roy/virture_reserve_essay/src/congestion_figures.py": "6fd0b9ae8442c5e977b795f836633cb5ad3ae4ba7eef8f3283056b7af7baa792"
+  },
+  "markdown_sha256": "cd80aa659277a25c0d091f129612b7c3911bcebb74a2ab887ccef515c2028ca2",
+  "calculation_passed": true,
+  "benders_iterations": {
+    "S1": 6,
+    "S2": 4
+  },
+  "total_cost": {
+    "S1": 141355.1478650487,
+    "S2": 140329.39999999997
+  },
+  "search_rerun": false
+}
