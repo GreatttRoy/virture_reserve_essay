@@ -1,0 +1,6 @@
+{
+  "sensitivity_enabled": false,
+  "seed": 20261030,
+  "checks_passed": true,
+  "negative_resamples": 40
+}

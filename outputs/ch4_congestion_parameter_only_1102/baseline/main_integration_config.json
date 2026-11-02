@@ -1,0 +1,105 @@
+{
+  "output_dir": "outputs/ch4_congestion_1101",
+  "offer_mode": "queued",
+  "expected_g": 5.0,
+  "dr_price": 35.0,
+  "dr_cap_mw": [
+    6.6,
+    6.6
+  ],
+  "dr_prices": [
+    70.0,
+    140.0,
+    350.0,
+    700.0,
+    3500.0
+  ],
+  "dr_total_caps": [
+    6.6,
+    13.2,
+    26.4
+  ],
+  "risk_bases": [
+    20.0,
+    30.0,
+    50.0
+  ],
+  "line_factors": [
+    1.05,
+    1.0,
+    0.95,
+    0.9
+  ],
+  "validation_tolerance": 1e-05,
+  "dr_optimality_tolerance": 0.0001,
+  "dual_tolerance": 1e-06,
+  "nonanticipation_hour": 20,
+  "future_arrival_factor": 2.0,
+  "ordinary_go_curve": [
+    [
+      10.0,
+      160.0
+    ],
+    [
+      10.0,
+      180.0
+    ],
+    [
+      10.0,
+      200.0
+    ]
+  ],
+  "paired_go_curve": [
+    [
+      10.0,
+      150.0
+    ],
+    [
+      10.0,
+      160.0
+    ],
+    [
+      10.0,
+      180.0
+    ]
+  ],
+  "virtual_fixed_load_mw": 10.0,
+  "g9_initial_power_mw": 50.0,
+  "g9_bid_adder_yuan": 10.0,
+  "reserve_resource_sets": {
+    "S1": {
+      "ordinary_thermal": [
+        "G1",
+        "G2",
+        "G3",
+        "G6",
+        "G8",
+        "G9"
+      ],
+      "paired_thermal": [],
+      "virtual": []
+    },
+    "S2": {
+      "ordinary_thermal": [
+        "G1",
+        "G3",
+        "G6",
+        "G8",
+        "G9"
+      ],
+      "paired_thermal": [
+        "G2"
+      ],
+      "virtual": [
+        "V10"
+      ]
+    }
+  },
+  "source_access_date": "2026-10-30",
+  "source_timeout_seconds": 30,
+  "min_headroom_mw": 1.0,
+  "min_saving_fraction": 0.01,
+  "min_region_cost_ratio": 1.1,
+  "min_profit_improvement": 0.1,
+  "min_scan_line_limit_mw": 0.0001
+}

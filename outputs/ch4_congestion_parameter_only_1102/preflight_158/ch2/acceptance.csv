@@ -1,0 +1,7 @@
+check,passed,detail,category
+第二章输入功率逆映射,True,"(48, 9)",calculation
+第二章基准逐层守恒,True,23,calculation
+第二章_source_独立逐时守恒,True,0.0,calculation
+第二章_source_能力非负及尾部清空,True,0.0,calculation
+第二章_target_独立逐时守恒,True,0.0,calculation
+第二章_target_能力非负及尾部清空,True,0.0,calculation

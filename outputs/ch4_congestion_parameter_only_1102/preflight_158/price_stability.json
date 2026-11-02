@@ -1,0 +1,16 @@
+{
+  "stable_area_price_gap": false,
+  "stable_area2_price_drop": false,
+  "max_right_derivative_gap": 0.00029976945370435715,
+  "all_individual_audits_passed": true,
+  "price_intervals": {
+    "S1": {
+      "minimum_left": 192.63995657092892,
+      "maximum_right": 192.64044589363039
+    },
+    "S2": {
+      "minimum_left": 658.7999931070954,
+      "maximum_right": 658.8000002288027
+    }
+  }
+}

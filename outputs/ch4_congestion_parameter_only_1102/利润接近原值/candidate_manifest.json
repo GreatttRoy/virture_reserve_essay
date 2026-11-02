@@ -1,0 +1,13 @@
+{
+  "candidate_id": 10495,
+  "notebook": "/Users/roy/virture_reserve_essay/【1102 仅调参数】总仿真_利润接近原值.ipynb",
+  "sensitivity_enabled": false,
+  "all_physical_checks_passed": true,
+  "all_display_targets_passed": false,
+  "source_hashes": {
+    "src/congestion_clearing.py": "eb171a6871d13e8bb9d7fc00d940eb8bd15a9443bbd3e8487c0542dc7b61f4cf",
+    "src/ch4_congestion_integration.py": "d2d970c433fb4275e4cddea7a486e1a866ce08a611ec9670c19fcd535240668e",
+    "src/congestion_parameter_search.py": "677eceb89183c7360ed23691b166b231ad9a7246bb46cdc7b4f0f6298d05d74e",
+    "src/congestion_parameter_experiment.py": "9be743bfee39a37ab4c40f0431eb05b64cc17e97bd9c7e225f67363e3eee1964"
+  }
+}

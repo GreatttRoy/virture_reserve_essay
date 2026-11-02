@@ -23,31 +23,49 @@ def plot_results(data,frames,out,style):
         for suffix in style['formats']:
             p=out/f'figure_{number}_{name}.{suffix}';fig.savefig(p,dpi=style['dpi'],bbox_inches='tight');files.append(str(p))
         manifest.append(dict(number=number,title=title,files=files));plt.close(fig)
-    # 图1：公共调用场景，不使用各方案各自挑选的不同极值。
-    fig,axes=plt.subplots(1,2,figsize=style['transfer_size'],layout='constrained')
-    ties=['5-6','7-9','4-9'];x=np.arange(3);w=.18
-    compare=frames['transfer_comparison'].set_index('scheme')
-    for j,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
-        sid=int(compare.loc[s,'scenario']);t=frames['scenario_lines'].query('scheme==@s and scenario==@sid').set_index('line').loc[ties]
-        axes[0].bar(x+(2*j-1.5)*w,t.base_flow_mw,width=w,color=col,alpha=.45,label=f'{s}基准能量')
-        axes[0].bar(x+(2*j-.5)*w,t.flow_mw,width=w,color=col,label=f'{s}偏差调用后')
-    for i,label in enumerate(ties):
-        lower,upper=data['config']['line_bounds_mw'][label]
-        limits=[lower,upper] if style.get('show_lower_flow_limit',True) else [upper]
-        limit_label='容量上下限' if style.get('show_lower_flow_limit',True) else '正向容量上限'
-        axes[0].hlines(limits,i-.45,i+.45,colors='#CC3311',linestyles='--',label=limit_label if i==0 else None)
-    axes[0].set(xticks=x,xticklabels=ties,xlabel='联络线（区域1→区域2）',ylabel='有功潮流 / MW',title='区域1零偏差，区域2最大负偏差')
-    axes[0].legend(fontsize=8,ncol=2);axes[0].grid(axis='y',alpha=.2)
-    for i,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
-        row=compare.loc[s];base=row.base_tie_mw;inc=row.reserve_increment_mw
-        axes[1].bar(i,base,color=col,width=.55,alpha=.5,label='基准能量' if i==0 else None)
-        axes[1].bar(i,inc,bottom=base,color=col,width=.55,hatch='///',label='调用增量' if i==0 else None)
-        alloc=frames['allocations'];remote=alloc.query('scheme==@s and source_area==1 and service_area==2 and direction=="up"').reserve_mw.sum()
-        axes[1].annotate(f'{base:.2f} + {inc:.2f} = {base+inc:.2f}\n跨区采购正备用 {remote:.2f} MW',
-                         (i,base+inc),xytext=(0,8),textcoords='offset points',ha='center',fontsize=9)
-    axes[1].set(xticks=[0,1],xticklabels=['方案1','方案2'],ylabel='断面净输送 / MW',title='断面传输功率分解图')
-    axes[1].set_ylim(0,compare.actual_tie_mw.max()*1.38);axes[1].legend(fontsize=9);axes[1].grid(axis='y',alpha=.2)
-    save(fig,'transfer','联络线潮流与跨区输送')
+    if style.get('main_transfer_scenario')=='both_positive_upper':
+        from .congestion_scenario_figures import plot_positive_upper_transfer,plot_transfer_all_scenarios
+        fig=plot_positive_upper_transfer(data,frames,out,style)
+        save(fig,'transfer','联络线潮流与跨区输送')
+        if style.get('show_all_deviation_scenarios',False):
+            supplement=plot_transfer_all_scenarios(data,frames,out,style)
+            if style.get('label_subplots',False):label_subplots(supplement)
+            supplement.suptitle('补充图  联络线九偏差场景',fontsize=style['title_size'])
+            files=[]
+            for suffix in style['formats']:
+                p=out/f'supplement_all_scenarios.{suffix}';supplement.savefig(p,dpi=style['dpi'],bbox_inches='tight');files.append(str(p))
+            (out/'supplement_figure_manifest.json').write_text(json.dumps([dict(title='九偏差场景',files=files)],ensure_ascii=False,indent=2)+'\n')
+            plt.close(supplement)
+    elif style.get('show_all_deviation_scenarios',False):
+        from .congestion_scenario_figures import plot_transfer_all_scenarios
+        fig=plot_transfer_all_scenarios(data,frames,out,style)
+        save(fig,'transfer','联络线潮流与跨区输送')
+    else:
+        # 图1：公共调用场景，不使用各方案各自挑选的不同极值。
+        fig,axes=plt.subplots(1,2,figsize=style['transfer_size'],layout='constrained')
+        ties=['5-6','7-9','4-9'];x=np.arange(3);w=.18
+        compare=frames['transfer_comparison'].set_index('scheme')
+        for j,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
+            sid=int(compare.loc[s,'scenario']);t=frames['scenario_lines'].query('scheme==@s and scenario==@sid').set_index('line').loc[ties]
+            axes[0].bar(x+(2*j-1.5)*w,t.base_flow_mw,width=w,color=col,alpha=.45,label=f'{s}基准能量')
+            axes[0].bar(x+(2*j-.5)*w,t.flow_mw,width=w,color=col,label=f'{s}偏差调用后')
+        for i,label in enumerate(ties):
+            lower,upper=data['config']['line_bounds_mw'][label]
+            limits=[lower,upper] if style.get('show_lower_flow_limit',True) else [upper]
+            limit_label='容量上下限' if style.get('show_lower_flow_limit',True) else '正向容量上限'
+            axes[0].hlines(limits,i-.45,i+.45,colors='#CC3311',linestyles='--',label=limit_label if i==0 else None)
+        axes[0].set(xticks=x,xticklabels=ties,xlabel='联络线（区域1→区域2）',ylabel='有功潮流 / MW',title='区域1零偏差，区域2最大负偏差')
+        axes[0].legend(fontsize=8,ncol=2);axes[0].grid(axis='y',alpha=.2)
+        for i,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
+            row=compare.loc[s];base=row.base_tie_mw;inc=row.reserve_increment_mw
+            axes[1].bar(i,base,color=col,width=.55,alpha=.5,label='基准能量' if i==0 else None)
+            axes[1].bar(i,inc,bottom=base,color=col,width=.55,hatch='///',label='调用增量' if i==0 else None)
+            alloc=frames['allocations'];remote=alloc.query('scheme==@s and source_area==1 and service_area==2 and direction=="up"').reserve_mw.sum()
+            axes[1].annotate(f'{base:.2f} + {inc:.2f} = {base+inc:.2f}\n跨区采购正备用 {remote:.2f} MW',
+                             (i,base+inc),xytext=(0,8),textcoords='offset points',ha='center',fontsize=9)
+        axes[1].set(xticks=[0,1],xticklabels=['方案1','方案2'],ylabel='断面净输送 / MW',title='断面传输功率分解图')
+        axes[1].set_ylim(0,compare.actual_tie_mw.max()*1.38);axes[1].legend(fontsize=9);axes[1].grid(axis='y',alpha=.2)
+        save(fig,'transfer','联络线潮流与跨区输送')
     # 图2：五个指定节点的真实电能量价格。
     selected_nodes=[5,6,7,9,4]
     node_prices=frames['prices'].query('kind=="energy" and bus in @selected_nodes').copy()

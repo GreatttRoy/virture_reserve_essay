@@ -1,0 +1,5 @@
+scheme,area,wind_mw,error_min_mw,error_max_mw,up_requirement_mw,down_requirement_mw,ordinary,virtual
+S1,1,60.0,-9.9,4.8,10.0,6.0,"G1,G2,G3,G8",
+S1,2,200.0,-154.9,8.0,155.0,10.0,"G6,G9",
+S2,1,60.0,-9.9,4.8,10.0,6.0,"G1,G3,G8",
+S2,2,200.0,-154.9,8.0,155.0,10.0,"G6,G9",V10

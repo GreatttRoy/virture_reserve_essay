@@ -1,0 +1,79 @@
+{
+  "config": {
+    "output_dir": "outputs/ch4_dco_price_1030",
+    "mode": "queued",
+    "dco_scales": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      12.0,
+      17.0
+    ],
+    "profit_scales": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0
+    ],
+    "representatives": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        5.0,
+        1.0
+      ],
+      [
+        10.0,
+        1.0
+      ],
+      [
+        1.0,
+        5.0
+      ],
+      [
+        1.0,
+        7.0
+      ],
+      [
+        5.0,
+        4.0
+      ]
+    ],
+    "tolerance": 1e-05,
+    "price_epsilon_mw": 0.0001,
+    "price_tolerance": 0.001
+  },
+  "baseline_offer_sha256": "1268857312871b47a82ceb6bc175421d33f39cf1c1cec303f1039527782cc275",
+  "s1_system_cost_yuan": 217225.88000000003,
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "grid_points": 126,
+  "feasible_points": 126,
+  "all_checks_passed": true,
+  "source_sha256": {
+    "dco_price_sensitivity.py": "d58bcde7a0c0bbb71a54ff10c356e4e907b5b8a8d7e5b17d264b639b4bda955e",
+    "reserve_demand_sensitivity.py": "660e763996470cdc6d716abafecb9c807f51889dbd00529fcfcdb471f2f702de"
+  },
+  "common_clearing_input_sha256": "b03377eecdf9cf86c680f09a38e106114e54136e2d60c5e449af5a2de48b0a49",
+  "task_seed": 20261030
+}

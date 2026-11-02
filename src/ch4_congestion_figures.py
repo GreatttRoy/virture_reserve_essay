@@ -28,6 +28,7 @@ def plot_integration(result,first_figure=7,style=None):
     fig,axes=plt.subplots(1,3,figsize=(15,5),layout='constrained')
     for ax,col,title in zip(axes,['total_cost','comparison_cost','reserve_cost'],['联合调度报价成本','S1扣除DR净收益后的比较成本','正负备用报价成本']):bars(ax,c[col].to_numpy(),title)
     save(fig,'comparison_costs','成本口径对照')
+    if not result['config'].get('run_sensitivities',True):return manifest
     economy=result['economy'];config=result['config'];p=result['parameters'];base=economy[economy.risk_base==p['risk_base']]
     tab=base.pivot(index='dr_total_cap',columns='dr_price',values='income_advantage')
     fig,ax=plt.subplots(figsize=(11,5),layout='constrained');values=tab.to_numpy();mx=max(1.,float(abs(values).max()))

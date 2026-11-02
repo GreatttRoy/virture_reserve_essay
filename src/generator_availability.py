@@ -169,7 +169,7 @@ def run_generator_availability(ns, chapter3, config):
              authority='用户确认',implementation='case_inputs / select_reserve_sets',verification='单台退出、输入不变与身份互斥'),
     ]).to_csv(out/'formula_audit.csv',index=False)
     rows=[];checks=[]
-    for removed in ['']+orders[1]+orders[2]:
+    for removed in config.get('case_removals', ['']+orders[1]+orders[2]):
         for scheme in ('S1','S2'):
             case=compute_case(ns,chapter3,config,scheme,removed)
             directory=out/(removed or 'baseline')/scheme;directory.mkdir(parents=True,exist_ok=True)

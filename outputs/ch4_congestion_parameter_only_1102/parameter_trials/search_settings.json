@@ -1,0 +1,104 @@
+{
+  "seed": 2026110201,
+  "quote_candidates": 350,
+  "physical_candidates": 2600,
+  "local_candidates": 900,
+  "energy_factor_area1": [
+    0.4,
+    1.1
+  ],
+  "energy_factor_area2": [
+    0.65,
+    1.45
+  ],
+  "reserve_factor_area1": [
+    0.6,
+    1.25
+  ],
+  "reserve_factor_area2": [
+    0.9,
+    2.1
+  ],
+  "load_factor_area1": [
+    0.65,
+    1.5
+  ],
+  "load_factor_area2": [
+    0.72,
+    1.6
+  ],
+  "wind1": [
+    40,
+    60,
+    80,
+    100
+  ],
+  "wind2": [
+    140,
+    160,
+    180,
+    200
+  ],
+  "up1": [
+    6,
+    10,
+    15,
+    20,
+    25
+  ],
+  "up2": [
+    100,
+    115,
+    125,
+    135,
+    145,
+    155,
+    160
+  ],
+  "down1": [
+    5,
+    6,
+    8
+  ],
+  "down2": [
+    8,
+    10,
+    12
+  ],
+  "error_fraction": [
+    0.88,
+    0.999
+  ],
+  "initial_area1": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "initial_area2": [
+    100,
+    125,
+    150,
+    175,
+    200,
+    225
+  ],
+  "tie_margin_mw": [
+    1.2,
+    5.0
+  ],
+  "finite_difference_steps": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "dr_profit_reference": 231.0,
+  "min_profit_ratio": 1.8,
+  "min_cost_saving": 0.03,
+  "preferred_cost_saving": 0.05,
+  "min_price_gap": 0.05,
+  "min_price_drop": 0.05,
+  "min_payment_drop": 0.1,
+  "max_area1_payment_change": 0.1
+}

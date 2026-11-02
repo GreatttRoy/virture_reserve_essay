@@ -1,0 +1,30 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "all_calculation_checks_passed": true,
+  "all_main_targets_passed": false,
+  "total_cost": {
+    "S1": 145056.57477721237,
+    "S2": 137696.8523738745
+  },
+  "total_profit": {
+    "S1": 231.0,
+    "S2": 1004.8457103256089
+  },
+  "configuration_sha256": "cb9dc721a7008f2268011a23153d5b864b23fab99e59be9bd2575c27a9a5383d",
+  "sensitivity_enabled": false,
+  "economic_parameters": {
+    "dr_price": 35.0,
+    "dr_caps": [
+      6.6,
+      6.6
+    ],
+    "g": 5.0,
+    "profit": 19.0,
+    "risk": 20.0
+  }
+}

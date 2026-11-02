@@ -158,7 +158,12 @@ def run_integration(grid,chapter3,config):
         comparison.append(dict(scheme=s,total_cost=r['objective'],energy_cost=r['energy_cost'],reserve_cost=r['reserve_cost'],
             comparison_cost=r['objective']-(dr['net_revenue'] if s=='S1' else 0.)))
     comparison=pd.DataFrame(comparison);comparison.to_csv(out/'scheme_comparison.csv',index=False)
-    targets=target_table(grid['data'],grid['results'],grid['frames'],finance,config);targets.to_csv(out/'main_targets.csv',index=False)
+    if config.get('parameter_only_targets',False):
+        from .congestion_parameter_search import target_checks
+        targets=target_checks(grid['config'],grid['results'],grid['offer'])
+    else:
+        targets=target_table(grid['data'],grid['results'],grid['frames'],finance,config)
+    targets.to_csv(out/'main_targets.csv',index=False)
     checks=[]
     def check(name,passed,detail):checks.append(dict(check=name,passed=bool(passed),detail=str(detail)))
     payments=grid['frames']['resource_settlement'];dt=grid['config']['dt_hours'];r=grid['results']['S2']
@@ -207,12 +212,16 @@ def run_integration(grid,chapter3,config):
     past=baseline['hourly'][baseline['hourly'].hour<=config['nonanticipation_hour']]
     fut=future_run['hourly'][future_run['hourly'].hour<=config['nonanticipation_hour']]
     check('DR信息非预见性',np.allclose(past.processed,fut.processed),config['nonanticipation_hour'])
-    economy,network_cases,network_frames=run_sensitivities(grid,chapter3,config,p,rho)
+    if config.get('run_sensitivities',True):
+        economy,network_cases,network_frames=run_sensitivities(grid,chapter3,config,p,rho)
+    else:
+        economy,network_cases,network_frames=pd.DataFrame(),pd.DataFrame(),pd.DataFrame()
     checks=pd.DataFrame(checks);checks.to_csv(out/'integration_checks.csv',index=False)
     if not checks.passed.all():raise AssertionError(checks.query('not passed').to_string(index=False))
     manifest=dict(python=sys.executable,gurobi=list(market.gp.gurobi.version()),all_calculation_checks_passed=True,
         all_main_targets_passed=bool(targets.passed.all()),total_cost={s:r['objective'] for s,r in grid['results'].items()},
         total_profit=finance.set_index('scheme').net_income.to_dict(),configuration_sha256=hashlib.sha256(json.dumps(grid['config'],sort_keys=True).encode()).hexdigest(),
+        sensitivity_enabled=bool(config.get('run_sensitivities',True)),
         economic_parameters=dict(dr_price=config['dr_price'],dr_caps=config['dr_cap_mw'],g=p['opportunity_profit_per_task'],profit=p['lambda_profit'],risk=p['risk_base']))
     (out/'run_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     return dict(grid=grid,finance=finance,dr=dr,comparison=comparison,targets=targets,checks=checks,economy=economy,

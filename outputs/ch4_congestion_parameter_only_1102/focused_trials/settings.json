@@ -1,0 +1,13 @@
+{
+  "seed": 2026110202,
+  "candidates": 700,
+  "parent_ids": [
+    158,
+    1048,
+    1288
+  ],
+  "quote_multiplier": [
+    0.8,
+    1.2
+  ]
+}

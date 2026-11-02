@@ -1,0 +1,379 @@
+Set parameter LicenseID to value 2784327
+BEST cost 0 {'saving_fraction': 0.011239918292635747, 'profit2': 425.8111876168447, 'price12': 238.508718756318, 'price22': 379.99999999983095, 'margin2': 2.482450462557246, 'congested': 3, 'passed_count': 7}
+BEST price 0 {'saving_fraction': 0.011239918292635747, 'profit2': 425.8111876168447, 'price12': 238.508718756318, 'price22': 379.99999999983095, 'margin2': 2.482450462557246, 'congested': 3, 'passed_count': 7}
+BEST balanced 0 {'saving_fraction': 0.011239918292635747, 'profit2': 425.8111876168447, 'price12': 238.508718756318, 'price22': 379.99999999983095, 'margin2': 2.482450462557246, 'congested': 3, 'passed_count': 7}
+BEST cost 2 {'saving_fraction': 0.019478108032286296, 'profit2': 928.4787827780322, 'price12': 320.2000663058733, 'price22': 622.0299999995226, 'margin2': 1.0965660714986143, 'congested': 2, 'passed_count': 7}
+BEST balanced 2 {'saving_fraction': 0.019478108032286296, 'profit2': 928.4787827780322, 'price12': 320.2000663058733, 'price22': 622.0299999995226, 'margin2': 1.0965660714986143, 'congested': 2, 'passed_count': 7}
+BEST cost 6 {'saving_fraction': 0.03136444427910804, 'profit2': 628.5355770058676, 'price12': 282.20311126222873, 'price22': 477.609999999988, 'margin2': 1.2789887834890656, 'congested': 3, 'passed_count': 8}
+BEST balanced 6 {'saving_fraction': 0.03136444427910804, 'profit2': 628.5355770058676, 'price12': 282.20311126222873, 'price22': 477.609999999988, 'margin2': 1.2789887834890656, 'congested': 3, 'passed_count': 8}
+BEST cost 14 {'saving_fraction': 0.0339200182291134, 'profit2': 784.1147595599248, 'price12': 232.74999999999926, 'price22': 552.51999999996, 'margin2': 1.8872600369857402, 'congested': 3, 'passed_count': 8}
+BEST balanced 14 {'saving_fraction': 0.0339200182291134, 'profit2': 784.1147595599248, 'price12': 232.74999999999926, 'price22': 552.51999999996, 'margin2': 1.8872600369857402, 'congested': 3, 'passed_count': 8}
+BEST cost 18 {'saving_fraction': 0.03820252441423507, 'profit2': 1095.5223504312391, 'price12': 235.51999999997258, 'price22': 702.4599999999988, 'margin2': 2.024549476664383, 'congested': 3, 'passed_count': 8}
+BEST balanced 18 {'saving_fraction': 0.03820252441423507, 'profit2': 1095.5223504312391, 'price12': 235.51999999997258, 'price22': 702.4599999999988, 'margin2': 2.024549476664383, 'congested': 3, 'passed_count': 8}
+BEST cost 20 {'saving_fraction': 0.039474871882062446, 'profit2': 1159.0126135560397, 'price12': 173.0899999999999, 'price22': 733.0299999999955, 'margin2': 2.1835462500540217, 'congested': 3, 'passed_count': 8}
+BEST balanced 20 {'saving_fraction': 0.039474871882062446, 'profit2': 1159.0126135560397, 'price12': 173.0899999999999, 'price22': 733.0299999999955, 'margin2': 2.1835462500540217, 'congested': 3, 'passed_count': 8}
+BEST price 30 {'saving_fraction': 0.01067989954531315, 'profit2': 789.327731769469, 'price12': 397.71744982026854, 'price22': 555.0299999999993, 'margin2': 2.2729720993076263, 'congested': 2, 'passed_count': 7}
+BEST cost 33 {'saving_fraction': 0.03967926558445658, 'profit2': 1136.8315206488464, 'price12': 285.21999999999287, 'price22': 722.3499999999964, 'margin2': 2.3250858162066983, 'congested': 3, 'passed_count': 8}
+BEST balanced 33 {'saving_fraction': 0.03967926558445658, 'profit2': 1136.8315206488464, 'price12': 285.21999999999287, 'price22': 722.3499999999964, 'margin2': 2.3250858162066983, 'congested': 3, 'passed_count': 8}
+BEST price 41 {'saving_fraction': 0.015335433671929721, 'profit2': 923.182735313725, 'price12': 486.1699999933064, 'price22': 619.4799999992765, 'margin2': 2.3123464382951155, 'congested': 2, 'passed_count': 7}
+BEST cost 46 {'saving_fraction': 0.046262316344093696, 'profit2': 1054.483174790213, 'price12': 213.27999999999227, 'price22': 682.6999999999992, 'margin2': 1.3513467218957125, 'congested': 3, 'passed_count': 8}
+BEST balanced 46 {'saving_fraction': 0.046262316344093696, 'profit2': 1054.483174790213, 'price12': 213.27999999999227, 'price22': 682.6999999999992, 'margin2': 1.3513467218957125, 'congested': 3, 'passed_count': 8}
+SEARCH 50 feasible 50
+BEST cost 93 {'saving_fraction': 0.04727217698137069, 'profit2': 774.4157236165025, 'price12': 218.849999999996, 'price22': 547.8499999999982, 'margin2': 1.1779515363474715, 'congested': 2, 'passed_count': 8}
+BEST balanced 93 {'saving_fraction': 0.04727217698137069, 'profit2': 774.4157236165025, 'price12': 218.849999999996, 'price22': 547.8499999999982, 'margin2': 1.1779515363474715, 'congested': 2, 'passed_count': 8}
+SEARCH 100 feasible 100
+SEARCH 150 feasible 150
+BEST cost 158 {'saving_fraction': 0.05073691016516428, 'profit2': 1004.8457103256086, 'price12': 192.63999999999845, 'price22': 658.7999999999984, 'margin2': 1.158921708185865, 'congested': 2, 'passed_count': 8}
+BEST balanced 158 {'saving_fraction': 0.05073691016516428, 'profit2': 1004.8457103256086, 'price12': 192.63999999999845, 'price22': 658.7999999999984, 'margin2': 1.158921708185865, 'congested': 2, 'passed_count': 8}
+SEARCH 200 feasible 200
+SEARCH 250 feasible 250
+BEST price 252 {'saving_fraction': 0.014771062668583296, 'profit2': 966.6726309591046, 'price12': 532.8563492657331, 'price22': 640.4199999999971, 'margin2': 1.4097088431526714, 'congested': 2, 'passed_count': 7}
+SEARCH 300 feasible 300
+SEARCH 350 feasible 350
+BEST price 379 {'saving_fraction': -0.0022094606771791256, 'profit2': 525.948883884513, 'price12': 380.73, 'price22': 428.2154148404494, 'margin2': 5.246747838070178, 'congested': 3, 'passed_count': 7}
+BEST price 398 {'saving_fraction': -0.0027664957675750867, 'profit2': 1281.912256748099, 'price12': 731.9099999999999, 'price22': 792.2050909111141, 'margin2': 3.7280961121363916, 'congested': 3, 'passed_count': 8}
+SEARCH 400 feasible 400
+SEARCH 450 feasible 450
+SEARCH 500 feasible 500
+SEARCH 550 feasible 550
+SEARCH 600 feasible 600
+BEST price 629 {'saving_fraction': 0.004034151065171234, 'profit2': 1024.6799272978692, 'price12': 622.2776294940063, 'price22': 668.3499999999999, 'margin2': 3.5042148293724793, 'congested': 2, 'passed_count': 8}
+SEARCH 650 feasible 650
+BEST price 669 {'saving_fraction': -0.002573412488317964, 'profit2': 1102.3968277273848, 'price12': 675.8941445860604, 'price22': 705.7699999999999, 'margin2': 5.007400190903013, 'congested': 2, 'passed_count': 8}
+SEARCH 700 feasible 700
+SEARCH 750 feasible 749
+SEARCH 800 feasible 799
+SEARCH 850 feasible 849
+SEARCH 900 feasible 898
+SEARCH 950 feasible 948
+SEARCH 1000 feasible 998
+SEARCH 1050 feasible 1048
+SEARCH 1100 feasible 1098
+SEARCH 1150 feasible 1148
+SEARCH 1200 feasible 1198
+SEARCH 1250 feasible 1248
+SEARCH 1300 feasible 1298
+SEARCH 1350 feasible 1348
+SEARCH 1400 feasible 1398
+SEARCH 1450 feasible 1448
+SEARCH 1500 feasible 1498
+SEARCH 1550 feasible 1548
+SEARCH 1600 feasible 1598
+SEARCH 1650 feasible 1648
+SEARCH 1700 feasible 1697
+SEARCH 1750 feasible 1747
+SEARCH 1800 feasible 1797
+SEARCH 1850 feasible 1847
+SEARCH 1900 feasible 1897
+SEARCH 1950 feasible 1947
+SEARCH 2000 feasible 1997
+SEARCH 2050 feasible 2047
+SEARCH 2100 feasible 2097
+BEST price 2147 {'saving_fraction': -0.0014689793639126756, 'profit2': 1225.1820536331293, 'price12': 739.3171359995965, 'price22': 764.8899999999999, 'margin2': 3.92343254478979, 'congested': 2, 'passed_count': 8}
+SEARCH 2150 feasible 2147
+SEARCH 2200 feasible 2197
+SEARCH 2250 feasible 2247
+SEARCH 2300 feasible 2297
+SEARCH 2350 feasible 2347
+SEARCH 2400 feasible 2396
+SEARCH 2450 feasible 2446
+SEARCH 2500 feasible 2496
+SEARCH 2550 feasible 2546
+SEARCH 2600 feasible 2596
+SEARCH 2650 feasible 2646
+SEARCH 2700 feasible 2696
+SEARCH 2750 feasible 2746
+SEARCH 2800 feasible 2796
+SEARCH 2850 feasible 2846
+SEARCH 2900 feasible 2895
+SEARCH 2950 feasible 2945
+BEST price 2952 {'saving_fraction': -0.0021246296719325524, 'profit2': 1225.1820536330947, 'price12': 749.5069819185866, 'price22': 764.8899999999852, 'margin2': 3.6255687079077745, 'congested': 2, 'passed_count': 8}
+BEST cost 2954 {'saving_fraction': 0.052585689478073565, 'profit2': 1118.1603572366475, 'price12': 192.64, 'price22': 713.359999999699, 'margin2': 1.5721417858279239, 'congested': 2, 'passed_count': 8}
+BEST balanced 2954 {'saving_fraction': 0.052585689478073565, 'profit2': 1118.1603572366475, 'price12': 192.64, 'price22': 713.359999999699, 'margin2': 1.5721417858279239, 'congested': 2, 'passed_count': 8}
+BEST cost 2956 {'saving_fraction': 0.05258568948398409, 'profit2': 1118.160357236428, 'price12': 192.63999999999572, 'price22': 713.3599999995931, 'margin2': 1.5707142989887188, 'congested': 2, 'passed_count': 8}
+BEST balanced 2956 {'saving_fraction': 0.05258568948398409, 'profit2': 1118.160357236428, 'price12': 192.63999999999572, 'price22': 713.3599999995931, 'margin2': 1.5707142989887188, 'congested': 2, 'passed_count': 8}
+BEST cost 2959 {'saving_fraction': 0.05286565909616917, 'profit2': 1118.1603572364015, 'price12': 192.63999999998535, 'price22': 713.3599999995807, 'margin2': 1.59033307356259, 'congested': 2, 'passed_count': 8}
+BEST balanced 2959 {'saving_fraction': 0.05286565909616917, 'profit2': 1118.1603572364015, 'price12': 192.63999999998535, 'price22': 713.3599999995807, 'margin2': 1.59033307356259, 'congested': 2, 'passed_count': 8}
+BEST price 2961 {'saving_fraction': -0.00212771036716332, 'profit2': 1225.1820536330902, 'price12': 749.5069819185867, 'price22': 764.8899999999815, 'margin2': 3.868418929296901, 'congested': 2, 'passed_count': 8}
+BEST cost 2962 {'saving_fraction': 0.05616346008738773, 'profit2': 1118.1603572372705, 'price12': 192.6399999999998, 'price22': 713.3599999999985, 'margin2': 1.5559847431490041, 'congested': 2, 'passed_count': 8}
+BEST balanced 2962 {'saving_fraction': 0.05616346008738773, 'profit2': 1118.1603572372705, 'price12': 192.6399999999998, 'price22': 713.3599999999985, 'margin2': 1.5559847431490041, 'congested': 2, 'passed_count': 8}
+BEST cost 2965 {'saving_fraction': 0.05659240089519299, 'profit2': 1118.1603572372358, 'price12': 182.0899999999996, 'price22': 713.3599999999817, 'margin2': 1.5664702825445858, 'congested': 2, 'passed_count': 8}
+BEST balanced 2965 {'saving_fraction': 0.05659240089519299, 'profit2': 1118.1603572372358, 'price12': 182.0899999999996, 'price22': 713.3599999999817, 'margin2': 1.5664702825445858, 'congested': 2, 'passed_count': 8}
+BEST cost 2968 {'saving_fraction': 0.05659240090330441, 'profit2': 1118.1603572372637, 'price12': 182.0899999999997, 'price22': 713.3599999999954, 'margin2': 1.5672253941226444, 'congested': 2, 'passed_count': 8}
+BEST balanced 2968 {'saving_fraction': 0.05659240090330441, 'profit2': 1118.1603572372637, 'price12': 182.0899999999997, 'price22': 713.3599999999954, 'margin2': 1.5672253941226444, 'congested': 2, 'passed_count': 8}
+BEST price 2976 {'saving_fraction': -0.0021120313223425284, 'profit2': 1225.1820536330615, 'price12': 749.5069819185866, 'price22': 764.8899999999683, 'margin2': 3.865232325018276, 'congested': 2, 'passed_count': 8}
+BEST cost 2977 {'saving_fraction': 0.05844622375205715, 'profit2': 1272.2857228400567, 'price12': 182.08999999999267, 'price22': 787.5699999997663, 'margin2': 1.5542608399673696, 'congested': 2, 'passed_count': 8}
+BEST balanced 2977 {'saving_fraction': 0.05844622375205715, 'profit2': 1272.2857228400567, 'price12': 182.08999999999267, 'price22': 787.5699999997663, 'margin2': 1.5542608399673696, 'congested': 2, 'passed_count': 8}
+BEST price 2985 {'saving_fraction': -0.002220759148021571, 'profit2': 1225.1820536331293, 'price12': 751.2661105069634, 'price22': 764.8899999999999, 'margin2': 3.844366091464728, 'congested': 2, 'passed_count': 8}
+BEST cost 2986 {'saving_fraction': 0.06008077757380212, 'profit2': 1272.285722840495, 'price12': 182.08999999999062, 'price22': 787.5699999999769, 'margin2': 1.5879271433931876, 'congested': 2, 'passed_count': 8}
+BEST balanced 2986 {'saving_fraction': 0.06008077757380212, 'profit2': 1272.285722840495, 'price12': 182.08999999999062, 'price22': 787.5699999999769, 'margin2': 1.5879271433931876, 'congested': 2, 'passed_count': 8}
+BEST price 2991 {'saving_fraction': -0.002206118677733295, 'profit2': 1225.1820536331043, 'price12': 751.2661105069659, 'price22': 764.8899999999891, 'margin2': 3.8633347174826156, 'congested': 2, 'passed_count': 8}
+BEST cost 2996 {'saving_fraction': 0.0623458290131651, 'profit2': 1272.2857228405169, 'price12': 182.08999999999966, 'price22': 787.5699999999873, 'margin2': 1.4667270015958493, 'congested': 2, 'passed_count': 8}
+BEST balanced 2996 {'saving_fraction': 0.0623458290131651, 'profit2': 1272.2857228405169, 'price12': 182.08999999999966, 'price22': 787.5699999999873, 'margin2': 1.4667270015958493, 'congested': 2, 'passed_count': 8}
+BEST price 2997 {'saving_fraction': -0.002222780324369422, 'profit2': 1225.1820536330697, 'price12': 751.266110506972, 'price22': 764.8899999999733, 'margin2': 3.836931703562584, 'congested': 2, 'passed_count': 8}
+SEARCH 3000 feasible 2995
+BEST cost 3001 {'saving_fraction': 0.06248520351502372, 'profit2': 1272.2857228405355, 'price12': 182.08999999999975, 'price22': 787.5699999999964, 'margin2': 1.4667249602434467, 'congested': 2, 'passed_count': 8}
+BEST balanced 3001 {'saving_fraction': 0.06248520351502372, 'profit2': 1272.2857228405355, 'price12': 182.08999999999975, 'price22': 787.5699999999964, 'margin2': 1.4667249602434467, 'congested': 2, 'passed_count': 8}
+BEST cost 3004 {'saving_fraction': 0.06294108998494383, 'profit2': 1272.285722840541, 'price12': 182.08999999999946, 'price22': 787.5699999999989, 'margin2': 1.4584780840477052, 'congested': 2, 'passed_count': 8}
+BEST balanced 3004 {'saving_fraction': 0.06294108998494383, 'profit2': 1272.285722840541, 'price12': 182.08999999999946, 'price22': 787.5699999999989, 'margin2': 1.4584780840477052, 'congested': 2, 'passed_count': 8}
+BEST price 3009 {'saving_fraction': -0.0029233429323676048, 'profit2': 1225.1820536331288, 'price12': 761.8629888386008, 'price22': 764.8899999999996, 'margin2': 3.397241223246148, 'congested': 2, 'passed_count': 8}
+BEST cost 3028 {'saving_fraction': 0.06302998785388782, 'profit2': 1272.2857228399357, 'price12': 182.0899999999995, 'price22': 787.569999999708, 'margin2': 1.4549287329286997, 'congested': 2, 'passed_count': 8}
+BEST balanced 3028 {'saving_fraction': 0.06302998785388782, 'profit2': 1272.2857228399357, 'price12': 182.0899999999995, 'price22': 787.569999999708, 'margin2': 1.4549287329286997, 'congested': 2, 'passed_count': 8}
+BEST cost 3031 {'saving_fraction': 0.06712302902103381, 'profit2': 1272.285722840505, 'price12': 182.0899999999988, 'price22': 787.5699999999817, 'margin2': 1.4605164952948542, 'congested': 2, 'passed_count': 8}
+BEST balanced 3031 {'saving_fraction': 0.06712302902103381, 'profit2': 1272.285722840505, 'price12': 182.0899999999988, 'price22': 787.5699999999817, 'margin2': 1.4605164952948542, 'congested': 2, 'passed_count': 8}
+BEST cost 3034 {'saving_fraction': 0.06744291863077556, 'profit2': 1272.2857228405162, 'price12': 182.08999999999577, 'price22': 787.5699999999871, 'margin2': 1.4624427037882057, 'congested': 3, 'passed_count': 8}
+BEST balanced 3034 {'saving_fraction': 0.06744291863077556, 'profit2': 1272.2857228405162, 'price12': 182.08999999999577, 'price22': 787.5699999999871, 'margin2': 1.4624427037882057, 'congested': 3, 'passed_count': 8}
+BEST price 3036 {'saving_fraction': -0.0029343529314490397, 'profit2': 1225.1820536331265, 'price12': 761.8629888386026, 'price22': 764.8899999999985, 'margin2': 3.4613888386652008, 'congested': 2, 'passed_count': 8}
+SEARCH 3050 feasible 3045
+BEST cost 3055 {'saving_fraction': 0.06881506912238144, 'profit2': 1272.2857228405421, 'price12': 182.0899999999977, 'price22': 787.5699999999996, 'margin2': 1.4626768368266454, 'congested': 3, 'passed_count': 8}
+BEST balanced 3055 {'saving_fraction': 0.06881506912238144, 'profit2': 1272.2857228405421, 'price12': 182.0899999999977, 'price22': 787.5699999999996, 'margin2': 1.4626768368266454, 'congested': 3, 'passed_count': 8}
+BEST cost 3061 {'saving_fraction': 0.07179228434771888, 'profit2': 1451.4375088119436, 'price12': 182.08999999999943, 'price22': 873.8299999999973, 'margin2': 1.4780037508638344, 'congested': 3, 'passed_count': 8}
+BEST balanced 3061 {'saving_fraction': 0.07179228434771888, 'profit2': 1451.4375088119436, 'price12': 182.08999999999943, 'price22': 873.8299999999973, 'margin2': 1.4780037508638344, 'congested': 3, 'passed_count': 8}
+BEST price 3063 {'saving_fraction': -0.0029469700528479744, 'profit2': 1225.1820536331156, 'price12': 761.8629888386025, 'price22': 764.8899999999935, 'margin2': 3.253842327785385, 'congested': 2, 'passed_count': 8}
+BEST cost 3067 {'saving_fraction': 0.07204735940269262, 'profit2': 1451.4375088114757, 'price12': 182.08999999999983, 'price22': 873.8299999997723, 'margin2': 1.4703366698240004, 'congested': 3, 'passed_count': 8}
+BEST balanced 3067 {'saving_fraction': 0.07204735940269262, 'profit2': 1451.4375088114757, 'price12': 182.08999999999983, 'price22': 873.8299999997723, 'margin2': 1.4703366698240004, 'congested': 3, 'passed_count': 8}
+BEST cost 3070 {'saving_fraction': 0.0735188985330891, 'profit2': 1451.4375088113468, 'price12': 182.08999999998252, 'price22': 873.8299999997105, 'margin2': 1.47579598480133, 'congested': 3, 'passed_count': 8}
+BEST balanced 3070 {'saving_fraction': 0.0735188985330891, 'profit2': 1451.4375088113468, 'price12': 182.08999999998252, 'price22': 873.8299999997105, 'margin2': 1.47579598480133, 'congested': 3, 'passed_count': 8}
+BEST price 3075 {'saving_fraction': -0.003149923550789666, 'profit2': 1225.1820536330924, 'price12': 764.8572502656415, 'price22': 764.8899999999823, 'margin2': 2.538791367235099, 'congested': 2, 'passed_count': 8}
+BEST cost 3076 {'saving_fraction': 0.07351889853324024, 'profit2': 1451.437508811251, 'price12': 182.08999999998278, 'price22': 873.8299999996641, 'margin2': 1.4724313534607916, 'congested': 3, 'passed_count': 8}
+BEST balanced 3076 {'saving_fraction': 0.07351889853324024, 'profit2': 1451.437508811251, 'price12': 182.08999999998278, 'price22': 873.8299999996641, 'margin2': 1.4724313534607916, 'congested': 3, 'passed_count': 8}
+BEST cost 3088 {'saving_fraction': 0.07391651817789612, 'profit2': 1451.43750881272, 'price12': 182.08999999999986, 'price22': 873.8300000003712, 'margin2': 1.4428909443377762, 'congested': 3, 'passed_count': 8}
+BEST balanced 3088 {'saving_fraction': 0.07391651817789612, 'profit2': 1451.43750881272, 'price12': 182.08999999999986, 'price22': 873.8300000003712, 'margin2': 1.4428909443377762, 'congested': 3, 'passed_count': 8}
+BEST cost 3091 {'saving_fraction': 0.07469034055930901, 'profit2': 1451.4375088119555, 'price12': 182.08999999984712, 'price22': 873.8300000000033, 'margin2': 1.437580863116093, 'congested': 3, 'passed_count': 8}
+BEST balanced 3091 {'saving_fraction': 0.07469034055930901, 'profit2': 1451.4375088119555, 'price12': 182.08999999984712, 'price22': 873.8300000000033, 'margin2': 1.437580863116093, 'congested': 3, 'passed_count': 8}
+BEST cost 3094 {'saving_fraction': 0.07469034055931477, 'profit2': 1451.4375088119405, 'price12': 182.08999999994967, 'price22': 873.8299999999961, 'margin2': 1.459193473231153, 'congested': 3, 'passed_count': 8}
+BEST balanced 3094 {'saving_fraction': 0.07469034055931477, 'profit2': 1451.4375088119405, 'price12': 182.08999999994967, 'price22': 873.8299999999961, 'margin2': 1.459193473231153, 'congested': 3, 'passed_count': 8}
+BEST cost 3097 {'saving_fraction': 0.07476239945753733, 'profit2': 1451.4375088119427, 'price12': 182.08999999989527, 'price22': 873.8299999999971, 'margin2': 1.471344336415207, 'congested': 3, 'passed_count': 8}
+BEST balanced 3097 {'saving_fraction': 0.07476239945753733, 'profit2': 1451.4375088119427, 'price12': 182.08999999989527, 'price22': 873.8299999999971, 'margin2': 1.471344336415207, 'congested': 3, 'passed_count': 8}
+BEST cost 3098 {'saving_fraction': 0.07683566842679826, 'profit2': 1451.4375088119423, 'price12': 182.08999999999327, 'price22': 873.829999999997, 'margin2': 1.0731182935624233, 'congested': 3, 'passed_count': 8}
+BEST balanced 3098 {'saving_fraction': 0.07683566842679826, 'profit2': 1451.4375088119423, 'price12': 182.08999999999327, 'price22': 873.829999999997, 'margin2': 1.0731182935624233, 'congested': 3, 'passed_count': 8}
+SEARCH 3100 feasible 3095
+BEST cost 3100 {'saving_fraction': 0.07684477177219938, 'profit2': 1451.4375088119468, 'price12': 182.0899999999932, 'price22': 873.829999999999, 'margin2': 1.0730654482591362, 'congested': 3, 'passed_count': 8}
+BEST balanced 3100 {'saving_fraction': 0.07684477177219938, 'profit2': 1451.4375088119468, 'price12': 182.0899999999932, 'price22': 873.829999999999, 'margin2': 1.0730654482591362, 'congested': 3, 'passed_count': 8}
+BEST cost 3106 {'saving_fraction': 0.07875923245897673, 'profit2': 1451.4375088119382, 'price12': 182.0899999999998, 'price22': 873.8299999999949, 'margin2': 1.0855984938857475, 'congested': 3, 'passed_count': 8}
+BEST balanced 3106 {'saving_fraction': 0.07875923245897673, 'profit2': 1451.4375088119382, 'price12': 182.0899999999998, 'price22': 873.8299999999949, 'margin2': 1.0855984938857475, 'congested': 3, 'passed_count': 8}
+BEST price 3108 {'saving_fraction': -0.0031235918050051513, 'profit2': 1320.0747628962126, 'price12': 810.5472502656418, 'price22': 810.58, 'margin2': 4.027856660848045, 'congested': 2, 'passed_count': 8}
+BEST cost 3109 {'saving_fraction': 0.07895354606928832, 'profit2': 1451.4375088119382, 'price12': 182.08999999995137, 'price22': 873.8299999999948, 'margin2': 1.0927624954952364, 'congested': 3, 'passed_count': 8}
+BEST balanced 3109 {'saving_fraction': 0.07895354606928832, 'profit2': 1451.4375088119382, 'price12': 182.08999999995137, 'price22': 873.8299999999948, 'margin2': 1.0927624954952364, 'congested': 3, 'passed_count': 8}
+BEST price 3111 {'saving_fraction': -0.003118503125511815, 'profit2': 1338.6005446126794, 'price12': 819.4672502656416, 'price22': 819.4999999999862, 'margin2': 4.030270097500328, 'congested': 2, 'passed_count': 8}
+BEST cost 3112 {'saving_fraction': 0.07956165230531947, 'profit2': 1451.4375088119455, 'price12': 166.30999999996226, 'price22': 873.8299999999983, 'margin2': 1.0932125281407679, 'congested': 3, 'passed_count': 8}
+BEST balanced 3112 {'saving_fraction': 0.07956165230531947, 'profit2': 1451.4375088119455, 'price12': 166.30999999996226, 'price22': 873.8299999999983, 'margin2': 1.0932125281407679, 'congested': 3, 'passed_count': 8}
+BEST price 3117 {'saving_fraction': -0.0031003766396956434, 'profit2': 1338.6005446126733, 'price12': 819.4672502656418, 'price22': 819.4999999999832, 'margin2': 2.9741271262046283, 'congested': 2, 'passed_count': 8}
+BEST cost 3121 {'saving_fraction': 0.07994730560430685, 'profit2': 1451.4375088119436, 'price12': 166.3099999999852, 'price22': 873.8299999999974, 'margin2': 1.0942142442371434, 'congested': 3, 'passed_count': 8}
+BEST balanced 3121 {'saving_fraction': 0.07994730560430685, 'profit2': 1451.4375088119436, 'price12': 166.3099999999852, 'price22': 873.8299999999974, 'margin2': 1.0942142442371434, 'congested': 3, 'passed_count': 8}
+BEST price 3123 {'saving_fraction': -0.003113244106986142, 'profit2': 1338.6005446126667, 'price12': 819.4672502656416, 'price22': 819.4999999999811, 'margin2': 3.2541340363188667, 'congested': 2, 'passed_count': 8}
+BEST cost 3124 {'saving_fraction': 0.08006860969524988, 'profit2': 1451.437508811937, 'price12': 166.30999999999997, 'price22': 873.8299999999942, 'margin2': 1.097093928110084, 'congested': 3, 'passed_count': 8}
+BEST balanced 3124 {'saving_fraction': 0.08006860969524988, 'profit2': 1451.437508811937, 'price12': 166.30999999999997, 'price22': 873.8299999999942, 'margin2': 1.097093928110084, 'congested': 3, 'passed_count': 8}
+BEST cost 3127 {'saving_fraction': 0.080436212293222, 'profit2': 1451.4375088118986, 'price12': 166.30999999999042, 'price22': 873.8299999999758, 'margin2': 1.1011716503023763, 'congested': 3, 'passed_count': 8}
+BEST balanced 3127 {'saving_fraction': 0.080436212293222, 'profit2': 1451.4375088118986, 'price12': 166.30999999999042, 'price22': 873.8299999999758, 'margin2': 1.1011716503023763, 'congested': 3, 'passed_count': 8}
+BEST cost 3130 {'saving_fraction': 0.08203971013891503, 'profit2': 1627.8685802039097, 'price12': 166.30999999999887, 'price22': 958.7799999999978, 'margin2': 1.07187549321403, 'congested': 3, 'passed_count': 8}
+BEST balanced 3130 {'saving_fraction': 0.08203971013891503, 'profit2': 1627.8685802039097, 'price12': 166.30999999999887, 'price22': 958.7799999999978, 'margin2': 1.07187549321403, 'congested': 3, 'passed_count': 8}
+BEST cost 3136 {'saving_fraction': 0.08254651842492351, 'profit2': 1627.8685802039113, 'price12': 153.42999999999944, 'price22': 958.7799999999987, 'margin2': 1.071698510919731, 'congested': 3, 'passed_count': 8}
+BEST balanced 3136 {'saving_fraction': 0.08254651842492351, 'profit2': 1627.8685802039113, 'price12': 153.42999999999944, 'price22': 958.7799999999987, 'margin2': 1.071698510919731, 'congested': 3, 'passed_count': 8}
+BEST cost 3148 {'saving_fraction': 0.08255430473236332, 'profit2': 1627.8685802039106, 'price12': 153.4299999999995, 'price22': 958.7799999999982, 'margin2': 1.071842458257315, 'congested': 3, 'passed_count': 8}
+BEST balanced 3148 {'saving_fraction': 0.08255430473236332, 'profit2': 1627.8685802039106, 'price12': 153.4299999999995, 'price22': 958.7799999999982, 'margin2': 1.071842458257315, 'congested': 3, 'passed_count': 8}
+SEARCH 3150 feasible 3145
+BEST cost 3151 {'saving_fraction': 0.08255430473364965, 'profit2': 1627.8685802031462, 'price12': 153.42999999999836, 'price22': 958.7799999996312, 'margin2': 1.07179219489624, 'congested': 3, 'passed_count': 8}
+BEST balanced 3151 {'saving_fraction': 0.08255430473364965, 'profit2': 1627.8685802031462, 'price12': 153.42999999999836, 'price22': 958.7799999996312, 'margin2': 1.07179219489624, 'congested': 3, 'passed_count': 8}
+BEST cost 3157 {'saving_fraction': 0.08436891987884294, 'profit2': 1627.8685802039097, 'price12': 153.42999999999958, 'price22': 958.7799999999977, 'margin2': 1.0831619205646916, 'congested': 3, 'passed_count': 8}
+BEST balanced 3157 {'saving_fraction': 0.08436891987884294, 'profit2': 1627.8685802039097, 'price12': 153.42999999999958, 'price22': 958.7799999999977, 'margin2': 1.0831619205646916, 'congested': 3, 'passed_count': 8}
+BEST cost 3160 {'saving_fraction': 0.08436891987892593, 'profit2': 1627.8685802039113, 'price12': 153.42999999999824, 'price22': 958.7799999999986, 'margin2': 1.0799978627769349, 'congested': 3, 'passed_count': 8}
+BEST balanced 3160 {'saving_fraction': 0.08436891987892593, 'profit2': 1627.8685802039113, 'price12': 153.42999999999824, 'price22': 958.7799999999986, 'margin2': 1.0799978627769349, 'congested': 3, 'passed_count': 8}
+BEST cost 3172 {'saving_fraction': 0.08463689027683634, 'profit2': 1627.8685802039067, 'price12': 153.4299999999978, 'price22': 958.7799999999963, 'margin2': 1.079857492844205, 'congested': 3, 'passed_count': 8}
+BEST balanced 3172 {'saving_fraction': 0.08463689027683634, 'profit2': 1627.8685802039067, 'price12': 153.4299999999978, 'price22': 958.7799999999963, 'margin2': 1.079857492844205, 'congested': 3, 'passed_count': 8}
+BEST cost 3175 {'saving_fraction': 0.08480725866577232, 'profit2': 1627.8685802038844, 'price12': 153.42999999999978, 'price22': 958.7799999999856, 'margin2': 1.0797884405034424, 'congested': 3, 'passed_count': 8}
+BEST balanced 3175 {'saving_fraction': 0.08480725866577232, 'profit2': 1627.8685802038844, 'price12': 153.42999999999978, 'price22': 958.7799999999856, 'margin2': 1.0797884405034424, 'congested': 3, 'passed_count': 8}
+BEST cost 3181 {'saving_fraction': 0.08480725866726707, 'profit2': 1627.8685802038287, 'price12': 153.42999999999986, 'price22': 958.7799999999589, 'margin2': 1.0738000549708744, 'congested': 3, 'passed_count': 8}
+BEST balanced 3181 {'saving_fraction': 0.08480725866726707, 'profit2': 1627.8685802038287, 'price12': 153.42999999999986, 'price22': 958.7799999999589, 'margin2': 1.0738000549708744, 'congested': 3, 'passed_count': 8}
+SEARCH 3200 feasible 3195
+BEST cost 3205 {'saving_fraction': 0.08503922508365651, 'profit2': 1627.8685802038824, 'price12': 147.71, 'price22': 958.7799999999849, 'margin2': 1.075400755123603, 'congested': 3, 'passed_count': 8}
+BEST balanced 3205 {'saving_fraction': 0.08503922508365651, 'profit2': 1627.8685802038824, 'price12': 147.71, 'price22': 958.7799999999849, 'margin2': 1.075400755123603, 'congested': 3, 'passed_count': 8}
+BEST cost 3208 {'saving_fraction': 0.08503922508428412, 'profit2': 1627.8685802039113, 'price12': 147.71, 'price22': 958.7799999999987, 'margin2': 1.0746117568787596, 'congested': 3, 'passed_count': 8}
+BEST balanced 3208 {'saving_fraction': 0.08503922508428412, 'profit2': 1627.8685802039113, 'price12': 147.71, 'price22': 958.7799999999987, 'margin2': 1.0746117568787596, 'congested': 3, 'passed_count': 8}
+BEST cost 3211 {'saving_fraction': 0.08503922508632641, 'profit2': 1627.8685802039122, 'price12': 147.71, 'price22': 958.7799999999991, 'margin2': 1.0689379251489797, 'congested': 3, 'passed_count': 8}
+BEST balanced 3211 {'saving_fraction': 0.08503922508632641, 'profit2': 1627.8685802039122, 'price12': 147.71, 'price22': 958.7799999999991, 'margin2': 1.0689379251489797, 'congested': 3, 'passed_count': 8}
+BEST cost 3226 {'saving_fraction': 0.08529173174708815, 'profit2': 1627.8685802039126, 'price12': 147.71, 'price22': 958.7799999999994, 'margin2': 1.0728531194389888, 'congested': 3, 'passed_count': 8}
+BEST balanced 3226 {'saving_fraction': 0.08529173174708815, 'profit2': 1627.8685802039126, 'price12': 147.71, 'price22': 958.7799999999994, 'margin2': 1.0728531194389888, 'congested': 3, 'passed_count': 8}
+BEST cost 3229 {'saving_fraction': 0.08529173174722875, 'profit2': 1627.868580203913, 'price12': 147.71, 'price22': 958.7799999999994, 'margin2': 1.075739294589937, 'congested': 3, 'passed_count': 8}
+BEST balanced 3229 {'saving_fraction': 0.08529173174722875, 'profit2': 1627.868580203913, 'price12': 147.71, 'price22': 958.7799999999994, 'margin2': 1.075739294589937, 'congested': 3, 'passed_count': 8}
+BEST cost 3235 {'saving_fraction': 0.08588561471308931, 'profit2': 1627.8685802039133, 'price12': 147.70999999999935, 'price22': 958.7799999999995, 'margin2': 1.0831540571509706, 'congested': 3, 'passed_count': 8}
+BEST balanced 3235 {'saving_fraction': 0.08588561471308931, 'profit2': 1627.8685802039133, 'price12': 147.70999999999935, 'price22': 958.7799999999995, 'margin2': 1.0831540571509706, 'congested': 3, 'passed_count': 8}
+BEST cost 3238 {'saving_fraction': 0.08638885242428694, 'profit2': 1627.8685802039126, 'price12': 147.70999999999324, 'price22': 958.7799999999993, 'margin2': 1.0784650715664625, 'congested': 3, 'passed_count': 8}
+BEST balanced 3238 {'saving_fraction': 0.08638885242428694, 'profit2': 1627.8685802039126, 'price12': 147.70999999999324, 'price22': 958.7799999999993, 'margin2': 1.0784650715664625, 'congested': 3, 'passed_count': 8}
+BEST cost 3241 {'saving_fraction': 0.08708315126563301, 'profit2': 1627.8685802039113, 'price12': 130.25, 'price22': 958.7799999999986, 'margin2': 1.0783921054231556, 'congested': 3, 'passed_count': 8}
+BEST balanced 3241 {'saving_fraction': 0.08708315126563301, 'profit2': 1627.8685802039113, 'price12': 130.25, 'price22': 958.7799999999986, 'margin2': 1.0783921054231556, 'congested': 3, 'passed_count': 8}
+SEARCH 3250 feasible 3245
+BEST cost 3256 {'saving_fraction': 0.08765850301452541, 'profit2': 1700.6425030005516, 'price12': 130.24999999999943, 'price22': 993.8199999999993, 'margin2': 1.0590370449902267, 'congested': 3, 'passed_count': 8}
+BEST balanced 3256 {'saving_fraction': 0.08765850301452541, 'profit2': 1700.6425030005516, 'price12': 130.24999999999943, 'price22': 993.8199999999993, 'margin2': 1.0590370449902267, 'congested': 3, 'passed_count': 8}
+BEST cost 3259 {'saving_fraction': 0.08765850302352969, 'profit2': 1700.6425030005441, 'price12': 130.25, 'price22': 993.8199999999957, 'margin2': 1.0743726322680942, 'congested': 3, 'passed_count': 8}
+BEST balanced 3259 {'saving_fraction': 0.08765850302352969, 'profit2': 1700.6425030005441, 'price12': 130.25, 'price22': 993.8199999999957, 'margin2': 1.0743726322680942, 'congested': 3, 'passed_count': 8}
+BEST cost 3262 {'saving_fraction': 0.0880028009694157, 'profit2': 1700.6425030005526, 'price12': 130.24999999998013, 'price22': 993.8199999999998, 'margin2': 1.075705432740115, 'congested': 3, 'passed_count': 8}
+BEST balanced 3262 {'saving_fraction': 0.0880028009694157, 'profit2': 1700.6425030005526, 'price12': 130.24999999998013, 'price22': 993.8199999999998, 'margin2': 1.075705432740115, 'congested': 3, 'passed_count': 8}
+BEST price 3264 {'saving_fraction': -0.0031659143421269003, 'profit2': 1338.6005446126662, 'price12': 819.4672502656417, 'price22': 819.4999999999809, 'margin2': 3.2507786888386008, 'congested': 2, 'passed_count': 8}
+BEST cost 3265 {'saving_fraction': 0.08838746665922795, 'profit2': 1700.6425030005253, 'price12': 130.24999999998911, 'price22': 993.8199999999866, 'margin2': 1.059908705766368, 'congested': 3, 'passed_count': 8}
+BEST balanced 3265 {'saving_fraction': 0.08838746665922795, 'profit2': 1700.6425030005253, 'price12': 130.24999999998911, 'price22': 993.8199999999866, 'margin2': 1.059908705766368, 'congested': 3, 'passed_count': 8}
+BEST cost 3268 {'saving_fraction': 0.08848346309535414, 'profit2': 1700.642503000537, 'price12': 130.24999999997172, 'price22': 993.8199999999925, 'margin2': 1.067233400750581, 'congested': 3, 'passed_count': 8}
+BEST balanced 3268 {'saving_fraction': 0.08848346309535414, 'profit2': 1700.642503000537, 'price12': 130.24999999997172, 'price22': 993.8199999999925, 'margin2': 1.067233400750581, 'congested': 3, 'passed_count': 8}
+BEST cost 3271 {'saving_fraction': 0.08894234493129224, 'profit2': 1700.6425030005007, 'price12': 130.24999999996007, 'price22': 993.8199999999749, 'margin2': 1.0836288345822993, 'congested': 3, 'passed_count': 8}
+BEST balanced 3271 {'saving_fraction': 0.08894234493129224, 'profit2': 1700.6425030005007, 'price12': 130.24999999996007, 'price22': 993.8199999999749, 'margin2': 1.0836288345822993, 'congested': 3, 'passed_count': 8}
+BEST cost 3283 {'saving_fraction': 0.08964766459004317, 'profit2': 1700.6425030005441, 'price12': 130.24999999999974, 'price22': 993.8199999999957, 'margin2': 1.0753635864645048, 'congested': 3, 'passed_count': 8}
+BEST balanced 3283 {'saving_fraction': 0.08964766459004317, 'profit2': 1700.6425030005441, 'price12': 130.24999999999974, 'price22': 993.8199999999957, 'margin2': 1.0753635864645048, 'congested': 3, 'passed_count': 8}
+BEST cost 3286 {'saving_fraction': 0.08964766459022125, 'profit2': 1700.6425030005419, 'price12': 130.24999999999966, 'price22': 993.8199999999946, 'margin2': 1.0828269338111056, 'congested': 3, 'passed_count': 8}
+BEST balanced 3286 {'saving_fraction': 0.08964766459022125, 'profit2': 1700.6425030005419, 'price12': 130.24999999999966, 'price22': 993.8199999999946, 'margin2': 1.0828269338111056, 'congested': 3, 'passed_count': 8}
+BEST cost 3295 {'saving_fraction': 0.09013747174334906, 'profit2': 1700.6425030005494, 'price12': 130.24999999999977, 'price22': 993.8199999999983, 'margin2': 1.0877069937406247, 'congested': 3, 'passed_count': 8}
+BEST balanced 3295 {'saving_fraction': 0.09013747174334906, 'profit2': 1700.6425030005494, 'price12': 130.24999999999977, 'price22': 993.8199999999983, 'margin2': 1.0877069937406247, 'congested': 3, 'passed_count': 8}
+SEARCH 3300 feasible 3295
+BEST cost 3310 {'saving_fraction': 0.09013747174345219, 'profit2': 1700.6425030005207, 'price12': 130.2499999999998, 'price22': 993.8199999999844, 'margin2': 1.0911675514660146, 'congested': 3, 'passed_count': 8}
+BEST balanced 3310 {'saving_fraction': 0.09013747174345219, 'profit2': 1700.6425030005207, 'price12': 130.2499999999998, 'price22': 993.8199999999844, 'margin2': 1.0911675514660146, 'congested': 3, 'passed_count': 8}
+BEST cost 3313 {'saving_fraction': 0.09042500937538556, 'profit2': 1700.642503000534, 'price12': 130.24999999995063, 'price22': 993.819999999991, 'margin2': 1.060851113768571, 'congested': 3, 'passed_count': 8}
+BEST balanced 3313 {'saving_fraction': 0.09042500937538556, 'profit2': 1700.642503000534, 'price12': 130.24999999995063, 'price22': 993.819999999991, 'margin2': 1.060851113768571, 'congested': 3, 'passed_count': 8}
+BEST cost 3328 {'saving_fraction': 0.09103829894716482, 'profit2': 1700.6425030005516, 'price12': 130.24999999999997, 'price22': 993.8199999999995, 'margin2': 1.083848734278675, 'congested': 3, 'passed_count': 8}
+BEST balanced 3328 {'saving_fraction': 0.09103829894716482, 'profit2': 1700.6425030005516, 'price12': 130.24999999999997, 'price22': 993.8199999999995, 'margin2': 1.083848734278675, 'congested': 3, 'passed_count': 8}
+BEST cost 3343 {'saving_fraction': 0.09103829894806605, 'profit2': 1700.6425030005505, 'price12': 130.2499999999956, 'price22': 993.8199999999988, 'margin2': 1.0761574054975682, 'congested': 3, 'passed_count': 8}
+BEST balanced 3343 {'saving_fraction': 0.09103829894806605, 'profit2': 1700.6425030005505, 'price12': 130.2499999999956, 'price22': 993.8199999999988, 'margin2': 1.0761574054975682, 'congested': 3, 'passed_count': 8}
+SEARCH 3350 feasible 3345
+BEST cost 3358 {'saving_fraction': 0.09209744430312684, 'profit2': 1700.642503000548, 'price12': 130.24999999999196, 'price22': 993.8199999999975, 'margin2': 1.0699194270099, 'congested': 3, 'passed_count': 8}
+BEST balanced 3358 {'saving_fraction': 0.09209744430312684, 'profit2': 1700.642503000548, 'price12': 130.24999999999196, 'price22': 993.8199999999975, 'margin2': 1.0699194270099, 'congested': 3, 'passed_count': 8}
+BEST cost 3376 {'saving_fraction': 0.09243942643007806, 'profit2': 1700.6425030005357, 'price12': 130.2499999999991, 'price22': 993.8199999999919, 'margin2': 1.0741761565669563, 'congested': 3, 'passed_count': 8}
+BEST balanced 3376 {'saving_fraction': 0.09243942643007806, 'profit2': 1700.6425030005357, 'price12': 130.2499999999991, 'price22': 993.8199999999919, 'margin2': 1.0741761565669563, 'congested': 3, 'passed_count': 8}
+BEST cost 3385 {'saving_fraction': 0.09300754489037216, 'profit2': 1700.6425030005314, 'price12': 115.44999999999736, 'price22': 993.8199999999895, 'margin2': 1.0898977624220834, 'congested': 3, 'passed_count': 8}
+BEST balanced 3385 {'saving_fraction': 0.09300754489037216, 'profit2': 1700.6425030005314, 'price12': 115.44999999999736, 'price22': 993.8199999999895, 'margin2': 1.0898977624220834, 'congested': 3, 'passed_count': 8}
+BEST cost 3388 {'saving_fraction': 0.09300754489091408, 'profit2': 1700.6425030005244, 'price12': 115.44999999999531, 'price22': 993.8199999999863, 'margin2': 1.0900649105541262, 'congested': 3, 'passed_count': 8}
+BEST balanced 3388 {'saving_fraction': 0.09300754489091408, 'profit2': 1700.6425030005244, 'price12': 115.44999999999531, 'price22': 993.8199999999863, 'margin2': 1.0900649105541262, 'congested': 3, 'passed_count': 8}
+SEARCH 3400 feasible 3395
+BEST cost 3400 {'saving_fraction': 0.09300754489122154, 'profit2': 1700.6425030005314, 'price12': 115.44999999999568, 'price22': 993.8199999999896, 'margin2': 1.089697773118516, 'congested': 3, 'passed_count': 8}
+BEST balanced 3400 {'saving_fraction': 0.09300754489122154, 'profit2': 1700.6425030005314, 'price12': 115.44999999999568, 'price22': 993.8199999999896, 'margin2': 1.089697773118516, 'congested': 3, 'passed_count': 8}
+BEST cost 3421 {'saving_fraction': 0.0934983513591048, 'profit2': 1700.6425030005378, 'price12': 115.44999999999787, 'price22': 993.8199999999927, 'margin2': 1.0552885334338455, 'congested': 3, 'passed_count': 8}
+BEST balanced 3421 {'saving_fraction': 0.0934983513591048, 'profit2': 1700.6425030005378, 'price12': 115.44999999999787, 'price22': 993.8199999999927, 'margin2': 1.0552885334338455, 'congested': 3, 'passed_count': 8}
+BEST cost 3424 {'saving_fraction': 0.09349835136005785, 'profit2': 1700.6425030004875, 'price12': 115.44999999998852, 'price22': 993.8199999999686, 'margin2': 1.0867183340882391, 'congested': 3, 'passed_count': 8}
+BEST balanced 3424 {'saving_fraction': 0.09349835136005785, 'profit2': 1700.6425030004875, 'price12': 115.44999999998852, 'price22': 993.8199999999686, 'margin2': 1.0867183340882391, 'congested': 3, 'passed_count': 8}
+BEST cost 3427 {'saving_fraction': 0.09361183339754148, 'profit2': 1700.6425030005207, 'price12': 112.509999999994, 'price22': 993.8199999999844, 'margin2': 1.0859755956101793, 'congested': 3, 'passed_count': 8}
+BEST balanced 3427 {'saving_fraction': 0.09361183339754148, 'profit2': 1700.6425030005207, 'price12': 112.509999999994, 'price22': 993.8199999999844, 'margin2': 1.0859755956101793, 'congested': 3, 'passed_count': 8}
+BEST cost 3430 {'saving_fraction': 0.09361183339768664, 'profit2': 1700.6425030004657, 'price12': 112.50999999999736, 'price22': 993.819999999958, 'margin2': 1.0923338053753042, 'congested': 3, 'passed_count': 8}
+BEST balanced 3430 {'saving_fraction': 0.09361183339768664, 'profit2': 1700.6425030004657, 'price12': 112.50999999999736, 'price22': 993.819999999958, 'margin2': 1.0923338053753042, 'congested': 3, 'passed_count': 8}
+BEST cost 3436 {'saving_fraction': 0.09401640737718864, 'profit2': 1700.6425030005419, 'price12': 112.50999999999573, 'price22': 993.8199999999947, 'margin2': 1.0886119891715396, 'congested': 3, 'passed_count': 8}
+BEST balanced 3436 {'saving_fraction': 0.09401640737718864, 'profit2': 1700.6425030005419, 'price12': 112.50999999999573, 'price22': 993.8199999999947, 'margin2': 1.0886119891715396, 'congested': 3, 'passed_count': 8}
+BEST cost 3439 {'saving_fraction': 0.09401640737797419, 'profit2': 1700.642503000545, 'price12': 112.50999999998554, 'price22': 993.8199999999962, 'margin2': 1.0627408667719749, 'congested': 3, 'passed_count': 8}
+BEST balanced 3439 {'saving_fraction': 0.09401640737797419, 'profit2': 1700.642503000545, 'price12': 112.50999999998554, 'price22': 993.8199999999962, 'margin2': 1.0627408667719749, 'congested': 3, 'passed_count': 8}
+BEST cost 3445 {'saving_fraction': 0.09425822740990636, 'profit2': 1700.6425030005184, 'price12': 112.50999999998587, 'price22': 993.8199999999833, 'margin2': 1.073029611269881, 'congested': 3, 'passed_count': 8}
+BEST balanced 3445 {'saving_fraction': 0.09425822740990636, 'profit2': 1700.6425030005184, 'price12': 112.50999999998587, 'price22': 993.8199999999833, 'margin2': 1.073029611269881, 'congested': 3, 'passed_count': 8}
+SEARCH 3450 feasible 3445
+BEST cost 3457 {'saving_fraction': 0.09430613878635843, 'profit2': 1700.6425030005498, 'price12': 112.50999999992726, 'price22': 993.8199999999985, 'margin2': 1.0723168578817166, 'congested': 3, 'passed_count': 8}
+BEST balanced 3457 {'saving_fraction': 0.09430613878635843, 'profit2': 1700.6425030005498, 'price12': 112.50999999992726, 'price22': 993.8199999999985, 'margin2': 1.0723168578817166, 'congested': 3, 'passed_count': 8}
+BEST cost 3463 {'saving_fraction': 0.09435137952436133, 'profit2': 1700.6425030005475, 'price12': 112.50999999999976, 'price22': 993.8199999999974, 'margin2': 1.0665193357038874, 'congested': 3, 'passed_count': 8}
+BEST balanced 3463 {'saving_fraction': 0.09435137952436133, 'profit2': 1700.6425030005475, 'price12': 112.50999999999976, 'price22': 993.8199999999974, 'margin2': 1.0665193357038874, 'congested': 3, 'passed_count': 8}
+BEST cost 3467 {'saving_fraction': 0.09499806821393175, 'profit2': 1700.6425030004784, 'price12': 112.50999999987036, 'price22': 993.819999999964, 'margin2': 1.147236915768893, 'congested': 3, 'passed_count': 8}
+BEST balanced 3467 {'saving_fraction': 0.09499806821393175, 'profit2': 1700.6425030004784, 'price12': 112.50999999987036, 'price22': 993.819999999964, 'margin2': 1.147236915768893, 'congested': 3, 'passed_count': 8}
+BEST price 3468 {'saving_fraction': -0.0031599301397934607, 'profit2': 1359.8055032814482, 'price12': 829.6772502656415, 'price22': 829.7099999999859, 'margin2': 2.780572615189598, 'congested': 2, 'passed_count': 8}
+BEST cost 3478 {'saving_fraction': 0.09516510744742039, 'profit2': 1700.642502999599, 'price12': 112.50999999999698, 'price22': 993.8199999995406, 'margin2': 1.1579280096876374, 'congested': 3, 'passed_count': 8}
+BEST balanced 3478 {'saving_fraction': 0.09516510744742039, 'profit2': 1700.642502999599, 'price12': 112.50999999999698, 'price22': 993.8199999995406, 'margin2': 1.1579280096876374, 'congested': 3, 'passed_count': 8}
+BEST cost 3481 {'saving_fraction': 0.09521774201959132, 'profit2': 1700.642503000547, 'price12': 112.50999999997354, 'price22': 993.8199999999972, 'margin2': 1.1654299625642395, 'congested': 3, 'passed_count': 8}
+BEST balanced 3481 {'saving_fraction': 0.09521774201959132, 'profit2': 1700.642503000547, 'price12': 112.50999999997354, 'price22': 993.8199999999972, 'margin2': 1.1654299625642395, 'congested': 3, 'passed_count': 8}
+SEARCH 3500 feasible 3495
+BEST price 3501 {'saving_fraction': -0.003148597354155653, 'profit2': 1359.8055032814427, 'price12': 829.677250265642, 'price22': 829.709999999983, 'margin2': 2.3359811422765873, 'congested': 2, 'passed_count': 8}
+BEST cost 3505 {'saving_fraction': 0.0954248067998443, 'profit2': 1700.6425030005425, 'price12': 112.50999999995155, 'price22': 993.819999999995, 'margin2': 1.156874483007563, 'congested': 3, 'passed_count': 8}
+BEST balanced 3505 {'saving_fraction': 0.0954248067998443, 'profit2': 1700.6425030005425, 'price12': 112.50999999995155, 'price22': 993.819999999995, 'margin2': 1.156874483007563, 'congested': 3, 'passed_count': 8}
+BEST price 3513 {'saving_fraction': -0.0031183120185704306, 'profit2': 1469.174075612271, 'price12': 882.3372502656412, 'price22': 882.37, 'margin2': 3.69809839847629, 'congested': 2, 'passed_count': 8}
+BEST cost 3514 {'saving_fraction': 0.09734611070530216, 'profit2': 1925.7764422458604, 'price12': 112.5099999999954, 'price22': 1102.219999999999, 'margin2': 1.157632756908903, 'congested': 3, 'passed_count': 8}
+BEST balanced 3514 {'saving_fraction': 0.09734611070530216, 'profit2': 1925.7764422458604, 'price12': 112.5099999999954, 'price22': 1102.219999999999, 'margin2': 1.157632756908903, 'congested': 3, 'passed_count': 8}
+BEST price 3519 {'saving_fraction': -0.0030652308439596612, 'profit2': 1666.103966011165, 'price12': 977.1572502656418, 'price22': 977.1899999999994, 'margin2': 1.9879704206129105, 'congested': 2, 'passed_count': 8}
+BEST cost 3523 {'saving_fraction': 0.09734611070546255, 'profit2': 1925.776442245849, 'price12': 112.50999999999699, 'price22': 1102.2199999999937, 'margin2': 1.0948314339543543, 'congested': 3, 'passed_count': 8}
+BEST balanced 3523 {'saving_fraction': 0.09734611070546255, 'profit2': 1925.776442245849, 'price12': 112.50999999999699, 'price22': 1102.2199999999937, 'margin2': 1.0948314339543543, 'congested': 3, 'passed_count': 8}
+BEST cost 3526 {'saving_fraction': 0.09734611070603379, 'profit2': 1925.776442245855, 'price12': 112.50999999994366, 'price22': 1102.2199999999964, 'margin2': 1.1463993221286515, 'congested': 3, 'passed_count': 8}
+BEST balanced 3526 {'saving_fraction': 0.09734611070603379, 'profit2': 1925.776442245855, 'price12': 112.50999999994366, 'price22': 1102.2199999999964, 'margin2': 1.1463993221286515, 'congested': 3, 'passed_count': 8}
+BEST cost 3529 {'saving_fraction': 0.0974748757096066, 'profit2': 1925.776442245208, 'price12': 112.50999999994467, 'price22': 1102.2199999996853, 'margin2': 1.1316553503054507, 'congested': 3, 'passed_count': 8}
+BEST balanced 3529 {'saving_fraction': 0.0974748757096066, 'profit2': 1925.776442245208, 'price12': 112.50999999994467, 'price22': 1102.2199999996853, 'margin2': 1.1316553503054507, 'congested': 3, 'passed_count': 8}
+BEST price 3531 {'saving_fraction': -0.0031091451540802865, 'profit2': 1666.1039660111305, 'price12': 977.1572502656398, 'price22': 977.1899999999827, 'margin2': 2.323373092698745, 'congested': 2, 'passed_count': 8}
+BEST cost 3535 {'saving_fraction': 0.09747487570965928, 'profit2': 1925.7764422452415, 'price12': 112.50999999998571, 'price22': 1102.2199999997013, 'margin2': 1.120397096617964, 'congested': 3, 'passed_count': 8}
+BEST balanced 3535 {'saving_fraction': 0.09747487570965928, 'profit2': 1925.7764422452415, 'price12': 112.50999999998571, 'price22': 1102.2199999997013, 'margin2': 1.120397096617964, 'congested': 3, 'passed_count': 8}
+BEST price 3537 {'saving_fraction': -0.0031248159029076223, 'profit2': 1666.1039660111303, 'price12': 977.1572502656412, 'price22': 977.1899999999827, 'margin2': 2.8890897177082167, 'congested': 2, 'passed_count': 8}
+BEST cost 3541 {'saving_fraction': 0.09832921449218655, 'profit2': 2064.595192238071, 'price12': 112.50999999999146, 'price22': 1169.0599999999952, 'margin2': 1.0489935617611756, 'congested': 3, 'passed_count': 8}
+BEST balanced 3541 {'saving_fraction': 0.09832921449218655, 'profit2': 2064.595192238071, 'price12': 112.50999999999146, 'price22': 1169.0599999999952, 'margin2': 1.0489935617611756, 'congested': 3, 'passed_count': 8}
+BEST price 3546 {'saving_fraction': -0.003090619703380893, 'profit2': 1791.6514441234933, 'price12': 1037.607250265633, 'price22': 1037.6399999999878, 'margin2': 3.1894328854642993, 'congested': 2, 'passed_count': 8}
+BEST cost 3547 {'saving_fraction': 0.09859420808622629, 'profit2': 2064.5951922380127, 'price12': 112.50999999999024, 'price22': 1169.0599999999672, 'margin2': 1.172759925231901, 'congested': 3, 'passed_count': 8}
+BEST balanced 3547 {'saving_fraction': 0.09859420808622629, 'profit2': 2064.5951922380127, 'price12': 112.50999999999024, 'price22': 1169.0599999999672, 'margin2': 1.172759925231901, 'congested': 3, 'passed_count': 8}
+SEARCH 3550 feasible 3545
+BEST cost 3559 {'saving_fraction': 0.09944378003144286, 'profit2': 2064.595192238077, 'price12': 112.50999999999857, 'price22': 1169.059999999998, 'margin2': 1.097096580166344, 'congested': 3, 'passed_count': 8}
+BEST balanced 3559 {'saving_fraction': 0.09944378003144286, 'profit2': 2064.595192238077, 'price12': 112.50999999999857, 'price22': 1169.059999999998, 'margin2': 1.097096580166344, 'congested': 3, 'passed_count': 8}
+BEST cost 3568 {'saving_fraction': 0.09952774371449541, 'profit2': 2064.5951922380646, 'price12': 110.21999999999989, 'price22': 1169.059999999992, 'margin2': 1.1065582390144613, 'congested': 3, 'passed_count': 8}
+BEST balanced 3568 {'saving_fraction': 0.09952774371449541, 'profit2': 2064.5951922380646, 'price12': 110.21999999999989, 'price22': 1169.059999999992, 'margin2': 1.1065582390144613, 'congested': 3, 'passed_count': 8}
+BEST cost 3571 {'saving_fraction': 0.09961790310943908, 'profit2': 2064.595192238058, 'price12': 110.21999999999989, 'price22': 1169.059999999989, 'margin2': 1.154571136775182, 'congested': 3, 'passed_count': 8}
+BEST balanced 3571 {'saving_fraction': 0.09961790310943908, 'profit2': 2064.595192238058, 'price12': 110.21999999999989, 'price22': 1169.059999999989, 'margin2': 1.154571136775182, 'congested': 3, 'passed_count': 8}
+BEST cost 3574 {'saving_fraction': 0.09961790311353337, 'profit2': 2064.595192238068, 'price12': 110.21999999999977, 'price22': 1169.0599999999938, 'margin2': 1.1249506100642144, 'congested': 3, 'passed_count': 8}
+BEST balanced 3574 {'saving_fraction': 0.09961790311353337, 'profit2': 2064.595192238068, 'price12': 110.21999999999977, 'price22': 1169.0599999999938, 'margin2': 1.1249506100642144, 'congested': 3, 'passed_count': 8}
+BEST price 3576 {'saving_fraction': -0.003077815503564776, 'profit2': 1791.6514441234713, 'price12': 1037.6072502656418, 'price22': 1037.6399999999783, 'margin2': 4.058142684823537, 'congested': 2, 'passed_count': 8}
+BEST cost 3577 {'saving_fraction': 0.10024688015615384, 'profit2': 2064.5951922380773, 'price12': 110.21999999999986, 'price22': 1169.0599999999981, 'margin2': 1.1467674893961473, 'congested': 3, 'passed_count': 8}
+BEST balanced 3577 {'saving_fraction': 0.10024688015615384, 'profit2': 2064.5951922380773, 'price12': 110.21999999999986, 'price22': 1169.0599999999981, 'margin2': 1.1467674893961473, 'congested': 3, 'passed_count': 8}
+BEST price 3579 {'saving_fraction': -0.0030777630136816867, 'profit2': 1791.651444123471, 'price12': 1037.6072502656418, 'price22': 1037.639999999978, 'margin2': 4.05814268482024, 'congested': 2, 'passed_count': 8}
+BEST cost 3581 {'saving_fraction': 0.1027620446011715, 'profit2': 2064.5951922380236, 'price12': 113.20999999991427, 'price22': 1169.0599999999727, 'margin2': 1.0805542941720354, 'congested': 3, 'passed_count': 8}
+BEST balanced 3581 {'saving_fraction': 0.1027620446011715, 'profit2': 2064.5951922380236, 'price12': 113.20999999991427, 'price22': 1169.0599999999727, 'margin2': 1.0805542941720354, 'congested': 3, 'passed_count': 8}
+SEARCH 3600 feasible 3595
+BEST price 3618 {'saving_fraction': -0.003024049944235018, 'profit2': 1996.2865643618893, 'price12': 1136.1372502656411, 'price22': 1136.169999999996, 'margin2': 4.0581426842847605, 'congested': 2, 'passed_count': 8}
+BEST cost 3622 {'saving_fraction': 0.10276204460176525, 'profit2': 2064.5951922377217, 'price12': 113.20999999995146, 'price22': 1169.0599999998271, 'margin2': 1.0381831118179754, 'congested': 3, 'passed_count': 8}
+BEST balanced 3622 {'saving_fraction': 0.10276204460176525, 'profit2': 2064.5951922377217, 'price12': 113.20999999995146, 'price22': 1169.0599999998271, 'margin2': 1.0381831118179754, 'congested': 3, 'passed_count': 8}
+BEST cost 3625 {'saving_fraction': 0.10276204460230962, 'profit2': 2064.595192238077, 'price12': 113.20999999996866, 'price22': 1169.059999999998, 'margin2': 1.1134329255733455, 'congested': 3, 'passed_count': 8}
+BEST balanced 3625 {'saving_fraction': 0.10276204460230962, 'profit2': 2064.595192238077, 'price12': 113.20999999996866, 'price22': 1169.059999999998, 'margin2': 1.1134329255733455, 'congested': 3, 'passed_count': 8}
+BEST cost 3640 {'saving_fraction': 0.10295274656301058, 'profit2': 2064.5951922380705, 'price12': 113.2099999999999, 'price22': 1169.0599999999947, 'margin2': 1.0276467236726, 'congested': 3, 'passed_count': 8}
+BEST balanced 3640 {'saving_fraction': 0.10295274656301058, 'profit2': 2064.5951922380705, 'price12': 113.2099999999999, 'price22': 1169.0599999999947, 'margin2': 1.0276467236726, 'congested': 3, 'passed_count': 8}
+BEST price 3645 {'saving_fraction': -0.0030190562612031862, 'profit2': 1996.2865643618547, 'price12': 1136.1372502656416, 'price22': 1136.1699999999792, 'margin2': 4.058142684538481, 'congested': 2, 'passed_count': 8}
+SEARCH 3650 feasible 3645
+BEST price 3657 {'saving_fraction': -0.002938742118035262, 'profit2': 2317.2685782951316, 'price12': 1290.6872502655233, 'price22': 1290.7199999999996, 'margin2': 3.5039129938016984, 'congested': 2, 'passed_count': 8}
+BEST price 3660 {'saving_fraction': -0.0029400088350162857, 'profit2': 2317.268578295128, 'price12': 1290.6872502656327, 'price22': 1290.7199999999982, 'margin2': 4.058142684145764, 'congested': 2, 'passed_count': 8}
+BEST price 3663 {'saving_fraction': -0.0029627547110536224, 'profit2': 2317.2685782951316, 'price12': 1290.6872502656415, 'price22': 1290.7199999999998, 'margin2': 4.058142684140549, 'congested': 2, 'passed_count': 8}
+BEST price 3669 {'saving_fraction': -0.0029927255848236196, 'profit2': 2317.2685782951294, 'price12': 1290.6872502656415, 'price22': 1290.719999999999, 'margin2': 4.058142684249191, 'congested': 2, 'passed_count': 8}
+BEST cost 3670 {'saving_fraction': 0.10296429957605059, 'profit2': 2064.5951922380737, 'price12': 113.20999999998999, 'price22': 1169.0599999999965, 'margin2': 1.2549895397970374, 'congested': 3, 'passed_count': 8}
+BEST balanced 3670 {'saving_fraction': 0.10296429957605059, 'profit2': 2064.5951922380737, 'price12': 113.20999999998999, 'price22': 1169.0599999999965, 'margin2': 1.2549895397970374, 'congested': 3, 'passed_count': 8}
+BEST cost 3679 {'saving_fraction': 0.1031751422291033, 'profit2': 2064.595192237282, 'price12': 113.21, 'price22': 1169.0599999996157, 'margin2': 1.0206868216962874, 'congested': 3, 'passed_count': 8}
+BEST balanced 3679 {'saving_fraction': 0.1031751422291033, 'profit2': 2064.595192237282, 'price12': 113.21, 'price22': 1169.0599999996157, 'margin2': 1.0206868216962874, 'congested': 3, 'passed_count': 8}
+BEST price 3687 {'saving_fraction': -0.00298876047729496, 'profit2': 2317.2685782950743, 'price12': 1290.6872502656418, 'price22': 1290.7199999999746, 'margin2': 4.058142684522764, 'congested': 2, 'passed_count': 8}
+BEST cost 3697 {'saving_fraction': 0.10318939043998489, 'profit2': 2064.5951922379695, 'price12': 113.20999999999688, 'price22': 1169.0599999999463, 'margin2': 1.0156614216834328, 'congested': 3, 'passed_count': 8}
+BEST balanced 3697 {'saving_fraction': 0.10318939043998489, 'profit2': 2064.5951922379695, 'price12': 113.20999999999688, 'price22': 1169.0599999999463, 'margin2': 1.0156614216834328, 'congested': 3, 'passed_count': 8}
+SEARCH 3700 feasible 3695
+BEST cost 3700 {'saving_fraction': 0.10337086018555276, 'profit2': 2064.595192238063, 'price12': 113.20999999999461, 'price22': 1169.0599999999915, 'margin2': 1.0073891768536782, 'congested': 3, 'passed_count': 8}
+BEST balanced 3700 {'saving_fraction': 0.10337086018555276, 'profit2': 2064.595192238063, 'price12': 113.20999999999461, 'price22': 1169.0599999999915, 'margin2': 1.0073891768536782, 'congested': 3, 'passed_count': 8}
+BEST cost 3703 {'saving_fraction': 0.10337086018598425, 'profit2': 2064.5951922380423, 'price12': 113.20999999999998, 'price22': 1169.0599999999813, 'margin2': 1.0206454170649053, 'congested': 3, 'passed_count': 8}
+BEST balanced 3703 {'saving_fraction': 0.10337086018598425, 'profit2': 2064.5951922380423, 'price12': 113.20999999999998, 'price22': 1169.0599999999813, 'margin2': 1.0206454170649053, 'congested': 3, 'passed_count': 8}
+BEST price 3720 {'saving_fraction': -0.0029212705608264904, 'profit2': 2591.354611156787, 'price12': 1422.6572502656418, 'price22': 1422.6899999999998, 'margin2': 4.058142684128221, 'congested': 2, 'passed_count': 8}
+BEST price 3726 {'saving_fraction': -0.0029184753677090622, 'profit2': 2591.3546111567853, 'price12': 1422.6572502656418, 'price22': 1422.6899999999987, 'margin2': 3.5278130965305863, 'congested': 2, 'passed_count': 8}
+BEST cost 3727 {'saving_fraction': 0.1035025936999924, 'profit2': 2064.595192237536, 'price12': 113.21, 'price22': 1169.059999999738, 'margin2': 1.0648742115389354, 'congested': 3, 'passed_count': 8}
+BEST balanced 3727 {'saving_fraction': 0.1035025936999924, 'profit2': 2064.595192237536, 'price12': 113.21, 'price22': 1169.059999999738, 'margin2': 1.0648742115389354, 'congested': 3, 'passed_count': 8}
+BEST cost 3730 {'saving_fraction': 0.10350259370085028, 'profit2': 2064.5951922380195, 'price12': 113.20999999999998, 'price22': 1169.0599999999706, 'margin2': 1.1199608751803076, 'congested': 3, 'passed_count': 8}
+BEST balanced 3730 {'saving_fraction': 0.10350259370085028, 'profit2': 2064.5951922380195, 'price12': 113.20999999999998, 'price22': 1169.0599999999706, 'margin2': 1.1199608751803076, 'congested': 3, 'passed_count': 8}
+BEST cost 3733 {'saving_fraction': 0.10401750236876507, 'profit2': 2064.5951922380664, 'price12': 113.20999999998479, 'price22': 1169.059999999993, 'margin2': 1.0081904240737884, 'congested': 3, 'passed_count': 8}
+BEST balanced 3733 {'saving_fraction': 0.10401750236876507, 'profit2': 2064.5951922380664, 'price12': 113.20999999998479, 'price22': 1169.059999999993, 'margin2': 1.0081904240737884, 'congested': 3, 'passed_count': 8}
+BEST cost 3736 {'saving_fraction': 0.10411355100362628, 'profit2': 2064.5951922380723, 'price12': 113.2099999999892, 'price22': 1169.0599999999959, 'margin2': 1.019267642032748, 'congested': 3, 'passed_count': 8}
+BEST balanced 3736 {'saving_fraction': 0.10411355100362628, 'profit2': 2064.5951922380723, 'price12': 113.2099999999892, 'price22': 1169.0599999999959, 'margin2': 1.019267642032748, 'congested': 3, 'passed_count': 8}
+BEST price 3747 {'saving_fraction': -0.0029038431415093994, 'profit2': 2591.354611156755, 'price12': 1422.657250265641, 'price22': 1422.6899999999857, 'margin2': 4.05814268430359, 'congested': 2, 'passed_count': 8}
+BEST cost 3748 {'saving_fraction': 0.1042910485503646, 'profit2': 2064.5951922380364, 'price12': 113.2099999999556, 'price22': 1169.0599999999783, 'margin2': 1.1573030728210476, 'congested': 3, 'passed_count': 8}
+BEST balanced 3748 {'saving_fraction': 0.1042910485503646, 'profit2': 2064.5951922380364, 'price12': 113.2099999999556, 'price22': 1169.0599999999783, 'margin2': 1.1573030728210476, 'congested': 3, 'passed_count': 8}
+SEARCH 3750 feasible 3745
+BEST cost 3757 {'saving_fraction': 0.10429104855213427, 'profit2': 2064.5951922380336, 'price12': 113.20999999995355, 'price22': 1169.0599999999772, 'margin2': 1.163137202338497, 'congested': 3, 'passed_count': 8}
+BEST balanced 3757 {'saving_fraction': 0.10429104855213427, 'profit2': 2064.5951922380336, 'price12': 113.20999999995355, 'price22': 1169.0599999999772, 'margin2': 1.163137202338497, 'congested': 3, 'passed_count': 8}
+BEST cost 3772 {'saving_fraction': 0.10451940645236922, 'profit2': 2064.5951922376566, 'price12': 113.21, 'price22': 1169.059999999796, 'margin2': 1.098823160354467, 'congested': 3, 'passed_count': 8}
+BEST balanced 3772 {'saving_fraction': 0.10451940645236922, 'profit2': 2064.5951922376566, 'price12': 113.21, 'price22': 1169.059999999796, 'margin2': 1.098823160354467, 'congested': 3, 'passed_count': 8}
+BEST cost 3775 {'saving_fraction': 0.10458860031024698, 'profit2': 2064.5951922380523, 'price12': 113.21, 'price22': 1169.059999999986, 'margin2': 1.0977898496510612, 'congested': 3, 'passed_count': 8}
+BEST balanced 3775 {'saving_fraction': 0.10458860031024698, 'profit2': 2064.5951922380523, 'price12': 113.21, 'price22': 1169.059999999986, 'margin2': 1.0977898496510612, 'congested': 3, 'passed_count': 8}
+BEST cost 3781 {'saving_fraction': 0.10532308656138706, 'profit2': 2249.9153158437784, 'price12': 113.20999999999945, 'price22': 1258.289999999994, 'margin2': 1.0479513712613375, 'congested': 3, 'passed_count': 8}
+BEST balanced 3781 {'saving_fraction': 0.10532308656138706, 'profit2': 2249.9153158437784, 'price12': 113.20999999999945, 'price22': 1258.289999999994, 'margin2': 1.0479513712613375, 'congested': 3, 'passed_count': 8}
+BEST price 3789 {'saving_fraction': -0.0029102039150588916, 'profit2': 2591.354611156724, 'price12': 1422.657250265642, 'price22': 1422.689999999969, 'margin2': 3.8549569643568873, 'congested': 2, 'passed_count': 8}
+BEST cost 3799 {'saving_fraction': 0.10542827581383712, 'profit2': 2249.9153158437775, 'price12': 113.21, 'price22': 1258.2899999999934, 'margin2': 1.0437959393259604, 'congested': 3, 'passed_count': 8}
+BEST balanced 3799 {'saving_fraction': 0.10542827581383712, 'profit2': 2249.9153158437775, 'price12': 113.21, 'price22': 1258.2899999999934, 'margin2': 1.0437959393259604, 'congested': 3, 'passed_count': 8}
+SEARCH 3800 feasible 3795
+BEST cost 3805 {'saving_fraction': 0.10542827581590908, 'profit2': 2249.9153158437825, 'price12': 113.21, 'price22': 1258.2899999999959, 'margin2': 1.0500178865669554, 'congested': 3, 'passed_count': 8}
+BEST balanced 3805 {'saving_fraction': 0.10542827581590908, 'profit2': 2249.9153158437825, 'price12': 113.21, 'price22': 1258.2899999999959, 'margin2': 1.0500178865669554, 'congested': 3, 'passed_count': 8}
+BEST cost 3808 {'saving_fraction': 0.10542827581793508, 'profit2': 2249.9153158437825, 'price12': 113.20999999999998, 'price22': 1258.2899999999956, 'margin2': 1.0723824709688365, 'congested': 3, 'passed_count': 8}
+BEST balanced 3808 {'saving_fraction': 0.10542827581793508, 'profit2': 2249.9153158437825, 'price12': 113.20999999999998, 'price22': 1258.2899999999956, 'margin2': 1.0723824709688365, 'congested': 3, 'passed_count': 8}
+BEST cost 3814 {'saving_fraction': 0.10547704000418315, 'profit2': 2249.9153158437466, 'price12': 113.2099999999996, 'price22': 1258.2899999999788, 'margin2': 1.112664483658211, 'congested': 3, 'passed_count': 8}
+BEST balanced 3814 {'saving_fraction': 0.10547704000418315, 'profit2': 2249.9153158437466, 'price12': 113.2099999999996, 'price22': 1258.2899999999788, 'margin2': 1.112664483658211, 'congested': 3, 'passed_count': 8}
+BEST cost 3815 {'saving_fraction': 0.1060897063881646, 'profit2': 2249.915315843774, 'price12': 113.21, 'price22': 1258.2899999999916, 'margin2': 1.2501805777701946, 'congested': 3, 'passed_count': 8}
+BEST balanced 3815 {'saving_fraction': 0.1060897063881646, 'profit2': 2249.915315843774, 'price12': 113.21, 'price22': 1258.2899999999916, 'margin2': 1.2501805777701946, 'congested': 3, 'passed_count': 8}
+BEST cost 3817 {'saving_fraction': 0.10609757279535957, 'profit2': 2249.915315843785, 'price12': 113.20999999999998, 'price22': 1258.289999999997, 'margin2': 1.229940362200626, 'congested': 3, 'passed_count': 8}
+BEST balanced 3817 {'saving_fraction': 0.10609757279535957, 'profit2': 2249.915315843785, 'price12': 113.20999999999998, 'price22': 1258.289999999997, 'margin2': 1.229940362200626, 'congested': 3, 'passed_count': 8}
+BEST cost 3823 {'saving_fraction': 0.10667831278827883, 'profit2': 2249.9153158434337, 'price12': 113.21, 'price22': 1258.2899999998278, 'margin2': 1.2186438121542302, 'congested': 3, 'passed_count': 8}
+BEST balanced 3823 {'saving_fraction': 0.10667831278827883, 'profit2': 2249.9153158434337, 'price12': 113.21, 'price22': 1258.2899999998278, 'margin2': 1.2186438121542302, 'congested': 3, 'passed_count': 8}
+BEST cost 3838 {'saving_fraction': 0.10671777604357373, 'profit2': 2249.9153158436616, 'price12': 113.20999999851003, 'price22': 1258.2899999999377, 'margin2': 1.2635894199289126, 'congested': 3, 'passed_count': 8}
+BEST balanced 3838 {'saving_fraction': 0.10671777604357373, 'profit2': 2249.9153158436616, 'price12': 113.20999999851003, 'price22': 1258.2899999999377, 'margin2': 1.2635894199289126, 'congested': 3, 'passed_count': 8}
+BEST cost 3847 {'saving_fraction': 0.10679581354147596, 'profit2': 2249.915315843761, 'price12': 113.20999999965805, 'price22': 1258.2899999999856, 'margin2': 1.250865596807195, 'congested': 3, 'passed_count': 8}
+BEST balanced 3847 {'saving_fraction': 0.10679581354147596, 'profit2': 2249.915315843761, 'price12': 113.20999999965805, 'price22': 1258.2899999999856, 'margin2': 1.250865596807195, 'congested': 3, 'passed_count': 8}
+SEARCH 3850 feasible 3845
+DONE 3851 {'cost': 3847, 'price': 3789, 'balanced': 3847}

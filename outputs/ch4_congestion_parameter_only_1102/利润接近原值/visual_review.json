@@ -1,0 +1,15 @@
+{
+  "reviewed": true,
+  "figure_count": 8,
+  "notes": "已检查8幅图的总览，复杂报价图另行检查；标题/编号位于上方，颜色、图例和量纲保持。",
+  "sha256": {
+    "figure_1_transfer.png": "ba95bef3f565ac235c7020f3641d00a5a2553548bb4c71f891f79678456f6ae1",
+    "figure_3_energy_steps.png": "4dae4191f0de038085d06118769cee891a083edbc16a9077b18552c60bcc74fb",
+    "figure_2_node_prices.png": "c618c6ce43128550676dc3fdc22288f76c5211aeebc33c926f1a004e1fc8aea7",
+    "figure_8_comparison_costs.png": "d6a2f7bbb9e036f5e5bfc6ef5a0241a5ae42ac0934495ecb6facf7bee82cde8a",
+    "figure_7_dc_profit.png": "2d403860d62851470c999733ab9fc016558da1f5f5ea681e46f2977e03ad9b59",
+    "figure_4_reserve_steps.png": "8bfae827b8ad5c4ca17371beced63bf51d9d1e585be62ec0623bd748fab20260",
+    "figure_5_cost.png": "6ed18b26a2239ad2db35bc6b9be03aea63345c27ec6522a82a835ec796a63ff8",
+    "figure_6_benders.png": "0ed2987fed6141fcfed6f3d8b01f9fa2ba652d0d23f6dc13748873be3c9fcaeb"
+  }
+}

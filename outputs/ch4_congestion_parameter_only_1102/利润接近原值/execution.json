@@ -1,0 +1,14 @@
+{
+  "input": "/Users/roy/virture_reserve_essay/【1102 仅调参数】总仿真_利润接近原值.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/【1102 仅调参数】总仿真_利润接近原值.ipynb",
+  "input_sha256": "7726a9764634485170e9b1d4373d10d84342c63f69a1ef4774d51b3ae500ee0a",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 16,
+  "code_cells": 17,
+  "wall_seconds": 48.32189495797502
+}

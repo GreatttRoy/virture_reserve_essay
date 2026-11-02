@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "check": "两方案统一双正偏差上限",
+      "passed": true
+    },
+    {
+      "check": "主图断面同一场景分解",
+      "passed": true
+    },
+    {
+      "check": "主图断面来源一致",
+      "passed": true
+    },
+    {
+      "check": "主图六条线路数据来源一致",
+      "passed": true
+    },
+    {
+      "check": "S1_5-6达到反向限额",
+      "passed": true
+    },
+    {
+      "check": "九场景保留为补充图",
+      "passed": true
+    },
+    {
+      "check": "场景图调整不改变价格",
+      "passed": true
+    },
+    {
+      "check": "场景图调整不改变参数",
+      "passed": true
+    },
+    {
+      "check": "Markdown保持",
+      "passed": true
+    },
+    {
+      "check": "acceptance.csv通过",
+      "passed": true
+    },
+    {
+      "check": "price_audit.csv通过",
+      "passed": true
+    },
+    {
+      "check": "integration_checks.csv通过",
+      "passed": true
+    },
+    {
+      "check": "benders_cut_independent_points.csv通过",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "main_scenario": "区域1和区域2风电均为正偏差上限",
+  "figure_1_png_sha256": "282fe082fbfe1e9ddf04b283f1322904d5fceff3bd8a441ba6aa72c997a90fde",
+  "supplement_png_sha256": "0eaad848c3b614fc9c6c24d5b156b7fb5b44328c04f416c66e57c1cc41ac5dd6",
+  "figure_source_sha256": "ea23fe691c49880b4fb30e9993025287a1a6b10827ed873ea5b70717e8605a96"
+}
