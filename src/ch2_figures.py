@@ -4,9 +4,10 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from .subplot_labels import label_subplots
 
 
-def plot_results(result):
+def plot_results(result, label_panels=False):
     # 所有绘图参数集中于此；不参与优化和任务计算。
     style = dict(font_candidates=["PingFang HK", "Arial Unicode MS", "Heiti TC", "DejaVu Sans"],
         font_size=11, dpi=180, source_color="#ED9828", target_color="#25476B",
@@ -25,6 +26,7 @@ def plot_results(result):
     def save(fig, stem):
         # 规范4.8：按笔记本自上而下的实际输出顺序连续编号。
         number = len(generated) // len(style["formats"]) + 1
+        if label_panels:label_subplots(fig)
         fig.tight_layout(rect=(0, 0.035, 1, 1))
         fig.text(0.5, 0.008, f"图 {number}", ha="center", va="bottom", fontsize=style["font_size"])
         for ext in style["formats"]:

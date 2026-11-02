@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from .subplot_labels import label_subplots
 
 AREA_COLORS={1:'#2864A0',2:'#DD7B25'}
 
@@ -15,6 +16,7 @@ def plot_results(data,frames,out,style):
                          'font.size':style['font_size'],'axes.unicode_minus':False})
     manifest=[]
     def save(fig,name,title):
+        if style.get('label_subplots',False):label_subplots(fig)
         number=len(manifest)+1
         fig.suptitle(f'图 {number}  {title}',fontsize=style['title_size'])
         files=[]
@@ -31,7 +33,9 @@ def plot_results(data,frames,out,style):
         axes[0].bar(x+(2*j-.5)*w,t.flow_mw,width=w,color=col,label=f'{s}偏差调用后')
     for i,label in enumerate(ties):
         lower,upper=data['config']['line_bounds_mw'][label]
-        axes[0].hlines([lower,upper],i-.45,i+.45,colors='#CC3311',linestyles='--',label='容量上下限' if i==0 else None)
+        limits=[lower,upper] if style.get('show_lower_flow_limit',True) else [upper]
+        limit_label='容量上下限' if style.get('show_lower_flow_limit',True) else '正向容量上限'
+        axes[0].hlines(limits,i-.45,i+.45,colors='#CC3311',linestyles='--',label=limit_label if i==0 else None)
     axes[0].set(xticks=x,xticklabels=ties,xlabel='联络线（区域1→区域2）',ylabel='有功潮流 / MW',title='区域1零偏差，区域2最大负偏差')
     axes[0].legend(fontsize=8,ncol=2);axes[0].grid(axis='y',alpha=.2)
     for i,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
@@ -41,7 +45,7 @@ def plot_results(data,frames,out,style):
         alloc=frames['allocations'];remote=alloc.query('scheme==@s and source_area==1 and service_area==2 and direction=="up"').reserve_mw.sum()
         axes[1].annotate(f'{base:.2f} + {inc:.2f} = {base+inc:.2f}\n跨区采购正备用 {remote:.2f} MW',
                          (i,base+inc),xytext=(0,8),textcoords='offset points',ha='center',fontsize=9)
-    axes[1].set(xticks=[0,1],xticklabels=['方案1','方案2'],ylabel='断面净输送 / MW',title='能量与实际备用响应增量')
+    axes[1].set(xticks=[0,1],xticklabels=['方案1','方案2'],ylabel='断面净输送 / MW',title='断面传输功率分解图')
     axes[1].set_ylim(0,compare.actual_tie_mw.max()*1.38);axes[1].legend(fontsize=9);axes[1].grid(axis='y',alpha=.2)
     save(fig,'transfer','联络线潮流与跨区输送')
     # 图2：五个指定节点的真实电能量价格。

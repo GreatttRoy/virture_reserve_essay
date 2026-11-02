@@ -21,7 +21,9 @@ def prepare(config):
         if not set(sets['virtual']) <= {'V10'}:raise ValueError('未知虚拟资源')
     case = ext2int(case14())
     areas = {1: {1,2,3,4,5,7,8}, 2: {6,9,10,11,12,13,14}}
-    bus = {'G1':1,'G2':2,'G6':6,'G8':8,'V10':10}
+    bus = c.get('resource_bus',{'G1':1,'G2':2,'G6':6,'G8':8,'V10':10}).copy()
+    required=set(c['thermal'])|{g for sets in c['reserve_resource_sets'].values() for g in sets['virtual']}
+    if not required<=set(bus):raise ValueError('资源缺少接入节点配置')
     area = {g:next(a for a,b in areas.items() if i in b) for g,i in bus.items()}
     load = np.array([c['node_load_mw'][str(i)] for i in range(1,15)],float)
     wind = np.zeros(14)
@@ -135,6 +137,7 @@ def add_recourse(m,data,p,scheme):
 
 def solve(data,scheme):
     m=new_model(data,scheme); energy=add_energy(m,data);rec=add_recourse(m,data,energy['p'],scheme)
+    for key,value in data['config'].get('full_solver_options',{}).items():m.setParam(key,value)
     m.setObjective(energy['energy_cost']+rec['reserve_cost']);m.optimize()
     if m.Status!=GRB.OPTIMAL:
         status=m.Status;m.dispose();return dict(status=status,scheme=scheme)

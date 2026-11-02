@@ -5,9 +5,10 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from .subplot_labels import label_subplots
 
 
-def plot_results(result, first_number):
+def plot_results(result, first_number, label_panels=False):
     # 规范4.4：绘图参数只在绘图入口集中设置，不混入运算参数。
     style=dict(font_candidates=['PingFang HK','Arial Unicode MS','Heiti TC','DejaVu Sans'],font_size=11,
         dpi=180,formats=('png','pdf'),source='#ED9828',target='#25476B',risk='#A44F78',
@@ -23,6 +24,7 @@ def plot_results(result, first_number):
     def finish(fig,stem,title):
         number=first_number+len(manifest)
         fig.suptitle(f'{title}\n目标侧处理上限 {p["processing_limits"][1]:g} 等效任务/h；14时一小时服务',fontsize=13)
+        if label_panels:label_subplots(fig)
         fig.tight_layout(rect=(0,.04,1,.98))
         fig.text(.5,style['figure_footer'],f'图 {number}',ha='center')
         for ext in style['formats']:
@@ -127,6 +129,7 @@ def plot_results(result, first_number):
     # 补充工况使用单独标题，避免误标主实验140任务/h。
     number=first_number+len(manifest)
     fig.suptitle(f'补充压力对照：目标侧处理上限 {p["comparison_target_capacity"]:g} 等效任务/h；其他参数与主实验相同',fontsize=13)
+    if label_panels:label_subplots(fig)
     fig.tight_layout(rect=(0,.04,1,.98));fig.text(.5,style['figure_footer'],f'图 {number}',ha='center')
     for ext in style['formats']:
         path=out/f'comparison_pressure.{ext}';fig.savefig(path,dpi=style['dpi'],bbox_inches='tight');generated.append(path)

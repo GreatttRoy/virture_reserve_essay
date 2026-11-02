@@ -1,0 +1,38 @@
+{
+  "stages": [
+    {
+      "file": "candidates.csv",
+      "seed": 11022026,
+      "recorded_candidates": 2200,
+      "sha256": "d79430c675154617519617c7a4e871d24cc78b73ac4bea40221b2f5754f6f6f0"
+    },
+    {
+      "file": "refinement_candidates.csv",
+      "seed": 11022027,
+      "recorded_candidates": 1500,
+      "sha256": "8d8a442786fe85be7ba533ba7e9abdb7ef4c36015318530e6595bf254bc7d0e4"
+    },
+    {
+      "file": "inverse_candidates.csv",
+      "seed": 11022028,
+      "recorded_candidates": 342,
+      "sha256": "db3d9ab88af5d8509aafbaa85a8be62999bf28b797a4feff8f94a49661bb06ab"
+    },
+    {
+      "file": "focused_candidates.csv",
+      "seed": 11022029,
+      "recorded_candidates": 348,
+      "sha256": "13e584675267328ad6e9226b5c1e0d07269af6c890536d6a38b5825cc52e26c0"
+    },
+    {
+      "file": "lowload_candidates.csv",
+      "seed": 11022030,
+      "recorded_candidates": 41,
+      "sha256": "d8db726e2f9671bafd375405d7c1ea303b976cd7d6a91262adab85c9f2b92081"
+    }
+  ],
+  "accepted_stage": "lowload_candidates.csv",
+  "accepted_candidate": 40,
+  "selection": "先宽网络获取S2可行最优潮流包络加余量设计共同限额，再独立重求两方案并按预先设定阈值验收；所有参数是仿真设计值。",
+  "reproduction": "阶段搜索脚本位于tools/*integrated_congestion.py；主实验直接使用首代码块的显式参数，不重启候选搜索。"
+}

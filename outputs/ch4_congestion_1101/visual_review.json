@@ -1,0 +1,18 @@
+{
+  "reviewed": true,
+  "figure_count": 11,
+  "notes": "11幅PNG均经目视检查；图1—7主图、8—11补充敏感性；文字/颜色/图例/单位可辨认。",
+  "images": {
+    "figure_10_risk_sensitivity.png": "132be90396ee0ff77b78e3c87902c25ce72ad0a877fd337df49ba6a5a3f930a6",
+    "figure_11_network_sensitivity.png": "831a1aaeb8a24ecd151eaef6f1168431fa61b7a18725b659f994b8e843b7d8bd",
+    "figure_1_transfer.png": "a92fb1285b3a547f17f394e593ee5014a7079a432b5ecd94aca114dc287c55b0",
+    "figure_2_node_prices.png": "9670c97461a0198833f2438d0e5b25856a69b5489b1db9826217fc22135f7b22",
+    "figure_3_energy_steps.png": "b670bc35863779c4c107d3cda3a5e3abb9c0fd4e86a7138d616af31c62574e5c",
+    "figure_4_reserve_steps.png": "63f03ee6b4394150abd1ab06b63698321ab7818efb8d67338f3d62bc99d21723",
+    "figure_5_cost.png": "a48fab7ff05b6d0641d876da469a359eba67e835d17efb851a8ed2d53c6d235a",
+    "figure_6_benders.png": "54da20330d199613f9bd14b1dd81577ffa74062ac24caf2384163b010f09233b",
+    "figure_7_dc_profit.png": "a8166623743b59ee5c578d39f5131aaec2509f28a536eda8553c61f24a5e8b5b",
+    "figure_8_comparison_costs.png": "100b6e2b815958265d0340a5eac9db2c59125aee2bf1f367fc6c17250cdc3c75",
+    "figure_9_dr_sensitivity.png": "fe2183ac9751205511a4f5cbc25aba69d7bb242249377168d780e2d1e8b6757b"
+  }
+}

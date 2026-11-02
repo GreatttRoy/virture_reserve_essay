@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "acceptance": {
+      "passed": 158,
+      "total": 158
+    },
+    "price_audit": {
+      "passed": 36,
+      "total": 36
+    },
+    "integration_checks": {
+      "passed": 18,
+      "total": 18
+    },
+    "regression_checks": {
+      "passed": 11,
+      "total": 11
+    },
+    "main_targets": {
+      "passed": 11,
+      "total": 11
+    }
+  },
+  "source_sha256": {
+    "src/congestion_clearing.py": "eb171a6871d13e8bb9d7fc00d940eb8bd15a9443bbd3e8487c0542dc7b61f4cf",
+    "src/ch4_congestion_integration.py": "ad96966935829c5f52bb0350947487dbe14a842faeed27b0ccee2d3cc84f8959",
+    "src/ch4_congestion_figures.py": "43333cc3f8592eb9eb6dcfe08f3f8dabd061734ac1715822bd5088872e96a71e",
+    "docs/1101_阻塞出清与结算公式.md": "afe2527f9353bbc3d61f3349f34865b23b42d11d01615eb7eaa5754077f07cf4",
+    "【1101 阻塞】总仿真至消融实验.ipynb": "eb0d35eb9744e12f15d3d644be87b98a46a382916fd88b071520eaa7d1a36dab"
+  }
+}

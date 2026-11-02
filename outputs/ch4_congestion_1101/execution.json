@@ -1,0 +1,14 @@
+{
+  "input": "/Users/roy/virture_reserve_essay/【1101 阻塞】总仿真至消融实验.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/【1101 阻塞】总仿真至消融实验.ipynb",
+  "input_sha256": "8ac88b84f273f4fbda9911e3ef0e598ffc2acd3a8ebe54767e6b3af4792bb742",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 16,
+  "code_cells": 17,
+  "wall_seconds": 33.95604375001858
+}
