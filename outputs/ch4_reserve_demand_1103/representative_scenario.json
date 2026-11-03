@@ -1,0 +1,15 @@
+{
+  "total_up_mw": 150.0,
+  "feasible": true,
+  "eligible": true,
+  "s1_economic_congestion": true,
+  "s2_no_congestion": true,
+  "s1_cost_yuan": 133050.04467494835,
+  "s2_cost_yuan": 127358.39417417151,
+  "cost_saving_yuan": 5691.650500776843,
+  "s1_profit_yuan": 231.0,
+  "s2_profit_yuan": 388.4273231668682,
+  "profit_increase_yuan": 157.42732316686818,
+  "s2_min_headroom_mw": 2.021520051329084,
+  "s2_max_network_dual": 0.0
+}

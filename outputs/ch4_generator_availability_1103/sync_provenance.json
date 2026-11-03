@@ -1,0 +1,17 @@
+{
+  "source_notebook": "【1102 仅调参数】总仿真_成本优选.ipynb",
+  "source_sha256": "819c7e1226a279c720d12faba750669358d4f54442504cb321987f27442ba9b5",
+  "reference_notebook": "【1103加入阻塞】总仿真至敏感性分析6.2.1&2.ipynb",
+  "reference_sha256": "ec972ffd283567e6f19ff91453a188fbf2a387f21002fdd714b51f5ddcf3d758",
+  "target_before_sha256": "78bf9e2ede11ba528f2a042f644c1202b3725ca025a17a5da1c3fa646c21cc36",
+  "markdown_source_cells": [
+    2,
+    3,
+    9,
+    12,
+    18,
+    31,
+    33
+  ],
+  "parameter_authority": "用户2026-11-03确认的两区误差及备用需求表；已确认完整退出及仅图15计划"
+}

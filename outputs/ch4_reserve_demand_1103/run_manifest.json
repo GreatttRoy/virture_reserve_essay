@@ -1,0 +1,31 @@
+{
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "code_sha256": {
+    "/Users/roy/virture_reserve_essay/src/congestion_reserve_demand.py": "7ecd587c14073b0b65ecc8a413fca0a7aeaa2ff843537839e6b657a27e38bfb1",
+    "/Users/roy/virture_reserve_essay/src/congestion_clearing.py": "886faec58b384fbbe28b0c007daf43bc2fa0ae61c87f18672d547d26414933bc",
+    "/Users/roy/virture_reserve_essay/src/ch4_congestion_integration.py": "d2d970c433fb4275e4cddea7a486e1a866ce08a611ec9670c19fcd535240668e"
+  },
+  "all_calculation_passed": true,
+  "calculation_checks": 1336,
+  "feasible_cases": 36,
+  "case_count": 36,
+  "representative_found": true,
+  "fixed_proportions": true,
+  "numerical_solver": "dual simplex; same objective and constraints as 1102",
+  "calculation_code_sha256_before_plot_update": "c0ffaac9dfd98c04d122047fe25039f16982aabd83ae78f06045f394552933ad",
+  "plot_update": {
+    "figure": 28,
+    "ylim": [
+      0,
+      900
+    ],
+    "major_tick_interval": 200,
+    "method": "使用已保存的仿真数据重新绘图；未重新求解",
+    "calculation_code_unchanged": true
+  }
+}

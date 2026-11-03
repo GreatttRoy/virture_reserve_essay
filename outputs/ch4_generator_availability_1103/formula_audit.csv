@@ -1,0 +1,8 @@
+formula,execution_relation,implementation,verification
+48、分段报价,成本为能量与正负备用中标段量×报价×时长，不是结算支付,market.add_energy/add_recourse,逐档成本回算
+49、56、63—79,基准风电取预测值；调用潮流用误差及实际响应，含区域和偏差方向索引,market.add_energy/add_recourse/scenarios,九个误差端点独立平衡、相角及线路残差
+58—62及执行适配,区域采购允许资源跨服务区域分配，分配和等于资源容量；按需求行Pi/时长定价,market.add_recourse,需求、分配守恒及双向价格微扰
+50—55及退出调度规则,时段前退出机组从能量、备用、响应集合移除；其他机组仍受容量及爬坡约束,outage_config/market.prepare,退出变量及下爬坡约束消失
+配套可交付补充规则,G2出力与配套支撑共享容量；G2退出则关闭V10，不自动换配套,outage_config/market.solve,配套空间及G2退出V10中标为零
+39、44、46、97结算,按服务区域结算收入，按实际中标档位和DCO/GO成本贡献分成，再扣DCO报价成本,settle_virtual,分成收入守恒、利润回算
+80—90,沿用已同步的Benders理论说明，本实验逐点直接解完整LP，关闭重复Benders迭代,market.solve,连续LP最优及九场景验算

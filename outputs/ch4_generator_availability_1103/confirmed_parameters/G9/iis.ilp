@@ -1,0 +1,19 @@
+\ Model outage_iis_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xe3b8dd04cf1ab153
+Minimize
+ 
+Subject To
+ eq10_base_8_upper: 0.00172287280460796 P[G2] + 0.00661167087614318 P[G3]
+   - 0.1210947881965358 P[G6] - 0.165786376461132 P[G8]
+   <= -36.9843437049761
+ eq10_base_9_lower: - 0.00467497351525849 P[G2] - 0.017940608357683 P[G3]
+   - 0.6714122330212121 P[G6] - 0.2003820226114147 P[G8]
+   >= -120.8998207364529
+ eq10_base_14_upper: 0.00295210071065034 P[G2] + 0.0113289374815396 P[G3]
+   - 0.207492978782253 P[G6] + 0.3661683990725458 P[G8]
+   <= -47.2962160521523
+Bounds
+ P[G6] free
+ P[G8] free
+End

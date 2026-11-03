@@ -1,0 +1,56 @@
+{
+  "config": {
+    "output_dir": "outputs/ch4_dco_price_1103",
+    "mode": "queued",
+    "dco_scales": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      12.0,
+      17.0
+    ],
+    "profit_scales": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0
+    ],
+    "tolerance": 1e-05,
+    "price_epsilon_mw": 0.0001,
+    "price_tolerance": 0.002
+  },
+  "grid_points": 126,
+  "feasible_points": 126,
+  "baseline_offer_sha256": "3f74840169ca70ccd14abff0a4c444857fab8b403d38e930eaae7939fd9bc58a",
+  "task_seed": 20261030,
+  "task_samples_sha256": "bd302c8a2bf65430cf51248cf3bde5439760fbfed9c43cb03bca6881ecbdf5b9",
+  "baseline_profit_yuan": 438.2724757673045,
+  "s1_system_cost_yuan": 140608.6162352687,
+  "python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "gurobi": [
+    13,
+    0,
+    1
+  ],
+  "all_checks_passed": true,
+  "code_sha256": {
+    "src/congestion_dco_price.py": "fbbf33c02e4e89efa8146f076aaafc10b0c8bf5a4feb572ea60a530fa0cf111a",
+    "src/congestion_clearing.py": "886faec58b384fbbe28b0c007daf43bc2fa0ae61c87f18672d547d26414933bc",
+    "src/ch4_congestion_integration.py": "d2d970c433fb4275e4cddea7a486e1a866ce08a611ec9670c19fcd535240668e",
+    "src/congestion_parameter_experiment.py": "9be743bfee39a37ab4c40f0431eb05b64cc17e97bd9c7e225f67363e3eee1964"
+  }
+}

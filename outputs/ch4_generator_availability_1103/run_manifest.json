@@ -1,0 +1,11 @@
+{
+  "code_sha256": "518617db87ef36014adc44853d69c968fb566d962c5b59f73f74bfb8ee7de95e",
+  "config_sha256": "73bde9795ef760b67cb40629d33e77f762471c2897bea4a1161c444ba4e573c8",
+  "solver_version": [
+    13,
+    0,
+    1
+  ],
+  "all_calculation_passed": true,
+  "independent_outages": true
+}

@@ -1,0 +1,45 @@
+\ Model outage_iis_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xa4dbe064764a1cb4
+Minimize
+ 
+Subject To
+ eq2_balance: P[G1] + P[G2] + P[G3] + P[G8] + P[G9] = 292.8734638024976
+ eq14_no_double_count_G8_up: - reserve[G8,up] + allocation[G8,1,up]
+   + allocation[G8,2,up] = 0
+ eq25_cover_up_G8_2: - allocation[G8,2,up] + 143.9196 chi[G8,2,-] <= 0
+ eq1_reserve_sum_G9_up: reserve[G9,up] - reserve_segment[G9,up,0]
+   - reserve_segment[G9,up,1] - reserve_segment[G9,up,2] = 0
+ eq14_no_double_count_G9_up: - reserve[G9,up] + allocation[G9,1,up]
+   + allocation[G9,2,up] = 0
+ eq25_cover_up_G9_2: - allocation[G9,2,up] + 143.9196 chi[G9,2,-] <= 0
+ eq14_no_double_count_V10_up: - reserve[V10,up] + allocation[V10,1,up]
+   + allocation[V10,2,up] = 0
+ eq25_cover_up_V10_1: - allocation[V10,1,up] + 4.8465 chi[V10,1,-] <= 0
+ eq25_cover_up_V10_2: - allocation[V10,2,up] + 143.9196 chi[V10,2,-] <= 0
+ eq3031_split_2_9_2: - 0.017940608357683 chi[G3,2,-]
+   - 0.2003820226114147 chi[G8,2,-] - 0.2923518877949113 chi[G9,2,-]
+   - 0.3597180710906449 chi[V10,2,-] + yplus_2_9_2 + yminus_2_9_2
+   = -0.6180544649373146
+ eq2932_robust_2_9_upper: - 0.00467497351525849 P[G2]
+   - 0.017940608357683 P[G3] - 0.2003820226114147 P[G8]
+   - 0.2923518877949113 P[G9] + 4.7798 yplus_2_9_1 - 143.9196 yminus_2_9_2
+   <= -39.95762050405819
+Bounds
+ P[G9] free
+ -infinity <= reserve[G8,up] <= 30
+ reserve[G9,up] free
+ -infinity <= reserve[V10,up] <= 30
+ -infinity <= reserve_segment[G9,up,0] <= 10
+ -infinity <= reserve_segment[G9,up,1] <= 10
+ -infinity <= reserve_segment[G9,up,2] <= 10
+ allocation[G8,2,up] free
+ allocation[G9,2,up] free
+ allocation[V10,1,up] free
+ allocation[V10,2,up] free
+ -infinity <= chi[G3,2,-] <= 1
+ chi[G8,2,-] free
+ chi[G9,2,-] free
+ chi[V10,2,-] free
+ yminus_2_9_2 free
+End

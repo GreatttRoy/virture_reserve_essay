@@ -1,0 +1,62 @@
+[
+  {
+    "figure": 23,
+    "number": 23,
+    "name": "s2_quantity_price_steps",
+    "caption": "方案2正备用量价阶梯与需求变化",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_23_s2_quantity_price_steps.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_23_s2_quantity_price_steps.pdf"
+    ]
+  },
+  {
+    "figure": 24,
+    "number": 24,
+    "name": "s1_system_cost",
+    "caption": "方案1系统调度成本",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_24_s1_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_24_s1_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 25,
+    "number": 25,
+    "name": "s2_system_cost",
+    "caption": "方案2系统调度成本",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_25_s2_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_25_s2_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 26,
+    "number": 26,
+    "name": "network_flow",
+    "caption": "各备用需求下的线路、断面潮流与阻塞",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_26_network_flow.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_26_network_flow.pdf"
+    ]
+  },
+  {
+    "figure": 27,
+    "number": 27,
+    "name": "up_reserve_cost",
+    "caption": "不同需求下的正备用出清成本",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_27_up_reserve_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_27_up_reserve_cost.pdf"
+    ]
+  },
+  {
+    "figure": 28,
+    "number": 28,
+    "name": "dco_finance",
+    "caption": "不同需求下的数据中心收入、成本与利润",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_28_dco_finance.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_reserve_demand_1103/figure_28_dco_finance.pdf"
+    ]
+  }
+]

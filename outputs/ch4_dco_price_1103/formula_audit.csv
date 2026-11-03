@@ -1,0 +1,5 @@
+formula,relation,implementation,verification
+38,joint=a*DCO0+GO0+b*profit0,make_offer,全部格点报价与固定输入检查
+39/39a/44/46,服务区域价格×分配容量×时长；按中标档容量比例分摊，再按DCO/(DCO+GO)分成,settle_virtual,区域支付及DCO/GO守恒
+97,DCO分成收入-中标容量×DCO报价×时长,compute_price_case,独立重构及相邻利润分解
+第四章,与1102相同的基准、误差响应、共享备用及鲁棒网络约束,congestion_clearing,九场景相角独立复核与需求双向微扰

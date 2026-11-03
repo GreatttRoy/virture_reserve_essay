@@ -1,0 +1,35 @@
+{
+  "output_dir": "outputs/ch4_reserve_demand_1103",
+  "total_up_mw": [
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    70.0,
+    80.0,
+    90.0,
+    100.0,
+    110.0,
+    120.0,
+    130.0,
+    140.0,
+    150.0,
+    160.0,
+    166.0,
+    170.0,
+    180.0
+  ],
+  "highlight_up_mw": [
+    20.0,
+    60.0,
+    100.0,
+    140.0,
+    180.0
+  ],
+  "mode": "queued",
+  "tolerance": 1e-05,
+  "dual_tolerance": 1e-05,
+  "price_epsilon_mw": 0.001,
+  "price_tolerance": 0.002
+}

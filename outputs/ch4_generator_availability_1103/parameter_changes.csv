@@ -1,0 +1,9 @@
+area,kind,source,confirmed
+1,error_lower_mw,-5.3634245651416945,-4.8465
+1,error_upper_mw,5.2896527765497225,4.7798
+1,up_requirement_mw,6.0,5.4217
+1,down_requirement_mw,6.0,5.4217
+2,error_lower_mw,-159.2710336134121,-143.9196
+2,error_upper_mw,6.641082901384476,6.001
+2,up_requirement_mw,160.0,144.5783
+2,down_requirement_mw,10.0,9.0361

@@ -1,0 +1,11 @@
+target,passed
+dco_scale_system成本全轴非递减,True
+dco_scale_system成本所有切片末端平台,False
+dco_scale_reserve成本全轴非递减,True
+dco_scale_reserve成本所有切片末端平台,False
+profit_scale_system成本全轴非递减,True
+profit_scale_system成本所有切片末端平台,False
+profit_scale_reserve成本全轴非递减,True
+profit_scale_reserve成本所有切片末端平台,False
+DCO为1提高利润项不增加利润,False
+DCO轴先升后降,True

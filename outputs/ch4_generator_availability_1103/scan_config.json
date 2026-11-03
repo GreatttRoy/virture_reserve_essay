@@ -1,0 +1,30 @@
+{
+  "output_dir": "outputs/ch4_generator_availability_1103",
+  "diagnostic_generators": [
+    "G2",
+    "G6",
+    "G9"
+  ],
+  "tolerance": 1e-05,
+  "price_step_mw": 0.001,
+  "source_error_bounds": {
+    "1": [
+      -5.3634245651416945,
+      5.2896527765497225
+    ],
+    "2": [
+      -159.2710336134121,
+      6.641082901384476
+    ]
+  },
+  "source_requirement_mw": {
+    "1": {
+      "up": 6.0,
+      "down": 6.0
+    },
+    "2": {
+      "up": 160.0,
+      "down": 10.0
+    }
+  }
+}

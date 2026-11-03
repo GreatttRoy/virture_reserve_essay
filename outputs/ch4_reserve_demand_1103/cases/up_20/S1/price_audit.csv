@@ -1,0 +1,5 @@
+area,direction,dual_price,left_price,right_price,left_status,right_status,nondifferentiable,passed
+1,up,155.0,154.99999999883585,158.99999999965075,2,2,True,True
+1,down,142.0,141.99999999254942,142.00000000710133,2,2,False,True
+2,up,155.0,154.99999999883585,158.99999999965075,2,2,True,True
+2,down,142.0,141.99999999254942,142.00000000710133,2,2,False,True

@@ -1,0 +1,14 @@
+{
+  "input": "/Users/roy/virture_reserve_essay/【1103加入阻塞】总仿真至敏感性分析6.2.3.ipynb",
+  "output": "/Users/roy/virture_reserve_essay/【1103加入阻塞】总仿真至敏感性分析6.2.3.ipynb",
+  "input_sha256": "93a15e1be00535d88e8a0bfdea1f053413aeb8c3b7b3aeb87144f2c9b68e06d1",
+  "kernel": "ch3_gurobi",
+  "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
+  "cwd": "/Users/roy/virture_reserve_essay",
+  "model_validation_note": "模型验收由笔记本内的项目计算检查执行；本脚本不把展示未达标自动认定为数学错误。",
+  "markdown_unchanged": true,
+  "completed": true,
+  "markdown_count": 18,
+  "code_cells": 19,
+  "wall_seconds": 11.003579084004741
+}

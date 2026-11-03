@@ -1,0 +1,11 @@
+[
+  {
+    "number": 15,
+    "scope": "confirmed_parameters",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1103/figure_15_generator_availability.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch4_generator_availability_1103/figure_15_generator_availability.pdf"
+    ],
+    "independent_outages": true
+  }
+]
