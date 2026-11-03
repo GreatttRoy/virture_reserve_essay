@@ -42,6 +42,11 @@ def verify(root, out):
     metrics=pd.read_csv(out/'metrics.csv');base=pd.read_csv(out/'baseline_offer.csv')
     check('扫描笛卡尔积',float(set(zip(metrics.dco_scale,metrics.profit_scale))!=set(product(config['dco_scales'],config['profit_scales']))),0.)
     check('扫描无重复点',float(metrics.duplicated(['dco_scale','profit_scale']).any()),0.)
+    for field in ('system_cost_yuan','reserve_cost_yuan','dco_profit_yuan'):
+        matrix=pd.read_csv(out/f'{field}_matrix.csv',index_col=0)
+        check(field+'_横轴倍率',float([float(c) for c in matrix.columns]!=config['heatmap_dco_scales']),0.)
+        original=metrics.pivot(index='profit_scale',columns='dco_scale',values=field).loc[matrix.index,config['heatmap_dco_scales']]
+        check(field+'_图表数值与逐点出清一致',np.nanmax(abs(matrix.to_numpy()-original.to_numpy())))
     reference_cost=pd.read_csv(out/'baselines/source_scheme_comparison.csv').set_index('scheme')
     reference_finance=pd.read_csv(out/'baselines/source_dc_income_comparison.csv').set_index('scheme')
     benchmark=metrics.query('dco_scale == 1 and profit_scale == 1').iloc[0]
@@ -156,27 +161,18 @@ def verify(root, out):
             check(tag+'_'+g+'_容量爬坡',max(0.,-d.power_mw,d.power_mw+d.up_mw-c['thermal_max_mw'],d.down_mw-d.power_mw,abs(d.power_mw-p0)-c['ramp_mw']))
         check(tag+'_虚拟最低必需量',max(0.,16.-award))
     reps=pd.read_csv(out/'representatives.csv')
-    check('六个不同代表点',float(len(reps)!=6 or reps.duplicated(['dco_scale','profit_scale']).any()),0.)
-    check('代表基准图26',float(tuple(reps.iloc[0][['figure','dco_scale','profit_scale']])!=(26,1,1)),0.)
+    expected=[(x['dco_scale'],x['profit_scale']) for x in config['figure_scenarios']]
+    actual=list(zip(reps.dco_scale,reps.profit_scale))
+    check('用户指定的13个情景及顺序',float(len(expected)!=13 or actual!=expected),0.)
+    check('情景图号26—38',float(reps.figure.tolist()!=list(range(26,39))),0.)
+    check('基准与配套对照按要求重复',float(actual.count((1.,1.))!=3 or actual.count((7.,1.))!=2),0.)
+    comparison=pd.read_csv(out/'figure_40_41_comparison.csv')
+    check('图41五个指定比较点',float(comparison.figure.tolist()!=config['comparison_figures']),0.)
+    check('图41包括指定DCO7利润8',float((7.,8.) not in set(zip(comparison.dco_scale,comparison.profit_scale))),0.)
+    for row in comparison.itertuples():
+        case=metrics[(metrics.dco_scale==row.dco_scale)&(metrics.profit_scale==row.profit_scale)].iloc[0]
+        check(f'图41_{row.figure}_利润和收入回算',max(abs(row.dco_profit_yuan-case.dco_profit_yuan),abs(row.dco_revenue_yuan-case.dco_revenue_yuan),abs(row.dco_bid_cost_yuan-case.dco_bid_cost_yuan)))
     extrema=pd.read_csv(out/'profit_extrema.csv');valid=metrics.query("status == 'optimal'")
-    axis=valid.query('profit_scale == 1').sort_values('dco_scale')
-    selected=reps.iloc[1]
-    if selected.phenomenon_observed:
-        check('图27轴向最高利润',abs(selected.dco_profit_yuan-axis.dco_profit_yuan.max()))
-    selected=reps.iloc[2];later=axis[axis.dco_scale>reps.iloc[1].dco_scale]
-    if selected.phenomenon_observed:
-        check('图28峰值后最低利润',abs(selected.dco_profit_yuan-later.dco_profit_yuan.min()))
-    selected=reps.iloc[3]
-    if selected.phenomenon_observed:
-        check('图29利润保持基准',abs(selected.dco_profit_yuan-reps.iloc[0].dco_profit_yuan))
-    selected=reps.iloc[4];axis_b=valid.query('dco_scale == 1').sort_values('profit_scale')
-    decreasing=axis_b[axis_b.dco_profit_yuan.diff() < -tol]
-    if selected.phenomenon_observed:
-        check('图30首次利润下降',abs(selected.profit_scale-decreasing.iloc[0].profit_scale))
-    selected=reps.iloc[5]
-    if selected.phenomenon_observed:
-        comparison=valid[(valid.dco_scale==selected.comparison_dco_scale)&(valid.profit_scale==selected.comparison_profit_scale)].iloc[0]
-        check('图31比较点利润稳定',abs(selected.dco_profit_yuan-comparison.dco_profit_yuan))
 
     for kind,value in [('minimum',valid.dco_profit_yuan.min()),('maximum',valid.dco_profit_yuan.max())]:
         expected=valid[abs(valid.dco_profit_yuan-value)<=tol]
@@ -189,7 +185,7 @@ def verify(root, out):
     check('左导数包络',max(0.,(audits.left_price-audits.dual_price).max()),config['price_tolerance'])
     check('右导数包络',max(0.,(audits.dual_price-audits.right_price).max()),config['price_tolerance'])
     figures=json.loads((out/'figure_manifest.json').read_text())
-    check('图号23至34',float([x['figure'] for x in figures]!=list(range(23,35))),0.)
+    check('图号23至41',float([x['figure'] for x in figures]!=list(range(23,42))),0.)
     for item in figures:
         check('图格式_'+str(item['figure']),float({Path(p).suffix for p in item['files']}!={'.png','.pdf'}),0.)
         for p in item['files']:check('图件存在_'+Path(p).name,float(not Path(p).exists() or Path(p).stat().st_size<1000),0.)
@@ -206,35 +202,17 @@ def verify(root, out):
     if summary['all_passed']:
         report=out/'修改记录与仿真验算.md'
         text=report.read_text().split('<!-- independent-verification -->')[0].rstrip()
-        maximum=valid.dco_profit_yuan.max();minimum=valid.dco_profit_yuan.min()
-        best=valid[abs(valid.dco_profit_yuan-maximum)<=tol].sort_values(['dco_scale','profit_scale']).iloc[0]
-        peak_rep=reps.iloc[1];low_rep=reps.iloc[2];stable_rep=reps.iloc[5]
-        stable_limit=1.
-        for point in axis_b.itertuples():
-            if abs(point.dco_profit_yuan-benchmark.dco_profit_yuan)>tol:break
-            stable_limit=point.profit_scale
-        first_drop=decreasing.iloc[0] if len(decreasing) else None
-        drop_text='未观察到DCO为1时沿利润项轴的相邻利润下降。'
-        if first_drop is not None:
-            drop_text=f'利润项{first_drop.profit_scale:g}倍时首次相邻下降至{first_drop.dco_profit_yuan:.2f}元。'
-            after=axis_b[axis_b.profit_scale>first_drop.profit_scale]
-            if len(after):
-                next_point=after.iloc[0]
-                drop_text+=f'继续到{next_point.profit_scale:g}倍时为{next_point.dco_profit_yuan:.2f}元。'
-        stable_text=f'图31采用DCO报价{stable_rep.dco_scale:g}倍、利润项{stable_rep.profit_scale:g}倍，净利润{stable_rep.dco_profit_yuan:.2f}元。'
-        if stable_rep.phenomenon_observed:
-            stable_text+=f'与同DCO倍率、利润项{stable_rep.comparison_profit_scale:g}倍比较，利润保持不变。'
-        else:stable_text+='未观察到指定的稳定现象，使用替代点。'
+        best=valid.loc[valid.dco_profit_yuan.idxmax()]
         section=f"""
 
 <!-- independent-verification -->
-## 独立验算完成情况与正文结果说明
+## 独立验算完成情况
 
-独立验算 **{summary['passed']}/{summary['total']}** 通过，九场景相角重构潮流最大误差 **{summary['max_flow_error']:.3e} MW**。源1102笔记本与快照一致，原落盘S1/S2目标及DCO利润复现。完整执行和原始计算验收分别见notebook_execution.json、acceptance.csv。图件版面复核见visual_review.png与visual_review.json。
+独立验算 **{summary['passed']}/{summary['total']}** 通过，九场景相角重构潮流最大误差 **{summary['max_flow_error']:.3e} MW**。源1102笔记本与快照一致；完整执行和原始计算验收分别见notebook_execution.json、acceptance.csv。
 
-图23—25表明，在本次扫描中，系统出清报价总成本与正负备用报价成本沿两个报价倍率均非递减，但尚未出现成本平台。DCO净利润为 **{minimum:.2f}～{maximum:.2f}元**，相对基准 **{benchmark.dco_profit_yuan:.2f}元** 的最大改善额为 **{maximum-benchmark.dco_profit_yuan:.2f}元**；扫描最高利润点为DCO报价 **{best.dco_scale:g}倍**、利润项 **{best.profit_scale:g}倍**。
+图26—38严格按用户顺序保留13个情景（包括重复基准）；原图32—34顺延为图39—41。图41选择基准、DCO×7利润项×1、DCO×12利润项×1、DCO×1利润项×11以及DCO×7利润项×8，共五个点。
 
-图26为基准场景。固定利润项1倍时，图27采用DCO报价{peak_rep.dco_scale:g}倍，净利润为{peak_rep.dco_profit_yuan:.2f}元；图28采用DCO报价{low_rep.dco_scale:g}倍，利润为{low_rep.dco_profit_yuan:.2f}元。固定DCO报价1倍时，利润项从1倍提高至{stable_limit:g}倍，DCO利润保持{benchmark.dco_profit_yuan:.2f}元。{drop_text}因此只能将“提高利润项不改变利润”用于已观察到的稳定区间，不能推广到整个扫描范围。{stable_text}各场景报价交叉、中标替代、区域价格及利润变化分解见前文和representative_diagnostics.csv，不以报价交叉单独断言边际资源身份。
+全扫描最高利润为 **{best.dco_profit_yuan:.2f}元**，对应DCO×{best.dco_scale:g}、利润项×{best.profit_scale:g}；实际结算与未达成的趋势目标见上文和原始CSV。
 """
         report.write_text(text+section)
     print(json.dumps(summary,ensure_ascii=False,indent=2))

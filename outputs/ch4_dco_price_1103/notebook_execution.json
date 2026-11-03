@@ -1,7 +1,7 @@
 {
   "input": "/Users/roy/virture_reserve_essay/【1103加入阻塞】总仿真至敏感性分析 6.2.5.ipynb",
   "output": "/Users/roy/virture_reserve_essay/【1103加入阻塞】总仿真至敏感性分析 6.2.5.ipynb",
-  "input_sha256": "565593c13205296fa201e8dfab30398d44935de7698b43e6322a421bc401a601",
+  "input_sha256": "27d16fac4559410d8a4497de71c9e55551ed39d0c24df5970a029984d1b85ec0",
   "kernel": "ch3_gurobi",
   "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
   "cwd": "/Users/roy/virture_reserve_essay",
@@ -10,8 +10,5 @@
   "completed": true,
   "markdown_count": 17,
   "code_cells": 19,
-  "wall_seconds": 147.74820708303014,
-  "post_execution_document_edits": [
-    "将同步原文中的历史图7指引更新为本节图25及补充柱图；公式与代码未变。"
-  ]
+  "wall_seconds": 181.5200993749895
 }

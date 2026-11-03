@@ -1,0 +1,120 @@
+{
+  "output_dir": "outputs/ch4_dco_price_1103",
+  "mode": "queued",
+  "dco_scales": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    9.0,
+    11.0,
+    12.0,
+    13.0,
+    17.0
+  ],
+  "heatmap_dco_scales": [
+    1.0,
+    3.0,
+    5.0,
+    7.0,
+    9.0,
+    11.0,
+    13.0
+  ],
+  "profit_scales": [
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0
+  ],
+  "tolerance": 1e-05,
+  "price_epsilon_mw": 0.0001,
+  "price_tolerance": 0.002,
+  "figure_scenarios": [
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 1.0,
+      "role": "独立基准"
+    },
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 1.0,
+      "role": "固定利润项：基准"
+    },
+    {
+      "dco_scale": 4.0,
+      "profit_scale": 1.0,
+      "role": "固定利润项：DCO×4"
+    },
+    {
+      "dco_scale": 7.0,
+      "profit_scale": 1.0,
+      "role": "固定利润项：DCO×7"
+    },
+    {
+      "dco_scale": 12.0,
+      "profit_scale": 1.0,
+      "role": "固定利润项：DCO×12"
+    },
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 1.0,
+      "role": "固定DCO×1：基准"
+    },
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 4.0,
+      "role": "固定DCO×1：利润项×4"
+    },
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 8.0,
+      "role": "固定DCO×1：利润项×8"
+    },
+    {
+      "dco_scale": 1.0,
+      "profit_scale": 11.0,
+      "role": "固定DCO×1：利润项×11"
+    },
+    {
+      "dco_scale": 7.0,
+      "profit_scale": 1.0,
+      "role": "固定DCO×7：利润项×1"
+    },
+    {
+      "dco_scale": 7.0,
+      "profit_scale": 4.0,
+      "role": "固定DCO×7：利润项×4"
+    },
+    {
+      "dco_scale": 7.0,
+      "profit_scale": 8.0,
+      "role": "固定DCO×7：利润项×8"
+    },
+    {
+      "dco_scale": 7.0,
+      "profit_scale": 11.0,
+      "role": "固定DCO×7：利润项×11"
+    }
+  ],
+  "comparison_figures": [
+    26,
+    29,
+    30,
+    34,
+    37
+  ]
+}

@@ -211,49 +211,17 @@ def compute_price_case(baseline, base_offer, dco_scale, profit_scale, config):
 
 
 
-def select_representatives(metrics, tolerance):
-    """按预先规定的轴向机制选点；缺失现象明确记录，禁止补造结果。"""
-    valid = metrics.query("status == 'optimal'").sort_values(['dco_scale','profit_scale'])
-    selected = []
-    def add(candidates, role, fallback):
-        used = {(r['dco_scale'],r['profit_scale']) for r in selected}
-        candidates = candidates[[tuple(x) not in used for x in candidates[['dco_scale','profit_scale']].to_numpy()]]
-        observed = len(candidates)>0
-        if not observed:
-            candidates = fallback[[tuple(x) not in used for x in fallback[['dco_scale','profit_scale']].to_numpy()]]
-        if candidates.empty:
-            candidates = valid.assign(change=abs(valid.dco_profit_yuan-valid.iloc[0].dco_profit_yuan)).sort_values(
-                ['change','dco_scale','profit_scale'], ascending=[False,True,True])
-            candidates = candidates[[tuple(x) not in used for x in candidates[['dco_scale','profit_scale']].to_numpy()]]
-        if candidates.empty:
-            raise RuntimeError('可行不同情景不足六个')
-        row = candidates.iloc[0].drop(labels=['change'],errors='ignore').to_dict()
-        row.update(role=role, phenomenon_observed=observed, figure=26+len(selected))
+def select_representatives(metrics, tolerance, requested):
+    """严格按用户顺序保留13个情景，重复基准用于组间对照。"""
+    selected=[]
+    for item in requested:
+        a,b=item['dco_scale'],item['profit_scale']
+        hit=metrics[(abs(metrics.dco_scale-a)<=tolerance)&(abs(metrics.profit_scale-b)<=tolerance)]
+        if len(hit)!=1 or hit.iloc[0]['status']!='optimal':
+            raise ValueError(f'指定图件情景不存在或不可行：DCO×{a:g}，利润项×{b:g}')
+        row=hit.iloc[0].to_dict()
+        row.update(role=item['role'],phenomenon_observed=True,figure=26+len(selected))
         selected.append(row)
-    base = valid.query('dco_scale == 1 and profit_scale == 1')
-    if len(base)!=1:raise RuntimeError('缺少基准点')
-    add(base,'基准',base)
-    axis = valid.query('profit_scale == 1').sort_values('dco_scale')
-    peak = axis[abs(axis.dco_profit_yuan-axis.dco_profit_yuan.max())<=tolerance]
-    add(peak,'固定利润项：DCO轴利润最高点',axis.sort_values('dco_scale',ascending=False))
-    peak_a = selected[-1]['dco_scale']
-    later = axis[axis.dco_scale>peak_a]
-    low = later[abs(later.dco_profit_yuan-later.dco_profit_yuan.min())<=tolerance]
-    add(low,'固定利润项：峰值后利润最低点',axis.sort_values('dco_scale',ascending=False))
-    axis_b = valid.query('dco_scale == 1').sort_values('profit_scale')
-    add(axis_b[(axis_b.profit_scale>1)&(abs(axis_b.dco_profit_yuan-base.iloc[0].dco_profit_yuan)<=tolerance)],
-        'DCO为1：提高利润项而利润保持基准',axis_b.sort_values('profit_scale',ascending=False))
-    decreasing = axis_b[axis_b.dco_profit_yuan.diff() < -tolerance]
-    add(decreasing,'DCO为1：首次相邻利润下降',axis_b.sort_values('profit_scale',ascending=False))
-    stable = []
-    for a, group in valid[valid.dco_scale>1].groupby('dco_scale',sort=True):
-        group=group.sort_values('profit_scale')
-        for left,right in zip(group.iloc[:-1].itertuples(),group.iloc[1:].itertuples()):
-            if abs(right.dco_profit_yuan-left.dco_profit_yuan)<=tolerance:
-                stable.append(dict(right._asdict(),comparison_dco_scale=a,comparison_profit_scale=left.profit_scale))
-    stable = pd.DataFrame(stable) if stable else valid.iloc[:0]
-    add(stable,'DCO提高后：相邻利润项变化但利润稳定',valid[valid.dco_scale>1].sort_values(
-        ['dco_scale','profit_scale'],ascending=[True,False]))
     return pd.DataFrame(selected)
 
 
@@ -327,7 +295,7 @@ def run_price_sensitivity(clearing, chapter3, config, root, baseline_grid):
                     award_change=right.virtual_award_mw-left.virtual_award_mw))
                 check(f'利润分解_{axis}_{fixed}_{getattr(right,axis)}',abs(pe+mix+cost-delta))
     transitions=pd.DataFrame(transitions)
-    reps=select_representatives(metrics,tol)
+    reps=select_representatives(metrics,tol,config['figure_scenarios'])
     extrema=[]
     for kind,value in [('minimum',valid.dco_profit_yuan.min()),('maximum',valid.dco_profit_yuan.max())]:
         extrema.append(valid[abs(valid.dco_profit_yuan-value)<=tol].assign(extremum=kind))
@@ -385,6 +353,9 @@ def plot_price_sensitivity(result, first_figure=23, style=None):
         plt.close(fig);manifest.append(dict(figure=number,name=name,caption=caption,files=files))
     def heat(field,title):
         table=result['metrics'].pivot(index='profit_scale',columns='dco_scale',values=field).sort_index().sort_index(axis=1)
+        if field in ('system_cost_yuan', 'reserve_cost_yuan', 'dco_profit_yuan'):
+            # 图23—25显示用户指定的横轴；其余扫描点仍用于情景图和完整分析。
+            table=table.loc[:,result['config']['heatmap_dco_scales']]
         table.to_csv(out/f'{field}_matrix.csv')
         fig,ax=plt.subplots(figsize=cfg['heat_size'],layout='constrained')
         values=table.to_numpy();lo=np.nanmin(values);hi=np.nanmax(values)
@@ -445,9 +416,12 @@ def plot_price_sensitivity(result, first_figure=23, style=None):
         alloc.set_ylim(0,max(45.,bottom.max()*1.8))
         save(fig,f'steps_dco_{rep.dco_scale:g}_profit_{rep.profit_scale:g}','共享正备用报价、中标及服务区域分配')
     heat('consortium_revenue_yuan','联合体备用结算收入')
-    reps=result['representatives'];x=np.arange(len(reps))
+    # 原图34顺延至图41；两张柱图均使用同一组五个不同对照情景。
+    reps=result['representatives'].set_index('figure').loc[result['config']['comparison_figures']].reset_index()
+    reps.to_csv(out/'figure_40_41_comparison.csv',index=False)
+    x=np.arange(len(reps))
     labels=[f'图{int(r.figure)}\nDCO×{r.dco_scale:g}\n利润项×{r.profit_scale:g}' for r in reps.itertuples()]
-    for count,name,title in [(4,'income_profit','六个场景联合体收入与DCO收支'),(3,'dco_profit','六个场景DCO收入、报价成本和净利润')]:
+    for count,name,title in [(4,'income_profit','五个场景联合体收入与DCO收支'),(3,'dco_profit','五个场景DCO收入、报价成本和净利润')]:
         fig,ax=plt.subplots(figsize=cfg['bar_size'],layout='constrained')
         fields=[('consortium_revenue_yuan','联合体收入','#758494'),('dco_revenue_yuan','DCO分成收入','#3977a8'),('dco_bid_cost_yuan','DCO报价成本','#d89538'),('dco_profit_yuan','DCO净利润','#39946b')][-count:]
         width=.8/count
@@ -464,6 +438,7 @@ def write_price_report(result):
     out=result['output_dir'];tol=result['config']['tolerance'];valid=result['metrics'].query("status == 'optimal'")
     base=result['cases'][1.,1.]['metrics'];c=result['baseline_parameters']
     minimum=valid.dco_profit_yuan.min();maximum=valid.dco_profit_yuan.max()
+    shown=valid[valid.dco_scale.isin(result['config']['heatmap_dco_scales'])]
     lines=['# 6.2.5 利润项与数据中心报价：修改记录与仿真验算','',
         '## 同步口径与公式变化','',
         '由1102成本优选本同步第二至四章理论单元、完整精度参数和阻塞出清。6.2.1&2的降低需求/误差工况不进入本实验。任务链和基准出清重新执行，其他敏感性关闭。',
@@ -471,8 +446,8 @@ def write_price_report(result):
         '网络使用预测基准、实际误差与方向响应、区域共享采购及鲁棒网络限额；不将全量采购备用注入潮流。电能量及备用报价成本与容量结算支付分开记录。逐项对应见formula_audit.csv及baseline/formula_audit.csv。','',
         '## 扫描范围与利润改善','',
         f'DCO报价倍率：{result["config"]["dco_scales"]}；利润项倍率：{result["config"]["profit_scales"]}。共{len(result["metrics"])}格点，其中{len(valid)}个最优可行点。',
-        f'图25净利润变化范围为 **{minimum:.2f}～{maximum:.2f}元**；基准净利润 **{base["dco_profit_yuan"]:.2f}元**；相对基准的最大利润改善空间 **{max(0.,maximum-base["dco_profit_yuan"]):.2f}元**。这些值限于已测离散格点，不是连续全局最优。',
-        '全部并列极值见profit_extrema.csv；红圈标记扫描最大利润。','',
+        f'图23—25横轴仅显示DCO倍率{result["config"]["heatmap_dco_scales"]}，未显示的倍率仍参加完整扫描和指定情景图。图25显示格点利润范围 **{shown.dco_profit_yuan.min():.2f}～{shown.dco_profit_yuan.max():.2f}元**；全扫描范围 **{minimum:.2f}～{maximum:.2f}元**，基准净利润 **{base["dco_profit_yuan"]:.2f}元**，全扫描相对基准的最大利润改善空间 **{max(0.,maximum-base["dco_profit_yuan"]):.2f}元**。这些值限于已测离散格点，不是连续全局最优。',
+        '全部扫描并列极值见profit_extrema.csv；图25红圈标记所显示格点中的最大利润。','',
         '## 趋势、平台与固定工况限制','',
         '原工况正备用需求166 MW，S2五台普通备用最多150 MW，故虚拟备用至少16 MW；高报价时V10未必能退出，成本未必形成平台。未通过趋势目标不等于计算错误。',
         result['targets'].to_markdown(index=False),'']
@@ -490,7 +465,7 @@ def write_price_report(result):
             row['末端系统成本平台']=bool(abs(tail.system_change)<=tol)
             records.append(row)
         lines += [pd.DataFrame(records).to_markdown(index=False),'']
-    lines += ['## 六个代表场景','',result['representatives'][['figure','role','phenomenon_observed','dco_scale','profit_scale','dco_profit_yuan','virtual_award_mw','area1_up_price','area2_up_price']].to_markdown(index=False,floatfmt='.3f'),'']
+    lines += ['## 用户指定的13个情景','', '图26—38按用户原顺序展示；为便于分组比较，基准及DCO×7、利润项×1重复出现。', '',result['representatives'][['figure','role','dco_scale','profit_scale','dco_profit_yuan','virtual_award_mw','area1_up_price','area2_up_price']].to_markdown(index=False,floatfmt='.3f'),'']
     diagnostic=[]
     for rep in result['representatives'].itertuples():
         case=result['cases'][rep.dco_scale,rep.profit_scale];t=case['tables'];m=case['metrics'];o=case['offer']
@@ -532,6 +507,6 @@ def write_price_report(result):
     t=result['transitions'].copy();largest=t.reindex(t.profit_change.abs().sort_values(ascending=False).index).head(10)
     lines += [largest.to_markdown(index=False,floatfmt='.3f'),'','## 验收与证据','',
         f'内部计算验收{int(result["checks"].passed.sum())}/{len(result["checks"])}。所有格点四项备用需求均保存左右微扰及退化标记。独立验算见independent_verification.json；执行记录见notebook_execution.json。',
-        '每格点cases/dco_倍率_profit_倍率中保留完整参数、报价、逐档中标、资源分配、服务区域结算、参与系数、九场景潮流、网络对偶及节点价格。输出图23—34的PNG/PDF与编号见figure_manifest.json。',
+        '每格点cases/dco_倍率_profit_倍率中保留完整参数、报价、逐档中标、资源分配、服务区域结算、参与系数、九场景潮流、网络对偶及节点价格。输出图23—41的PNG/PDF与编号见figure_manifest.json。原图32—34顺延为图39—41；图40/41选用基准、DCO×7利润×1、DCO×12利润×1、DCO×1利润×11及DCO×7利润×8，数据见figure_40_41_comparison.csv。',
         '图表和文字来自同一结果对象。未发现某种机制时保留原始结果，不外推未测阈值、不强制单调。报价成本不是重新模拟的实际任务成本；模型仍为单时段有功DC网络。','']
     path=out/'修改记录与仿真验算.md';path.write_text('\n'.join(lines));return path
