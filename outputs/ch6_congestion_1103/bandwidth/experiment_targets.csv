@@ -1,0 +1,16 @@
+bid_cap_mw,target,passed
+10.0,available_capacity_mw,True
+10.0,system_cost_yuan,True
+10.0,dco_profit_yuan,True
+20.0,available_capacity_mw,True
+20.0,system_cost_yuan,True
+20.0,dco_profit_yuan,True
+30.0,available_capacity_mw,True
+30.0,system_cost_yuan,True
+30.0,dco_profit_yuan,True
+40.0,available_capacity_mw,True
+40.0,system_cost_yuan,True
+40.0,dco_profit_yuan,False
+50.0,available_capacity_mw,True
+50.0,system_cost_yuan,True
+50.0,dco_profit_yuan,False

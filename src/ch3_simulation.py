@@ -56,6 +56,9 @@ def take_edf(queue, amount):
 
 
 def nominal_state(p, forecast):
+    forecast = np.array(forecast, copy=True)
+    # 可选预测事前接收：与simulate_policy使用完全相同的历史接收量。
+    forecast[1, :p['service_hour']] *= p.get('pre_service_target_admission', 1.0)
     q = np.zeros((2, p['arrival_hours']))
     for h in range(p['service_hour']):
         q[:, h] += forecast[:, h]
@@ -152,6 +155,8 @@ def simulate_policy(p, arrivals, rho, amount=0., mode='queued', details=False):
         accepted = external.copy()
         if h >= h0:
             accepted[:, 1] *= rho
+        else:
+            accepted[:, 1] *= p.get('pre_service_target_admission', 1.0)
         if h < T:
             q[:, :, h] += accepted
         accepted_total += accepted

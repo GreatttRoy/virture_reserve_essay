@@ -1,0 +1,7 @@
+{
+  "cells": 55,
+  "calculation_checks": 1630,
+  "all_calculation_passed": true,
+  "code_sha256": "832ea2a186ebdccd6a94ba01f67a259a64cbdb7883ee752b70906ade5f724abe",
+  "caption_postprocessing": "execution.json与figure_manifest.json记录最终图注"
+}

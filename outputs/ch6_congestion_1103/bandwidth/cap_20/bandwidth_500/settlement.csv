@@ -1,0 +1,2 @@
+segment,increment_mw,awarded_mw,income_weight,lambda_dco,lambda_go,lambda_profit,lambda_joint,effective_clearing_price,phi_dco,consortium_revenue,dco_revenue,go_revenue,dco_bid_cost,clearing_price
+1,5.0,5.0,1.0,11.6646136080012,150.0,19.0,180.6646136080012,430.9999999999999,0.0721531654186559,2154.9999999999995,155.49007147720346,1999.5099285227961,58.32306804000601,430.9999999999999

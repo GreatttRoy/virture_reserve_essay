@@ -1,0 +1,4 @@
+mode,lower_gb,upper_gb,lower_mw,upper_mw,increment_mw,lambda_dco,lambda_go,lambda_profit,lambda_joint
+immediate,0.0,1000.0,0.0,10.0,10.0,1.6,150.0,19.0,170.6
+immediate,1000.0,2000.0,10.0,20.0,10.0,1.6,160.0,19.0,180.6
+immediate,2000.0,2787.16313093331,20.0,27.871631309333104,7.871631309333104,1.5999999999999992,180.0,19.0,200.6

@@ -1,0 +1,92 @@
+[
+  {
+    "figure": 12,
+    "name": "immediate_available_capacity_mw",
+    "caption": "增迁出、减迁入：容量分别非递减、非递减。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_available_capacity_mw.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_available_capacity_mw.pdf"
+    ]
+  },
+  {
+    "figure": 13,
+    "name": "immediate_system_cost_yuan",
+    "caption": "增迁出、减迁入：系统成本分别非递增、非递增。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_system_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_system_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 14,
+    "name": "immediate_up_reserve_cost_yuan",
+    "caption": "增迁出、减迁入：正备用成本分别非递增、非递增。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_up_reserve_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_up_reserve_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 15,
+    "name": "immediate_dco_profit_yuan",
+    "caption": "增迁出、减迁入：利润分别非递减、非单调。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_dco_profit_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_dco_profit_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 16,
+    "name": "queued_available_capacity_mw",
+    "caption": "增迁出、减迁入：容量分别非递减、不变。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_available_capacity_mw.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_available_capacity_mw.pdf"
+    ]
+  },
+  {
+    "figure": 17,
+    "name": "queued_system_cost_yuan",
+    "caption": "增迁出、减迁入：系统成本分别非单调、非递增。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_system_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_system_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 18,
+    "name": "queued_up_reserve_cost_yuan",
+    "caption": "增迁出、减迁入：正备用成本分别非单调、非递增。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_up_reserve_cost_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_up_reserve_cost_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 19,
+    "name": "queued_dco_profit_yuan",
+    "caption": "增迁出、减迁入：利润分别非单调、非单调。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_dco_profit_yuan.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_dco_profit_yuan.pdf"
+    ]
+  },
+  {
+    "figure": 20,
+    "name": "immediate_extrema_curves",
+    "caption": "当小时执行：成本极值对应的量价曲线。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_extrema_curves.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/immediate_extrema_curves.pdf"
+    ]
+  },
+  {
+    "figure": 21,
+    "name": "queued_extrema_curves",
+    "caption": "允许排队：成本极值对应的量价曲线。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_extrema_curves.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/arrival/queued_extrema_curves.pdf"
+    ]
+  }
+]

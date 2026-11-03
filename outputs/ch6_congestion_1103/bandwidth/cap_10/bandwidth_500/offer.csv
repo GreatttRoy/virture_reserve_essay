@@ -1,0 +1,2 @@
+mode,lower_gb,upper_gb,lower_mw,upper_mw,increment_mw,lambda_dco,lambda_go,lambda_profit,lambda_joint
+queued,0.0,500.0,0.0,5.0,5.0,11.6646136080012,150.0,19.0,180.6646136080012

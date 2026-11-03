@@ -81,13 +81,18 @@ def add_energy(m,data):
 
 def add_recourse(m,data,p,scheme):
     c=data['config']; eligible=c['reserve_resource_sets'][scheme]['ordinary_thermal']+c['reserve_resource_sets'][scheme]['virtual']
-    r=m.addVars(eligible,['up','down'],lb=0,ub=3*c['reserve_segment_mw'],name='reserve')
-    q=m.addVars(eligible,['up','down'],range(3),lb=0,ub=c['reserve_segment_mw'],name='reserve_segment')
+    # 可选非等宽虚拟档；普通火电仍保留原三档，默认接口与主消融相同。
+    widths={g:(c['virtual_segment_widths_mw'] if g=='V10' and 'virtual_segment_widths_mw' in c
+               else [c['reserve_segment_mw']]*3) for g in eligible}
+    r=m.addVars(eligible,['up','down'],lb=0,
+        ub={(g,d):sum(widths[g]) for g in eligible for d in ('up','down')},name='reserve')
+    q={(g,d,k):m.addVar(lb=0,ub=w,name=f'reserve_segment[{g},{d},{k}]')
+       for g in eligible for d in ('up','down') for k,w in enumerate(widths[g])}
     alloc=m.addVars(eligible,[1,2],['up','down'],lb=0,name='allocation')
     chi=m.addVars(eligible,[1,2],['-','+'],lb=0,ub=1,name='chi')
     for g in eligible:
         for d in ('up','down'):
-            m.addConstr(r[g,d]==gp.quicksum(q[g,d,k] for k in range(3)),name=f'eq1_reserve_sum_{g}_{d}')
+            m.addConstr(r[g,d]==gp.quicksum(q[g,d,k] for k in range(len(widths[g]))),name=f'eq1_reserve_sum_{g}_{d}')
             m.addConstr(gp.quicksum(alloc[g,a,d] for a in (1,2))==r[g,d],name=f'eq14_no_double_count_{g}_{d}')
             m.addConstr(r[g,d]<=c['ramp_mw'],name=f'eq56_response_ramp_{g}_{d}')
         if g=='V10':
@@ -131,12 +136,15 @@ def add_recourse(m,data,p,scheme):
             upper=m.addConstr(base+worst_hi<=hi_limit,name=f'{prefix}_{box}_{l}_upper')
             lower=m.addConstr(base+worst_lo>=lo_limit,name=f'{prefix}_{box}_{l}_lower')
             network.append((upper,lower,weights));robust_rows.append((l,box,upper,lower))
-    cost=c['dt_hours']*gp.quicksum(c['reserve_prices'][g][k]*q[g,d,k] for g in eligible for d in ('up','down') for k in range(3))
+    cost=c['dt_hours']*gp.quicksum(c['reserve_prices'][g][k]*q[g,d,k] for g in eligible for d in ('up','down') for k in range(len(widths[g])))
     return dict(r=r,q=q,allocation=alloc,chi=chi,requirements=req,reserve_cost=cost,network=network,robust_rows=robust_rows,eligible=eligible)
 
 
 def solve(data,scheme):
     m=new_model(data,scheme); energy=add_energy(m,data);rec=add_recourse(m,data,energy['p'],scheme)
+    if 'paired_support_ratio' in data['config'] and scheme=='S2':
+        m.addConstr(energy['p']['G2']+data['config']['paired_support_ratio']*rec['r']['V10','up']
+                    <=data['config']['thermal_max_mw'],name='supplement_paired_G2_headroom')
     for key,value in data['config'].get('full_solver_options',{}).items():m.setParam(key,value)
     m.setObjective(energy['energy_cost']+rec['reserve_cost']);m.optimize()
     if m.Status!=GRB.OPTIMAL:

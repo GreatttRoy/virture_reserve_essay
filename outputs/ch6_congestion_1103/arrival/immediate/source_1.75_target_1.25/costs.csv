@@ -1,0 +1,2 @@
+mode,migration_tasks,migration_gb,reserve_mw,admission_ratio,baseline_admission_ratio,additional_rejected,opportunity_source,opportunity_target,opportunity_cost,migration_source,migration_target,migration_cost,risk_cost,dco_cost,generator_cost,total_cost,final_hour,max_total_balance,cvar_independent_error,peak_generator_diagnostic_mw
+immediate,0.0,0.0,0.0,0.7980800575839194,0.7980800575839194,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30,3.4924596548080444e-10,5.820766091346741e-11,0.0

@@ -1,0 +1,29 @@
+[
+  {
+    "figure": 8,
+    "name": "bandwidth_capacity",
+    "caption": "带宽放宽使可申报容量增加并趋于平台。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_capacity.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_capacity.pdf"
+    ]
+  },
+  {
+    "figure": 9,
+    "name": "bandwidth_system_cost",
+    "caption": "带宽放宽降低系统成本，高带宽时趋稳。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_system_cost.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_system_cost.pdf"
+    ]
+  },
+  {
+    "figure": 10,
+    "name": "bandwidth_dco_profit",
+    "caption": "净收益受中标量、价格和分成共同影响。",
+    "files": [
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_dco_profit.png",
+      "/Users/roy/virture_reserve_essay/outputs/ch6_congestion_1103/bandwidth/bandwidth_dco_profit.pdf"
+    ]
+  }
+]

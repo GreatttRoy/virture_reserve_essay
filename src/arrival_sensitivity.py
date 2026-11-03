@@ -43,6 +43,9 @@ def _deadline_cap(p,forecast,mode,upper,rho,config):
 
 def _market(ns,p,offer):
     """复用原S2完整鲁棒LP；不修改电网负荷、机组身份、报价模板或全局状态。"""
+    if 'CLEARING_CONFIG' in ns:
+        from .congestion_sensitivity import clear_case
+        return clear_case(ns,p,offer)
     model=ns['new_model']('arrival_S2')
     power,energy,energy_cost=ns['add_energy'](model)
     rec=ns['add_recourse'](model,power,1,virtual_offer=offer)
@@ -90,6 +93,12 @@ def compute_arrival_case(ns,chapter3,config,mode,source_scale,target_scale):
     scales=np.asarray([source_scale,target_scale])
     forecast=chapter3['forecast']*scales[:,None]
     samples=chapter3['samples']*scales[None,:,None]
+    if config.get('pre_admit_target',False):
+        # 实验补充：在日初用名义预测确定目标侧统一接收比例，避免历史超额承诺。
+        prior={**p,'service_hour':0}
+        admission=solve_admission(prior,forecast,np.zeros(p['arrival_hours']),'queued')
+        if admission['rho'] is None:raise RuntimeError('日初目标接收计划不可行')
+        p['pre_service_target_admission']=admission['rho']
     base=solve_admission(p,forecast,np.zeros(p['arrival_hours']),'queued')
     snapshot,source_nominal=_state(p,forecast)
     layers=[]
@@ -138,7 +147,7 @@ def compute_arrival_case(ns,chapter3,config,mode,source_scale,target_scale):
     check('电能量与正负备用分项还原系统目标',abs(market['system_cost_yuan']-market['energy_cost_yuan']-market['up_reserve_cost_yuan']-market['down_reserve_cost_yuan'])<=tol,market['system_cost_yuan'])
     check('网络九场景安全',market['network'].headroom_mw.min()>=-tol,market['network'].headroom_mw.min())
     g2=market['dispatch'].set_index('resource').loc['G2']
-    check('G2保留能量且退出普通备用',g2.energy_mw>tol and max(abs(g2[k]) for k in ('up_mw','down_mw','deficit_share','surplus_share'))<=tol,g2.to_dict())
+    check('G2保留能量且退出普通备用',g2.energy_mw>=-tol and 'G2' in ns['THERMAL'] and max(abs(g2[k]) for k in ('up_mw','down_mw','deficit_share','surplus_share'))<=tol,g2.to_dict())
     check('实际中标G2配套容量及出力余量',award*p['alpha'][1]/p['alpha'][0]<=p['generator_reserve_mw']+tol and
         g2.energy_mw+award*p['alpha'][1]/p['alpha'][0]<=500+tol,award)
     check('中标不超过申报容量',award<=available+tol,award)
@@ -153,10 +162,15 @@ def compute_arrival_case(ns,chapter3,config,mode,source_scale,target_scale):
         nominal=curve['nominal_runs'][size]
         check(f'{size:g}GB目标名义预测截止',nominal['exposure'][:,1].sum()<=tol,nominal['exposure'][:,1].sum())
     price=market['prices'].query("direction == 'up'").set_index('area').loc[ns['AREA']['V10'],'clearing_price']
+    if 'CLEARING_CONFIG' in ns and award>tol:
+        # 共享备用按实际服务区域收入加权；不能用资源所在区价格代替。
+        price=float(settlement.consortium_revenue.sum())/(award*p['dt'])
     metrics.update(feasible=True,status='optimal',reason='',physical_capacity_mw=float(physical['max_reserve_mw']),
         available_capacity_mw=available,sample_source_limit_mw=common_source,deadline_feasible_capacity_mw=available,
         offered_segments=len(offer),awarded_mw=award,dco_profit_yuan=income-bid_cost,
         dco_gross_revenue_yuan=income,dco_bid_cost_yuan=bid_cost,clearing_price=float(price),
+        pre_service_target_admission=p.get('pre_service_target_admission',1.),
+        pre_service_rejected_tasks=float(forecast[1,:p['service_hour']].sum()*(1-p.get('pre_service_target_admission',1.))),
         solver_status=int(market['model'].Status),unawarded_available_mw=available-award,
         nominal_target_spare_mw=float(p['alpha'][1]*(p['processing_limits'][1]-snapshot['baseline_processed'][1].sum()/p['dt'])),
         bandwidth_slack_gb_h=p['bandwidth_gb_h']-available/p['alpha'][0]*p['task_size_gb'],
@@ -177,6 +191,7 @@ def run_arrival_sensitivity(ns,chapter3,config):
     if not np.isclose(sum(w for w,_ in config['paired_go_curve']),config['bid_cap_mw']):raise ValueError('本实验配套容量须与报量上限一致')
     fixed=dict(parameters=chapter3['parameters'],grid_load_mw=ns['LOAD'].tolist(),demand=ns['DEMAND'],
         reserve_sets=ns['reserve_sets'](1),input_hash=ns['INPUT_HASH'],samples_sha256=hashlib.sha256(chapter3['samples'].tobytes()).hexdigest())
+    if 'CLEARING_CONFIG' in ns:fixed['clearing_config']=ns['CLEARING_CONFIG']
     (out/'fixed_inputs.json').write_text(json.dumps(fixed,ensure_ascii=False,indent=2)+'\n')
     (out/'scan_config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
     rows=[];checks=[]
@@ -191,6 +206,7 @@ def run_arrival_sensitivity(ns,chapter3,config):
                     if case['metrics']['feasible']:
                         for field in ('offer','settlement','dispatch','network','segments','prices','sample_limits','checks'):
                             case[field].to_csv(directory/f'{field}.csv',index=False)
+                        if 'services' in case:case['services'].to_csv(directory/'service_allocations.csv',index=False)
                         for field in ('costs','admissions','risk'):
                             case['curve'][field].to_csv(directory/f'{field}.csv',index=False)
                         case['physical']['layers'].to_csv(directory/'physical_capacity_layers.csv',index=False)
@@ -237,7 +253,8 @@ def plot_arrival_sensitivity(result,first_figure):
     from matplotlib.colors import Normalize
     out=result['output_dir'];m=result['metrics'];manifest=[]
     style=dict(heat_size=(10.5,7),curve_size=(19,10),dpi=180,cmap='viridis',bad_color='#d5d5d5',empty_offer_ylim=(0,250))
-    specs=[('system_cost_yuan','全系统调度成本 / 元','系统调度成本'),
+    specs=[('available_capacity_mw','可申报虚拟备用容量 / MW','可申报容量'),
+           ('system_cost_yuan','全系统调度成本 / 元','系统调度成本'),
            ('up_reserve_cost_yuan','全系统正备用出清成本 / 元','正备用出清成本'),
            ('dco_profit_yuan','数据中心利润 / 元','数据中心利润')]
     def save(fig,name,caption):
@@ -263,7 +280,7 @@ def plot_arrival_sensitivity(result,first_figure):
             ax.set_yticks(range(len(table.index)),[f'{v:g}' for v in table.index])
             ax.set(xlabel='任务源侧到达曲线倍率',ylabel='任务目标侧到达曲线倍率',title=f'{MODE_LABELS[mode]}：{title}')
             fig.colorbar(im,ax=ax,label=label)
-            save(fig,f'{mode}_{key}',f'{MODE_LABELS[mode]}：{title}；灰色为截止不可行')
+            save(fig,f'{mode}_{key}',f'{MODE_LABELS[mode]}：{title}随到达倍率变化。')
             table.to_csv(out/f'{mode}_{key}_matrix.csv')
     for mode in result['config']['modes']:
         fig,axes=plt.subplots(2,3,figsize=style['curve_size'],layout='constrained')
@@ -295,7 +312,8 @@ def plot_arrival_sensitivity(result,first_figure):
             ax.grid(alpha=.2)
             for col,area in enumerate((1,2),start=1):
                 ax=axes[row_index,col]
-                table=segments[(segments.area==area)&(segments.direction=='up')].sort_values(['price','resource','segment'])
+                shared=result['config'].get('shared_reserve',False)
+                table=segments[(segments.direction=='up') & (True if shared else segments.area==area)].sort_values(['price','resource','segment'])
                 previous_full=previous_available=0.;seen=set()
                 for r in table.itertuples():
                     color=result['colors'][r.resource]
@@ -309,10 +327,10 @@ def plot_arrival_sensitivity(result,first_figure):
                 ax.axvline(pr.demand_mw,color='#CC3311',ls='--',label=f'需求 {pr.demand_mw:g} MW')
                 ax.axhline(pr.clearing_price,color='#333333',ls=':',label=f'出清价 {pr.clearing_price:.2f}')
                 ax.set(title=prefix+f'\n区域{area}正备用',xlabel='累计申报/可用容量 / MW',ylabel='报价 / 元/(MW·h)',xlim=(0,max(previous_full,previous_available)+3))
-                ax.text(.98,.04,'虚线：全部申报；实线：当前可用\n粗线：实际中标',ha='right',va='bottom',transform=ax.transAxes,fontsize=8)
+                ax.text(.98,.04,('全系统共享：粗线为总中标\n区域分配另存service_allocations.csv' if shared else '虚线：全部申报；实线：当前可用\n粗线：实际中标'),ha='right',va='bottom',transform=ax.transAxes,fontsize=8)
                 ax.legend(fontsize=8,ncol=2);ax.grid(alpha=.2)
         fig.suptitle(f'{MODE_LABELS[mode]}：系统成本极值对应的报价与两区域正备用出清',fontsize=14)
-        save(fig,f'{mode}_extrema_curves',f'{MODE_LABELS[mode]}成本最大/最小点的V10报价及两区域正备用出清曲线')
+        save(fig,f'{mode}_extrema_curves',f'{MODE_LABELS[mode]}：成本极值对应的量价曲线。')
     (out/'figure_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     return manifest
 

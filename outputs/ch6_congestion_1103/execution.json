@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "markdown_unchanged": true,
+  "executed_code_cells": 20,
+  "bandwidth_cells": 55,
+  "arrival_cells": 128,
+  "arrival_feasible": 128,
+  "bandwidth_checks": 1630,
+  "arrival_checks": 4463,
+  "all_checks_passed": true,
+  "caption_count": 14,
+  "maximum_caption_length": 23,
+  "default_market_regression_checks": 14,
+  "source_hashes": {
+    "src/ch3_simulation.py": "cc22befcbb361f93829ae4facc60d6b69ea35a2782f3e0567e9b7153ed251255",
+    "src/congestion_clearing.py": "886faec58b384fbbe28b0c007daf43bc2fa0ae61c87f18672d547d26414933bc",
+    "src/arrival_sensitivity.py": "43df74d6d6faaedafdf4567222e83d144e00c8414b0284a583cb93ed79c7fbd1",
+    "src/congestion_sensitivity.py": "f249fdbb04447937d8ecfadeb76412ffbd7bbe577fb7e1eaa4f086d6b61fdb17"
+  },
+  "notebook_sha256": "ec972ffd283567e6f19ff91453a188fbf2a387f21002fdd714b51f5ddcf3d758"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "check": "S1_objective",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_energy_cost",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_reserve_cost",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_energy_price",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_r",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_reserve_price",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S1_Benders",
+    "error": 1.4755642041563988e-07,
+    "passed": true
+  },
+  {
+    "check": "S2_objective",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_energy_cost",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_reserve_cost",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_energy_price",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_r",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_reserve_price",
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "check": "S2_Benders",
+    "error": 1.1641532182693481e-10,
+    "passed": true
+  }
+]

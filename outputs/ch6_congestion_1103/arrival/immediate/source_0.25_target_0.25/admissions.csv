@@ -1,0 +1,5 @@
+mode,migration_gb,baseline_rho,status,rho,objective,max_constraint_violation
+immediate,0.0,1.0,optimal,1.0,1.0,0.0
+immediate,1000.0,1.0,optimal,1.0,1.0,0.0
+immediate,2000.0,1.0,optimal,1.0,1.0,0.0
+immediate,2787.16313093331,1.0,optimal,1.0,1.0,0.0
