@@ -1,0 +1,62 @@
+{
+  "phase": "awaiting_batch_01_review",
+  "gate_1": "approved_in_conversation",
+  "gate_2": "approved_with_user_overrides",
+  "gate_3": "not_started",
+  "translation_started": true,
+  "first_batch": {
+    "chapters": [
+      "front",
+      "1"
+    ],
+    "prose_sentence_count": 51,
+    "status": "translated_verified_awaiting_user_review",
+    "pdf": "manuscript.pdf",
+    "pdf_pages": 5,
+    "review_report": "translation/review/摘要与第1章校核报告.md"
+  },
+  "chapter_approval_required": true,
+  "checks": {
+    "unique_alignment_ids": true,
+    "source_text_roundtrip": true,
+    "math_placeholders_resolved": true,
+    "numbered_equations_1_to_93": true,
+    "all_copied_figure_hashes_match": true,
+    "references_extracted": 40,
+    "batch_01_all_51_sentences_in_pdf": true,
+    "batch_01_reference_keys_complete": true,
+    "batch_01_all_5_pages_visually_inspected": true,
+    "batch_01_latex_warnings": 0
+  },
+  "batches": [
+    {
+      "chapter": 1,
+      "status": "translated_verified_awaiting_user_review"
+    },
+    {
+      "chapter": 2,
+      "status": "not_started"
+    },
+    {
+      "chapter": 3,
+      "status": "not_started"
+    },
+    {
+      "chapter": 4,
+      "status": "not_started"
+    },
+    {
+      "chapter": 5,
+      "status": "not_started"
+    },
+    {
+      "chapter": 6,
+      "status": "not_started"
+    }
+  ],
+  "frontmatter": {
+    "title": "user_supplied_and_applied",
+    "keywords": "6_user_supplied_and_applied",
+    "source": "translation/frontmatter.json"
+  }
+}

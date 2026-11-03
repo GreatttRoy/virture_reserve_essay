@@ -1,0 +1,19 @@
+{
+  "terms": 166,
+  "connectors": 34,
+  "origin_counts": {
+    "用户已确认": 4,
+    "模型建议（有本地英文用例）": 50,
+    "模型推断": 109,
+    "原稿显式英文": 3
+  },
+  "model_suggested_count": 159,
+  "model_suggested_percent": 95.78,
+  "local_english_usage_hits": 50,
+  "local_english_usage_hit_percent": 30.12,
+  "db_confirmed_bilingual_mapping_count": 0,
+  "corpus_text_files_scanned": 164,
+  "excluded_candidates_absent_from_source": [
+    "电能量与备用联合优化"
+  ]
+}

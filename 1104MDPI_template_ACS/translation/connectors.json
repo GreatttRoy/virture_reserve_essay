@@ -1,0 +1,446 @@
+[
+  {
+    "zh": "因此",
+    "recommended": "therefore",
+    "alternatives": "thus; consequently",
+    "context": "因果结果",
+    "source_locations": [
+      "P0005",
+      "P0012",
+      "P0020",
+      "P0273",
+      "P0330",
+      "P0339"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "所以",
+    "recommended": "therefore",
+    "alternatives": "thus",
+    "context": "因果结果",
+    "source_locations": [
+      "P0110"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "由于",
+    "recommended": "because",
+    "alternatives": "owing to",
+    "context": "因果原因；按原句语序调整",
+    "source_locations": [
+      "P0048"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "从而",
+    "recommended": "thereby",
+    "alternatives": "thus",
+    "context": "前述动作产生的结果",
+    "source_locations": [
+      "P0006",
+      "P0056"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "但",
+    "recommended": "but",
+    "alternatives": "however",
+    "context": "句内或句间转折；不机械新增",
+    "source_locations": [
+      "P0011",
+      "P0017",
+      "P0019",
+      "P0048",
+      "P0313",
+      "P0320",
+      "P0339"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "同时",
+    "recommended": "at the same time",
+    "alternatives": "also; meanwhile",
+    "context": "并列或同期，按原文含义选择",
+    "source_locations": [
+      "P0006",
+      "P0020",
+      "P0024",
+      "P0026",
+      "P0056",
+      "P0071",
+      "P0077",
+      "P0196",
+      "P0254",
+      "P0273",
+      "P0274",
+      "P0304",
+      "P0330"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "与此同时",
+    "recommended": "meanwhile",
+    "alternatives": "at the same time",
+    "context": "并行发展",
+    "source_locations": [
+      "P0006",
+      "P0274"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "进一步",
+    "recommended": "further",
+    "alternatives": "additionally",
+    "context": "递进",
+    "source_locations": [
+      "P0009",
+      "P0010",
+      "P0011",
+      "P0015",
+      "P0344",
+      "P0345",
+      "P0346"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "不仅",
+    "recommended": "not only",
+    "alternatives": "—",
+    "context": "保留与后半句的逻辑对应",
+    "source_locations": [
+      "P0006"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "还",
+    "recommended": "also",
+    "alternatives": "in addition",
+    "context": "补充；仅在承担连接作用时",
+    "source_locations": [
+      "P0005",
+      "P0006",
+      "P0017",
+      "P0019",
+      "P0079",
+      "P0080",
+      "P0081",
+      "P0149",
+      "P0320"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "综上",
+    "recommended": "taken together",
+    "alternatives": "in summary",
+    "context": "前述研究归纳",
+    "source_locations": [
+      "P0012",
+      "P0015",
+      "P0020"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "基于上述",
+    "recommended": "based on the above",
+    "alternatives": "on this basis",
+    "context": "承接前述条件",
+    "source_locations": [
+      "P0022",
+      "P0051"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "在此基础上",
+    "recommended": "on this basis",
+    "alternatives": "building on this",
+    "context": "承接前述分析",
+    "source_locations": [
+      "P0020"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "为此",
+    "recommended": "to this end",
+    "alternatives": "accordingly",
+    "context": "目的或措施承接",
+    "source_locations": [
+      "P0006",
+      "P0012"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "例如",
+    "recommended": "for example",
+    "alternatives": "for instance",
+    "context": "举例",
+    "source_locations": [
+      "P0029"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "其中",
+    "recommended": "where",
+    "alternatives": "among these; in which",
+    "context": "公式释义用 where；集合指代需区分",
+    "source_locations": [
+      "P0029",
+      "P0030",
+      "P0046",
+      "P0047",
+      "P0048",
+      "P0054",
+      "P0062",
+      "P0066",
+      "P0088",
+      "P0094",
+      "P0100",
+      "P0104",
+      "P0110",
+      "P0116",
+      "P0122",
+      "P0127",
+      "P0132",
+      "P0156",
+      "P0167",
+      "P0205",
+      "P0212",
+      "P0252",
+      "P0272",
+      "P0287",
+      "P0330"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "即",
+    "recommended": "that is",
+    "alternatives": "namely",
+    "context": "解释或定义",
+    "source_locations": [
+      "P0029",
+      "P0056",
+      "P0154",
+      "P0173",
+      "P0194"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "首先",
+    "recommended": "first",
+    "alternatives": "firstly",
+    "context": "步骤顺序",
+    "source_locations": [
+      "P0002"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "其次",
+    "recommended": "second",
+    "alternatives": "secondly",
+    "context": "步骤顺序",
+    "source_locations": [
+      "P0002"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "然后",
+    "recommended": "then",
+    "alternatives": "subsequently",
+    "context": "步骤顺序",
+    "source_locations": [
+      "P0002"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "最后",
+    "recommended": "finally",
+    "alternatives": "last",
+    "context": "步骤顺序",
+    "source_locations": [
+      "P0002"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "分别",
+    "recommended": "respectively",
+    "alternatives": "separately",
+    "context": "严格对应列举顺序",
+    "source_locations": [
+      "P0010",
+      "P0026",
+      "P0046",
+      "P0048",
+      "P0049",
+      "P0062",
+      "P0077",
+      "P0082",
+      "P0088",
+      "P0137",
+      "P0167",
+      "P0205",
+      "P0250",
+      "P0271",
+      "P0287",
+      "P0326",
+      "P0330",
+      "P0332"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "相较于",
+    "recommended": "compared with",
+    "alternatives": "relative to",
+    "context": "比较",
+    "source_locations": [
+      "P0002"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "相比",
+    "recommended": "compared with",
+    "alternatives": "relative to",
+    "context": "比较",
+    "source_locations": [
+      "P0048"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "对比",
+    "recommended": "comparing",
+    "alternatives": "in comparison with",
+    "context": "比较动作或条件",
+    "source_locations": [
+      "P0272",
+      "P0273",
+      "P0274"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "相对于",
+    "recommended": "relative to",
+    "alternatives": "compared with",
+    "context": "基线比较",
+    "source_locations": [
+      "P0320",
+      "P0337"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "虽然",
+    "recommended": "although",
+    "alternatives": "while",
+    "context": "让步，保留原句后续关系",
+    "source_locations": [
+      "P0313",
+      "P0339"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "当",
+    "recommended": "when",
+    "alternatives": "if",
+    "context": "明确时序用 when；条件语义才用 if",
+    "source_locations": [
+      "P0017",
+      "P0018",
+      "P0019",
+      "P0147",
+      "P0154",
+      "P0226",
+      "P0326"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "假设",
+    "recommended": "assume that",
+    "alternatives": "assuming that",
+    "context": "建模假设，不改为已验证事实",
+    "source_locations": [
+      "P0046",
+      "P0048",
+      "P0094"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "在满足",
+    "recommended": "subject to",
+    "alternatives": "provided that",
+    "context": "约束条件",
+    "source_locations": [
+      "P0154",
+      "P0167"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "同理",
+    "recommended": "similarly",
+    "alternatives": "by the same reasoning",
+    "context": "同类推导",
+    "source_locations": [
+      "P0201"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "接下来",
+    "recommended": "next",
+    "alternatives": "subsequently",
+    "context": "推导顺序",
+    "source_locations": [
+      "P0206"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "可见",
+    "recommended": "this indicates that",
+    "alternatives": "it follows that",
+    "context": "结论强度不得高于原文",
+    "source_locations": [
+      "P0320"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  },
+  {
+    "zh": "表明",
+    "recommended": "indicate",
+    "alternatives": "show",
+    "context": "按原文证据强度，非机械替换",
+    "source_locations": [
+      "P0301",
+      "P0330",
+      "P0337",
+      "P0344"
+    ],
+    "note": "按连接语义使用；字符串命中不代表每次均为连接词"
+  }
+]

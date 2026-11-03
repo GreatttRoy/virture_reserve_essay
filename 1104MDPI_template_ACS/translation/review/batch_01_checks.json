@@ -1,0 +1,193 @@
+{
+  "batch": "01",
+  "source_sentence_count": 51,
+  "translated_sentence_count": 51,
+  "heading_count": 8,
+  "missing_translations": [],
+  "extra_translations": [],
+  "abstract_word_count_regex": 200,
+  "exact_numeric_preservation": true,
+  "percentages": [
+    "5.02%",
+    "3.60%",
+    "89.73%",
+    "5.02%",
+    "3.60%",
+    "89.73%"
+  ],
+  "citation_keys": [
+    "ref01",
+    "ref02",
+    "ref03",
+    "ref04",
+    "ref05",
+    "ref06",
+    "ref07",
+    "ref08",
+    "ref09",
+    "ref10",
+    "ref11",
+    "ref12",
+    "ref13",
+    "ref14",
+    "ref15",
+    "ref16",
+    "ref17",
+    "ref18",
+    "ref19",
+    "ref20",
+    "ref21",
+    "ref22",
+    "ref23",
+    "ref24"
+  ],
+  "missing_bib_keys": [],
+  "unused_bib_keys": [],
+  "bbl_number_order_matches_original": true,
+  "latex_environment_braces_checks": "passed",
+  "source_integrity": "passed",
+  "user_controlled_term_checks": [
+    {
+      "id": "P0002-S01",
+      "zh": "可再生能源",
+      "expected": "renewable energy",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0002-S01",
+      "zh": "备用成本",
+      "expected": "reserve offer cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0002-S03",
+      "zh": "联合报价",
+      "expected": "joint bidding",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0002-S04",
+      "zh": "可再生能源",
+      "expected": "renewable energy",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0002-S05",
+      "zh": "备用成本",
+      "expected": "reserve offer cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0002-S05",
+      "zh": "联合出清成本",
+      "expected": "joint clearing cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0005-S01",
+      "zh": "新能源",
+      "expected": "renewable energy",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0005-S01",
+      "zh": "可再生能源",
+      "expected": "renewable energy",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0006-S02",
+      "zh": "任务转移",
+      "expected": "task migration",
+      "passed": true,
+      "match": "grammatical_verb_form"
+    },
+    {
+      "id": "P0017-S02",
+      "zh": "任务转移",
+      "expected": "task migration",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0018-S01",
+      "zh": "联合报价",
+      "expected": "joint bidding",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0019-S01",
+      "zh": "联合报价",
+      "expected": "joint bidding",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0019-S03",
+      "zh": "任务转移",
+      "expected": "task migration",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0019-S04",
+      "zh": "联合报价",
+      "expected": "joint bidding",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0020-S03",
+      "zh": "联合报价",
+      "expected": "joint bidding",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0025-S01",
+      "zh": "备用成本",
+      "expected": "reserve offer cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0026-S01",
+      "zh": "可再生能源",
+      "expected": "renewable energy",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0026-S02",
+      "zh": "备用成本",
+      "expected": "reserve offer cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    },
+    {
+      "id": "P0026-S02",
+      "zh": "联合出清成本",
+      "expected": "joint clearing cost",
+      "passed": true,
+      "match": "preferred_phrase"
+    }
+  ],
+  "later_chapters_untranslated": true,
+  "pdf_page_count": 5,
+  "all_51_sentences_present_in_pdf": true,
+  "latex_warnings": [],
+  "template_example_doi_suppressed": true,
+  "visual_inspection": "all_5_updated_pages_inspected",
+  "pdf_sha256": "de6b219d78767e50caf38022ce39cfb87825d3becf306700ff002350b579a2f4",
+  "frontmatter_title_matches_user": true,
+  "frontmatter_keywords_matched": 6
+}

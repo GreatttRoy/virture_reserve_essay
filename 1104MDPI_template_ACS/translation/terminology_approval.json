@@ -1,0 +1,164 @@
+{
+  "status": "approved",
+  "approval_source": "User confirmation in conversation on 2026-11-04",
+  "user_message": "YES，新能源用renewable energy，联合报价用joint bidding，中标用awarded capacity；Q1采纳建议，Q2采纳，Q3采纳；Q4采纳；Q5task migration；Q6renewable energy；Q7forecast error / forecast deviation分别翻译；Q8-Q11采纳",
+  "all_terms_approved": true,
+  "connectors_approved": true,
+  "overrides": {
+    "新能源": {
+      "en_preferred": "renewable energy",
+      "en_alternatives": "—",
+      "note": "用户确认：风光语境统一 renewable energy"
+    },
+    "联合报价": {
+      "en_preferred": "joint bidding",
+      "en_alternatives": "—",
+      "note": "用户指定；全文固定 joint bidding"
+    },
+    "中标容量": {
+      "en_preferred": "awarded capacity",
+      "en_alternatives": "—",
+      "note": "用户指定；中标容量固定 awarded capacity"
+    },
+    "中标量": {
+      "en_preferred": "awarded capacity",
+      "en_alternatives": "—",
+      "note": "用户指定中标用 awarded capacity；能量语境须保留原量纲，不把能量改为容量"
+    },
+    "任务转移": {
+      "en_preferred": "task migration",
+      "en_alternatives": "—",
+      "note": "Q5用户指定 task migration"
+    },
+    "虚拟负荷备用": {
+      "en_preferred": "virtual reserve",
+      "en_alternatives": "—",
+      "note": "Q2通过：与本文虚拟备用同一产品时归并"
+    },
+    "净收益": {
+      "en_preferred": "net profit",
+      "en_alternatives": "—",
+      "note": "Q3通过：限同一DCO扣减公式下的指标；不合并总收入"
+    },
+    "需求侧响应": {
+      "en_preferred": "demand response (DR)",
+      "en_alternatives": "—",
+      "note": "Q4通过：统一需求响应"
+    },
+    "收益分摊": {
+      "en_preferred": "revenue allocation",
+      "en_alternatives": "—",
+      "note": "Q8通过：同一收入分配机制统一；成本分摊仍用 cost allocation"
+    },
+    "收益分配": {
+      "en_preferred": "revenue allocation",
+      "en_alternatives": "—",
+      "note": "Q8通过：与同机制的收益分摊统一，保持收入/利润区别"
+    },
+    "智算任务": {
+      "en_preferred": "AI computing task",
+      "en_alternatives": "—",
+      "note": "Q10通过；其他计算任务仍用 computational task"
+    },
+    "预测误差": {
+      "en_preferred": "forecast error",
+      "en_alternatives": "—",
+      "note": "Q7用户指定：与 forecast deviation 分别翻译"
+    },
+    "预测偏差": {
+      "en_preferred": "forecast deviation",
+      "en_alternatives": "—",
+      "note": "Q7用户指定：与 forecast error 分别翻译"
+    },
+    "可再生能源": {
+      "en_preferred": "renewable energy",
+      "en_alternatives": "—",
+      "note": "与用户确认的新能源译法一致"
+    },
+    "负荷备用": {
+      "en_preferred": "load reserve",
+      "en_alternatives": "—",
+      "note": "Q11通过：保留原文方向和产品边界"
+    },
+    "备用机组成本": {
+      "en_preferred": "reserve generating unit cost",
+      "en_alternatives": "—",
+      "note": "Q9通过：CRVRC支付成本，暂不与市场备用报价成本归并"
+    }
+  },
+  "decisions": {
+    "Q1": "采纳；明确为联合电能量与备用目标的成本变体统一为 joint clearing cost",
+    "Q2": "采纳；本文同一产品统一 virtual reserve",
+    "Q3": "采纳；同一DCO扣减公式下统一 net profit，不改总收入",
+    "Q4": "采纳；统一 demand response",
+    "Q5": "用户指定 task migration",
+    "Q6": "用户指定 renewable energy",
+    "Q7": "forecast error / forecast deviation 分别翻译",
+    "Q8": "采纳；同一收入机制统一 revenue allocation，成本分摊保留",
+    "Q9": "采纳；备用机组支付成本与报价目标成本不误合并；采购成本按实际含义保留",
+    "Q10": "采纳；智算任务 AI computing task，其他计算任务不扩大为AI负载",
+    "Q11": "采纳；load reserve 保留方向和产品边界"
+  },
+  "normalization_rules": [
+    {
+      "variants": [
+        "源侧",
+        "源端",
+        "迁出侧",
+        "迁出端"
+      ],
+      "canonical_zh": "任务迁出侧",
+      "en": "task-exporting side",
+      "condition": "仅任务迁移角色；不替换资源侧等无关表达"
+    },
+    {
+      "variants": [
+        "目标侧",
+        "目的端",
+        "迁入侧",
+        "迁入端"
+      ],
+      "canonical_zh": "任务迁入侧",
+      "en": "task-importing side",
+      "condition": "仅任务迁移角色"
+    },
+    {
+      "variants": [
+        "系统调度成本",
+        "联合调度成本",
+        "系统出清成本",
+        "全系统出清成本",
+        "出清成本合计"
+      ],
+      "canonical_zh": "联合出清成本",
+      "en": "joint clearing cost",
+      "condition": "明确为联合电能量与备用目标"
+    },
+    {
+      "variants": [
+        "备用成本",
+        "备用采购费用"
+      ],
+      "canonical_zh": "备用报价成本",
+      "en": "reserve offer cost",
+      "condition": "按初始授权；不把备用机组支付成本或其余采购成本误合并"
+    },
+    {
+      "variants": [
+        "虚拟负荷备用"
+      ],
+      "canonical_zh": "虚拟备用",
+      "en": "virtual reserve",
+      "condition": "本文同一产品"
+    },
+    {
+      "variants": [
+        "净收益",
+        "总利润"
+      ],
+      "canonical_zh": "净利润",
+      "en": "net profit",
+      "condition": "同一DCO扣减公式下的指标；其他收益、总收入保持原义"
+    }
+  ]
+}

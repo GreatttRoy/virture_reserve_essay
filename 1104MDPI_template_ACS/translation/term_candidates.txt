@@ -1,0 +1,168 @@
+# 类别|中文|英文首选|英文备选|说明
+已确认|任务迁出侧|task-exporting side|—|已确认；源侧、源端、迁出侧按任务迁出侧统一
+已确认|任务迁入侧|task-importing side|—|已确认；目标侧、目的端、迁入侧按任务迁入侧统一
+已确认|联合出清成本|joint clearing cost|—|已确认；系统调度成本按联合出清成本统一
+已确认|备用报价成本|reserve offer cost|—|已确认；备用成本、备用采购费用按备用报价成本统一
+数据中心|数据中心|data center|—|美式拼写全文一致
+数据中心|数据中心运营商|data center operator (DCO)|—|首次展开，后续用 DCO
+数据中心|数据中心集群|data center cluster|—|不与单个数据中心归并
+数据中心|计算任务|computational task|computing task|任务作为可计量对象
+数据中心|智算任务|AI computing task|intelligent computing task|待确认；不推定所有计算任务均为 AI 任务
+数据中心|计算密集型任务|compute-intensive task|computation-intensive task|保持任务类型限定
+数据中心|可中断计算任务|interruptible computational task|—|保留可中断性限定
+数据中心|非实时计算任务|non-real-time computational task|—|不等同于所有离线负载
+数据中心|离线批处理|offline batch processing|—|例示任务类别
+数据中心|独立科学计算|independent scientific computing|—|原文例示
+数据中心|在线负载|online workload|—|计算负载；不译作电力负荷
+数据中心|离线负载|offline workload|—|计算负载；不译作电力负荷
+数据中心|交互型工作负荷|interactive workload|—|保留任务类别
+数据中心|批处理任务|batch task|batch-processing task|不主动与离线负载归并
+数据中心|工作负荷|workload|—|与电力负荷 load 区分
+数据中心|任务调度|task scheduling|—|不主动替换原文的负荷调度
+数据中心|任务迁移|task migration|—|与任务分配、任务推迟执行区分
+数据中心|任务转移|task transfer|—|暂不与任务迁移归并，见待确认项
+数据中心|负荷转移|load shifting|load transfer|关注电力负荷变化；保留原文语境
+数据中心|空间可转移负荷|spatially transferable load|—|本文核心用语
+数据中心|时空调度|spatiotemporal scheduling|—|全文保持拼写一致
+数据中心|时空迁移|spatiotemporal migration|—|不与纯空间迁移归并
+数据中心|空间灵活性|spatial flexibility|—|空间分布调节
+数据中心|时间灵活性|temporal flexibility|—|时间维度调节
+数据中心|任务队列|task queue|—|队列存量，不是速率
+数据中心|任务到达量|task arrivals|task arrival quantity|根据句法保留量的含义
+数据中心|任务到达曲线|task arrival profile|—|不改变原有曲线数据
+数据中心|任务处理速率|task processing rate|—|与处理任务量区分
+数据中心|任务迁移速率|task migration rate|—|与迁移任务量区分
+数据中心|任务迁移量|task migration quantity|amount of migrated tasks|按原文单位，不改成速率
+数据中心|处理能力|processing capacity|—|保留服务器或数据中心的限定
+数据中心|截止时间|deadline|—|任务完成截止要求
+数据中心|共同截止时间|common deadline|—|不删除共同这一限定
+数据中心|迁移完成时间|migration completion time|—|与传输时延区分
+数据中心|传输时延|transmission delay|—|与传播时延区分
+数据中心|传播时延|propagation delay|—|与传输时延区分
+数据中心|传输带宽|transmission bandwidth|—|保留原文 GB/h 单位
+数据中心|带宽上限|bandwidth limit|—|不改写为报量上限
+数据中心|检查点保存|checkpoint saving|checkpointing|保留保存与恢复流程
+数据中心|服务质量|quality of service (QoS)|—|首次展开
+数据中心|任务级可分割性|task-level divisibility|—|不扩大为任意细粒度切分
+数据中心|在途|in transit|—|迁移过程状态
+数据中心|等效任务|equivalent task|—|与真实任务计数区分
+数据中心|功耗系数|power consumption coefficient|—|不同系数单位分别列出
+数据中心|额外功耗|additional power consumption|—|功率量，不能与能耗混用
+数据中心|迁移能耗|migration energy consumption|—|能量量，与迁移功率区分
+数据中心|净负荷下降|net load reduction|—|与净功率下降区分计量语境
+数据中心|负荷削减|load reduction|—|保留净削减或总削减限定
+数据中心|新增负荷|additional load|—|任务迁入侧增载
+电网与备用|电力系统|power system|—|—
+电网与备用|可再生能源|renewable energy|—|不将新能源所有出现处自动替换
+电网与备用|新能源|new energy|renewable energy|待确认；依原文风光语境判断是否统一为 renewable energy
+电网与备用|发电资源|generation resources|—|—
+电网与备用|火电机组|thermal generating unit|thermal power unit|不无依据改成燃煤机组
+电网与备用|配套机组|supporting generating unit|paired generating unit|暂与常规机组区分
+电网与备用|备用机组运营商|reserve generating unit operator|—|保留原文 GO-j 标记
+电网与备用|常规机组|conventional generating unit|—|—
+电网与备用|虚拟备用|virtual reserve|—|暂不归并虚拟负荷备用，见待确认项
+电网与备用|虚拟负荷备用|virtual load reserve|—|原稿两种产品名称并存，待确认是否归并
+电网与备用|跨区域虚拟备用联合体|Cross-Regional Virtual Reserve Consortium (CRVRC)|—|原稿已给出英文名称；保留缩写
+电网与备用|跨区域虚拟备用服务|cross-regional virtual reserve service|—|—
+电网与备用|辅助服务|ancillary service|—|按句法调整单复数
+电网与备用|备用容量|reserve capacity|—|—
+电网与备用|可用备用容量|available reserve capacity|—|不等同于中标容量
+电网与备用|正备用|upward reserve|positive reserve|与负备用成对使用
+电网与备用|负备用|downward reserve|negative reserve|与正备用成对使用
+电网与备用|上调备用|upward reserve|—|方向明确；不扩展服务种类
+电网与备用|负荷备用|load reserve|—|保留原文限定，待确认是否改用统一产品称谓
+电网与备用|备用需求|reserve requirement|reserve demand|约束中的需求优先 requirement
+电网与备用|备用调用|reserve activation|reserve deployment|不混同备用容量中标
+电网与备用|发电备用|generation reserve|—|—
+电网与备用|需求响应|demand response (DR)|—|首次展开；需求侧响应是否统一中文另行确认
+电网与备用|需求侧响应|demand-side response|demand response|暂保留中文变体，见待确认项
+电网与备用|自动发电控制|automatic generation control (AGC)|—|原稿已给出英文全称
+电网与备用|联络线|tie line|—|形容词位置可写 tie-line
+电网与备用|断面|transmission interface|—|电网断面，不按几何截面翻译
+电网与备用|潮流|power flow|—|—
+电网与备用|输电阻塞|transmission congestion|—|与一般网络阻塞语境衔接
+电网与备用|传输裕度|transmission margin|—|—
+电网与备用|输电容量|transmission capacity|—|—
+电网与备用|出力裕度|generation headroom|output headroom|—
+电网与备用|爬坡能力|ramping capability|—|—
+电网与备用|爬坡限值|ramping limit|—|按原文上、下方向限定
+电网与备用|网络安全约束|network security constraint|—|—
+电网与备用|功率平衡|power balance|—|—
+电网与备用|转移分布因子|power transfer distribution factor (PTDF)|—|保留原有符号及线路/节点索引
+电网与备用|有功功率|active power|—|—
+电网与备用|激活时间|activation time|—|起点为指令下达
+电网与备用|响应速度|response rate|response speed|该表以 MW/min 衡量，选 rate
+电网与备用|持续时间|sustained delivery duration|duration|服务交付语境；不等同于激活时间
+电网与备用|恢复时间|recovery time|—|—
+电网与备用|基线|baseline|—|不替换原文调度基点
+电网与备用|关口|metering boundary|—|计量语境
+电网与备用|调度基点|dispatch setpoint|dispatch base point|—
+电网与备用|负荷回补|load rebound|—|—
+市场交易与成本|报量报价|capacity and price offer submission|quantity-price offer submission|备用报量语境；电能量报量按原文能量或功率维度处理
+市场交易与成本|联合报价|joint offer|joint bidding|供给侧优先 offer，不主动改动已有引用标题
+市场交易与成本|联合报量报价|joint capacity and price offer submission|—|—
+市场交易与成本|阶梯报价|stepwise offer|block offer|不改变档位定义
+市场交易与成本|阶梯定价|stepwise pricing|—|与出清定价区分
+市场交易与成本|量价曲线|capacity–price curve|quantity–price curve|备用容量语境；保持原文累计/增量区别
+市场交易与成本|报量档位|capacity offer block|—|保留各档容量宽度
+市场交易与成本|报量上限|offered capacity limit|—|—
+市场交易与成本|申报容量|offered capacity|—|不等同于可用容量或中标容量
+市场交易与成本|中标容量|awarded capacity|cleared capacity|与申报容量区分
+市场交易与成本|中标量|awarded quantity|—|电能量与备用分别保留量纲
+市场交易与成本|联合出清|joint clearing|—|—
+市场交易与成本|电能量与备用联合优化|joint optimization of energy and reserve|—|不将出清与优化所有语境强制归并
+市场交易与成本|电能量成本|energy cost|—|不混同按市场价格支付的购电费用
+市场交易与成本|迁移成本|migration cost|—|保留原文增量基线
+市场交易与成本|机会成本|opportunity cost|—|对应被拒绝任务的利润损失
+市场交易与成本|风险成本|risk cost|—|对应逾期未完成任务的 CVaR 增量
+市场交易与成本|备用机组成本|reserve generating unit cost|—|联合体支付成本，暂不与市场备用报价成本归并
+市场交易与成本|申报成本|offered cost|—|按申报报价计算的成本
+市场交易与成本|边际成本|marginal cost|—|—
+市场交易与成本|单位边际成本|unit marginal cost|—|保留原文单位含义
+市场交易与成本|节点电价|locational electricity price|nodal electricity price|明确为边际价格时用 locational marginal price
+市场交易与成本|边际电能量价格|marginal energy price|—|节点语境保留 locational 限定
+市场交易与成本|备用边际价格|marginal reserve price|—|正负方向分别保留
+市场交易与成本|备用出清价格|reserve clearing price|—|—
+市场交易与成本|结算收入|settlement revenue|—|—
+市场交易与成本|分成收入|revenue share|—|不自动等同于利润
+市场交易与成本|收益分配|revenue allocation|benefit allocation|本机制分配市场收入，注意具体句义
+市场交易与成本|收益分摊|revenue sharing|—|暂不与收益分配统一中文，待确认
+市场交易与成本|成本分摊|cost allocation|cost sharing|不与收入分配归并
+市场交易与成本|净利润|net profit|—|固定扣减项，按原文公式
+市场交易与成本|净收益|net income|net benefit|暂不与净利润归并，待确认
+市场交易与成本|经济激励|economic incentive|—|—
+市场交易与成本|市场效率|market efficiency|—|保持原文定义和证据强度
+市场交易与成本|资源配置效率|resource allocation efficiency|allocative efficiency|—
+市场交易与成本|出清经济性|clearing cost performance|economic performance of market clearing|不擅自强化为社会福利结论
+市场交易与成本|市场力|market power|—|—
+市场交易与成本|策略性申报|strategic offer submission|—|包含报价与容量申报
+市场交易与成本|策略性报价|strategic pricing|strategic offering|不与所有申报行为归并
+市场交易与成本|市场准入|market eligibility|market access|本稿涉及技术条件核验
+市场交易与成本|联合性能测试|joint performance test|—|—
+市场交易与成本|容量匹配|capacity matching|—|—
+市场交易与成本|Aumann–Shapley|Aumann–Shapley (A–S)|—|原稿已有专名；保留其简化特例限定
+不确定性与求解算法|不确定性|uncertainty|—|—
+不确定性与求解算法|预测误差|forecast error|prediction error|不自动与偏差统一中文
+不确定性与求解算法|预测偏差|forecast deviation|forecast error|暂保留中文变体，待确认
+不确定性与求解算法|正态分布|normal distribution|Gaussian distribution|不改变抽样假设
+不确定性与求解算法|随机样本|random sample|—|与名义样本区分
+不确定性与求解算法|名义样本|nominal sample|—|原稿编号 e=0
+不确定性与求解算法|置信度|confidence level|—|原文 θ 与算法 θ 重用，保留并提示
+不确定性与求解算法|条件风险价值|conditional value at risk (CVaR)|—|首次展开
+不确定性与求解算法|标准差|standard deviation|—|—
+不确定性与求解算法|鲁棒优化|robust optimization|—|—
+不确定性与求解算法|鲁棒转换|robust reformulation|robust transformation|—
+不确定性与求解算法|仿射控制策略|affine control policy|affine control strategy|—
+不确定性与求解算法|参与调整系数|participation factor|—|保留机组索引和方向
+不确定性与求解算法|不确定集合|uncertainty set|—|不引入新的集合形状
+不确定性与求解算法|辅助变量|auxiliary variable|—|—
+不确定性与求解算法|拉格朗日乘子|Lagrange multiplier|—|保留原稿符号及符号约定，疑点另列
+不确定性与求解算法|Benders分解算法|Benders decomposition algorithm|—|不补写原文没有的算法改进
+不确定性与求解算法|主问题|master problem (MP)|—|—
+不确定性与求解算法|子问题|subproblem (SP)|—|—
+不确定性与求解算法|对偶变换|dual transformation|dualization|—
+不确定性与求解算法|线性规划|linear programming|—|—
+不确定性与求解算法|收敛容差|convergence tolerance|—|不补设原稿未给定的数值
+不确定性与求解算法|上下界间隙|upper–lower bound gap|optimality gap|不推定相对或绝对间隙
+不确定性与求解算法|敏感性分析|sensitivity analysis|—|不添加新仿真
+不确定性与求解算法|机组可用性|generating unit availability|—|—

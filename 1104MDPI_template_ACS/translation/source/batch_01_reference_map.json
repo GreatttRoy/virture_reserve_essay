@@ -1,0 +1,388 @@
+[
+  {
+    "source_number": 1,
+    "source_locator": "P0352",
+    "key": "ref01",
+    "original_entry": "[1] Holttinen, H.; Milligan, M.; Ela, E.; Menemenlis, N.; Dobschinski, J.; Rawn, B.; Bessa, R.J.; Flynn, D.; Gómez-Lázaro, E.; Detlefsen, N. Methodologies to Determine Operating Reserves Due to Increased Wind Power. IEEE Trans. Sustain. Energy 2012, 3, 713–723. https://doi.org/10.1109/TSTE.2012.2208207.",
+    "fields": {
+      "author": "Holttinen, H. and Milligan, M. and Ela, E. and Menemenlis, N. and Dobschinski, J. and Rawn, B. and Bessa, R. J. and Flynn, D. and Gómez-Lázaro, E. and Detlefsen, N.",
+      "title": "{Methodologies to Determine Operating Reserves Due to Increased Wind Power}",
+      "journal": "IEEE Trans. Sustain. Energy",
+      "year": "2012",
+      "volume": "3",
+      "pages": "713--723",
+      "doi": "10.1109/TSTE.2012.2208207"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 2,
+    "source_locator": "P0353",
+    "key": "ref02",
+    "original_entry": "[2] Lechl, M.; Fürmann, T.; de Meer, H.; Weidlich, A. A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy. Renew. Sustain. Energy Rev. 2023, 184, 113570. https://doi.org/10.1016/j.rser.2023.113570.",
+    "fields": {
+      "author": "Lechl, M. and Fürmann, T. and de Meer, H. and Weidlich, A.",
+      "title": "{A Review of Models for Energy System Flexibility Requirements and Potentials Using the New FLEXBLOX Taxonomy}",
+      "journal": "Renew. Sustain. Energy Rev.",
+      "year": "2023",
+      "volume": "184",
+      "pages": "113570",
+      "doi": "10.1016/j.rser.2023.113570"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 3,
+    "source_locator": "P0354",
+    "key": "ref03",
+    "original_entry": "[3] Gulotta, F.; Daccò, E.; Bosisio, A.; Falabretti, D. Opening of Ancillary Service Markets to Distributed Energy Resources: A Review. Energies 2023, 16, 2814. https://doi.org/10.3390/en16062814.",
+    "fields": {
+      "author": "Gulotta, F. and Daccò, E. and Bosisio, A. and Falabretti, D.",
+      "title": "{Opening of Ancillary Service Markets to Distributed Energy Resources: A Review}",
+      "journal": "Energies",
+      "year": "2023",
+      "volume": "16",
+      "pages": "2814",
+      "doi": "10.3390/en16062814"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 4,
+    "source_locator": "P0355",
+    "key": "ref04",
+    "original_entry": "[4] Aikema, D.; Simmonds, R.; Zareipour, H. Delivering Ancillary Services with Data Centres. Sustain. Comput. Inform. Syst. 2013, 3, 172–182. https://doi.org/10.1016/j.suscom.2013.01.012.",
+    "fields": {
+      "author": "Aikema, D. and Simmonds, R. and Zareipour, H.",
+      "title": "{Delivering Ancillary Services with Data Centres}",
+      "journal": "Sustain. Comput. Inform. Syst.",
+      "year": "2013",
+      "volume": "3",
+      "pages": "172--182",
+      "doi": "10.1016/j.suscom.2013.01.012"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 5,
+    "source_locator": "P0356",
+    "key": "ref05",
+    "original_entry": "[5] Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D. Frequency Regulation Service Provision in Data Center with Computational Flexibility. Appl. Energy 2019, 251, 113304. https://doi.org/10.1016/j.apenergy.2019.05.107.",
+    "fields": {
+      "author": "Wang, W. and Abdolrashidi, A. and Yu, N. and Wong, D.",
+      "title": "{Frequency Regulation Service Provision in Data Center with Computational Flexibility}",
+      "journal": "Appl. Energy",
+      "year": "2019",
+      "volume": "251",
+      "pages": "113304",
+      "doi": "10.1016/j.apenergy.2019.05.107"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 6,
+    "source_locator": "P0357",
+    "key": "ref06",
+    "original_entry": "[6] Fu, Y.; Han, X.; Baker, K.; Zuo, W. Assessments of Data Centers for Provision of Frequency Regulation. Appl. Energy 2020, 277, 115621. https://doi.org/10.1016/j.apenergy.2020.115621.",
+    "fields": {
+      "author": "Fu, Y. and Han, X. and Baker, K. and Zuo, W.",
+      "title": "{Assessments of Data Centers for Provision of Frequency Regulation}",
+      "journal": "Appl. Energy",
+      "year": "2020",
+      "volume": "277",
+      "pages": "115621",
+      "doi": "10.1016/j.apenergy.2020.115621"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 7,
+    "source_locator": "P0358",
+    "key": "ref07",
+    "original_entry": "[7] Senga, J.R.L.; Wang, S.; Knittel, C.R. Flexible Data Centers Reduce Power System Costs but Can Increase Emissions. iScience 2026, 29, 116497. https://doi.org/10.1016/j.isci.2026.116497.",
+    "fields": {
+      "author": "Senga, J. R. L. and Wang, S. and Knittel, C. R.",
+      "title": "{Flexible Data Centers Reduce Power System Costs but Can Increase Emissions}",
+      "journal": "iScience",
+      "year": "2026",
+      "volume": "29",
+      "pages": "116497",
+      "doi": "10.1016/j.isci.2026.116497"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 8,
+    "source_locator": "P0359",
+    "key": "ref08",
+    "original_entry": "[8] Yang, T.; Jiang, H.; Hou, Y.; Geng, Y. Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration. IEEE Trans. Cloud Comput. 2023, 11, 1078–1090. https://doi.org/10.1109/TCC.2021.3130644.",
+    "fields": {
+      "author": "Yang, T. and Jiang, H. and Hou, Y. and Geng, Y.",
+      "title": "{Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task Migration}",
+      "journal": "IEEE Trans. Cloud Comput.",
+      "year": "2023",
+      "volume": "11",
+      "pages": "1078--1090",
+      "doi": "10.1109/TCC.2021.3130644"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 9,
+    "source_locator": "P0360",
+    "key": "ref09",
+    "original_entry": "[9] Lindberg, J.; Lesieutre, B.C.; Roald, L.A. Using Geographic Load Shifting to Reduce Carbon Emissions. Electr. Power Syst. Res. 2022, 212, 108586. https://doi.org/10.1016/j.epsr.2022.108586.",
+    "fields": {
+      "author": "Lindberg, J. and Lesieutre, B. C. and Roald, L. A.",
+      "title": "{Using Geographic Load Shifting to Reduce Carbon Emissions}",
+      "journal": "Electr. Power Syst. Res.",
+      "year": "2022",
+      "volume": "212",
+      "pages": "108586",
+      "doi": "10.1016/j.epsr.2022.108586"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 10,
+    "source_locator": "P0361",
+    "key": "ref10",
+    "original_entry": "[10] Zhu, L.; Wu, S.; Liu, H.; Wang, Q.; Tang, Y. Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application. Front. Energy Res. 2023, 11, 1289275. https://doi.org/10.3389/fenrg.2023.1289275.",
+    "fields": {
+      "author": "Zhu, L. and Wu, S. and Liu, H. and Wang, Q. and Tang, Y.",
+      "title": "{Spatio-Temporal Load Migration Potential of Data Centers: Evaluation and Application}",
+      "journal": "Front. Energy Res.",
+      "year": "2023",
+      "volume": "11",
+      "pages": "1289275",
+      "doi": "10.3389/fenrg.2023.1289275"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 11,
+    "source_locator": "P0362",
+    "key": "ref11",
+    "original_entry": "[11] Hogade, N.; Pasricha, S.; Siegel, H.J. Energy and Network Aware Workload Management for Geographically Distributed Data Centers. IEEE Trans. Sustain. Comput. 2022, 7, 400–413. https://doi.org/10.1109/TSUSC.2021.3086087.",
+    "fields": {
+      "author": "Hogade, N. and Pasricha, S. and Siegel, H. J.",
+      "title": "{Energy and Network Aware Workload Management for Geographically Distributed Data Centers}",
+      "journal": "IEEE Trans. Sustain. Comput.",
+      "year": "2022",
+      "volume": "7",
+      "pages": "400--413",
+      "doi": "10.1109/TSUSC.2021.3086087"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 12,
+    "source_locator": "P0363",
+    "key": "ref12",
+    "original_entry": "[12] Wang, J.; Deng, H.; Liu, Y.; Guo, Z.; Wang, Y. Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting. Energy 2023, 267, 126585. https://doi.org/10.1016/j.energy.2022.126585.",
+    "fields": {
+      "author": "Wang, J. and Deng, H. and Liu, Y. and Guo, Z. and Wang, Y.",
+      "title": "{Coordinated Optimal Scheduling of Integrated Energy System for Data Center Based on Computing Load Shifting}",
+      "journal": "Energy",
+      "year": "2023",
+      "volume": "267",
+      "pages": "126585",
+      "doi": "10.1016/j.energy.2022.126585"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 13,
+    "source_locator": "P0364",
+    "key": "ref13",
+    "original_entry": "[13] Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q. Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs. Energy Rep. 2023, 9, 1149–1159. https://doi.org/10.1016/j.egyr.2023.04.139.",
+    "fields": {
+      "author": "Li, C. and Zheng, K. and Guo, H. and Cai, Y. and Chen, Q.",
+      "title": "{Intra-Day Optimal Power Flow Considering Flexible Workload Scheduling of IDCs}",
+      "journal": "Energy Rep.",
+      "year": "2023",
+      "volume": "9",
+      "pages": "1149--1159",
+      "doi": "10.1016/j.egyr.2023.04.139"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 14,
+    "source_locator": "P0365",
+    "key": "ref14",
+    "original_entry": "[14] Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C. Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation. IEEE Trans. Smart Grid 2026, 17, 1180–1193. https://doi.org/10.1109/TSG.2025.3623107.",
+    "fields": {
+      "author": "Han, J. and Du, E. and Du, B. and Li, Y. and Guo, J. and Zhang, N. and Kang, C.",
+      "title": "{Evaluating the Dispatchable Capacity of Cross-Regional Data Center Clusters Toward Power System Operation}",
+      "journal": "IEEE Trans. Smart Grid",
+      "year": "2026",
+      "volume": "17",
+      "pages": "1180--1193",
+      "doi": "10.1109/TSG.2025.3623107"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 15,
+    "source_locator": "P0366",
+    "key": "ref15",
+    "original_entry": "[15] Wan, T.; Tao, Y.; Qiu, J.; Lai, S. Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response. Appl. Energy 2023, 329, 120305. https://doi.org/10.1016/j.apenergy.2022.120305.",
+    "fields": {
+      "author": "Wan, T. and Tao, Y. and Qiu, J. and Lai, S.",
+      "title": "{Internet Data Centers Participating in Electricity Network Transition Considering Carbon-Oriented Demand Response}",
+      "journal": "Appl. Energy",
+      "year": "2023",
+      "volume": "329",
+      "pages": "120305",
+      "doi": "10.1016/j.apenergy.2022.120305"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 16,
+    "source_locator": "P0367",
+    "key": "ref16",
+    "original_entry": "[16] Acun, F.; Paschalidis, I.C.; Coskun, A.K. Conductor: A Collaboration Framework for Multi-Data-Center Demand Response. In Proceedings of the 2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC), Austin, TX, USA, 2–3 November 2024; pp. 22–28. https://doi.org/10.1109/IGSC64514.2024.00013.",
+    "fields": {
+      "author": "Acun, F. and Paschalidis, I. C. and Coskun, A. K.",
+      "title": "{Conductor: A Collaboration Framework for Multi-Data-Center Demand Response}",
+      "year": "2024",
+      "booktitle": "2024 IEEE 15th International Green and Sustainable Computing Conference (IGSC)",
+      "address": "Austin, TX, USA",
+      "note": "2--3 November 2024",
+      "pages": "22--28",
+      "doi": "10.1109/IGSC64514.2024.00013"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 17,
+    "source_locator": "P0368",
+    "key": "ref17",
+    "original_entry": "[17] Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K. Data Center and Load Aggregator Coordination towards Electricity Demand Response. Sustain. Comput. Inform. Syst. 2024, 42, 100957. https://doi.org/10.1016/j.suscom.2024.100957.",
+    "fields": {
+      "author": "Zhang, Y. and Tsiligkaridis, A. and Paschalidis, I. C. and Coskun, A. K.",
+      "title": "{Data Center and Load Aggregator Coordination towards Electricity Demand Response}",
+      "journal": "Sustain. Comput. Inform. Syst.",
+      "year": "2024",
+      "volume": "42",
+      "pages": "100957",
+      "doi": "10.1016/j.suscom.2024.100957"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 18,
+    "source_locator": "P0369",
+    "key": "ref18",
+    "original_entry": "[18] Tsiligkaridis, A.; Andrianesis, P.; Coskun, A.K.; Caramanis, M.C.; Paschalidis, I.C. Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility. IEEE Trans. Sustain. Comput. 2025, 10, 768–783. https://doi.org/10.1109/TSUSC.2025.3538817.",
+    "fields": {
+      "author": "Tsiligkaridis, A. and Andrianesis, P. and Coskun, A. K. and Caramanis, M. C. and Paschalidis, I. C.",
+      "title": "{Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility}",
+      "journal": "IEEE Trans. Sustain. Comput.",
+      "year": "2025",
+      "volume": "10",
+      "pages": "768--783",
+      "doi": "10.1109/TSUSC.2025.3538817"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 19,
+    "source_locator": "P0370",
+    "key": "ref19",
+    "original_entry": "[19] Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.-T.; Nguyen, H.D. Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme. Sustain. Energy Grids Netw. 2023, 34, 101007. https://doi.org/10.1016/j.segan.2023.101007.",
+    "fields": {
+      "author": "Liu, Y. and Weng, Y. and Yang, R. and Tran, Q.-T. and Nguyen, H. D.",
+      "title": "{Gaussian Process-Based Bilevel Optimization with Critical Load Restoration for System Resilience Improvement through Data Centers-to-Grid Scheme}",
+      "journal": "Sustain. Energy Grids Netw.",
+      "year": "2023",
+      "volume": "34",
+      "pages": "101007",
+      "doi": "10.1016/j.segan.2023.101007"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 20,
+    "source_locator": "P0371",
+    "key": "ref20",
+    "original_entry": "[20] Brenner, A.; Roald, L.; Amin, S. Strategic Data Center Load Shifting: Implications for Market Efficiency and Transmission Value. In Proceedings of the 2026 IEEE Power & Energy Society General Meeting (PESGM), Montreal, QC, Canada, 19–23 July 2026; pp. 1–5. https://doi.org/10.1109/PESGM58988.2026.11693176.",
+    "fields": {
+      "author": "Brenner, A. and Roald, L. and Amin, S.",
+      "title": "{Strategic Data Center Load Shifting: Implications for Market Efficiency and Transmission Value}",
+      "year": "2026",
+      "booktitle": "2026 IEEE Power & Energy Society General Meeting (PESGM)",
+      "address": "Montreal, QC, Canada",
+      "note": "19--23 July 2026",
+      "pages": "1--5",
+      "doi": "10.1109/PESGM58988.2026.11693176"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 21,
+    "source_locator": "P0372",
+    "key": "ref21",
+    "original_entry": "[21] Mei, S.; Tan, Q.; Liu, Y.; Trivedi, A.; Srinivasan, D. Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction. Energy 2023, 284, 128592. https://doi.org/10.1016/j.energy.2023.128592.",
+    "fields": {
+      "author": "Mei, S. and Tan, Q. and Liu, Y. and Trivedi, A. and Srinivasan, D.",
+      "title": "{Optimal Bidding Strategy for Virtual Power Plant Participating in Combined Electricity and Ancillary Services Market Considering Dynamic Demand Response Price and Integrated Consumption Satisfaction}",
+      "journal": "Energy",
+      "year": "2023",
+      "volume": "284",
+      "pages": "128592",
+      "doi": "10.1016/j.energy.2023.128592"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 22,
+    "source_locator": "P0373",
+    "key": "ref22",
+    "original_entry": "[22] Wang, J.; Ilea, V.; Bovo, C.; Xie, N.; Wang, Y. Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework. Energy 2023, 278, 127903. https://doi.org/10.1016/j.energy.2023.127903.",
+    "fields": {
+      "author": "Wang, J. and Ilea, V. and Bovo, C. and Xie, N. and Wang, Y.",
+      "title": "{Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant Providing Energy and Reserve Services under a Holistic Market Framework}",
+      "journal": "Energy",
+      "year": "2023",
+      "volume": "278",
+      "pages": "127903",
+      "doi": "10.1016/j.energy.2023.127903"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 23,
+    "source_locator": "P0374",
+    "key": "ref23",
+    "original_entry": "[23] Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M. Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties. Int. J. Electr. Power Energy Syst. 2023, 151, 109101. https://doi.org/10.1016/j.ijepes.2023.109101.",
+    "fields": {
+      "author": "Li, Y. and Deng, Y. and Wang, Y. and Jiang, L. and Shahidehpour, M.",
+      "title": "{Robust Bidding Strategy for Multi-Energy Virtual Power Plant in Peak-Regulation Ancillary Service Market Considering Uncertainties}",
+      "journal": "Int. J. Electr. Power Energy Syst.",
+      "year": "2023",
+      "volume": "151",
+      "pages": "109101",
+      "doi": "10.1016/j.ijepes.2023.109101"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "source_number": 24,
+    "source_locator": "P0375",
+    "key": "ref24",
+    "original_entry": "[24] Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q. Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination. IEEE Trans. Netw. Sci. Eng. 2023, 10, 1766–1778. https://doi.org/10.1109/TNSE.2023.3234445.",
+    "fields": {
+      "author": "Wu, Z. and Chen, L. and Wang, J. and Zhou, M. and Li, G. and Xia, Q.",
+      "title": "{Incentivizing the Spatiotemporal Flexibility of Data Centers Toward Power System Coordination}",
+      "journal": "IEEE Trans. Netw. Sci. Eng.",
+      "year": "2023",
+      "volume": "10",
+      "pages": "1766--1778",
+      "doi": "10.1109/TNSE.2023.3234445"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  }
+]

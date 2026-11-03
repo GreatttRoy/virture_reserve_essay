@@ -1,0 +1,59 @@
+# 1104论文翻译与排版工作记录
+
+## 当前状态
+
+处理计划和 translate-journal 门禁2已通过，术语按用户修改锁定。摘要与第1章共51句正文已翻译、编译并校核；审阅稿为 `../manuscript.pdf`，共5页。当前等待本批用户审阅，第2—6章未开始翻译。
+
+首批为原稿已有摘要及第1章。题名和6项关键词已按用户随后提供的英文填入，来源记录见 `frontmatter.json`；关键词中的 joint pricing 保留用户原文，正文仍按已确认术语使用 joint bidding。此后逐章提交，每章经用户确认后继续。
+
+## 文件
+
+- `翻译对应表.md`：已确认的完整术语、承接词与归并决策；原门禁2审阅稿保存在 `review/gate2_submitted/`。
+- `terminology_approval.json`：用户本轮修改及Q1—Q11的逐项决策。
+- `terminology.json`、`connectors.json`：可检索的译法、全部原文命中位置及本地英文用例证据。
+- `source/中文原文索引.md`：原文段落和表格单元格的稳定定位。
+- `source/paragraphs.json`、`source/tables.json`：原文、样式、章节、单元格结构。
+- `source/document.xml`、`source/math_objects.json`：原始 Word 内容及366个数学对象的 OMML，供保真转换。
+- `alignment/sentences.json`：全文逐句对照记录；已填入首批59个单元（51句正文＋8个标题），后续章节英文栏仍空。
+- `alignment/摘要与第1章逐句对照.md`：本批全部中英对照。
+- `review/摘要与第1章校核报告.md`：本批完整性、术语、引用及5页PDF视觉校核结果。
+- `review/待确认问题.md`：术语以外的原稿问题，不自动修正。
+- `source/figure_assets.json`：复制图片的原路径、目标路径和哈希；所有图片的术语审查仍为 pending。
+- `review/自校核0至4.md`：当前阶段校核结果与指标。
+
+段落编号 `P0001` 起，与指定 Word 的393个正文段落顺序一致，空段也保留。表格编号 `T01` 起，单元格定位例如 `T01-R02C03-P01`。句子编号如 `P0005-S01`；以中文句号、问号、叹号断句，分号不拆句，数学对象用稳定占位符保留。数学对象编号 `M0001` 起，可回查 OMML。原文索引未进行术语归并。
+
+## 后续生成文件
+
+- `../manuscript.tex`：以 Definitions/mdpi 为类的 Energies 英文主文件，保留模板示例 `template.tex`。
+- `../sections/`：逐章译文；一次只推进获授权的批次。
+- `../appendices/`：文末符号和参数表；按三大类、四小类组织，符号重用按章节分别定义。
+- `alignment/`：每批可直接审阅的逐句中英对照。
+- `review/`：逐章完整性、术语、数值、引用及版式校核。
+
+模板已包含三线表及 tabularx 支持。12张表须逐张重建为可编辑表格；当前仅提取原始内容和结构，未宣称完成排版。
+
+## 可复现准备
+
+在项目根目录执行：
+
+```sh
+python 1104MDPI_template_ACS/translation/tools/prepare_source.py
+python 1104MDPI_template_ACS/translation/tools/build_terminology.py
+```
+
+准备脚本验证保护文件哈希，不覆盖已修订的图片；已有英文或非初始状态的逐句记录不会被清空。术语构建脚本不修改正文或对照记录；正式批准后修改术语必须经过版本复核。
+
+重建首批译文、编译及核对：
+
+```sh
+python 1104MDPI_template_ACS/translation/tools/build_batch_01.py
+cd 1104MDPI_template_ACS
+latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=build manuscript.tex
+cd ..
+python 1104MDPI_template_ACS/translation/tools/audit_batch_01.py
+```
+
+编译输出位于 `build/manuscript.pdf`；根目录 `manuscript.pdf` 是已校验的审阅副本。修改译文后须重新编译、执行核对并渲染全部页面检查，才更新审阅副本。PDF文本检查使用当前环境已有的PyMuPDF；LaTeX工程本身只依赖模板、章节文件及引用库。
+
+仅把本地文献的英文字符串命中视为英文用例，未据此声称已核验双语映射。引用库及旧稿仅作为术语辅助资料，不作为待翻译正文，不直接沿用旧稿的引用编号。

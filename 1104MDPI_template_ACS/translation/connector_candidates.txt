@@ -1,0 +1,41 @@
+# 中文|推荐|备选|适用语义
+因此|therefore|thus; consequently|因果结果
+所以|therefore|thus|因果结果
+由于|because|owing to|因果原因；按原句语序调整
+因而|thus|therefore|因果结果
+从而|thereby|thus|前述动作产生的结果
+然而|however|nevertheless|转折
+但是|however|but|转折
+但|but|however|句内或句间转折；不机械新增
+同时|at the same time|also; meanwhile|并列或同期，按原文含义选择
+与此同时|meanwhile|at the same time|并行发展
+此外|in addition|furthermore|递进补充
+进一步|further|additionally|递进
+不仅|not only|—|保留与后半句的逻辑对应
+还|also|in addition|补充；仅在承担连接作用时
+综上|taken together|in summary|前述研究归纳
+基于上述|based on the above|on this basis|承接前述条件
+在此基础上|on this basis|building on this|承接前述分析
+为此|to this end|accordingly|目的或措施承接
+例如|for example|for instance|举例
+其中|where|among these; in which|公式释义用 where；集合指代需区分
+即|that is|namely|解释或定义
+首先|first|firstly|步骤顺序
+其次|second|secondly|步骤顺序
+然后|then|subsequently|步骤顺序
+最后|finally|last|步骤顺序
+分别|respectively|separately|严格对应列举顺序
+相比于|compared with|relative to|比较
+相较于|compared with|relative to|比较
+相比|compared with|relative to|比较
+对比|comparing|in comparison with|比较动作或条件
+相对于|relative to|compared with|基线比较
+虽然|although|while|让步，保留原句后续关系
+当|when|if|明确时序用 when；条件语义才用 if
+如果|if|provided that|条件
+假设|assume that|assuming that|建模假设，不改为已验证事实
+在满足|subject to|provided that|约束条件
+同理|similarly|by the same reasoning|同类推导
+接下来|next|subsequently|推导顺序
+可见|this indicates that|it follows that|结论强度不得高于原文
+表明|indicate|show|按原文证据强度，非机械替换

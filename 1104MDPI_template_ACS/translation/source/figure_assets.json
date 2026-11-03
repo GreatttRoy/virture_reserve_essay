@@ -1,0 +1,284 @@
+[
+  {
+    "path": "figures/figure_01.png",
+    "original": "outputs/paper_figures/latex_hd/figure_01.png",
+    "sha256": "04a7865bd420818eb2b0cbff0dd666e94dfe3ae115275ef309e2c3812d311f8b",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_02.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_02.pdf",
+    "sha256": "b3e52cc1546c57ae859dfd5dccbf2e7caaadc281c39741714ef5448bd0edfa6b",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_02.png",
+    "original": "outputs/paper_figures/latex_hd/figure_02.png",
+    "sha256": "350232edff732ff882136d6197d4e545b8ea6d4ed3af156e327e1f1cf3f3a8f4",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_03.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_03.pdf",
+    "sha256": "59bb1aaf6999a2df1b66cece1bc49c2bf9695940aaf10ee99f11fb55b246b888",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_03.png",
+    "original": "outputs/paper_figures/latex_hd/figure_03.png",
+    "sha256": "0df0ea7f12d8739d26420988a2fd1620a5a9ee353d47612ec455ea9e4a059524",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_04.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_04.pdf",
+    "sha256": "eb864dfcbaa6b11e505ed5de5d6cc02bd017d8a14321bfbe08f81ba94f6a62f4",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_04.png",
+    "original": "outputs/paper_figures/latex_hd/figure_04.png",
+    "sha256": "836200cbc1d21f5059079e5c091ddca24d43ba8b0eef8d1605cf2ada1c8d5f75",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_05.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_05.pdf",
+    "sha256": "c851954d3ea08a58a180df88cf8b107579434c19ea51f917ac2d1be9838470ea",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_05.png",
+    "original": "outputs/paper_figures/latex_hd/figure_05.png",
+    "sha256": "179f3107a755eebc1af351cb14ef96087380b137065b7325bd12a15dd7b258b7",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_06.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_06.pdf",
+    "sha256": "4b282a15a3894df92f2dfb273e18e2977f63ae5d5a5479be88087f9f43bbf661",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_06.png",
+    "original": "outputs/paper_figures/latex_hd/figure_06.png",
+    "sha256": "b7ac3ad4b22224db0be22c8b8958e1053d4f3298c704a32c2121fe461799c6f6",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_07.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_07.pdf",
+    "sha256": "d29699c3f7775a917eb841b2c83b7fb6b688a3da48dc9f8ff3c4b35a521458e3",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_07.png",
+    "original": "outputs/paper_figures/latex_hd/figure_07.png",
+    "sha256": "23e4287d30016d0cb62bb729e7789c182a88ac39333e3bcb3a4b43bfd3b84cb0",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_08.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_08.pdf",
+    "sha256": "5653605c142ce0952669b04e280bbc397f3f59b987460014dbd453cb1cc15443",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_08.png",
+    "original": "outputs/paper_figures/latex_hd/figure_08.png",
+    "sha256": "c9b81098b2e8bb480b68528ff0e9730dd0c36cb76a4025d637a507fb7bf99430",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_09.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_09.pdf",
+    "sha256": "2731399b6b34c4f7e29d9b11bf9cc8d4c594bb4ce81a471d56670b6e0af540ff",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_09.png",
+    "original": "outputs/paper_figures/latex_hd/figure_09.png",
+    "sha256": "eb42dd61dd1884700f7f66410ecc083c1e09414c37b7efd1e82c5c23dae56b38",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_10.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_10.pdf",
+    "sha256": "26506225260ded92874348f09a432a8270d22682961a48c4199b8ef6dbc74e0f",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_10.png",
+    "original": "outputs/paper_figures/latex_hd/figure_10.png",
+    "sha256": "b040d328f4d7488294b5bef767e07af7c52c7efa89a465dfe56f372fe732fc85",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_11.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_11.pdf",
+    "sha256": "ba47209a63a216e303e778cfa2a729e2ad6ef28710526fe827ab098d8a559964",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_11.png",
+    "original": "outputs/paper_figures/latex_hd/figure_11.png",
+    "sha256": "2dc89f6453c49fecc6173dca3caf80006c5ffd138b862bde73034e6e386198ba",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_12.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_12.pdf",
+    "sha256": "2cdcfea52ac4504082c7ab9f8e1f47a174c8e248247dceb8322d97e0a20fbc7d",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_12.png",
+    "original": "outputs/paper_figures/latex_hd/figure_12.png",
+    "sha256": "29fa4c762b68b3199f680db4a390c6c6c9874e328c599815cf4c2626b1177cc5",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_13.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_13.pdf",
+    "sha256": "a6de397108049965ce1a51c6ab1761a891d9a0dd1f3cbc37b583eab8554b18a1",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_13.png",
+    "original": "outputs/paper_figures/latex_hd/figure_13.png",
+    "sha256": "3544aca0c7e75e8daf52b11d3596d7495f04a30b0c7b69720e1e5aec48890f84",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_14.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_14.pdf",
+    "sha256": "c33ed306c7f0cf0f3dbfaad7d5315a2400d98f070499b2b9052a7653742fec3c",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_14.png",
+    "original": "outputs/paper_figures/latex_hd/figure_14.png",
+    "sha256": "842ab7166a02b212deb8c806f9ed9ca7e75176984672bd568706f26e271d16ed",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_15.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_15.pdf",
+    "sha256": "bdeb46db429443dec0acf3a5a34278dad77e35bb469d3b6f6a099d1eaa6e102e",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_15.png",
+    "original": "outputs/paper_figures/latex_hd/figure_15.png",
+    "sha256": "3efa6cf8b2fd85128d67d7bb691d6bdc60bfbdcfc498e078181b66fd27ea6b04",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_16.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_16.pdf",
+    "sha256": "2115cc216937335cf0fa765c2466eb2330ebc8e795a1a07233cc22fe74e0c9ab",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_16.png",
+    "original": "outputs/paper_figures/latex_hd/figure_16.png",
+    "sha256": "d1c5e6649e95afd6b3ef1882ce0c41d14fc789522a967d06073386f8b27b992d",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_17.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_17.pdf",
+    "sha256": "e24ffb10e6dec6d36bb8c9405b4a76001cb04775b40482e42ef7adf8a846e5d6",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_17.png",
+    "original": "outputs/paper_figures/latex_hd/figure_17.png",
+    "sha256": "e20d441fb95d9034b13f1f8701f697f67a7bab262f2d887da5495b9ef73ef39c",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_18.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_18.pdf",
+    "sha256": "3415ab3fb608b34e6e65b91b9223208eb35dfd0be34a6aa1a83ae8c898844a1a",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_18.png",
+    "original": "outputs/paper_figures/latex_hd/figure_18.png",
+    "sha256": "f6c239059cc93117bf1caee70fb0c38afa2e32e9a4ee23cf5efb39cb48d0a7c4",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_19.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_19.pdf",
+    "sha256": "45695941e2438ba691e6953f3adba266a4e65121efe779bdc83e650203ddd4fd",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_19.png",
+    "original": "outputs/paper_figures/latex_hd/figure_19.png",
+    "sha256": "b46ceba299791d6bdc3ff47eb28cb1eb80ce4599b7dc3001cb46558385456cb0",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_20.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_20.pdf",
+    "sha256": "576e698a02ce48f338fb7c4592776fa430c0b444eafabba0107db0c1b6609eb0",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_20.png",
+    "original": "outputs/paper_figures/latex_hd/figure_20.png",
+    "sha256": "689d333eccbfe5097af10b2517905e17c2edb6ab1b102781affcd3170bd3b73e",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_21.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_21.pdf",
+    "sha256": "45aa3aed97945d59ec9b465e5c12dd298af5cc50644bce2fb3cf633b80f8a566",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_21.png",
+    "original": "outputs/paper_figures/latex_hd/figure_21.png",
+    "sha256": "a7d1bf24f6878931adbe70b3db8616a176a60a8c39f18633c47badf77201ece2",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_22.pdf",
+    "original": "outputs/paper_figures/latex_hd/figure_22.pdf",
+    "sha256": "ad7515cdaf63d9b49a66cd0773a4c3b4c4b9c1760382aca4bf546fcb9576d5d9",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/figure_22.png",
+    "original": "outputs/paper_figures/latex_hd/figure_22.png",
+    "sha256": "65b20427f809397fb605239fa82e6f8a29a085871533d1fc50fb7a6472098291",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/supplement_01.pdf",
+    "original": "outputs/paper_figures/latex_hd/supplement_01.pdf",
+    "sha256": "4f5c9f3e4b222f4e51568cbb920b9c673768836843e6a537e04395b5181d7f26",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/supplement_01.png",
+    "original": "outputs/paper_figures/latex_hd/supplement_01.png",
+    "sha256": "04a9a117453f227b0fdc88dfff36aa94900edd1085af0b9460026f6a863f271a",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/supplement_02.pdf",
+    "original": "outputs/paper_figures/latex_hd/supplement_02.pdf",
+    "sha256": "c0be231bc25ec49c82d9977f12cc127bb71e645cf3a6062535ab9619553f206e",
+    "terminology_review": "pending"
+  },
+  {
+    "path": "figures/supplement_02.png",
+    "original": "outputs/paper_figures/latex_hd/supplement_02.png",
+    "sha256": "20761c6d886e36877d7cfc0146e7ae025155e1096b38b1447dd61cb116d530c5",
+    "terminology_review": "pending"
+  }
+]

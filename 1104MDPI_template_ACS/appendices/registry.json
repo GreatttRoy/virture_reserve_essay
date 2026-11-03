@@ -1,0 +1,108 @@
+{
+  "status": "structure_prepared_entries_not_yet_verified",
+  "primary_groups": [
+    "集合与索引",
+    "参数",
+    "变量"
+  ],
+  "secondary_groups": [
+    "数据中心",
+    "电网与备用",
+    "市场交易与成本",
+    "不确定性与求解算法"
+  ],
+  "fields": [
+    "symbol_omml_or_latex",
+    "definition_en",
+    "unit",
+    "first_source_locator",
+    "chapter",
+    "conflicts"
+  ],
+  "groups": [
+    {
+      "primary": "集合与索引",
+      "secondary": "数据中心",
+      "entries": []
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "电网与备用",
+      "entries": []
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "市场交易与成本",
+      "entries": []
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "不确定性与求解算法",
+      "entries": []
+    },
+    {
+      "primary": "参数",
+      "secondary": "数据中心",
+      "entries": []
+    },
+    {
+      "primary": "参数",
+      "secondary": "电网与备用",
+      "entries": []
+    },
+    {
+      "primary": "参数",
+      "secondary": "市场交易与成本",
+      "entries": []
+    },
+    {
+      "primary": "参数",
+      "secondary": "不确定性与求解算法",
+      "entries": []
+    },
+    {
+      "primary": "变量",
+      "secondary": "数据中心",
+      "entries": []
+    },
+    {
+      "primary": "变量",
+      "secondary": "电网与备用",
+      "entries": []
+    },
+    {
+      "primary": "变量",
+      "secondary": "市场交易与成本",
+      "entries": []
+    },
+    {
+      "primary": "变量",
+      "secondary": "不确定性与求解算法",
+      "entries": []
+    }
+  ],
+  "raw_math_inventory": "../translation/source/math_objects.json",
+  "raw_parameter_tables": [
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T08",
+    "T09",
+    "T10",
+    "T11"
+  ],
+  "raw_table_inventory": "../translation/source/tables.json",
+  "note": "仅准备分类结构；符号定义、单位、取值及重名问题须随逐章翻译人工核验，不把数学文本拼接结果当作 LaTeX。",
+  "reviewed_batches": {
+    "batch_01": {
+      "chapters": [
+        "front",
+        "1"
+      ],
+      "math_symbols": 0,
+      "numeric_parameter_tables": 0,
+      "status": "no_entries_required"
+    }
+  }
+}

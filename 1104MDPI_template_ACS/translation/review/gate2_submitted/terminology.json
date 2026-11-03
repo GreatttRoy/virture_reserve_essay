@@ -1,0 +1,3417 @@
+[
+  {
+    "id": "TERM-001",
+    "category": "已确认",
+    "zh": "任务迁出侧",
+    "en_preferred": "task-exporting side",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0011",
+      "P0015",
+      "P0019",
+      "P0024",
+      "P0071",
+      "P0079",
+      "P0080",
+      "P0081",
+      "P0082",
+      "P0083",
+      "P0124",
+      "P0147",
+      "P0254",
+      "P0319",
+      "P0320"
+    ],
+    "origin": "用户已确认",
+    "local_english_evidence": [],
+    "note": "已确认；源侧、源端、迁出侧按任务迁出侧统一",
+    "status": "approved"
+  },
+  {
+    "id": "TERM-002",
+    "category": "已确认",
+    "zh": "任务迁入侧",
+    "en_preferred": "task-importing side",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0015",
+      "P0019",
+      "P0020",
+      "P0024",
+      "P0071",
+      "P0079",
+      "P0082",
+      "P0091",
+      "T02-R04C02-P01",
+      "P0153",
+      "P0254",
+      "P0320"
+    ],
+    "origin": "用户已确认",
+    "local_english_evidence": [],
+    "note": "已确认；目标侧、目的端、迁入侧按任务迁入侧统一",
+    "status": "approved"
+  },
+  {
+    "id": "TERM-003",
+    "category": "已确认",
+    "zh": "联合出清成本",
+    "en_preferred": "joint clearing cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0026",
+      "P0154",
+      "P0301",
+      "P0304",
+      "P0323",
+      "P0326",
+      "P0329",
+      "P0330",
+      "P0344"
+    ],
+    "origin": "用户已确认",
+    "local_english_evidence": [],
+    "note": "已确认；系统调度成本按联合出清成本统一",
+    "status": "approved"
+  },
+  {
+    "id": "TERM-004",
+    "category": "已确认",
+    "zh": "备用报价成本",
+    "en_preferred": "reserve offer cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0344"
+    ],
+    "origin": "用户已确认",
+    "local_english_evidence": [],
+    "note": "已确认；备用成本、备用采购费用按备用报价成本统一",
+    "status": "approved"
+  },
+  {
+    "id": "TERM-005",
+    "category": "数据中心",
+    "zh": "数据中心",
+    "en_preferred": "data center",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0008",
+      "P0009",
+      "P0010",
+      "P0011",
+      "P0012",
+      "P0013",
+      "P0014",
+      "P0015",
+      "P0016",
+      "P0017",
+      "P0018",
+      "P0019",
+      "P0020",
+      "P0022",
+      "P0024",
+      "P0026",
+      "P0027",
+      "P0029",
+      "P0030",
+      "P0046",
+      "P0047",
+      "P0048",
+      "P0049",
+      "P0051",
+      "P0054",
+      "P0055",
+      "P0056",
+      "P0062",
+      "P0063",
+      "P0066",
+      "P0067",
+      "P0071",
+      "P0074",
+      "P0077",
+      "T01-R01C02-P01",
+      "T01-R06C02-P01",
+      "P0083",
+      "P0086",
+      "P0088",
+      "P0089",
+      "P0096",
+      "P0105",
+      "P0106",
+      "P0110",
+      "P0112",
+      "P0154",
+      "P0173",
+      "P0230",
+      "P0242",
+      "P0244",
+      "P0245",
+      "P0252",
+      "P0253",
+      "P0254",
+      "P0256",
+      "P0261",
+      "T08-R01C01-P01",
+      "P0263",
+      "T09-R01C01-P01",
+      "P0265",
+      "P0267",
+      "T11-R01C01-P01",
+      "P0297",
+      "P0298",
+      "P0300",
+      "P0301",
+      "P0304",
+      "P0308",
+      "P0310",
+      "P0313",
+      "P0320",
+      "P0325",
+      "P0326",
+      "P0329",
+      "P0330",
+      "P0332",
+      "P0334",
+      "P0336",
+      "P0337",
+      "P0339",
+      "P0341",
+      "P0342",
+      "P0343",
+      "P0344",
+      "P0347"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 27,
+        "excerpt": "pe\": \"text\", \"text\": \"Abstract—A two-stage Internet data center (IDC)-considered framework in generation and transmission expansion planning (GTEP) (referred to as"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 44,
+        "excerpt": " \"content\": \"Abstract—A two-stage Internet data center (IDC)-considered framework in generation and transmission expansion planning (GTEP) (referred to as"
+      }
+    ],
+    "note": "美式拼写全文一致",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-006",
+    "category": "数据中心",
+    "zh": "数据中心运营商",
+    "en_preferred": "data center operator (DCO)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0071",
+      "P0096",
+      "P0105",
+      "P0106",
+      "P0343"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "首次展开，后续用 DCO",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-007",
+    "category": "数据中心",
+    "zh": "数据中心集群",
+    "en_preferred": "data center cluster",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0010"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 38,
+        "excerpt": " { \"type\": \"text\", \"text\": \"Index Terms—Data center cluster, dispatchable capacity evaluation, operation risk, extended spatial-temporal flexibility.\", "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 61,
+        "excerpt": "e\": \"text\", \"content\": \"Index Terms—Data center cluster, dispatchable capacity evaluation, operation risk, extended spatial-temporal flexibility.\" "
+      }
+    ],
+    "note": "不与单个数据中心归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-008",
+    "category": "数据中心",
+    "zh": "计算任务",
+    "en_preferred": "computational task",
+    "en_alternatives": "computing task",
+    "source_locations": [
+      "P0006",
+      "P0009",
+      "P0010",
+      "P0011",
+      "P0029",
+      "P0048",
+      "P0088",
+      "P0154"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "任务作为可计量对象",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-009",
+    "category": "数据中心",
+    "zh": "智算任务",
+    "en_preferred": "AI computing task",
+    "en_alternatives": "intelligent computing task",
+    "source_locations": [
+      "P0071",
+      "P0256"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "待确认；不推定所有计算任务均为 AI 任务",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-010",
+    "category": "数据中心",
+    "zh": "计算密集型任务",
+    "en_preferred": "compute-intensive task",
+    "en_alternatives": "computation-intensive task",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保持任务类型限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-011",
+    "category": "数据中心",
+    "zh": "可中断计算任务",
+    "en_preferred": "interruptible computational task",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0011"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留可中断性限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-012",
+    "category": "数据中心",
+    "zh": "非实时计算任务",
+    "en_preferred": "non-real-time computational task",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不等同于所有离线负载",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-013",
+    "category": "数据中心",
+    "zh": "离线批处理",
+    "en_preferred": "offline batch processing",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "例示任务类别",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-014",
+    "category": "数据中心",
+    "zh": "独立科学计算",
+    "en_preferred": "independent scientific computing",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "原文例示",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-015",
+    "category": "数据中心",
+    "zh": "在线负载",
+    "en_preferred": "online workload",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "计算负载；不译作电力负荷",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-016",
+    "category": "数据中心",
+    "zh": "离线负载",
+    "en_preferred": "offline workload",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "计算负载；不译作电力负荷",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-017",
+    "category": "数据中心",
+    "zh": "交互型工作负荷",
+    "en_preferred": "interactive workload",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0011"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Internet Data Center Load Modeling for Demand Response Considering the Coupling of Multiple Regulati.pdf-2f283cc3-a312-489e-a392-aff0f62b8326/6595f268-932e-4def-b148-82f8860f61fa_content_list.json",
+        "line": 252,
+        "excerpt": "type\": \"text\", \"text\": \"v Tolerant service delay of interactive workload [s]\", \"bbox\": [ 589, 741, 921, 771 "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Internet Data Center Load Modeling for Demand Response Considering the Coupling of Multiple Regulati.pdf-2f283cc3-a312-489e-a392-aff0f62b8326/6595f268-932e-4def-b148-82f8860f61fa_content_list_v2.json",
+        "line": 439,
+        "excerpt": " \"content\": \"v Tolerant service delay of interactive workload [s]\" } ] }, \"bbox\": [ 5"
+      }
+    ],
+    "note": "保留任务类别",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-018",
+    "category": "数据中心",
+    "zh": "批处理任务",
+    "en_preferred": "batch task",
+    "en_alternatives": "batch-processing task",
+    "source_locations": [
+      "P0011"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不主动与离线负载归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-019",
+    "category": "数据中心",
+    "zh": "工作负荷",
+    "en_preferred": "workload",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0010",
+      "P0011",
+      "P0012",
+      "P0019"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 171,
+        "excerpt": "e\": \"text\", \"text\": \"$\\\\varphi _ { s t }$ Amount of workload arriving at FSs [requests/s] $q _ { c t } ^ { O }$ Outdoor temperature of IDCc [<sup>◦</sup>C].\", "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 334,
+        "excerpt": "ype\": \"text\", \"content\": \"Amount of workload arriving at FSs [requests/s] \" }, { "
+      }
+    ],
+    "note": "与电力负荷 load 区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-020",
+    "category": "数据中心",
+    "zh": "任务调度",
+    "en_preferred": "task scheduling",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0008",
+      "P0009",
+      "P0010"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/【数据中心综述】能源互联网背景下数据中心与...化(一)_数据中心能耗模型_丁肇豪.pdf-a1a6f60e-483d-424a-a60a-5b9157b2d1a6/20a0c99b-286a-4fe2-a667-7f9c0c5a3cf2_content_list.json",
+        "line": 2393,
+        "excerpt": "8] DONG Ziqian，ZHUANG Wenjie，ROJAS-CESSA R Delayed best-fit task scheduling to reduce energy consumption in cloud data centers[C]//2019 International Conference on Internet of"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/【数据中心综述】能源互联网背景下数据中心与...化(一)_数据中心能耗模型_丁肇豪.pdf-a1a6f60e-483d-424a-a60a-5b9157b2d1a6/20a0c99b-286a-4fe2-a667-7f9c0c5a3cf2_content_list_v2.json",
+        "line": 3894,
+        "excerpt": "8] DONG Ziqian，ZHUANG Wenjie，ROJAS-CESSA R Delayed best-fit task scheduling to reduce energy consumption in cloud data centers[C]//2019 International Conference on Internet of"
+      }
+    ],
+    "note": "不主动替换原文的负荷调度",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-021",
+    "category": "数据中心",
+    "zh": "任务迁移",
+    "en_preferred": "task migration",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0012",
+      "P0015",
+      "P0023",
+      "P0025",
+      "P0029",
+      "P0030",
+      "P0046",
+      "P0048",
+      "P0088",
+      "P0110",
+      "P0147",
+      "P0245",
+      "P0250",
+      "P0265",
+      "P0342"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与任务分配、任务推迟执行区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-022",
+    "category": "数据中心",
+    "zh": "任务转移",
+    "en_preferred": "task transfer",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0006",
+      "P0017",
+      "P0019"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂不与任务迁移归并，见待确认项",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-023",
+    "category": "数据中心",
+    "zh": "负荷转移",
+    "en_preferred": "load shifting",
+    "en_alternatives": "load transfer",
+    "source_locations": [
+      "P0010",
+      "P0017",
+      "P0020"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "关注电力负荷变化；保留原文语境",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-024",
+    "category": "数据中心",
+    "zh": "空间可转移负荷",
+    "en_preferred": "spatially transferable load",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0022",
+      "P0067",
+      "P0341"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "本文核心用语",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-025",
+    "category": "数据中心",
+    "zh": "时空调度",
+    "en_preferred": "spatiotemporal scheduling",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0010",
+      "P0011",
+      "P0012"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "全文保持拼写一致",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-026",
+    "category": "数据中心",
+    "zh": "时空迁移",
+    "en_preferred": "spatiotemporal migration",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0010"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不与纯空间迁移归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-027",
+    "category": "数据中心",
+    "zh": "空间灵活性",
+    "en_preferred": "spatial flexibility",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0011",
+      "P0017"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 2594,
+        "excerpt": "rge sums of IDCs were established before their signifi cant spatial flexibility was of any concern by power system operators [25]. Accordingly, the impact of VPN on power system a"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 4609,
+        "excerpt": "rge sums of IDCs were established before their signifi cant spatial flexibility was of any concern by power system operators [25]. Accordingly, the impact of VPN on power system a"
+      }
+    ],
+    "note": "空间分布调节",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-028",
+    "category": "数据中心",
+    "zh": "时间灵活性",
+    "en_preferred": "temporal flexibility",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 27,
+        "excerpt": "spatchable capacity evaluation method with extended spatial-temporal flexibility and operation risk is proposed. Firstly, the system architecture and the temporal-spatial flexibili"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 44,
+        "excerpt": "spatchable capacity evaluation method with extended spatial-temporal flexibility and operation risk is proposed. Firstly, the system architecture and the temporal-spatial flexibili"
+      }
+    ],
+    "note": "时间维度调节",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-029",
+    "category": "数据中心",
+    "zh": "任务队列",
+    "en_preferred": "task queue",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0023",
+      "P0049",
+      "P0250",
+      "P0342"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "队列存量，不是速率",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-030",
+    "category": "数据中心",
+    "zh": "任务到达量",
+    "en_preferred": "task arrivals",
+    "en_alternatives": "task arrival quantity",
+    "source_locations": [
+      "P0094",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "根据句法保留量的含义",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-031",
+    "category": "数据中心",
+    "zh": "任务到达曲线",
+    "en_preferred": "task arrival profile",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0094",
+      "P0253"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不改变原有曲线数据",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-032",
+    "category": "数据中心",
+    "zh": "任务处理速率",
+    "en_preferred": "task processing rate",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0046",
+      "P0049",
+      "P0250"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与处理任务量区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-033",
+    "category": "数据中心",
+    "zh": "任务迁移速率",
+    "en_preferred": "task migration rate",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0046",
+      "P0048"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与迁移任务量区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-034",
+    "category": "数据中心",
+    "zh": "任务迁移量",
+    "en_preferred": "task migration quantity",
+    "en_alternatives": "amount of migrated tasks",
+    "source_locations": [
+      "P0030",
+      "P0110",
+      "P0250",
+      "P0342"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "按原文单位，不改成速率",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-035",
+    "category": "数据中心",
+    "zh": "处理能力",
+    "en_preferred": "processing capacity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0012",
+      "P0023",
+      "P0030",
+      "P0320"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 1038,
+        "excerpt": "ces, i.e., the total workloads shall not exceed the maximum processing capacity of DCC i.\", \"bbox\": [ 73, 589, 491, 633 "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 1897,
+        "excerpt": "ces, i.e., the total workloads shall not exceed the maximum processing capacity of DCC i.\" } ] }, \"bbox\": [ "
+      }
+    ],
+    "note": "保留服务器或数据中心的限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-036",
+    "category": "数据中心",
+    "zh": "截止时间",
+    "en_preferred": "deadline",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0023",
+      "P0025",
+      "P0029",
+      "P0081",
+      "P0088",
+      "P0096"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 939,
+        "excerpt": "e constraint ensures that the workload is served before its deadline with a certain probability. Eq. (1f ) is the relationship among generated thermal cooling power, po"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 1501,
+        "excerpt": "e constraint ensures that the workload is served before its deadline with a certain probability. Eq. (1f ) is the relationship among generated thermal cooling power, po"
+      }
+    ],
+    "note": "任务完成截止要求",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-037",
+    "category": "数据中心",
+    "zh": "共同截止时间",
+    "en_preferred": "common deadline",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0023"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不删除共同这一限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-038",
+    "category": "数据中心",
+    "zh": "迁移完成时间",
+    "en_preferred": "migration completion time",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0023"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与传输时延区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-039",
+    "category": "数据中心",
+    "zh": "传输时延",
+    "en_preferred": "transmission delay",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0048"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 2589,
+        "excerpt": "ed spatial-temporal flexibility is considered, but the data transmission delay constraints while implementing trafic scheduling is not included (such as [1] and [6]), and the opt"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 4824,
+        "excerpt": "ed spatial-temporal flexibility is considered, but the data transmission delay constraints while implementing trafic scheduling is not included (such as [1] and [6]), and the opt"
+      }
+    ],
+    "note": "与传播时延区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-040",
+    "category": "数据中心",
+    "zh": "传播时延",
+    "en_preferred": "propagation delay",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0048"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与传输时延区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-041",
+    "category": "数据中心",
+    "zh": "传输带宽",
+    "en_preferred": "transmission bandwidth",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0047",
+      "P0303",
+      "P0304",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留原文 GB/h 单位",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-042",
+    "category": "数据中心",
+    "zh": "带宽上限",
+    "en_preferred": "bandwidth limit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0047"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 1524,
+        "excerpt": " $\\\\tau _ { j i , t } / \\\\Delta t$ (8e) denotes the network bandwidth limit, $b _ { j i , t }$ is the bandwidth for transferring required data from DCC j to DCC i at time slot"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 2911,
+        "excerpt": " \"content\": \"(8e) denotes the network bandwidth limit, \" }, { \"type\": \"equation_inline\", "
+      }
+    ],
+    "note": "不改写为报量上限",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-043",
+    "category": "数据中心",
+    "zh": "检查点保存",
+    "en_preferred": "checkpoint saving",
+    "en_alternatives": "checkpointing",
+    "source_locations": [
+      "P0048",
+      "P0079"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留保存与恢复流程",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-044",
+    "category": "数据中心",
+    "zh": "服务质量",
+    "en_preferred": "quality of service (QoS)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0074",
+      "P0088"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 610,
+        "excerpt": "wer consumption [16]. The IT equipment ensures the workload Quality of Service (QoS) and the cooling system maintains the normal working temperature. The incoming IDC workload is"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 1023,
+        "excerpt": "wer consumption [16]. The IT equipment ensures the workload Quality of Service (QoS) and the cooling system maintains the normal working temperature. The incoming IDC workload is"
+      }
+    ],
+    "note": "首次展开",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-045",
+    "category": "数据中心",
+    "zh": "任务级可分割性",
+    "en_preferred": "task-level divisibility",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0029"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不扩大为任意细粒度切分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-046",
+    "category": "数据中心",
+    "zh": "在途",
+    "en_preferred": "in transit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0012"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "迁移过程状态",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-047",
+    "category": "数据中心",
+    "zh": "等效任务",
+    "en_preferred": "equivalent task",
+    "en_alternatives": "—",
+    "source_locations": [
+      "T09-R01C02-P01",
+      "T09-R01C04-P01",
+      "T09-R01C05-P01",
+      "T11-R01C03-P01",
+      "T11-R01C04-P01",
+      "P0320"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与真实任务计数区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-048",
+    "category": "数据中心",
+    "zh": "功耗系数",
+    "en_preferred": "power consumption coefficient",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0049",
+      "P0062"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不同系数单位分别列出",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-049",
+    "category": "数据中心",
+    "zh": "额外功耗",
+    "en_preferred": "additional power consumption",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0012",
+      "P0048"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "功率量，不能与能耗混用",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-050",
+    "category": "数据中心",
+    "zh": "迁移能耗",
+    "en_preferred": "migration energy consumption",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0088",
+      "P0089"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "能量量，与迁移功率区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-051",
+    "category": "数据中心",
+    "zh": "净负荷下降",
+    "en_preferred": "net load reduction",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0071"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与净功率下降区分计量语境",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-052",
+    "category": "数据中心",
+    "zh": "负荷削减",
+    "en_preferred": "load reduction",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0011",
+      "P0012",
+      "P0024",
+      "P0250"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 543,
+        "excerpt": "nd chronological variations of IDC loads and any single IDC load reduction could result in an increase in other IDC loads. An IDC load model based on a DN structure is expres"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 920,
+        "excerpt": "nd chronological variations of IDC loads and any single IDC load reduction could result in an increase in other IDC loads. An IDC load model based on a DN structure is expres"
+      }
+    ],
+    "note": "保留净削减或总削减限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-053",
+    "category": "数据中心",
+    "zh": "新增负荷",
+    "en_preferred": "additional load",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0071"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 2141,
+        "excerpt": "omputing workload is considered the effective IDC load; the additional load changes are distributed among other loads in proportion to their original values. The candidate gen"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 3795,
+        "excerpt": "omputing workload is considered the effective IDC load; the additional load changes are distributed among other loads in proportion to their original values. The candidate gen"
+      }
+    ],
+    "note": "任务迁入侧增载",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-054",
+    "category": "电网与备用",
+    "zh": "电力系统",
+    "en_preferred": "power system",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0005",
+      "P0009",
+      "P0019"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 27,
+        "excerpt": "can play a role equivalent to power lines and generators in power system planning and operations.\", \"bbox\": [ 73, 292, 493, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 44,
+        "excerpt": "can play a role equivalent to power lines and generators in power system planning and operations.\" } ] }, \"bbox\""
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-055",
+    "category": "电网与备用",
+    "zh": "可再生能源",
+    "en_preferred": "renewable energy",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0005",
+      "P0026",
+      "P0180",
+      "P0230",
+      "P0341",
+      "P0344"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 3179,
+        "excerpt": "on of electric power systems, cyber security in smart grid, renewable energy integration, and power system protection.\", \"bbox\": [ 207, 640, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 5652,
+        "excerpt": "on of electric power systems, cyber security in smart grid, renewable energy integration, and power system protection.\" } ] }, "
+      }
+    ],
+    "note": "不将新能源所有出现处自动替换",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-056",
+    "category": "电网与备用",
+    "zh": "新能源",
+    "en_preferred": "new energy",
+    "en_alternatives": "renewable energy",
+    "source_locations": [
+      "P0005",
+      "P0134",
+      "P0167",
+      "P0173",
+      "P0180",
+      "P0183",
+      "P0185"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 2792,
+        "excerpt": "CCs depends on the investment cost, the utilization rate of new energy, etc., which is a task that should be further investigated.\", \"bbox\": [ 501, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 5133,
+        "excerpt": "CCs depends on the investment cost, the utilization rate of new energy, etc., which is a task that should be further investigated.\" } "
+      }
+    ],
+    "note": "待确认；依原文风光语境判断是否统一为 renewable energy",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-057",
+    "category": "电网与备用",
+    "zh": "发电资源",
+    "en_preferred": "generation resources",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0006",
+      "P0013",
+      "P0015",
+      "P0018",
+      "P0154"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 510,
+        "excerpt": "economical solutions, which address an optimal planning for generation resources and transmission lines to satisfy a multitude of objectives including the minimum cost in a predefi"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 869,
+        "excerpt": "economical solutions, which address an optimal planning for generation resources and transmission lines to satisfy a multitude of objectives including the minimum cost in a predefi"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-058",
+    "category": "电网与备用",
+    "zh": "火电机组",
+    "en_preferred": "thermal generating unit",
+    "en_alternatives": "thermal power unit",
+    "source_locations": [
+      "P0024",
+      "P0071",
+      "T01-R01C03-P01",
+      "P0153",
+      "P0254",
+      "P0347"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不无依据改成燃煤机组",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-059",
+    "category": "电网与备用",
+    "zh": "配套机组",
+    "en_preferred": "supporting generating unit",
+    "en_alternatives": "paired generating unit",
+    "source_locations": [
+      "P0002",
+      "P0080",
+      "T02-R04C03-P01",
+      "P0254",
+      "T07-R01C03-P01",
+      "P0319",
+      "P0332"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂与常规机组区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-060",
+    "category": "电网与备用",
+    "zh": "备用机组运营商",
+    "en_preferred": "reserve generating unit operator",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0071",
+      "P0113",
+      "P0114",
+      "P0343"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留原文 GO-j 标记",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-061",
+    "category": "电网与备用",
+    "zh": "常规机组",
+    "en_preferred": "conventional generating unit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0173",
+      "P0230"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-062",
+    "category": "电网与备用",
+    "zh": "虚拟备用",
+    "en_preferred": "virtual reserve",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0011",
+      "P0012",
+      "P0015",
+      "P0019",
+      "P0020",
+      "P0022",
+      "P0024",
+      "P0027",
+      "P0029",
+      "P0056",
+      "P0063",
+      "P0066",
+      "P0067",
+      "P0068",
+      "P0069",
+      "P0070",
+      "P0072",
+      "P0075",
+      "P0076",
+      "P0080",
+      "P0085",
+      "P0086",
+      "P0117",
+      "P0153",
+      "P0156",
+      "P0167",
+      "P0173",
+      "P0180",
+      "P0229",
+      "T04-R08C02-P01",
+      "P0242",
+      "P0244",
+      "P0245",
+      "P0253",
+      "P0254",
+      "T07-R01C04-P01",
+      "P0269",
+      "P0289",
+      "P0301",
+      "P0310",
+      "P0319",
+      "P0326",
+      "P0330",
+      "P0331",
+      "P0332",
+      "P0339",
+      "P0341",
+      "P0342",
+      "P0343"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂不归并虚拟负荷备用，见待确认项",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-063",
+    "category": "电网与备用",
+    "zh": "虚拟负荷备用",
+    "en_preferred": "virtual load reserve",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0068",
+      "P0071",
+      "P0078"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "原稿两种产品名称并存，待确认是否归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-064",
+    "category": "电网与备用",
+    "zh": "跨区域虚拟备用联合体",
+    "en_preferred": "Cross-Regional Virtual Reserve Consortium (CRVRC)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0068",
+      "P0117",
+      "P0343"
+    ],
+    "origin": "原稿显式英文",
+    "local_english_evidence": [],
+    "note": "原稿已给出英文名称；保留缩写",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-065",
+    "category": "电网与备用",
+    "zh": "跨区域虚拟备用服务",
+    "en_preferred": "cross-regional virtual reserve service",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0024",
+      "P0063",
+      "P0086",
+      "P0229"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-066",
+    "category": "电网与备用",
+    "zh": "辅助服务",
+    "en_preferred": "ancillary service",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0006",
+      "P0009",
+      "P0018",
+      "P0068",
+      "P0069",
+      "P0070",
+      "P0072",
+      "P0076",
+      "P0079"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "按句法调整单复数",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-067",
+    "category": "电网与备用",
+    "zh": "备用容量",
+    "en_preferred": "reserve capacity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0055",
+      "P0056",
+      "P0062",
+      "P0063",
+      "P0066",
+      "P0071",
+      "P0075",
+      "T01-R03C03-P01",
+      "P0080",
+      "P0114",
+      "P0116",
+      "P0120",
+      "P0124",
+      "P0127",
+      "P0167",
+      "P0342"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 2758,
+        "excerpt": "ding compensation will be further discussed considering the reserve capacity in electricity markets.\", \"bbox\": [ 501, 797, 923, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 5218,
+        "excerpt": "ding compensation will be further discussed considering the reserve capacity in electricity markets.\" } ] }, \"bbox\":"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-068",
+    "category": "电网与备用",
+    "zh": "可用备用容量",
+    "en_preferred": "available reserve capacity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0062"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不等同于中标容量",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-069",
+    "category": "电网与备用",
+    "zh": "正备用",
+    "en_preferred": "upward reserve",
+    "en_alternatives": "positive reserve",
+    "source_locations": [
+      "P0071",
+      "T01-R02C03-P01",
+      "T01-R03C03-P01",
+      "T01-R04C03-P01",
+      "P0080",
+      "P0134",
+      "P0156",
+      "P0167",
+      "P0173",
+      "P0196",
+      "P0274",
+      "P0298",
+      "P0313",
+      "P0323",
+      "P0325",
+      "P0326",
+      "P0330"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与负备用成对使用",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-070",
+    "category": "电网与备用",
+    "zh": "负备用",
+    "en_preferred": "downward reserve",
+    "en_alternatives": "negative reserve",
+    "source_locations": [
+      "P0156",
+      "P0167",
+      "P0172",
+      "P0180",
+      "P0196",
+      "T03-R01C05-P01",
+      "P0274",
+      "P0330"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与正备用成对使用",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-071",
+    "category": "电网与备用",
+    "zh": "上调备用",
+    "en_preferred": "upward reserve",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "方向明确；不扩展服务种类",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-072",
+    "category": "电网与备用",
+    "zh": "负荷备用",
+    "en_preferred": "load reserve",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0068",
+      "P0071",
+      "P0078",
+      "P0134",
+      "P0173",
+      "P0180",
+      "P0240"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留原文限定，待确认是否改用统一产品称谓",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-073",
+    "category": "电网与备用",
+    "zh": "备用需求",
+    "en_preferred": "reserve requirement",
+    "en_alternatives": "reserve demand",
+    "source_locations": [
+      "P0134",
+      "P0154",
+      "P0230",
+      "P0240",
+      "P0321",
+      "P0323",
+      "P0325",
+      "P0326",
+      "P0330",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "约束中的需求优先 requirement",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-074",
+    "category": "电网与备用",
+    "zh": "备用调用",
+    "en_preferred": "reserve activation",
+    "en_alternatives": "reserve deployment",
+    "source_locations": [
+      "P0026",
+      "P0180"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不混同备用容量中标",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-075",
+    "category": "电网与备用",
+    "zh": "发电备用",
+    "en_preferred": "generation reserve",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0005",
+      "P0024",
+      "P0056",
+      "P0075"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-076",
+    "category": "电网与备用",
+    "zh": "需求响应",
+    "en_preferred": "demand response (DR)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0011",
+      "P0014",
+      "P0018",
+      "P0245",
+      "P0250",
+      "P0252",
+      "P0253",
+      "T07-R01C06-P01",
+      "P0261",
+      "P0326"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 4,
+        "excerpt": "xt\": \"Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission Expansion Planning\", \"text_level\": 1, \"bbox\": [ "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 9,
+        "excerpt": "nt\": \"Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission Expansion Planning\" } ], "
+      }
+    ],
+    "note": "首次展开；需求侧响应是否统一中文另行确认",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-077",
+    "category": "电网与备用",
+    "zh": "需求侧响应",
+    "en_preferred": "demand-side response",
+    "en_alternatives": "demand response",
+    "source_locations": [
+      "P0244",
+      "P0252"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂保留中文变体，见待确认项",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-078",
+    "category": "电网与备用",
+    "zh": "自动发电控制",
+    "en_preferred": "automatic generation control (AGC)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0173"
+    ],
+    "origin": "原稿显式英文",
+    "local_english_evidence": [],
+    "note": "原稿已给出英文全称",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-079",
+    "category": "电网与备用",
+    "zh": "联络线",
+    "en_preferred": "tie line",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0005",
+      "P0167",
+      "P0230",
+      "P0288",
+      "P0290",
+      "P0292",
+      "P0294",
+      "P0296"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "形容词位置可写 tie-line",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-080",
+    "category": "电网与备用",
+    "zh": "断面",
+    "en_preferred": "transmission interface",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167",
+      "P0230",
+      "P0289",
+      "P0294"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "电网断面，不按几何截面翻译",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-081",
+    "category": "电网与备用",
+    "zh": "潮流",
+    "en_preferred": "power flow",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0010",
+      "P0167",
+      "P0196",
+      "P0201",
+      "P0205",
+      "P0287",
+      "P0292",
+      "P0294"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 441,
+        "excerpt": "hed capacity of a generator [kW]</td></tr><tr><td>f</td><td>Power flow in a transmission line [kW]</td></tr><tr><td>θ</td><td>Bus angle</td></tr><tr><td>d</td><td>Power d"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 763,
+        "excerpt": "hed capacity of a generator [kW]</td></tr><tr><td>f</td><td>Power flow in a transmission line [kW]</td></tr><tr><td>θ</td><td>Bus angle</td></tr><tr><td>d</td><td>Power d"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-082",
+    "category": "电网与备用",
+    "zh": "输电阻塞",
+    "en_preferred": "transmission congestion",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0134",
+      "P0344"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/MinerU_markdown_202607232245393_d3351f1a.md",
+        "line": 528,
+        "excerpt": "mit when <sup>δ</sup> = 3.0 or 3.5. In these instances, the transmission congestion becomes the major obstacle for the utilization of RES generation. With the power flow limit restric"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/block_list.json",
+        "line": 1,
+        "excerpt": "mit when <sup>δ</sup> = 3.0 or 3.5. In these instances, the transmission congestion becomes the major obstacle for the utilization of RES generation. With the power flow limit restric"
+      }
+    ],
+    "note": "与一般网络阻塞语境衔接",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-083",
+    "category": "电网与备用",
+    "zh": "传输裕度",
+    "en_preferred": "transmission margin",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-084",
+    "category": "电网与备用",
+    "zh": "输电容量",
+    "en_preferred": "transmission capacity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0192"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 2972,
+        "excerpt": "ext\": \"[22] M. Majidi-Qadikolai and R. Baldick, “Stochastic transmission capacity expansion planning with special scenario selection for integrating N-1 contingency analysis,” IEEE "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 5318,
+        "excerpt": "ent\": \"[22] M. Majidi-Qadikolai and R. Baldick, “Stochastic transmission capacity expansion planning with special scenario selection for integrating N-1 contingency analysis,” IEEE "
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-085",
+    "category": "电网与备用",
+    "zh": "出力裕度",
+    "en_preferred": "generation headroom",
+    "en_alternatives": "output headroom",
+    "source_locations": [
+      "P0015",
+      "T01-R03C03-P01",
+      "P0080"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-086",
+    "category": "电网与备用",
+    "zh": "爬坡能力",
+    "en_preferred": "ramping capability",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0015"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-087",
+    "category": "电网与备用",
+    "zh": "爬坡限值",
+    "en_preferred": "ramping limit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "按原文上、下方向限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-088",
+    "category": "电网与备用",
+    "zh": "网络安全约束",
+    "en_preferred": "network security constraint",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167",
+      "P0180"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-089",
+    "category": "电网与备用",
+    "zh": "功率平衡",
+    "en_preferred": "power balance",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0019",
+      "P0167",
+      "P0173"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list.json",
+        "line": 366,
+        "excerpt": "\"type\": \"text\", \"text\": \"and according to the nodal power balance equations, we have:\", \"bbox\": [ 57, 79, 479, "
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list_v2.json",
+        "line": 708,
+        "excerpt": " \"content\": \"and according to the nodal power balance equations, we have:\" } ] }, \"bbox\": [ "
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-090",
+    "category": "电网与备用",
+    "zh": "转移分布因子",
+    "en_preferred": "power transfer distribution factor (PTDF)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留原有符号及线路/节点索引",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-091",
+    "category": "电网与备用",
+    "zh": "有功功率",
+    "en_preferred": "active power",
+    "en_alternatives": "—",
+    "source_locations": [
+      "T01-R06C03-P01"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list.json",
+        "line": 94,
+        "excerpt": "o assess the effectiveness of reactive power absorption and active power curtailment in increasing the HC. They, however, did not consider the load variations and DG uncert"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list_v2.json",
+        "line": 142,
+        "excerpt": "o assess the effectiveness of reactive power absorption and active power curtailment in increasing the HC. They, however, did not consider the load variations and DG uncert"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-092",
+    "category": "电网与备用",
+    "zh": "激活时间",
+    "en_preferred": "activation time",
+    "en_alternatives": "—",
+    "source_locations": [
+      "T01-R02C01-P01",
+      "P0079",
+      "P0080"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "起点为指令下达",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-093",
+    "category": "电网与备用",
+    "zh": "响应速度",
+    "en_preferred": "response rate",
+    "en_alternatives": "response speed",
+    "source_locations": [
+      "T01-R03C01-P01",
+      "P0080"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "该表以 MW/min 衡量，选 rate",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-094",
+    "category": "电网与备用",
+    "zh": "持续时间",
+    "en_preferred": "sustained delivery duration",
+    "en_alternatives": "duration",
+    "source_locations": [
+      "T01-R04C01-P01",
+      "P0081"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "服务交付语境；不等同于激活时间",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-095",
+    "category": "电网与备用",
+    "zh": "恢复时间",
+    "en_preferred": "recovery time",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0082"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-096",
+    "category": "电网与备用",
+    "zh": "基线",
+    "en_preferred": "baseline",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "T01-R06C01-P01",
+      "P0083",
+      "P0252",
+      "P0320"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 197,
+        "excerpt": "tr><tr><td> $\\\\gamma_{ct}^{B}$ </td><td>Workload allocation baseline to IDCc [requests/s]</td></tr><tr><td> $q_{ct}^{O}$ </td><td>Outdoor temperature of IDCc [°C].</td>"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 379,
+        "excerpt": "tr><tr><td> $\\\\gamma_{ct}^{B}$ </td><td>Workload allocation baseline to IDCc [requests/s]</td></tr><tr><td> $q_{ct}^{O}$ </td><td>Outdoor temperature of IDCc [°C].</td>"
+      }
+    ],
+    "note": "不替换原文调度基点",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-097",
+    "category": "电网与备用",
+    "zh": "关口",
+    "en_preferred": "metering boundary",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0080",
+      "P0083"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "计量语境",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-098",
+    "category": "电网与备用",
+    "zh": "调度基点",
+    "en_preferred": "dispatch setpoint",
+    "en_alternatives": "dispatch base point",
+    "source_locations": [
+      "P0082",
+      "P0083"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-099",
+    "category": "电网与备用",
+    "zh": "负荷回补",
+    "en_preferred": "load rebound",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0082"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-100",
+    "category": "市场交易与成本",
+    "zh": "报量报价",
+    "en_preferred": "capacity and price offer submission",
+    "en_alternatives": "quantity-price offer submission",
+    "source_locations": [
+      "P0025",
+      "P0068",
+      "P0110",
+      "P0118",
+      "P0123",
+      "P0137",
+      "P0156",
+      "P0229",
+      "P0253",
+      "P0343",
+      "P0346"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "备用报量语境；电能量报量按原文能量或功率维度处理",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-101",
+    "category": "市场交易与成本",
+    "zh": "联合报价",
+    "en_preferred": "joint offer",
+    "en_alternatives": "joint bidding",
+    "source_locations": [
+      "P0002",
+      "P0018",
+      "P0019",
+      "P0020",
+      "P0337"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "供给侧优先 offer，不主动改动已有引用标题",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-102",
+    "category": "市场交易与成本",
+    "zh": "联合报量报价",
+    "en_preferred": "joint capacity and price offer submission",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0025",
+      "P0068",
+      "P0343"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-103",
+    "category": "市场交易与成本",
+    "zh": "阶梯报价",
+    "en_preferred": "stepwise offer",
+    "en_alternatives": "block offer",
+    "source_locations": [
+      "P0114"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不改变档位定义",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-104",
+    "category": "市场交易与成本",
+    "zh": "阶梯定价",
+    "en_preferred": "stepwise pricing",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0105",
+      "P0113",
+      "P0117"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与出清定价区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-105",
+    "category": "市场交易与成本",
+    "zh": "量价曲线",
+    "en_preferred": "capacity–price curve",
+    "en_alternatives": "quantity–price curve",
+    "source_locations": [
+      "P0128",
+      "P0338"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "备用容量语境；保持原文累计/增量区别",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-106",
+    "category": "市场交易与成本",
+    "zh": "报量档位",
+    "en_preferred": "capacity offer block",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0112",
+      "P0304"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留各档容量宽度",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-107",
+    "category": "市场交易与成本",
+    "zh": "报量上限",
+    "en_preferred": "offered capacity limit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0304",
+      "P0310"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-108",
+    "category": "市场交易与成本",
+    "zh": "申报容量",
+    "en_preferred": "offered capacity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0077",
+      "T01-R02C02-P01",
+      "T01-R02C03-P01",
+      "P0080",
+      "T02-R03C01-P01",
+      "P0167",
+      "P0319",
+      "P0320",
+      "P0332",
+      "P0343"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不等同于可用容量或中标容量",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-109",
+    "category": "市场交易与成本",
+    "zh": "中标容量",
+    "en_preferred": "awarded capacity",
+    "en_alternatives": "cleared capacity",
+    "source_locations": [
+      "P0130",
+      "P0318"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与申报容量区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-110",
+    "category": "市场交易与成本",
+    "zh": "中标量",
+    "en_preferred": "awarded quantity",
+    "en_alternatives": "—",
+    "source_locations": [
+      "T02-R03C03-P01",
+      "T02-R05C03-P01",
+      "P0274",
+      "P0310",
+      "P0330",
+      "P0339"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "电能量与备用分别保留量纲",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-111",
+    "category": "市场交易与成本",
+    "zh": "联合出清",
+    "en_preferred": "joint clearing",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0026",
+      "P0134",
+      "T02-R02C02-P01",
+      "P0154",
+      "P0229",
+      "P0244",
+      "P0271",
+      "P0301",
+      "P0304",
+      "P0323",
+      "P0326",
+      "P0329",
+      "P0330",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-112",
+    "category": "市场交易与成本",
+    "zh": "电能量成本",
+    "en_preferred": "energy cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0272",
+      "P0273",
+      "T12-R01C05-P01",
+      "T12-R01C06-P01",
+      "T12-R01C07-P01"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 2477,
+        "excerpt": " \"Here, GP: Generation payment; DRC: DR compensation; EC: Energy cost; DRA: DR cost allocation\" ], \"table_footnote\": [], \"table_body\": \"<table><t"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 4755,
+        "excerpt": "\": \"Here, GP: Generation payment; DRC: DR compensation; EC: Energy cost; DRA: DR cost allocation\" } ], \"table_footnote\""
+      }
+    ],
+    "note": "不混同按市场价格支付的购电费用",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-113",
+    "category": "市场交易与成本",
+    "zh": "迁移成本",
+    "en_preferred": "migration cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0025",
+      "P0029",
+      "P0074",
+      "P0086",
+      "P0088"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 1671,
+        "excerpt": "change in energy purchase prices, change in loads, and load migration cost, respectively. The first item is equal to the reduced energy purchase price weighted by original lo"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 3083,
+        "excerpt": "change in energy purchase prices, change in loads, and load migration cost, respectively. The first item is equal to the reduced energy purchase price weighted by original lo"
+      }
+    ],
+    "note": "保留原文增量基线",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-114",
+    "category": "市场交易与成本",
+    "zh": "机会成本",
+    "en_preferred": "opportunity cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0025",
+      "P0086",
+      "P0088",
+      "P0110",
+      "P0154",
+      "P0320"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 2713,
+        "excerpt": "ts, which occurs when ISO compensates an entity with a lost opportunity cost and allocates this cost to all entities for market revenue adequacy/budget-balance [15]. The propos"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 5154,
+        "excerpt": "ts, which occurs when ISO compensates an entity with a lost opportunity cost and allocates this cost to all entities for market revenue adequacy/budget-balance [15]. The propos"
+      }
+    ],
+    "note": "对应被拒绝任务的利润损失",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-115",
+    "category": "市场交易与成本",
+    "zh": "风险成本",
+    "en_preferred": "risk cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0086",
+      "P0088",
+      "P0094",
+      "P0101",
+      "P0104",
+      "P0110",
+      "P0250",
+      "P0253",
+      "P0258"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "对应逾期未完成任务的 CVaR 增量",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-116",
+    "category": "市场交易与成本",
+    "zh": "备用机组成本",
+    "en_preferred": "reserve generating unit cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0086",
+      "P0088"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "联合体支付成本，暂不与市场备用报价成本归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-117",
+    "category": "市场交易与成本",
+    "zh": "申报成本",
+    "en_preferred": "offered cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0137",
+      "T02-R02C02-P01",
+      "T02-R05C01-P01"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "按申报报价计算的成本",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-118",
+    "category": "市场交易与成本",
+    "zh": "边际成本",
+    "en_preferred": "marginal cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0106",
+      "P0135"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-119",
+    "category": "市场交易与成本",
+    "zh": "单位边际成本",
+    "en_preferred": "unit marginal cost",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0106"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留原文单位含义",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-120",
+    "category": "市场交易与成本",
+    "zh": "节点电价",
+    "en_preferred": "locational electricity price",
+    "en_alternatives": "nodal electricity price",
+    "source_locations": [
+      "P0017",
+      "P0290"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "明确为边际价格时用 locational marginal price",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-121",
+    "category": "市场交易与成本",
+    "zh": "边际电能量价格",
+    "en_preferred": "marginal energy price",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0203"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 1333,
+        "excerpt": "f LMP, which is decomposed into three components, including marginal energy price, marginal loss price, and marginal congestion price [15], [16]. The relationships among Lagrange mu"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 2436,
+        "excerpt": "f LMP, which is decomposed into three components, including marginal energy price, marginal loss price, and marginal congestion price [15], [16]. The relationships among Lagrange mu"
+      }
+    ],
+    "note": "节点语境保留 locational 限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-122",
+    "category": "市场交易与成本",
+    "zh": "备用边际价格",
+    "en_preferred": "marginal reserve price",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0180",
+      "P0326"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "正负方向分别保留",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-123",
+    "category": "市场交易与成本",
+    "zh": "备用出清价格",
+    "en_preferred": "reserve clearing price",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0132",
+      "P0147"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-124",
+    "category": "市场交易与成本",
+    "zh": "结算收入",
+    "en_preferred": "settlement revenue",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0135",
+      "P0242"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-125",
+    "category": "市场交易与成本",
+    "zh": "分成收入",
+    "en_preferred": "revenue share",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0298",
+      "P0313",
+      "P0339"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不自动等同于利润",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-126",
+    "category": "市场交易与成本",
+    "zh": "收益分配",
+    "en_preferred": "revenue allocation",
+    "en_alternatives": "benefit allocation",
+    "source_locations": [
+      "P0002",
+      "P0006",
+      "P0016",
+      "P0017",
+      "P0019",
+      "P0020",
+      "P0025",
+      "P0136",
+      "P0347"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "本机制分配市场收入，注意具体句义",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-127",
+    "category": "市场交易与成本",
+    "zh": "收益分摊",
+    "en_preferred": "revenue sharing",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0068",
+      "P0133"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂不与收益分配统一中文，待确认",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-128",
+    "category": "市场交易与成本",
+    "zh": "成本分摊",
+    "en_preferred": "cost allocation",
+    "en_alternatives": "cost sharing",
+    "source_locations": [
+      "P0135",
+      "P0136"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 557,
+        "excerpt": " IDC DR for risk aversion, using proper DR compensation and cost allocation methods [15]. However, existing DR mechanisms might not guarantee the ISC’s net benefit even if the"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 1006,
+        "excerpt": " IDC DR for risk aversion, using proper DR compensation and cost allocation methods [15]. However, existing DR mechanisms might not guarantee the ISC’s net benefit even if the"
+      }
+    ],
+    "note": "不与收入分配归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-129",
+    "category": "市场交易与成本",
+    "zh": "净利润",
+    "en_preferred": "net profit",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0026",
+      "P0298",
+      "P0320",
+      "P0325",
+      "P0326",
+      "P0334",
+      "P0336",
+      "P0337",
+      "P0339",
+      "P0344"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/MinerU_markdown_202607232245393_d3351f1a.md",
+        "line": 470,
+        "excerpt": "36.3</td><td>$554,486.9</td><td>$638,700.6</td></tr><tr><td>Net Profit</td><td>$234,915.7</td><td>$258,567.5</td><td>$264,907.6</td></tr></table> • Case 2: Our second ca"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/block_list.json",
+        "line": 1,
+        "excerpt": "36.3</td><td>$554,486.9</td><td>$638,700.6</td></tr><tr><td>Net Profit</td><td>$234,915.7</td><td>$258,567.5</td><td>$264,907.6</td></tr></table>\",\"page_idx\":7,\"page_size"
+      }
+    ],
+    "note": "固定扣减项，按原文公式",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-130",
+    "category": "市场交易与成本",
+    "zh": "净收益",
+    "en_preferred": "net income",
+    "en_alternatives": "net benefit",
+    "source_locations": [
+      "P0304",
+      "P0310",
+      "P0313",
+      "P0330"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂不与净利润归并，待确认",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-131",
+    "category": "市场交易与成本",
+    "zh": "经济激励",
+    "en_preferred": "economic incentive",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0019",
+      "P0301"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-132",
+    "category": "市场交易与成本",
+    "zh": "市场效率",
+    "en_preferred": "market efficiency",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0017",
+      "P0154"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 480,
+        "excerpt": " price (LMP), which is a dominant element for improving the market efficiency in power system operation and planning [15], [16]. DR implementation can change ex-ante and/or ex-p"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 890,
+        "excerpt": " price (LMP), which is a dominant element for improving the market efficiency in power system operation and planning [15], [16]. DR implementation can change ex-ante and/or ex-p"
+      }
+    ],
+    "note": "保持原文定义和证据强度",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-133",
+    "category": "市场交易与成本",
+    "zh": "资源配置效率",
+    "en_preferred": "resource allocation efficiency",
+    "en_alternatives": "allocative efficiency",
+    "source_locations": [
+      "P0154",
+      "P0346"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-134",
+    "category": "市场交易与成本",
+    "zh": "出清经济性",
+    "en_preferred": "clearing cost performance",
+    "en_alternatives": "economic performance of market clearing",
+    "source_locations": [
+      "P0154",
+      "P0301",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不擅自强化为社会福利结论",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-135",
+    "category": "市场交易与成本",
+    "zh": "市场力",
+    "en_preferred": "market power",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0146",
+      "T02-R02C04-P01",
+      "P0343",
+      "P0346"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-136",
+    "category": "市场交易与成本",
+    "zh": "策略性申报",
+    "en_preferred": "strategic offer submission",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0024",
+      "P0068",
+      "P0146",
+      "P0148",
+      "P0149"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "包含报价与容量申报",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-137",
+    "category": "市场交易与成本",
+    "zh": "策略性报价",
+    "en_preferred": "strategic pricing",
+    "en_alternatives": "strategic offering",
+    "source_locations": [
+      "P0346"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不与所有申报行为归并",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-138",
+    "category": "市场交易与成本",
+    "zh": "市场准入",
+    "en_preferred": "market eligibility",
+    "en_alternatives": "market access",
+    "source_locations": [
+      "P0068",
+      "P0079"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "本稿涉及技术条件核验",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-139",
+    "category": "市场交易与成本",
+    "zh": "联合性能测试",
+    "en_preferred": "joint performance test",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0077"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-140",
+    "category": "市场交易与成本",
+    "zh": "容量匹配",
+    "en_preferred": "capacity matching",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0019",
+      "P0020",
+      "P0347"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-141",
+    "category": "市场交易与成本",
+    "zh": "Aumann–Shapley",
+    "en_preferred": "Aumann–Shapley (A–S)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0135"
+    ],
+    "origin": "原稿显式英文",
+    "local_english_evidence": [],
+    "note": "原稿已有专名；保留其简化特例限定",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-142",
+    "category": "不确定性与求解算法",
+    "zh": "不确定性",
+    "en_preferred": "uncertainty",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0010",
+      "P0012",
+      "P0018",
+      "P0026",
+      "P0094",
+      "P0192",
+      "P0344"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 2649,
+        "excerpt": " { \"type\": \"text\", \"text\": \"D. Workload Uncertainty and Other Considerations in IGTEP\", \"text_level\": 2, \"bbox\": [ 73, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 4691,
+        "excerpt": "e\": \"text\", \"content\": \"D. Workload Uncertainty and Other Considerations in IGTEP\" } ], \"level\""
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-143",
+    "category": "不确定性与求解算法",
+    "zh": "预测误差",
+    "en_preferred": "forecast error",
+    "en_alternatives": "prediction error",
+    "source_locations": [
+      "P0094",
+      "P0185"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Internet Data Center Load Modeling for Demand Response Considering the Coupling of Multiple Regulati.pdf-2f283cc3-a312-489e-a392-aff0f62b8326/6595f268-932e-4def-b148-82f8860f61fa_content_list.json",
+        "line": 2606,
+        "excerpt": " assume the following principles that 1) share the workload forecast error to each IDC in proportion to the initial workload allocation, and 2) eliminate the outdoor temperat"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Internet Data Center Load Modeling for Demand Response Considering the Coupling of Multiple Regulati.pdf-2f283cc3-a312-489e-a392-aff0f62b8326/6595f268-932e-4def-b148-82f8860f61fa_content_list_v2.json",
+        "line": 4766,
+        "excerpt": " assume the following principles that 1) share the workload forecast error to each IDC in proportion to the initial workload allocation, and 2) eliminate the outdoor temperat"
+      }
+    ],
+    "note": "不自动与偏差统一中文",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-144",
+    "category": "不确定性与求解算法",
+    "zh": "预测偏差",
+    "en_preferred": "forecast deviation",
+    "en_alternatives": "forecast error",
+    "source_locations": [
+      "P0005",
+      "P0012",
+      "P0180",
+      "P0196"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "暂保留中文变体，待确认",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-145",
+    "category": "不确定性与求解算法",
+    "zh": "正态分布",
+    "en_preferred": "normal distribution",
+    "en_alternatives": "Gaussian distribution",
+    "source_locations": [
+      "P0094"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list.json",
+        "line": 1755,
+        "excerpt": "DG capacity of buses 114 and 133 (Table III). Generally, in normal distribution feeders, the total penetration of multiple DG units is almost equal to the maximum penetration leve"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Abad 等 - 2018 - Probabilistic Assessment of Hosting Capacity in Radial Distribution Systems.pdf-35bb0752-2d43-4417-90b2-a8fa4a6ebdcb/82c0d22e-1465-4617-b9e7-27189faf976e_content_list_v2.json",
+        "line": 3043,
+        "excerpt": "DG capacity of buses 114 and 133 (Table III). Generally, in normal distribution feeders, the total penetration of multiple DG units is almost equal to the maximum penetration leve"
+      }
+    ],
+    "note": "不改变抽样假设",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-146",
+    "category": "不确定性与求解算法",
+    "zh": "随机样本",
+    "en_preferred": "random sample",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0094",
+      "P0253",
+      "P0258"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "与名义样本区分",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-147",
+    "category": "不确定性与求解算法",
+    "zh": "名义样本",
+    "en_preferred": "nominal sample",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0081",
+      "P0094"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "原稿编号 e=0",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-148",
+    "category": "不确定性与求解算法",
+    "zh": "置信度",
+    "en_preferred": "confidence level",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0100"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 243,
+        "excerpt": " \"table_body\": \"<table><tr><td> $\\\\theta$ </td><td>Given confidence level.</td></tr><tr><td> $\\\\psi$ </td><td>Given parameter for risk management.</td></tr><tr><td colspan=\\"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 530,
+        "excerpt": " \"html\": \"<table><tr><td> $\\\\theta$ </td><td>Given confidence level.</td></tr><tr><td> $\\\\psi$ </td><td>Given parameter for risk management.</td></tr><tr><td colspan=\\"
+      }
+    ],
+    "note": "原文 θ 与算法 θ 重用，保留并提示",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-149",
+    "category": "不确定性与求解算法",
+    "zh": "条件风险价值",
+    "en_preferred": "conditional value at risk (CVaR)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0101"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 27,
+        "excerpt": "ing as well as the data transmission constraints. Then, the conditional value at risk (CVaR) index is employed for qualifying the potential risk of uncertain workloads, and the risk-con"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 44,
+        "excerpt": "ing as well as the data transmission constraints. Then, the conditional value at risk (CVaR) index is employed for qualifying the potential risk of uncertain workloads, and the risk-con"
+      }
+    ],
+    "note": "首次展开",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-150",
+    "category": "不确定性与求解算法",
+    "zh": "标准差",
+    "en_preferred": "standard deviation",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0094"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Chen 等 - 2017 - Data-Driven DG Capacity Assessment Method for Active Distribution Networks.pdf-e4014b39-75a4-43ba-8c2f-1ac6164689e6/MinerU_markdown_202607232247131_ec9b7dcf.md",
+        "line": 371,
+        "excerpt": " declined with the decreasing of the risk level δ, when the standard deviation σ was fixed. This trend is consistent with the intuition that stricter system security requirements"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Chen 等 - 2017 - Data-Driven DG Capacity Assessment Method for Active Distribution Networks.pdf-e4014b39-75a4-43ba-8c2f-1ac6164689e6/aad7930c-c4df-4a65-bd96-1002e663a8ab_content_list.json",
+        "line": 2070,
+        "excerpt": " declined with the decreasing of the risk level δ, when the standard deviation σ was fixed. This trend is consistent with the intuition that stricter system security requirements"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-151",
+    "category": "不确定性与求解算法",
+    "zh": "鲁棒优化",
+    "en_preferred": "robust optimization",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0194",
+      "P0206",
+      "P0287"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 2741,
+        "excerpt": " for residential appliances via stochastic optimization and robust optimization,” IEEE Trans. Smart Grid, vol. 3, no. 4, pp. 1822–1831, Dec. 2012.\", \"bbox\": [ "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 4835,
+        "excerpt": " for residential appliances via stochastic optimization and robust optimization,” IEEE Trans. Smart Grid, vol. 3, no. 4, pp. 1822–1831, Dec. 2012.\" } "
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-152",
+    "category": "不确定性与求解算法",
+    "zh": "鲁棒转换",
+    "en_preferred": "robust reformulation",
+    "en_alternatives": "robust transformation",
+    "source_locations": [
+      "P0182"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-153",
+    "category": "不确定性与求解算法",
+    "zh": "仿射控制策略",
+    "en_preferred": "affine control policy",
+    "en_alternatives": "affine control strategy",
+    "source_locations": [
+      "P0173"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-154",
+    "category": "不确定性与求解算法",
+    "zh": "参与调整系数",
+    "en_preferred": "participation factor",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0173"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "保留机组索引和方向",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-155",
+    "category": "不确定性与求解算法",
+    "zh": "不确定集合",
+    "en_preferred": "uncertainty set",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0194"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/MinerU_markdown_202607232245393_d3351f1a.md",
+        "line": 87,
+        "excerpt": "thin set Ψ) to implement generation capacity expansion, the uncertainty set of siting choice can be defined as: $$ \\mathcal {U} = \\left\\{\\boldsymbol {u} \\in \\{0, 1 \\} ^ {| \\"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/block_list.json",
+        "line": 1,
+        "excerpt": "thin set Ψ) to implement generation capacity expansion, the uncertainty set of siting choice can be defined as: \",\"color\":{\"line\":\"rgba(13, 83, 222, 1)\",\"fill\":\"rgba(13, 83, 2"
+      }
+    ],
+    "note": "不引入新的集合形状",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-156",
+    "category": "不确定性与求解算法",
+    "zh": "辅助变量",
+    "en_preferred": "auxiliary variable",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0100",
+      "P0197",
+      "P0209"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 2020,
+        "excerpt": "+ }$ , (19) can be reformulated as (20) through introducing auxiliary variable z<sub>l</sub>\", \"bbox\": [ 73, 349, 491, 396"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 3907,
+        "excerpt": "t\": \", (19) can be reformulated as (20) through introducing auxiliary variable z<sub>l</sub>\" } ] }, \"bbox\": [ "
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-157",
+    "category": "不确定性与求解算法",
+    "zh": "拉格朗日乘子",
+    "en_preferred": "Lagrange multiplier",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0167",
+      "P0172",
+      "P0205"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list.json",
+        "line": 234,
+        "excerpt": "redistribution [$/kW]</td></tr><tr><td> $\\\\lambda$ </td><td>Lagrange multiplier of energy balance constraint</td></tr></table>\", \"bbox\": [ 84, 534,"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Mark.pdf-d1ed8293-f3d4-4723-8b1d-ef2e997789bd/6acb26a4-d50a-4cbe-9228-b293d2d78368_content_list_v2.json",
+        "line": 489,
+        "excerpt": "redistribution [$/kW]</td></tr><tr><td> $\\\\lambda$ </td><td>Lagrange multiplier of energy balance constraint</td></tr></table>\", \"table_type\": \"simple_table\", "
+      }
+    ],
+    "note": "保留原稿符号及符号约定，疑点另列",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-158",
+    "category": "不确定性与求解算法",
+    "zh": "Benders分解算法",
+    "en_preferred": "Benders decomposition algorithm",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0002",
+      "P0209",
+      "P0271"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不补写原文没有的算法改进",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-159",
+    "category": "不确定性与求解算法",
+    "zh": "主问题",
+    "en_preferred": "master problem (MP)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0221",
+      "P0226"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/MinerU_markdown_202607232245393_d3351f1a.md",
+        "line": 315,
+        "excerpt": "e computed by off-the-shelf MIP solvers, e.g., Gurobi. 2) Master Problem: For a feasible SP, its solution helps determine the worst-case siting choice (denote by $\\boldsymb"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/block_list.json",
+        "line": 1,
+        "excerpt": "\":\"text\",\"angle\":0,\"index\":33,\"merge_prev\":false,\"text\":\"2) Master Problem: For a feasible SP, its solution helps determine the worst-case siting choice (denote by $\\\\boldsym"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-160",
+    "category": "不确定性与求解算法",
+    "zh": "子问题",
+    "en_preferred": "subproblem (SP)",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0206",
+      "P0209",
+      "P0213",
+      "P0216",
+      "P0219",
+      "P0226"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/MinerU_markdown_202607232245393_d3351f1a.md",
+        "line": 55,
+        "excerpt": "&CG) algorithm [17], [18]. Note that the bilevel stochastic subproblem can be recast as a mixedinteger linear program (MILP), and efficiently computed by applying the sce"
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Cao 等 - 2021 - Risk-Averse Storage Planning for Improving RES Hosting Capacity Under Uncertain Siting Choices.pdf-b74ec8a3-a7c3-47b1-8fbe-5c98aafa70dd/block_list.json",
+        "line": 1,
+        "excerpt": "&CG) algorithm [17], [18]. Note that the bilevel stochastic subproblem can be recast as a mixedinteger linear program (MILP), and efficiently computed by applying the sce"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-161",
+    "category": "不确定性与求解算法",
+    "zh": "对偶变换",
+    "en_preferred": "dual transformation",
+    "en_alternatives": "dualization",
+    "source_locations": [
+      "P0213"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-162",
+    "category": "不确定性与求解算法",
+    "zh": "线性规划",
+    "en_preferred": "linear programming",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0209"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list.json",
+        "line": 1728,
+        "excerpt": ", defined as IGTEP, is formulated in (9) as a mixed-integer linear programming problem. Here, a single scenario is modeled for IDC and other loads, typically corresponding to the"
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Chen 等 - 2021 - Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission.pdf-d63a2e08-bfe9-4db7-aa75-69317ac2249b/15cff7c0-01e5-4508-b96e-668adada9294_content_list_v2.json",
+        "line": 3144,
+        "excerpt": ", defined as IGTEP, is formulated in (9) as a mixed-integer linear programming problem. Here, a single scenario is modeled for IDC and other loads, typically corresponding to the"
+      }
+    ],
+    "note": "—",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-163",
+    "category": "不确定性与求解算法",
+    "zh": "收敛容差",
+    "en_preferred": "convergence tolerance",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0226"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Capitanescu 等 - 2015 - Assessing the Potential of Network Reconfiguration to Improve Distributed Generation Hosting Capacit.pdf-a477509d-e657-4ea4-b3f7-386bb307850f/MinerU_markdown_202607232246700_d68b0486.md",
+        "line": 161,
+        "excerpt": "reactive power load (of value slightly above the power flow convergence tolerance), enforcing thereby that, in order to satisfy power flow equations, the node is never isolated. As "
+      },
+      {
+        "path": "翻译 - 副本/db/hosting_capacity/Capitanescu 等 - 2015 - Assessing the Potential of Network Reconfiguration to Improve Distributed Generation Hosting Capacit.pdf-a477509d-e657-4ea4-b3f7-386bb307850f/bcfcbb5b-c79b-4177-95b4-3c15c20706ca_content_list.json",
+        "line": 942,
+        "excerpt": "reactive power load (of value slightly above the power flow convergence tolerance), enforcing thereby that, in order to satisfy power flow equations, the node is never isolated. As "
+      }
+    ],
+    "note": "不补设原稿未给定的数值",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-164",
+    "category": "不确定性与求解算法",
+    "zh": "上下界间隙",
+    "en_preferred": "upper–lower bound gap",
+    "en_alternatives": "optimality gap",
+    "source_locations": [
+      "P0226"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "不推定相对或绝对间隙",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-165",
+    "category": "不确定性与求解算法",
+    "zh": "敏感性分析",
+    "en_preferred": "sensitivity analysis",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0302",
+      "P0316",
+      "P0318"
+    ],
+    "origin": "模型建议（有本地英文用例）",
+    "local_english_evidence": [
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list.json",
+        "line": 2638,
+        "excerpt": "10 }, { \"type\": \"text\", \"text\": \"C. Sensitivity Analysis\", \"text_level\": 2, \"bbox\": [ 504, 777, 663, "
+      },
+      {
+        "path": "翻译 - 副本/db/Data_Centers/Evaluating_the_Dispatchable_Capacity_of_Cross-Regional_Data_Center_Clusters_Toward_Power_System_Operation.pdf-7f3c7a4b-7eb8-4364-a2d1-4867e379c66b/059be1a0-ea3f-46f0-95b6-4d28548499cb_content_list_v2.json",
+        "line": 4892,
+        "excerpt": " \"type\": \"text\", \"content\": \"C. Sensitivity Analysis\" } ], \"level\": 2 }, \"bb"
+      }
+    ],
+    "note": "不添加新仿真",
+    "status": "proposed"
+  },
+  {
+    "id": "TERM-166",
+    "category": "不确定性与求解算法",
+    "zh": "机组可用性",
+    "en_preferred": "generating unit availability",
+    "en_alternatives": "—",
+    "source_locations": [
+      "P0244",
+      "P0259",
+      "P0327",
+      "P0344"
+    ],
+    "origin": "模型推断",
+    "local_english_evidence": [],
+    "note": "—",
+    "status": "proposed"
+  }
+]
