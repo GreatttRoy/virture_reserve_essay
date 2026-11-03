@@ -1,0 +1,14 @@
+formula_id,baseline_relation,original_relation,execution_relation,change_type,implementation,verification,authority
+39,,"R_{revenue}^{m,k}(\tau)=\begin{cases}\dfrac{q_{m,k}}{\sum_jq_{m,j}}I_m,&\sum_jq_{m,j}>0,\\0,&\sum_jq_{m,j}=0.\end{cases}\tag{39}","R_{revenue}^{m,k}(\tau)=\begin{cases}\dfrac{q_{m,k}}{\sum_jq_{m,j}}I_m,&\sum_jq_{m,j}>0,\\0,&\sum_jq_{m,j}=0.\end{cases}\tag{39}",新增,ch4_congestion_integration.settle_resources / settle_virtual / run_integration,服务区域支付、分档比例、DCO/GO守恒、零中标及式97回算,用户确认同步及按中标容量比例分摊
+39a,,I_m=\Delta t\sum_{a\in\mathcal A}\pi_a^{R+}r_{ma}^+.\tag{39a},I_m=\Delta t\sum_{a\in\mathcal A}\pi_a^{R+}r_{ma}^+.\tag{39a},新增,ch4_congestion_integration.settle_resources / settle_virtual / run_integration,服务区域支付、分档比例、DCO/GO守恒、零中标及式97回算,用户确认同步及按中标容量比例分摊
+39b,,I_g^{R\pm}=\Delta t\sum_{a\in\mathcal A}\pi_a^{R\pm}r_{ga}^{\pm}.\tag{39b},I_g^{R\pm}=\Delta t\sum_{a\in\mathcal A}\pi_a^{R\pm}r_{ga}^{\pm}.\tag{39b},新增,ch4_congestion_integration.settle_resources / settle_virtual / run_integration,服务区域支付、分档比例、DCO/GO守恒、零中标及式97回算,用户确认同步及按中标容量比例分摊
+97,"\Pi_{DCO,m}(\tau)
+=R_{\mathrm{revenue}}^{DCO,m}(\tau)
+-\Delta t\sum_{k=1}^{K_m}\lambda_{DCO,m,\tau}^{(k)}\,r_m^{k}(\tau).
+\tag{97}","\Pi_{DCO,m}(\tau)
+=R_{\mathrm{revenue}}^{DCO,m}(\tau)
+-\Delta t\sum_{k=1}^{K_m}\lambda_{DCO,m,\tau}^{(k)}\,r_m^{k}(\tau).
+\tag{97}","\Pi_{DCO,m}(\tau)
+=R_{\mathrm{revenue}}^{DCO,m}(\tau)
+-\Delta t\sum_{k=1}^{K_m}\lambda_{DCO,m,\tau}^{(k)}\,r_m^{k}(\tau).
+\tag{97}",保持,ch4_congestion_integration.settle_resources / settle_virtual / run_integration,服务区域支付、分档比例、DCO/GO守恒、零中标及式97回算,用户确认同步及按中标容量比例分摊

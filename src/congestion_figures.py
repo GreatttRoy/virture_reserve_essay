@@ -78,7 +78,7 @@ def plot_results(data,frames,out,style):
             ax.annotate(f'{row.price:.2f}',(i,row.price),xytext=(0,8),textcoords='offset points',ha='center',fontsize=9)
         ax.plot([],[],marker='o',ls='',color=AREA_COLORS[1],label='区域1节点')
         ax.plot([],[],marker='o',ls='',color=AREA_COLORS[2],label='区域2节点')
-        ax.set(title=f'{s} 节点电能量价格',xlabel='节点编号',ylabel='出清电价 / 元/(MW·h)',
+        ax.set(title=f'{s} 节点电能量价格（全部偏差联合出清）' if style.get('main_transfer_scenario')=='both_positive_upper' else f'{s} 节点电能量价格',xlabel='节点编号',ylabel='出清电价 / 元/(MW·h)',
                xticks=range(len(selected_nodes)),xticklabels=selected_nodes)
         ax.legend(fontsize=9);ax.grid(axis='y',alpha=.2)
     axes[0].set_ylim(min(0.,float(node_prices.price.min())*.9),float(node_prices.price.max())*1.18)

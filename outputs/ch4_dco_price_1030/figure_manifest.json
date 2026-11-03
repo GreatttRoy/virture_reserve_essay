@@ -4,8 +4,8 @@
     "name": "system_cost_yuan_heatmap",
     "caption": "实际中标电能量与备用的报价总成本价格敏感性",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/system_cost_yuan_heatmap.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/system_cost_yuan_heatmap.pdf"
+      "outputs/ch4_dco_price_1030/system_cost_yuan_heatmap.png",
+      "outputs/ch4_dco_price_1030/system_cost_yuan_heatmap.pdf"
     ]
   },
   {
@@ -13,8 +13,8 @@
     "name": "reserve_cost_yuan_heatmap",
     "caption": "实际中标正负备用报价成本价格敏感性",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/reserve_cost_yuan_heatmap.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/reserve_cost_yuan_heatmap.pdf"
+      "outputs/ch4_dco_price_1030/reserve_cost_yuan_heatmap.png",
+      "outputs/ch4_dco_price_1030/reserve_cost_yuan_heatmap.pdf"
     ]
   },
   {
@@ -22,62 +22,71 @@
     "name": "dco_profit_yuan_heatmap",
     "caption": "数据中心利润价格敏感性",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/dco_profit_yuan_heatmap.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/dco_profit_yuan_heatmap.pdf"
+      "outputs/ch4_dco_price_1030/dco_profit_yuan_heatmap.png",
+      "outputs/ch4_dco_price_1030/dco_profit_yuan_heatmap.pdf"
     ]
   },
   {
     "figure": 26,
-    "name": "steps_dco_1_profit_1",
-    "caption": "方案2量价阶梯对照：DCO×1、加价×1",
+    "name": "consortium_revenue_yuan_heatmap",
+    "caption": "联合体收入价格敏感性",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_1.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_1.pdf"
+      "outputs/ch4_dco_price_1030/consortium_revenue_yuan_heatmap.png",
+      "outputs/ch4_dco_price_1030/consortium_revenue_yuan_heatmap.pdf"
     ]
   },
   {
     "figure": 27,
-    "name": "steps_dco_5_profit_1",
-    "caption": "方案2量价阶梯对照：DCO×5、加价×1",
+    "name": "steps_dco_1_profit_1",
+    "caption": "方案2量价阶梯对照：DCO×1、加价×1",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_5_profit_1.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_5_profit_1.pdf"
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_1.png",
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_1.pdf"
     ]
   },
   {
     "figure": 28,
-    "name": "steps_dco_10_profit_1",
-    "caption": "方案2量价阶梯对照：DCO×10、加价×1",
+    "name": "steps_dco_5_profit_1",
+    "caption": "方案2量价阶梯对照：DCO×5、加价×1",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_10_profit_1.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_10_profit_1.pdf"
+      "outputs/ch4_dco_price_1030/steps_dco_5_profit_1.png",
+      "outputs/ch4_dco_price_1030/steps_dco_5_profit_1.pdf"
     ]
   },
   {
     "figure": 29,
-    "name": "steps_dco_1_profit_5",
-    "caption": "方案2量价阶梯对照：DCO×1、加价×5",
+    "name": "steps_dco_10_profit_1",
+    "caption": "方案2量价阶梯对照：DCO×10、加价×1",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_5.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_5.pdf"
+      "outputs/ch4_dco_price_1030/steps_dco_10_profit_1.png",
+      "outputs/ch4_dco_price_1030/steps_dco_10_profit_1.pdf"
     ]
   },
   {
     "figure": 30,
-    "name": "steps_dco_1_profit_7",
-    "caption": "方案2量价阶梯对照：DCO×1、加价×7",
+    "name": "steps_dco_1_profit_5",
+    "caption": "方案2量价阶梯对照：DCO×1、加价×5",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_7.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_1_profit_7.pdf"
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_5.png",
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_5.pdf"
     ]
   },
   {
     "figure": 31,
+    "name": "steps_dco_1_profit_7",
+    "caption": "方案2量价阶梯对照：DCO×1、加价×7",
+    "files": [
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_7.png",
+      "outputs/ch4_dco_price_1030/steps_dco_1_profit_7.pdf"
+    ]
+  },
+  {
+    "figure": 32,
     "name": "steps_dco_5_profit_4",
     "caption": "方案2量价阶梯对照：DCO×5、加价×4",
     "files": [
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_5_profit_4.png",
-      "/Users/roy/virture_reserve_essay/outputs/ch4_dco_price_1030/steps_dco_5_profit_4.pdf"
+      "outputs/ch4_dco_price_1030/steps_dco_5_profit_4.png",
+      "outputs/ch4_dco_price_1030/steps_dco_5_profit_4.pdf"
     ]
   }
 ]

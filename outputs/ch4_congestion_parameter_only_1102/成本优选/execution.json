@@ -1,7 +1,7 @@
 {
   "input": "/Users/roy/virture_reserve_essay/【1102 仅调参数】总仿真_成本优选.ipynb",
   "output": "/Users/roy/virture_reserve_essay/【1102 仅调参数】总仿真_成本优选.ipynb",
-  "input_sha256": "15c8917bd18d778ae9054591cd68fb2744cd09bb3a612d18264678ebe52ce900",
+  "input_sha256": "68559eac29e9beffb4d2892506010c6d01fe1dcfc601a955c04141039e76982a",
   "kernel": "ch3_gurobi",
   "executor_python": "/opt/anaconda3/envs/env_gurobi/bin/python",
   "cwd": "/Users/roy/virture_reserve_essay",
@@ -10,5 +10,5 @@
   "completed": true,
   "markdown_count": 16,
   "code_cells": 17,
-  "wall_seconds": 17.930728167004418
+  "wall_seconds": 19.007655790948775
 }

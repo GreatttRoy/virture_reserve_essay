@@ -8,22 +8,22 @@ from matplotlib.patches import Patch
 
 
 def plot_positive_upper_transfer(data,frames,out,style):
-    """保持图1原柱状图样式，两个方案统一采用双区域最大正偏差。"""
+    """保持图1原柱状图样式，两个方案统一采用区域1正偏差上限、区域2负偏差下限。"""
     out=Path(out);ties=['5-6','7-9','4-9'];rows=[];line_rows=[]
     for scheme in ('S1','S2'):
         sc=frames['scenarios'];matches=sc[(sc.scheme==scheme)
             & np.isclose(sc.error1_mw,data['intervals'][1][1])
-            & np.isclose(sc.error2_mw,data['intervals'][2][1])]
-        if len(matches)!=1:raise ValueError(f'{scheme}没有唯一的双正偏差上限场景')
+            & np.isclose(sc.error2_mw,data['intervals'][2][0])]
+        if len(matches)!=1:raise ValueError(f'{scheme}没有唯一的区域1正偏差上限、区域2负偏差下限场景')
         row=matches.iloc[0];rows.append(row)
         table=frames['scenario_lines'].query('scheme==@scheme and scenario==@row.scenario and line in @ties')
-        if len(table)!=3:raise ValueError('双正偏差场景缺少联络线潮流')
+        if len(table)!=3:raise ValueError('所选偏差场景缺少联络线潮流')
         line_rows.append(table)
     section=pd.DataFrame(rows).set_index('scheme');lines=pd.concat(line_rows,ignore_index=True)
     if not np.allclose(section.base_tie_mw+section.reserve_increment_mw,section.actual_tie_mw,atol=1e-6):
-        raise AssertionError('双正偏差场景断面分解不平衡')
-    section.reset_index().to_csv(out/'figure_1_positive_upper_section.csv',index=False)
-    lines.to_csv(out/'figure_1_positive_upper_ties.csv',index=False)
+        raise AssertionError('所选偏差场景断面分解不平衡')
+    section.reset_index().to_csv(out/'figure_1_selected_scenario_section.csv',index=False)
+    lines.to_csv(out/'figure_1_selected_scenario_ties.csv',index=False)
     fig,axes=plt.subplots(1,2,figsize=style['transfer_size'],layout='constrained')
     x=np.arange(3);w=.18
     for j,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
@@ -34,13 +34,13 @@ def plot_positive_upper_transfer(data,frames,out,style):
         lo,hi=data['config']['line_bounds_mw'][label]
         axes[0].hlines([lo,hi],i-.45,i+.45,colors='#CC3311',linestyles='--',label='容量上下限' if i==0 else None)
     axes[0].set(xticks=x,xticklabels=ties,xlabel='联络线（区域1→区域2）',ylabel='有功潮流 / MW',
-                title='两区域风电均为正偏差上限')
+                title='区域1正偏差上限，区域2负偏差下限')
     axes[0].legend(fontsize=8,ncol=2);axes[0].grid(axis='y',alpha=.2)
     actual_values=[]
     for i,(s,col) in enumerate([('S1',style['dark']),('S2',style['bright'])]):
         row=section.loc[s];base=float(row.base_tie_mw);inc=float(row.reserve_increment_mw);actual=float(row.actual_tie_mw)
         axes[1].bar(i,base,color=col,width=.55,alpha=.45,label='基准能量' if i==0 else None)
-        axes[1].bar(i,inc,bottom=base,color=col,width=.55,hatch='///',label='负备用调用净增量' if i==0 else None)
+        axes[1].bar(i,inc,bottom=base,color=col,width=.55,hatch='///',label='备用响应净增量' if i==0 else None)
         axes[1].scatter(i,actual,color='black',s=22,zorder=4,label='调用后净输送' if i==0 else None)
         axes[1].annotate(f'{base:.2f} − {abs(inc):.2f} = {actual:.2f}' if inc<0 else f'{base:.2f} + {inc:.2f} = {actual:.2f}',
                          (i,max(base,actual)),xytext=(0,8),textcoords='offset points',ha='center',fontsize=9)
@@ -120,8 +120,8 @@ def write_scenario_guide(data,frames,out):
         labels.append(dict(场景=int(row.scenario),区域1偏差_MW=float(row.error1_mw),区域2偏差_MW=float(row.error2_mw)))
     tab=pd.DataFrame(labels);tab.to_csv(out/'figure_scenario_values.csv',index=False)
     rows=[
-        ('图1(a)','同一鲁棒联合出清结果；S1/S2均采用区域1、区域2风电正偏差上限（场景8），对比基准与调用后的线路潮流。'),
-        ('图1(b)','同一双正偏差上限场景下，对比S1/S2的基准断面净输送、负备用响应导致的潮流增量和调用后净输送。'),
+        ('图1(a)','同一鲁棒联合出清结果；S1/S2均采用区域1风电正偏差上限、区域2风电负偏差下限（场景6），对比基准与调用后的线路潮流。'),
+        ('图1(b)','同一区域1正偏差上限、区域2负偏差下限场景下，对比S1/S2的基准断面净输送、备用响应导致的潮流增量和调用后净输送。'),
         ('补充图（九场景）','同一鲁棒联合出清结果；九个偏差代表点的线路潮流与断面分解，红圈表示该具体场景潮流达到限额。'),
         ('图2(a)/(b)','分别为S1/S2同一联合出清得到的五节点能量边际价格；价格同时包含全部适用的基准、鲁棒线路及断面约束对偶贡献，不是九个场景分别计算的价格。'),
         ('图3(a)/(b)','分别为S1/S2同一联合出清中的原始火电报价、基准出力中标、预测风电和负荷及节点价格。'),
@@ -133,13 +133,13 @@ def write_scenario_guide(data,frames,out):
     table=pd.DataFrame(rows,columns=['图件','场景及口径']);table.to_csv(out/'figure_scenario_guide.csv',index=False)
     text='''# 图件场景与口径说明
 
-图1—6及图8均来自同一组事前鲁棒联合出清结果，优化覆盖配置的连续风电偏差区间。主图1统一展示“两区域风电均达到正偏差上限”的场景8；九个代表点保留为独立补充图。图2价格是该联合问题的边际价格，不是场景8或九个场景分别出清得到的价格。图1(b)的基准及响应增量来自同一个场景，未将不同点的线路极值相加。
+图1—6及图8均来自同一组事前鲁棒联合出清结果，优化覆盖配置的连续风电偏差区间。主图1统一展示“区域1正偏差上限、区域2负偏差下限”的场景6；九个代表点保留为独立补充图。图2价格是该联合问题的边际价格，不是场景6或九个场景分别出清得到的价格。图1(b)的基准及响应增量来自同一个场景，未将不同点的线路极值相加。
 
 各场景风电偏差（MW）：
 
 '''+tab.to_markdown(index=False,floatfmt='.4f')+'\n\n'+table.to_markdown(index=False)+'''
 
-九场景补充图中的红圈只表示该具体场景潮流达到线路限额；经济阻塞应结合约束影子价格判断，不能只凭到达边界判定。主图1(b)斜线为断面实际潮流相对基准的变化，并不等同于跨区采购的备用容量；正值为沿区域1→区域2方向增加，负值为减少。双正偏差调用的是负备用。
+九场景补充图中的红圈只表示该具体场景潮流达到线路限额；经济阻塞应结合约束影子价格判断，不能只凭到达边界判定。主图1(b)斜线为断面实际潮流相对基准的变化，并不等同于跨区采购的备用容量；正值为沿区域1→区域2方向增加，负值为减少。该混合偏差场景同时涉及正、负备用响应。
 '''
     (out/'图件场景说明.md').write_text(text)
     return text

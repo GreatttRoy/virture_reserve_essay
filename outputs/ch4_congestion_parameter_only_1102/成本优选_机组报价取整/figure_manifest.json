@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "title": "联络线潮流与跨区输送",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_1_transfer.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_1_transfer.pdf"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "联络线相关节点电能量价格",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_2_node_prices.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_2_node_prices.pdf"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "全系统电能量报价、中标与需求",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_3_energy_steps.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_3_energy_steps.pdf"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "全系统正负备用报价、需求及服务分配",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_4_reserve_steps.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_4_reserve_steps.pdf"
+    ]
+  },
+  {
+    "number": 5,
+    "title": "区域与全系统联合调度成本",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_5_cost.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_5_cost.pdf"
+    ]
+  },
+  {
+    "number": 6,
+    "title": "两方案Benders收敛",
+    "files": [
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_6_benders.png",
+      "outputs/ch4_congestion_parameter_only_1102/成本优选_机组报价取整/figure_6_benders.pdf"
+    ]
+  }
+]

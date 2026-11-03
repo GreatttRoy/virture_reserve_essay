@@ -217,8 +217,17 @@ def plot_price_sensitivity(result, first_figure):
         for ext in ('png','pdf'):
             path=out/f'{name}.{ext}';fig.savefig(path,dpi=style['dpi'],bbox_inches='tight');paths.append(str(path))
         plt.close(fig);manifest.append(dict(figure=number,name=name,caption=caption,files=paths))
-    for field,title in [('system_cost_yuan','实际中标电能量与备用的报价总成本'),('reserve_cost_yuan','实际中标正负备用报价成本'),('dco_profit_yuan','数据中心利润')]:
-        table=result['metrics'].pivot(index='profit_scale',columns='dco_scale',values=field).sort_index().sort_index(axis=1)
+    # 联合体收入为逐档统一出清结算收入之和。
+    plot_metrics = result['metrics'].copy()
+    def consortium_revenue(row):
+        case = result['cases'][row.dco_scale, row.profit_scale]
+        if row.status != 'optimal':
+            return np.nan
+        settlement = case['settlement']
+        return float(settlement.consortium_revenue.sum())
+    plot_metrics['consortium_revenue_yuan'] = plot_metrics.apply(consortium_revenue, axis=1)
+    for field,title in [('system_cost_yuan','实际中标电能量与备用的报价总成本'),('reserve_cost_yuan','实际中标正负备用报价成本'),('dco_profit_yuan','数据中心利润'),('consortium_revenue_yuan','联合体收入')]:
+        table=plot_metrics.pivot(index='profit_scale',columns='dco_scale',values=field).sort_index().sort_index(axis=1)
         table.to_csv(out/f'{field}_matrix.csv')
         fig,ax=plt.subplots(figsize=style['heat_size'],layout='constrained')
         cmap=plt.get_cmap(style['cmap']).copy();cmap.set_bad('#cccccc')

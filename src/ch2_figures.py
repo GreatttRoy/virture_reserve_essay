@@ -46,7 +46,7 @@ def plot_results(result, label_panels=False):
         if f[["arrivals","power_mw"]].isna().any().any():
             raise ValueError("输入基线缺少小时数据")
         for ax,column in zip(axes,("arrivals","power_mw")):
-            ax.plot(hours,f[column],label=labels[center],color=color,linestyle=linestyle,
+            ax.plot(hours,f[column],label={"source":"数据中心 2", "target":"数据中心 1"}[center],color=color,linestyle=linestyle,
                     marker="o",linewidth=style["line_width"],markersize=style["marker_size"])
     axes[0].set_ylabel("到达任务量\n（等效任务/时段）")
     axes[1].set_ylabel("输入基线功率（MW）")
