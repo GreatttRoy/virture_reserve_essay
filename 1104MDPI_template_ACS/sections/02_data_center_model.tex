@@ -1,0 +1,220 @@
+% Chapter 2 only. English follows the source sentence by sentence.
+
+% P0027-S01
+\section{Data Center Load Modeling for Virtual Reserve Services}
+\label{sec:data-center-model}
+
+% P0028-S01
+\subsection{Modeling Migration Capability and Constraints}
+
+% P0029-S01
+The spatiotemporal transferability of data center loads forms the basis of virtual reserve services, and loads can be classified into online and offline workloads according to their sensitivity to time delays.
+% P0029-S02
+Online workloads have low temporal flexibility and limited potential to participate in virtual reserve; offline workloads have greater temporal flexibility, among which compute-intensive tasks have lower migration costs and greater spatiotemporal flexibility, making them the main resource for virtual reserve.
+% P0029-S03
+This paper considers non-real-time computational tasks that have task-level divisibility, allow rescheduling across data centers, and satisfy deadline constraints, such as offline batch processing, independent scientific computing, data processing, and some AI training experiments.
+% P0029-S04
+This paper adopts a task-level dynamic scheduling mechanism across data centers, under which task data transmission and computational execution can proceed in parallel, allowing data centers to progressively accommodate computational loads without waiting for all task migration to be completed.
+
+% P0030-S01
+This paper models the task migration quantity as a decision variable and characterizes task processing capacity using per-server processing capacity to establish a task migration and data center power consumption model.
+% P0030-S02
+Consider a task-exporting region $i$ and a task-importing region $j$, where the set of data centers $u$ in region $i$ is $U_{i}$, the set of data centers $v$ in region $j$ is $V_{j}$, $\mathcal{E}$ is the set of data center pairs $(u,v)$ with communication connections between regions $i$ and $j$, and $\omega \in U_{i} \cup V_{j}$ refers generically to all data centers in the two regions.
+% P0030-S03
+Over the scheduling horizon $t = 1,2,\ldots,T$, data center load migration is subject to the following main constraints:
+
+% P0031 / M0015
+\begin{equation}
+\label{eq:1}
+s \cdot y_{u \rightarrow v,t} \leq {\overset{-}{B}}_{uv},y_{u \rightarrow v,t} \geq 0,\forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0032 / M0016
+\begin{equation}
+\label{eq:2}
+s \cdot y_{u \rightarrow v,t}{\Delta}t = S_{u \rightarrow v,t},\forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0033 / M0017
+\begin{equation}
+\label{eq:3}
+P_{send,u,t} = \varepsilon_{send,u}y_{u \rightarrow v,t},\quad \forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0034 / M0018
+\begin{equation}
+\label{eq:4}
+P_{recv,v,t} = \varepsilon_{recv,v}y_{u \rightarrow v,t},\quad \forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0035 / M0019
+\begin{equation}
+\label{eq:5}
+\tau_{tx,uv,t} = S_{uv,t}/{\bar{B}}_{uv},\quad \forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0036 / M0020
+\begin{equation}
+\label{eq:6}
+\tau_{prop,uv} = d_{uv}/\left( 0.69c_{f} \right),\quad \forall(u,v)\in\mathcal{E}
+\end{equation}
+
+% P0037 / M0021
+\begin{equation}
+\label{eq:7}
+P_{\omega,t} = \alpha_{\omega,t}p_{\omega,t} + \beta_{\omega,t},\forall\omega \in U_{i} \cup V_{j},
+\end{equation}
+
+% P0038 / M0022
+\begin{equation}
+\label{eq:8}
+{a_{\omega,t} = a}_{\omega,t}^{acc} + a_{\omega,t}^{rej},\forall\omega \in U_{i} \cup V_{j}
+\end{equation}
+
+% P0039 / M0023
+\begin{equation}
+\label{eq:9}
+q_{u,t}^{(0)} = a_{u,t}^{acc} - \sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t}^{(0)}\ {\Delta}t
+\end{equation}
+
+% P0040 / M0024
+\begin{equation}
+\label{eq:10}
+q_{v,t}^{(0)} = a_{v,t}^{acc} + \sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t}^{(0)}{\Delta}t
+\end{equation}
+
+% P0041 / M0025
+\begin{equation}
+\label{eq:11}
+q_{u,t}^{(d)}\  = r_{u,t - 1}^{(d - 1)} - \sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t}^{(d)}\ {\Delta}t,\ d = 1,2,...
+\end{equation}
+
+% P0042 / M0026
+\begin{equation}
+\label{eq:12}
+q_{v,t}^{(d)}\  = r_{v,t - 1}^{(d - 1)} + \sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t}^{(d)}\ {\Delta}t,\ d = 1,2,...
+\end{equation}
+
+% P0043 / M0027
+\begin{equation}
+\label{eq:13}
+r_{\omega,t}^{(d)} = q_{\omega,t}^{(d)} - p_{\omega,t}^{(d)}{\Delta}t,r_{\omega,t}^{(d)} \geq 0,\ \forall d
+\end{equation}
+
+% P0044 / M0028
+\begin{equation}
+\label{eq:14}
+y_{u \rightarrow v,t} = \sum_{d = 0}^{D}y_{u \rightarrow v,t}^{(d)},\ \forall d
+\end{equation}
+
+% P0045 / M0029
+\begin{equation}
+\label{eq:15}
+p_{\omega,t} = \sum_{d = 0}^{D}{p_{\omega,t}^{(d)}{,p}_{\omega,t} \geq 0,}p_{\omega,t} \leq {\overset{-}{p}}_{\omega}\forall\omega \in U_{i} \cup V_{j},t \in T
+\end{equation}
+
+% P0046-S01
+Here, $a_{\omega,t}$, $q_{\omega,t}^{(d)}$, and $r_{\omega,t}^{(d)}$ denote, respectively, the task arrivals at data center $\omega$ in period $t$, the quantity of tasks waiting for processing at delay level $d$, and the quantity of tasks remaining after processing; $p_{\omega,t}$ and ${\overset{-}{p}}_{\omega}$ denote, respectively, the task processing rate and maximum task processing rate of data center $u$ in period $t$, and $y_{u \rightarrow v,t}$ is the task migration rate from data center $u$ to data center $v$ in period t.
+% P0046-S02
+This paper assumes that tasks can be migrated only once from a data center on the task-exporting side to a data center on the task-importing side, with no subsequent migration.
+
+% P0047-S01
+Equation \eqref{eq:1} is the task transmission bandwidth constraint for data centers, where $s$ is the bandwidth occupied per unit task quantity, measured in GB/task, and ${\overset{-}{B}}_{uv}$ is the bandwidth limit between data centers $u$ and $v$, measured in GB/h.
+
+% P0048-S01
+Equation \eqref{eq:2} gives the calculation of the total task quantity transmitted in a period.
+% P0048-S02
+Equations \eqref{eq:3} and \eqref{eq:4} calculate the additional power consumption for task export and import, respectively, including the energy consumed by cross-data-center checkpoint saving, packaging, sending, receiving, and restoration, without counting normal task execution and routine communication again.
+% P0048-S03
+Equations \eqref{eq:5} and \eqref{eq:6} give the task transmission delay $\tau_{tx,uv,t}$ and propagation delay $\tau_{prop,uv}$, respectively.
+% P0048-S04
+The coefficients $\varepsilon_{send,u}$ and $\varepsilon_{recv,v}$ map the task migration rate to the power consumption of task migration at the sending and receiving ends, respectively.
+% P0048-S05
+Here, $d_{uv}$ is the distance between data centers $u$ and $v$, $c_{f}$ is the speed of light, and a factor of 0.69 is used in this paper to approximate the propagation speed of light in optical fiber, estimated using a refractive index of approximately 1.45 according to the relationship between refractive index and propagation speed~\cite{ref25}.
+% P0048-S06
+Under this paper's assumption of a data volume of 1 GB per task, task data transmission and computational execution can proceed in parallel, the transmission and propagation delays of an individual task are on the order of seconds or milliseconds and do not affect task processing or queuing, and these delays are short relative to the energy dispatch period; therefore, the model in this paper follows other mainstream modeling approaches in neglecting transmission and propagation delays~\cite{ref26,ref24,ref27}.
+
+% P0049-S01
+Equation \eqref{eq:7} maps the task processing rate to power consumption, where $P_{\omega,t}$ is the power consumption of data center $\omega$ at time $t$, and $\alpha_{\omega,t}$ and $\beta_{\omega,t}$ are power consumption coefficients.
+% P0049-S02
+Equation \eqref{eq:8} divides the task arrivals into the quantity of tasks accepted into the processing queue, $a_{\omega,t}^{acc}$, and the quantity of tasks rejected, $a_{\omega,t}^{rej}$.
+% P0049-S03
+Equations \eqref{eq:9} and \eqref{eq:10} describe the composition of the queue task quantities $q_{u,t}^{(0)}$ and $q_{v,t}^{(0)}$ when tasks have just arrived at data centers on the task-exporting and task-importing sides, respectively.
+% P0049-S04
+Equations \eqref{eq:11} and \eqref{eq:12} describe the task queue updates at delay level d for data centers on the task-exporting and task-importing sides, respectively.
+% P0049-S05
+Equation \eqref{eq:13} states that the remaining task quantity equals the queued task quantity minus the processed task quantity, Equation \eqref{eq:14} gives the composition of the data center task transmission rate, and Equation \eqref{eq:15} gives the upper limit on the data center task processing rate.
+
+% P0051-S01
+Based on the above constraints, the migration capability of cross-regional data centers is defined.
+% P0051-S02
+The migration capability between two data centers and the total migration capability between regions are given by:
+
+% P0052 / M0064
+\begin{equation}
+\label{eq:16}
+M_{u \rightarrow v}^{i \rightarrow j}(t) = y_{u \rightarrow v,t} \cdot \alpha_{u,t},u \in U_{i},v \in V_{j}
+\end{equation}
+
+% P0053 / M0065
+\begin{equation}
+\label{eq:17}
+M_{total}^{i \rightarrow j}(t) = \sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t} \cdot \alpha_{u,t}
+\end{equation}
+
+% P0054-S01
+Here, $M_{u \rightarrow v}^{i \rightarrow j}(t)$ is the migratable load capacity from data center $u$ in region $i$ to data center $v$ in region $j$ at time $t$, and $M_{total}^{i \rightarrow j}(t)$ is the total migrated load capacity from region $i$ to region $j$ at time $t$.
+
+% P0055-S01
+\subsection{Modeling the Joint Reserve Capacity of Generating Units and Data Centers across Regions}
+
+% P0056-S01
+Let $M$ be the set of consortium operators and $m$ an operator; the virtual reserve service proposed in this paper migrates data center loads from region $i$ to region $j$ to reduce the load in region $i$, while using reserve generating units in region $j$ to provide reserve for the load migrated into region $j$, thereby providing cross-regional virtual reserve support to region $i$, with the load that can be released in region $i$ during this process constituting the virtual reserve capacity obtained by region $i$, yielding the following constraints:
+
+% P0057 / M0086
+\begin{equation}
+\label{eq:18}
+R_{release}^{i,u}(t) = \alpha_{u,t} \cdot y_{u \rightarrow v,t}
+\end{equation}
+
+% P0058 / M0087
+\begin{equation}
+\label{eq:19}
+R_{release}^{i}(t) = \sum_{u,v:(u,v)\in\mathcal{E}}\alpha_{u,t} \cdot y_{u \rightarrow v,t}
+\end{equation}
+
+% P0059 / M0088
+\begin{equation}
+\label{eq:20}
+R_{consume}^{j,v}(t) = \alpha_{v,t} \cdot \sum_{u,v:(u,v)\in\mathcal{E}}^{}y_{u \rightarrow v,t}
+\end{equation}
+
+% P0060 / M0089
+\begin{equation}
+\label{eq:21}
+R_{consume}^{j}(t) = \sum_{v \in V_{j}}\alpha_{v,t} \cdot \sum_{u,v:(u,v)\in\mathcal{E}}^{}y_{u \rightarrow v,t}
+\end{equation}
+
+% P0061 / M0090
+\begin{equation}
+\label{eq:22}
+R_{consume}^{j}(t) \leq \sum_{g \in G_{j}}R_{g,t}^{gen}
+\end{equation}
+
+% P0062-S01
+Here, $R_{release}^{i,u}(t)$ and $R_{release}^{i}(t)$ denote the load that can be released by data center $u$ and all data centers in region $i$ at time $t$, respectively; $R_{consume}^{j,v}(t)$ and $R_{consume}^{j}(t)$ denote the additional electricity consumption of data center $v$ and all data centers in region $j$ at time $t$ due to receiving migrated tasks, respectively; $\alpha_{v,t}$ is the power consumption coefficient per unit task quantity of data center $v$, $G_{j}$ is the set of reserve generating units in region $j$, and $R_{g,t}^{gen}$ is the available reserve capacity of generating unit $g$.
+
+% P0063-S01
+For an individual consortium operator $m$, let $\mathcal{E}_{m}$ denote its data center paths; the maximum capacity that its data centers can provide must be assessed before participating in virtual reserve services, and an optimization model for the maximum reserve capacity of cross-regional virtual reserve services is established by considering all the above constraints:
+
+% P0064 / M0109
+\begin{equation}
+\label{eq:23}
+\max_{\substack{y_{u\rightarrow v,t}\\(u,v)\in\mathcal{E}_m}}R_{virtual}^{i \leftarrow j}(t) = \sum_{u,v:(u,v) \in \mathcal{E}_{m}}\alpha_{u,t} \cdot y_{u \rightarrow v,t}
+\end{equation}
+
+% P0065-S01
+Subject to: \eqref{eq:1}--\eqref{eq:4} and \eqref{eq:7}--\eqref{eq:22}.
+
+% P0066-S01
+Here, $R_{virtual}^{i \leftarrow j}(t)$ is the virtual reserve capacity obtained by region $i$ from region $j$; $y_{u\rightarrow v,t}$ is the task migration rate from data center $u$ to data center v in period $t$.

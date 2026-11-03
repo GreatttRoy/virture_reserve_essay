@@ -1,0 +1,48 @@
+[
+  {
+    "key": "ref25",
+    "source_locator": "P0376",
+    "original_entry": "[25] Palais, J.C. Fiber Optic Communications, 5th ed.; Pearson/Prentice Hall: Upper Saddle River, NJ, USA, 2005. ISBN 978-0-13-008510-8.",
+    "fields": {
+      "author": "Palais, J. C.",
+      "title": "{Fiber Optic Communications}",
+      "edition": "5th",
+      "publisher": "Pearson/Prentice Hall",
+      "address": "Upper Saddle River, NJ, USA",
+      "year": "2005",
+      "isbn": "978-0-13-008510-8",
+      "note": "ISBN 978-0-13-008510-8"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "key": "ref26",
+    "source_locator": "P0377",
+    "original_entry": "[26] Chen, M.; Gao, C.; Shahidehpour, M.; Li, Z. Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets. IEEE Trans. Smart Grid 2021, 12, 3056–3069. https://doi.org/10.1109/TSG.2021.3053433.",
+    "fields": {
+      "author": "Chen, M. and Gao, C. and Shahidehpour, M. and Li, Z.",
+      "title": "{Incentive-Compatible Demand Response for Spatially Coupled Internet Data Centers in Electricity Markets}",
+      "journal": "IEEE Trans. Smart Grid",
+      "year": "2021",
+      "volume": "12",
+      "pages": "3056--3069",
+      "doi": "10.1109/TSG.2021.3053433"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  },
+  {
+    "key": "ref27",
+    "source_locator": "P0378",
+    "original_entry": "[27] Chen, M.; et al. Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission Expansion Planning. IEEE Trans. Smart Grid 2021, 12, 512–523. https://doi.org/10.1109/TSG.2020.3015475.",
+    "fields": {
+      "author": "Chen, M. and others",
+      "title": "{Aggregated Model of Data Network for the Provision of Demand Response in Generation and Transmission Expansion Planning}",
+      "journal": "IEEE Trans. Smart Grid",
+      "year": "2021",
+      "volume": "12",
+      "pages": "512--523",
+      "doi": "10.1109/TSG.2020.3015475"
+    },
+    "verification": "checked_against_specified_word_only_not_externally_verified"
+  }
+]

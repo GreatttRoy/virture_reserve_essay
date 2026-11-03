@@ -108,6 +108,11 @@ def bibliography(paragraphs):
 
 
 def main():
+    progress_path = BASE / "progress.json"
+    if progress_path.exists():
+        progress = load(progress_path)
+        if any(b["chapter"] >= 2 and b["status"] != "not_started" for b in progress.get("batches", [])):
+            raise RuntimeError("Later chapters are active; use their batch builder instead of overwriting the approved first batch and its bibliography.")
     approval = load(BASE / "terminology_approval.json")
     assert approval["status"] == "approved"
     original = load(BASE / "source/paragraphs.json")

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 06:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 07:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1293,7 +1293,7 @@ Package epstopdf Info: Source file: <Definitions/logo-mdpi.eps>
 converted-to.pdf Definitions/logo-mdpi.eps>
 (epstopdf)             \includegraphics on input line 44.
 Package epstopdf Info: Output file is already uptodate.
-<Definitions/logo-mdpi-eps-converted-to.pdf, id=42, 74.2775pt x 49.18375pt>
+<Definitions/logo-mdpi-eps-converted-to.pdf, id=106, 74.2775pt x 49.18375pt>
 File: Definitions/logo-mdpi-eps-converted-to.pdf Graphic file (type pdf)
 <use Definitions/logo-mdpi-eps-converted-to.pdf>
 Package pdftex.def Info: Definitions/logo-mdpi-eps-converted-to.pdf  used on in
@@ -1314,24 +1314,25 @@ eps-converted-to.pdf>]
 
 [2]
 
-[3]) (build/manuscript.bbl
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 10.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 10.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 10.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 10.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 10.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 10.
+[3]) (./sections/02_data_center_model.tex
 
+[4]
 
-[4])
+[5]
 
-[5] 
+[6]) (./appendices/nomenclature.tex
+
+[7]
+
+[8]
+
+[9]) (build/manuscript.bbl
+
+[10]
+
+[11])
+
+[12] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (build/manuscript.aux)
  ***********
@@ -1339,24 +1340,29 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 57C00800ADFFD869782547117E8BFF05;2095.
+(rerunfilecheck)             Checksum: B432C9661886C622A040354D632EE0F1;5180.
  ) 
 Here is how much of TeX's memory you used:
- 34203 strings out of 473190
- 635182 string characters out of 5715800
- 1123386 words of memory out of 5000000
- 56476 multiletter control sequences out of 15000+600000
- 614217 words of font info for 325 fonts, out of 8000000 for 9000
+ 34445 strings out of 473190
+ 638280 string characters out of 5715800
+ 1132386 words of memory out of 5000000
+ 56578 multiletter control sequences out of 15000+600000
+ 626362 words of font info for 383 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,12n,121p,1007b,756s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb>
-</usr/local/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/l
-ocal/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/te
-xlive/2025/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on build/manuscript.pdf (5 pages, 117263 bytes).
+ 123i,16n,121p,1007b,790s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
+/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
+usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></usr/l
+ocal/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local
+/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/t
+exlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/
+2025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on build/manuscript.pdf (12 pages, 182108 bytes).
 PDF statistics:
- 181 PDF objects out of 1000 (max. 8388607)
- 161 compressed objects within 2 object streams
- 38 named destinations out of 1000 (max. 500000)
- 80978 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 374 PDF objects out of 1000 (max. 8388607)
+ 335 compressed objects within 4 object streams
+ 97 named destinations out of 1000 (max. 500000)
+ 85202 words of extra memory for PDF output out of 89155 (max. 10000000)
 

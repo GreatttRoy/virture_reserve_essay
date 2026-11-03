@@ -1,0 +1,49 @@
+# Primary|Secondary|Symbol LaTeX|Definition|Unit LaTeX|Source locator|First occurrence|Notes
+集合与索引|数据中心|U_i|Set of data centers in the task-exporting region $i$.|1|P0030|Sec.~2.1|M0005
+集合与索引|数据中心|V_j|Set of data centers in the task-importing region $j$.|1|P0030|Sec.~2.1|M0008
+集合与索引|数据中心|\mathcal{E}|Set of data center pairs with communication connections between the two regions.|1|P0030|Sec.~2.1|M0009
+集合与索引|数据中心|\mathcal{E}_m|Data center paths associated with consortium operator $m$.|1|P0063|Sec.~2.2|M0108
+集合与索引|数据中心|u,\ v|Data center indices on the task-exporting and task-importing sides, respectively.|1|P0030|Sec.~2.1|M0004,M0007
+集合与索引|数据中心|\omega|Generic data center index in $U_i\cup V_j$.|1|P0030|Sec.~2.1|M0013
+集合与索引|数据中心|t|Scheduling period index.|1|P0030|Sec.~2.1|M0014
+集合与索引|数据中心|T|Scheduling horizon; also used as a time-index set in Equation~(15).|1|P0030|Sec.~2.1|Source uses T as both upper index and set; not unified
+集合与索引|数据中心|d|Task delay level.|1|P0041|Eq.~(11)|Delay index; distinct from the distance d_uv
+集合与索引|电网与备用|i,\ j|Task-exporting and task-importing region indices, respectively.|1|P0030|Sec.~2.1|M0001,M0002
+集合与索引|电网与备用|G_j|Set of reserve generating units in region $j$.|1|P0061|Eq.~(22)|M0090,M0104
+集合与索引|电网与备用|g|Generating unit index.|1|P0061|Eq.~(22)|M0090,M0106
+集合与索引|市场交易与成本|M|Set of consortium operators.|1|P0056|Sec.~2.2|M0076; plain M retained
+集合与索引|市场交易与成本|m|Consortium operator index.|1|P0056|Sec.~2.2|M0077
+参数|数据中心|s|Bandwidth occupied per unit task quantity, as described in the source.|GB/task|P0031|Eq.~(1)|P0047 describes bandwidth, although the stated unit is data per task
+参数|数据中心|{\overset{-}{B}}_{uv},\ {\bar B}_{uv}|Bandwidth limit between data centers $u$ and $v$.|GB/h|P0031|Eq.~(1)|Overset-minus form in Eq1; bar form in Eq5, both source forms retained
+参数|数据中心|{\overset{-}{p}}_{\omega}|Maximum task processing rate.|task/h|P0045|Eq.~(15)|Rate unit follows GB/h, GB/task and Eq1; P0046 refers to center u despite omega index
+参数|数据中心|\varepsilon_{send,u}|Coefficient mapping the sending-end task migration rate to additional power consumption.|$\mathrm{MWh}/\mathrm{task}$|P0033|Eq.~(3)|Unit follows source T09; sending-end role preserved
+参数|数据中心|\varepsilon_{recv,v}|Coefficient mapping the receiving-end task migration rate to additional power consumption.|$\mathrm{MWh}/\mathrm{task}$|P0034|Eq.~(4)|Unit follows source T09
+参数|数据中心|d_{uv}|Distance between data centers $u$ and $v$.|Length|P0036|Eq.~(6)|Chapter2 does not fix a numerical length/time conversion basis
+参数|数据中心|c_f|Speed of light.|Length/time|P0036|Eq.~(6)|No numerical value or computational time unit supplied in Chapter2
+参数|数据中心|\alpha_{\omega,t}|Coefficient mapping task processing rate to power consumption.|$\mathrm{MW}/(\mathrm{task}/\mathrm{h})$|P0037|Eq.~(7)|Unit follows source T09; includes alpha_u,t and alpha_v,t specializations
+参数|数据中心|\beta_{\omega,t}|Power consumption coefficient for the additive term in Equation~(7).|MW|P0037|Eq.~(7)|Unit follows source T09; not renamed as idle power without explicit source definition
+参数|数据中心|\Delta t|Duration of a scheduling period.|h|P0032|Eq.~(2)|Time unit inferred from Eq2 with the stated GB/h bandwidth; no value assigned here
+参数|数据中心|D|Upper delay level in the summations in Equations~(14) and (15).|1|P0044|Eq.~(14)|User confirmed D as the upper delay level; dimensionless index
+参数|数据中心|a_{\omega,t}|Task arrivals at data center $\omega$ in period $t$.|task|P0038|Eq.~(8)|Arriving quantity is distinct from task processing rate
+参数|数据中心|\tau_{prop,uv}|Propagation delay between data centers $u$ and $v$.|Time|P0036|Eq.~(6)|Derived from fixed distance and light speed; computational time basis not specified
+参数|电网与备用|R_{g,t}^{gen}|Available reserve capacity of generating unit $g$.|MW|P0061|Eq.~(22)|Classified as an available-capacity input to the migration-capacity bound; source does not separately define a unit dispatch decision here
+变量|数据中心|y_{u\rightarrow v,t}|Task migration rate from data center $u$ to data center $v$ in period $t$.|task/h|P0031|Eq.~(1)|Decision quantity in the migration model
+变量|数据中心|y_{u\rightarrow v,t}^{(d)}|Task migration rate at delay level $d$.|task/h|P0041|Eq.~(11)|Includes d=0 in Eqs9 and10
+变量|数据中心|S_{u\rightarrow v,t},\ S_{uv,t}|Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5).|GB|P0032|Eq.~(2)|GB follows dimensions of Eq2; prose calls this task quantity, not silently corrected
+变量|数据中心|P_{send,u,t}|Additional power consumption for sending migrated tasks.|MW|P0033|Eq.~(3)|Derived variable
+变量|数据中心|P_{recv,v,t}|Additional power consumption for receiving migrated tasks.|MW|P0034|Eq.~(4)|Derived variable
+变量|数据中心|\tau_{tx,uv,t}|Transmission delay for migrated tasks.|Time|P0035|Eq.~(5)|Derived variable; source states s or ms orders without fixing the calculation time basis
+变量|数据中心|P_{\omega,t}|Power consumption of data center $\omega$ in period $t$.|MW|P0037|Eq.~(7)|Unit follows source T09
+变量|数据中心|a_{\omega,t}^{acc}|Task quantity accepted into the processing queue.|task|P0038|Eq.~(8)|Accepted amount
+变量|数据中心|a_{\omega,t}^{rej}|Rejected task quantity.|task|P0038|Eq.~(8)|Rejected amount
+变量|数据中心|q_{\omega,t}^{(d)}|Task quantity waiting for processing at delay level $d$.|task|P0039|Eq.~(9)|u and v forms in Eqs9-12; generic omega definition in P0046
+变量|数据中心|r_{\omega,t}^{(d)}|Task quantity remaining after processing at delay level $d$.|task|P0041|Eq.~(11)|Generic definition in P0046
+变量|数据中心|p_{\omega,t}|Total task processing rate.|task/h|P0037|Eq.~(7)|P0046 refers to center u despite omega index; preserved in translation
+变量|数据中心|p_{\omega,t}^{(d)}|Task processing rate at delay level $d$.|task/h|P0043|Eq.~(13)|Includes d=0 in the sum of Eq15
+变量|数据中心|M_{u\rightarrow v}^{i\rightarrow j}(t)|Migratable load capacity between the specified data centers and regions.|MW|P0052|Eq.~(16)|Derived capacity
+变量|数据中心|M_{total}^{i\rightarrow j}(t)|Total migrated load capacity from region $i$ to region $j$.|MW|P0053|Eq.~(17)|Distinct from plain M denoting consortium operator set
+变量|电网与备用|R_{release}^{i,u}(t)|Load that can be released by data center $u$ in region $i$.|MW|P0057|Eq.~(18)|Derived capacity
+变量|电网与备用|R_{release}^{i}(t)|Load that can be released by all data centers in region $i$.|MW|P0058|Eq.~(19)|Derived capacity
+变量|电网与备用|R_{consume}^{j,v}(t)|Additional electricity consumption of data center $v$ in region $j$ due to migrated tasks.|MW|P0059|Eq.~(20)|Source summation index retained without narrowing it to a fixed v
+变量|电网与备用|R_{consume}^{j}(t)|Additional electricity consumption of all data centers in region $j$ due to migrated tasks.|MW|P0060|Eq.~(21)|Derived capacity
+变量|电网与备用|R_{virtual}^{i\leftarrow j}(t)|Virtual reserve capacity obtained by region $i$ from region $j$.|MW|P0064|Eq.~(23)|Direction i<-j preserved, distinct from task migration i->j

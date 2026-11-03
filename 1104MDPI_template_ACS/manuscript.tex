@@ -1,5 +1,5 @@
 % English translation of the specified 1104 Word manuscript.
-% Current review batch: Abstract and Section 1 only.
+% Current review batch: Section 2; Abstract and Section 1 approved.
 % Title and keywords supplied by the user in the conversation.
 % Authors, affiliations, and funding remain absent from the source.
 \documentclass[energies,article,submit,moreauthors]{Definitions/mdpi}
@@ -44,9 +44,12 @@
 \begin{document}
 
 \input{sections/01_introduction}
+\input{sections/02_data_center_model}
 
-% Subsequent chapters and the nomenclature appendix are added after review.
-% First-batch references follow the supplied template's external BibTeX route.
+\input{appendices/nomenclature}
+
+% Subsequent chapters and further nomenclature entries are added after review.
+% References follow the supplied template's external BibTeX route.
 \begin{adjustwidth}{-\extralength}{0cm}
 \reftitle{References}
 \bibliography{references}

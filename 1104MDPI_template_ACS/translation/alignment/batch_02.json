@@ -1,0 +1,332 @@
+[
+  {
+    "id": "P0027-S01",
+    "source_locator": "P0027",
+    "chapter": "2",
+    "section": "2 适配虚拟备用服务的数据中心负荷建模",
+    "role": "heading",
+    "zh_original": "2 适配虚拟备用服务的数据中心负荷建模",
+    "en": "Data Center Load Modeling for Virtual Reserve Services",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0028-S01",
+    "source_locator": "P0028",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "heading",
+    "zh_original": "2.1 迁移能力与约束建模",
+    "en": "Modeling Migration Capability and Constraints",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0029-S01",
+    "source_locator": "P0029",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "数据中心负荷的时空转移特性是虚拟备用服务的基础,根据时间延迟敏感性，可将负荷划分为在线负载与离线负载两类。",
+    "en": "The spatiotemporal transferability of data center loads forms the basis of virtual reserve services, and loads can be classified into online and offline workloads according to their sensitivity to time delays.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0029-S02",
+    "source_locator": "P0029",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "在线负载时间弹性低，参与虚拟备用的潜力有限；离线负载具有较强时间灵活性，其中计算密集型任务迁移成本较低、时空弹性较高，是虚拟备用的主要资源。",
+    "en": "Online workloads have low temporal flexibility and limited potential to participate in virtual reserve; offline workloads have greater temporal flexibility, among which compute-intensive tasks have lower migration costs and greater spatiotemporal flexibility, making them the main resource for virtual reserve.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0029-S03",
+    "source_locator": "P0029",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "本文考虑具有任务级可分割性、允许跨数据中心重新调度、满足截止时间约束的非实时计算任务，例如，离线批处理、独立科学计算、数据处理和部分AI训练实验。",
+    "en": "This paper considers non-real-time computational tasks that have task-level divisibility, allow rescheduling across data centers, and satisfy deadline constraints, such as offline batch processing, independent scientific computing, data processing, and some AI training experiments.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0029-S04",
+    "source_locator": "P0029",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "本文采用任务级跨数据中心动态调度机制，任务的数据传输与计算执行可以并行进行，数据中心无需等待全部任务迁移完成即可逐步承接计算负荷。",
+    "en": "This paper adopts a task-level dynamic scheduling mechanism across data centers, under which task data transmission and computational execution can proceed in parallel, allowing data centers to progressively accommodate computational loads without waiting for all task migration to be completed.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0030-S01",
+    "source_locator": "P0030",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "本文将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力，构建任务迁移与数据中心功耗模型。",
+    "en": "This paper models the task migration quantity as a decision variable and characterizes task processing capacity using per-server processing capacity to establish a task migration and data center power consumption model.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0030-S02",
+    "source_locator": "P0030",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "考虑任务迁出区域⟦M0001⟧和任务迁入区域⟦M0002⟧，其中区域⟦M0003⟧数据中心⟦M0004⟧的集合为⟦M0005⟧，区域⟦M0006⟧数据中心⟦M0007⟧的集合为⟦M0008⟧, ⟦M0009⟧为区域⟦M0010⟧和区域⟦M0011⟧之间存在通信连接的数据中心对⟦M0012⟧的集合，⟦M0013⟧泛指所有的两个区域的数据中心。",
+    "en": "Consider a task-exporting region ⟦M0001⟧ and a task-importing region ⟦M0002⟧, where the set of data centers ⟦M0004⟧ in region ⟦M0003⟧ is ⟦M0005⟧, the set of data centers ⟦M0007⟧ in region ⟦M0006⟧ is ⟦M0008⟧, ⟦M0009⟧ is the set of data center pairs ⟦M0012⟧ with communication connections between regions ⟦M0010⟧ and ⟦M0011⟧, and ⟦M0013⟧ refers generically to all data centers in the two regions.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0030-S03",
+    "source_locator": "P0030",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "在考虑调度周期⟦M0014⟧，数据中心负荷迁移受到以下主要约束：",
+    "en": "Over the scheduling horizon ⟦M0014⟧, data center load migration is subject to the following main constraints:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0046-S01",
+    "source_locator": "P0046",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "其中，⟦M0030⟧、⟦M0031⟧、⟦M0032⟧分别为数据中心⟦M0033⟧在⟦M0034⟧时段处到达的任务量、等候处理的延迟层数为⟦M0035⟧级的任务量和经处理剩余的任务量，⟦M0036⟧和⟦M0037⟧分别为数据中心⟦M0038⟧在⟦M0039⟧时段处的任务处理速率和最大任务处理速率，⟦M0040⟧为在时段t处从数据中心⟦M0041⟧至数据中心⟦M0042⟧的任务迁移速率。",
+    "en": "Here, ⟦M0030⟧, ⟦M0031⟧, and ⟦M0032⟧ denote, respectively, the task arrivals at data center ⟦M0033⟧ in period ⟦M0034⟧, the quantity of tasks waiting for processing at delay level ⟦M0035⟧, and the quantity of tasks remaining after processing; ⟦M0036⟧ and ⟦M0037⟧ denote, respectively, the task processing rate and maximum task processing rate of data center ⟦M0038⟧ in period ⟦M0039⟧, and ⟦M0040⟧ is the task migration rate from data center ⟦M0041⟧ to data center ⟦M0042⟧ in period t.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0046-S02",
+    "source_locator": "P0046",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "本文假设任务仅允许从迁出侧向迁入侧数据中心迁移一次，后续不再进行迁移。",
+    "en": "This paper assumes that tasks can be migrated only once from a data center on the task-exporting side to a data center on the task-importing side, with no subsequent migration.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0047-S01",
+    "source_locator": "P0047",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（1）为数据中心的任务传输带宽约束，其中，⟦M0043⟧为单位任务量占用的带宽，单位为GB/任务，⟦M0044⟧为数据中心⟦M0045⟧和⟦M0046⟧之间的带宽上限，单位为 GB/h。",
+    "en": "Equation (1) is the task transmission bandwidth constraint for data centers, where ⟦M0043⟧ is the bandwidth occupied per unit task quantity, measured in GB/task, and ⟦M0044⟧ is the bandwidth limit between data centers ⟦M0045⟧ and ⟦M0046⟧, measured in GB/h.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S01",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（2）为时段传输总任务量的计算方式。",
+    "en": "Equation (2) gives the calculation of the total task quantity transmitted in a period.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S02",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（3）和式（4）分别计算任务迁出和迁入的额外功耗，包括跨中心检查点保存、打包、发送、接收和恢复的能耗，但不重复计入正常任务执行及日常通信。",
+    "en": "Equations (3) and (4) calculate the additional power consumption for task export and import, respectively, including the energy consumed by cross-data-center checkpoint saving, packaging, sending, receiving, and restoration, without counting normal task execution and routine communication again.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S03",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（5）和式（6）分别为任务的传输时延⟦M0047⟧和传播时延⟦M0048⟧。",
+    "en": "Equations (5) and (6) give the task transmission delay ⟦M0047⟧ and propagation delay ⟦M0048⟧, respectively.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S04",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "⟦M0049⟧和⟦M0050⟧分别是发送端和接收端的任务迁移速率到任务迁移功耗的映射。",
+    "en": "The coefficients ⟦M0049⟧ and ⟦M0050⟧ map the task migration rate to the power consumption of task migration at the sending and receiving ends, respectively.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S05",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "其中⟦M0051⟧为数据中心⟦M0052⟧和⟦M0053⟧的距离，⟦M0054⟧为光速，0.69 倍为本文采用的光在光纤中传播速度的近似值，依据折射率与传播速度的关系，以折射率约为 1.45 估算得到[25]。",
+    "en": "Here, ⟦M0051⟧ is the distance between data centers ⟦M0052⟧ and ⟦M0053⟧, ⟦M0054⟧ is the speed of light, and a factor of 0.69 is used in this paper to approximate the propagation speed of light in optical fiber, estimated using a refractive index of approximately 1.45 according to the relationship between refractive index and propagation speed [25].",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0048-S06",
+    "source_locator": "P0048",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "由于本文假设每个任务的数据量为1GB，任务的数据传输与计算执行可以并行进行，单个任务的传输时延和传播时延均为s或ms级别，任务的处理和排队不受传输时延和传播时延影响，传输时延和传播时延相比能量调度时段来说较短，本文模型沿用其他主流建模方法忽略传输时延和传播时延[26,24,27]。",
+    "en": "Under this paper's assumption of a data volume of 1 GB per task, task data transmission and computational execution can proceed in parallel, the transmission and propagation delays of an individual task are on the order of seconds or milliseconds and do not affect task processing or queuing, and these delays are short relative to the energy dispatch period; therefore, the model in this paper follows other mainstream modeling approaches in neglecting transmission and propagation delays [26,24,27].",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0049-S01",
+    "source_locator": "P0049",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（7）为任务处理速率到功耗的映射公式，⟦M0055⟧为数据中心⟦M0056⟧在时刻⟦M0057⟧的功耗， ⟦M0058⟧和⟦M0059⟧为功耗系数。",
+    "en": "Equation (7) maps the task processing rate to power consumption, where ⟦M0055⟧ is the power consumption of data center ⟦M0056⟧ at time ⟦M0057⟧, and ⟦M0058⟧ and ⟦M0059⟧ are power consumption coefficients.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0049-S02",
+    "source_locator": "P0049",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（8）将到达任务量划分为接收并进入处理队列的任务量⟦M0060⟧和和拒绝接收的任务量⟦M0061⟧。",
+    "en": "Equation (8) divides the task arrivals into the quantity of tasks accepted into the processing queue, ⟦M0060⟧, and the quantity of tasks rejected, ⟦M0061⟧.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0049-S03",
+    "source_locator": "P0049",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（9）（10）分别表示迁出侧任务刚到达时的队列任务量⟦M0062⟧组成和迁入侧任务刚到达时的队列任务量⟦M0063⟧组成。",
+    "en": "Equations (9) and (10) describe the composition of the queue task quantities ⟦M0062⟧ and ⟦M0063⟧ when tasks have just arrived at data centers on the task-exporting and task-importing sides, respectively.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0049-S04",
+    "source_locator": "P0049",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（11）（12）分别分别描述迁出侧与迁入侧数据中心延迟层级为d的任务队列更新关系。",
+    "en": "Equations (11) and (12) describe the task queue updates at delay level d for data centers on the task-exporting and task-importing sides, respectively.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0049-S05",
+    "source_locator": "P0049",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "式（13）表示剩余任务量为队列任务量减去处理任务量，式（14）表示数据中心的任务传输速率组成，式（15）表示数据中心的任务处理速率上限。",
+    "en": "Equation (13) states that the remaining task quantity equals the queued task quantity minus the processed task quantity, Equation (14) gives the composition of the data center task transmission rate, and Equation (15) gives the upper limit on the data center task processing rate.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0051-S01",
+    "source_locator": "P0051",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "基于上述约束，定义跨区域数据中心迁移能力。",
+    "en": "Based on the above constraints, the migration capability of cross-regional data centers is defined.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0051-S02",
+    "source_locator": "P0051",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "两个数据中心之间及区域间总迁移能力为： ",
+    "en": "The migration capability between two data centers and the total migration capability between regions are given by:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0054-S01",
+    "source_locator": "P0054",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": "其中，⟦M0066⟧为时刻⟦M0067⟧从区域⟦M0068⟧的数据中心⟦M0069⟧迁移至区域⟦M0070⟧的数据中心⟦M0071⟧的可迁移负荷容量, ⟦M0072⟧为时刻⟦M0073⟧从区域⟦M0074⟧迁移至区域⟦M0075⟧的总迁移负荷容量。",
+    "en": "Here, ⟦M0066⟧ is the migratable load capacity from data center ⟦M0069⟧ in region ⟦M0068⟧ to data center ⟦M0071⟧ in region ⟦M0070⟧ at time ⟦M0067⟧, and ⟦M0072⟧ is the total migrated load capacity from region ⟦M0074⟧ to region ⟦M0075⟧ at time ⟦M0073⟧.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0054-S02",
+    "source_locator": "P0054",
+    "chapter": "2",
+    "section": "2.1 迁移能力与约束建模",
+    "role": "prose",
+    "zh_original": " ",
+    "en": "",
+    "status": "source_whitespace_not_a_sentence"
+  },
+  {
+    "id": "P0055-S01",
+    "source_locator": "P0055",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "heading",
+    "zh_original": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "en": "Modeling the Joint Reserve Capacity of Generating Units and Data Centers across Regions",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0056-S01",
+    "source_locator": "P0056",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "prose",
+    "zh_original": "联合体运营商集合为⟦M0076⟧，运营商⟦M0077⟧，本文提出的虚拟备用服务是通过将区域⟦M0078⟧的数据中心负荷迁移至区域⟦M0079⟧，以减少区域⟦M0080⟧的负荷，同时利用区域⟦M0081⟧的发电备用机组为迁入区域⟦M0082⟧的负荷提供备用，从而实现对区域⟦M0083⟧提供跨区域虚拟备用支撑，而上述过程中区域⟦M0084⟧可释放的负荷即为区域⟦M0085⟧获得的虚拟备用容量，建立以下约束：",
+    "en": "Let ⟦M0076⟧ be the set of consortium operators and ⟦M0077⟧ an operator; the virtual reserve service proposed in this paper migrates data center loads from region ⟦M0078⟧ to region ⟦M0079⟧ to reduce the load in region ⟦M0080⟧, while using reserve generating units in region ⟦M0081⟧ to provide reserve for the load migrated into region ⟦M0082⟧, thereby providing cross-regional virtual reserve support to region ⟦M0083⟧, with the load that can be released in region ⟦M0084⟧ during this process constituting the virtual reserve capacity obtained by region ⟦M0085⟧, yielding the following constraints:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0062-S01",
+    "source_locator": "P0062",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "prose",
+    "zh_original": "其中，⟦M0091⟧、⟦M0092⟧分别为区域⟦M0093⟧数据中心⟦M0094⟧、全部数据中心在时刻⟦M0095⟧可释放负荷， ⟦M0096⟧、⟦M0097⟧分别为区域⟦M0098⟧数据中心⟦M0099⟧、全部数据中心在时刻⟦M0100⟧因接收迁移任务而增加的电力消耗，⟦M0101⟧为数据中心⟦M0102⟧单位任务量功耗系数，区域⟦M0103⟧备用机组集合为⟦M0104⟧，⟦M0105⟧为机组⟦M0106⟧可用备用容量。",
+    "en": "Here, ⟦M0091⟧ and ⟦M0092⟧ denote the load that can be released by data center ⟦M0094⟧ and all data centers in region ⟦M0093⟧ at time ⟦M0095⟧, respectively; ⟦M0096⟧ and ⟦M0097⟧ denote the additional electricity consumption of data center ⟦M0099⟧ and all data centers in region ⟦M0098⟧ at time ⟦M0100⟧ due to receiving migrated tasks, respectively; ⟦M0101⟧ is the power consumption coefficient per unit task quantity of data center ⟦M0102⟧, ⟦M0104⟧ is the set of reserve generating units in region ⟦M0103⟧, and ⟦M0105⟧ is the available reserve capacity of generating unit ⟦M0106⟧.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0063-S01",
+    "source_locator": "P0063",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "prose",
+    "zh_original": "对于单个联合体运营商⟦M0107⟧而言，数据中心的通路定义为⟦M0108⟧，在参与虚拟备用服务之前需要评估旗下的数据中心最大可提供的容量，综合考虑上述约束，构建跨区域虚拟备用服务的最大备用容量优化模型：",
+    "en": "For an individual consortium operator ⟦M0107⟧, let ⟦M0108⟧ denote its data center paths; the maximum capacity that its data centers can provide must be assessed before participating in virtual reserve services, and an optimization model for the maximum reserve capacity of cross-regional virtual reserve services is established by considering all the above constraints:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0065-S01",
+    "source_locator": "P0065",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "prose",
+    "zh_original": "约束条件：（1）—（4）、（7）—（22）",
+    "en": "Subject to: (1)–(4) and (7)–(22).",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0066-S01",
+    "source_locator": "P0066",
+    "chapter": "2",
+    "section": "2.2 跨区域机组—数据中心联合备用容量建模",
+    "role": "prose",
+    "zh_original": "其中，⟦M0110⟧为区域⟦M0111⟧从区域⟦M0112⟧获得的虚拟备用容量；⟦M0113⟧为数据中心⟦M0114⟧在⟦M0115⟧时段处到达的任务量。",
+    "en": "Here, ⟦M0110⟧ is the virtual reserve capacity obtained by region ⟦M0111⟧ from region ⟦M0112⟧; ⟦M0113⟧ is the task migration rate from data center ⟦M0114⟧ to data center v in period ⟦M0115⟧.",
+    "status": "translated_awaiting_user_review"
+  }
+]

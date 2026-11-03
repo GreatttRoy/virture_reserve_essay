@@ -1,5 +1,5 @@
 {
-  "phase": "awaiting_batch_01_review",
+  "phase": "awaiting_batch_02_review",
   "gate_1": "approved_in_conversation",
   "gate_2": "approved_with_user_overrides",
   "gate_3": "not_started",
@@ -10,8 +10,8 @@
       "1"
     ],
     "prose_sentence_count": 51,
-    "status": "translated_verified_awaiting_user_review",
-    "pdf": "manuscript.pdf",
+    "status": "approved_by_user",
+    "pdf": "translation/review/batch01_approved/manuscript.pdf",
     "pdf_pages": 5,
     "review_report": "translation/review/摘要与第1章校核报告.md"
   },
@@ -26,16 +26,19 @@
     "batch_01_all_51_sentences_in_pdf": true,
     "batch_01_reference_keys_complete": true,
     "batch_01_all_5_pages_visually_inspected": true,
-    "batch_01_latex_warnings": 0
+    "batch_01_latex_warnings": 0,
+    "batch_02_source_and_chapter_1_integrity": true,
+    "batch_02_latex_warnings": 0,
+    "batch_02_all_12_pages_visually_inspected": true
   },
   "batches": [
     {
       "chapter": 1,
-      "status": "translated_verified_awaiting_user_review"
+      "status": "approved_by_user"
     },
     {
       "chapter": 2,
-      "status": "not_started"
+      "status": "translated_verified_awaiting_user_review"
     },
     {
       "chapter": 3,
@@ -58,5 +61,19 @@
     "title": "user_supplied_and_applied",
     "keywords": "6_user_supplied_and_applied",
     "source": "translation/frontmatter.json"
+  },
+  "second_batch": {
+    "chapter": 2,
+    "status": "translated_verified_awaiting_user_review",
+    "nonempty_text_units": 29,
+    "headings": 3,
+    "equations": 23,
+    "math_objects": 115,
+    "symbol_entries": 48,
+    "pdf": "manuscript.pdf",
+    "cumulative_pdf_pages": 12,
+    "review_report": "translation/review/第2章校核报告.md",
+    "unit_s": "awaiting_user_clarification",
+    "corrections": "eq23_y_and_D_applied"
   }
 }

@@ -1,0 +1,864 @@
+{
+  "M0001": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0030",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0002": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0030",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0003": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0030",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0004": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0030",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0005": {
+    "latex": "U_{i}",
+    "raw_pandoc_latex": "U_{i}",
+    "source_locator": "P0030",
+    "source_omml_sha256": "5e8fe74ea0def1c0ff6ffeebe170ebca3c3da12aa8af08b66d574e6545d185e8",
+    "typographic_changes": []
+  },
+  "M0006": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0030",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0007": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0030",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0008": {
+    "latex": "V_{j}",
+    "raw_pandoc_latex": "V_{j}",
+    "source_locator": "P0030",
+    "source_omml_sha256": "035a2918b6b5768e28e80d149f868d60a7154be74b7c069a411e11f92e19166e",
+    "typographic_changes": []
+  },
+  "M0009": {
+    "latex": "\\mathcal{E}",
+    "raw_pandoc_latex": "\\mathcal{E}",
+    "source_locator": "P0030",
+    "source_omml_sha256": "a71fcb5225aeef6d5faa73ed355a9c14abc6431f6494aa50bc0618ac9c69af2b",
+    "typographic_changes": []
+  },
+  "M0010": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0030",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0011": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0030",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0012": {
+    "latex": "(u,v)",
+    "raw_pandoc_latex": "(u,v)",
+    "source_locator": "P0030",
+    "source_omml_sha256": "8ec0f62ce4b9fd343a5d0608b0897935aab2a310b64ecbb3e2d6d0d3cf13e0bd",
+    "typographic_changes": []
+  },
+  "M0013": {
+    "latex": "\\omega \\in U_{i} \\cup V_{j}",
+    "raw_pandoc_latex": "\\omega \\in U_{i} \\cup V_{j}",
+    "source_locator": "P0030",
+    "source_omml_sha256": "2facf879467bdf7b3c6f508e2b00c9211d407b828dc8f65bf88ca65ab7617e62",
+    "typographic_changes": []
+  },
+  "M0014": {
+    "latex": "t = 1,2,\\ldots,T",
+    "raw_pandoc_latex": "t = 1,2,\\ldots,T",
+    "source_locator": "P0030",
+    "source_omml_sha256": "57af2d33f22a0685f6e71f4e061f3e15ad6ea2c4cfcf570a142d0623b2db7e10",
+    "typographic_changes": []
+  },
+  "M0015": {
+    "latex": "s \\cdot y_{u \\rightarrow v,t} \\leq {\\overset{-}{B}}_{uv},y_{u \\rightarrow v,t} \\geq 0,\\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "s \\cdot y_{u \\rightarrow v,t} \\leq {\\overset{-}{B}}_{uv},y_{u \\rightarrow v,t} \\geq 0,\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0031",
+    "source_omml_sha256": "35cb5894af1e29122c702113a86b8bcd7c6925acc63a6c3e5655a2dc738ae11c",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation"
+    ]
+  },
+  "M0016": {
+    "latex": "s \\cdot y_{u \\rightarrow v,t}{\\Delta}t = S_{u \\rightarrow v,t},\\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "s \\cdot y_{u \\rightarrow v,t}\\mathrm{\\Delta}t = S_{u \\rightarrow v,t},\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0032",
+    "source_omml_sha256": "f2ac53d4a310adcd53634628f39506b96775baa669f7db89f4ef19c5cb02fca6",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup"
+    ]
+  },
+  "M0017": {
+    "latex": "P_{send,u,t} = \\varepsilon_{send,u}y_{u \\rightarrow v,t},\\quad \\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "P_{send,u,t} = \\varepsilon_{send,u}y_{u \\rightarrow v,t}，\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0033",
+    "source_omml_sha256": "aeda3f828ceebb8230d2ce118e7ea5c376782ff018b832ad65acc9cad21ec76c",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Chinese comma replaced by English math punctuation and spacing"
+    ]
+  },
+  "M0018": {
+    "latex": "P_{recv,v,t} = \\varepsilon_{recv,v}y_{u \\rightarrow v,t},\\quad \\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "P_{recv,v,t} = \\varepsilon_{recv,v}y_{u \\rightarrow v,t}，\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0034",
+    "source_omml_sha256": "b6f71b6b9ad00c0282cb6ba368395eab0caa4aea2f1e186801ea9c927fc5d58f",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Chinese comma replaced by English math punctuation and spacing"
+    ]
+  },
+  "M0019": {
+    "latex": "\\tau_{tx,uv,t} = S_{uv,t}/{\\bar{B}}_{uv},\\quad \\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "\\tau_{tx,uv,t} = S_{uv,t}/{\\bar{B}}_{uv}，\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0035",
+    "source_omml_sha256": "9a11ca69c95f084efb757273335f08bf5598849ac6e9515b24cd6f8ea2e699d1",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Chinese comma replaced by English math punctuation and spacing"
+    ]
+  },
+  "M0020": {
+    "latex": "\\tau_{prop,uv} = d_{uv}/\\left( 0.69c_{f} \\right),\\quad \\forall(u,v)\\in\\mathcal{E}",
+    "raw_pandoc_latex": "\\tau_{prop,uv} = d_{uv}/\\left( 0.69c_{f} \\right)，\\forall(u,v)\\mathcal{\\in E}",
+    "source_locator": "P0036",
+    "source_omml_sha256": "f9ab1f238ddd35df66e5fdc9bc87cb00de83920c0378d76c744f2c37254e8c4c",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Chinese comma replaced by English math punctuation and spacing"
+    ]
+  },
+  "M0021": {
+    "latex": "P_{\\omega,t} = \\alpha_{\\omega,t}p_{\\omega,t} + \\beta_{\\omega,t},\\forall\\omega \\in U_{i} \\cup V_{j},",
+    "raw_pandoc_latex": "\\begin{array}{r}\nP_{\\omega,t} = \\alpha_{\\omega,t}p_{\\omega,t} + \\beta_{\\omega,t},\\forall\\omega \\in U_{i} \\cup V_{j},\n\\end{array}",
+    "source_locator": "P0037",
+    "source_omml_sha256": "c11bb678d18206ac260b71bcd8f389ef4001a7f2b5237a8843b19d0dd9c8a5ca",
+    "typographic_changes": [
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0022": {
+    "latex": "{a_{\\omega,t} = a}_{\\omega,t}^{acc} + a_{\\omega,t}^{rej},\\forall\\omega \\in U_{i} \\cup V_{j}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n{a_{\\omega,t} = a}_{\\omega,t}^{acc} + a_{\\omega,t}^{rej},\\forall\\omega \\in U_{i} \\cup V_{j}\n\\end{array}",
+    "source_locator": "P0038",
+    "source_omml_sha256": "8789d97f9d44874a2a138360c4ce98ca711d0dd4f399f4eaa6f84dc01be1d7de",
+    "typographic_changes": [
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0023": {
+    "latex": "q_{u,t}^{(0)} = a_{u,t}^{acc} - \\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t}^{(0)}\\ {\\Delta}t",
+    "raw_pandoc_latex": "\\begin{array}{r}\nq_{u,t}^{(0)} = a_{u,t}^{acc} - \\sum_{u,v:(u,v)\\mathcal{\\in E}}y_{u \\rightarrow v,t}^{(0)}\\ \\mathrm{\\Delta}t\n\\end{array}",
+    "source_locator": "P0039",
+    "source_omml_sha256": "ff4df74c23e635a9620f6b09f6e8b4767ec9e155af1e27482f453a591621d060",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup",
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0024": {
+    "latex": "q_{v,t}^{(0)} = a_{v,t}^{acc} + \\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t}^{(0)}{\\Delta}t",
+    "raw_pandoc_latex": "q_{v,t}^{(0)} = a_{v,t}^{acc} + \\sum_{u,v:(u,v)\\mathcal{\\in E}}y_{u \\rightarrow v,t}^{(0)}\\mathrm{\\Delta}t",
+    "source_locator": "P0040",
+    "source_omml_sha256": "144ed9731ba412ae92d22887bdfd385858ff2842d443c1d1f8c3e3db31e445bf",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup"
+    ]
+  },
+  "M0025": {
+    "latex": "q_{u,t}^{(d)}\\  = r_{u,t - 1}^{(d - 1)} - \\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t}^{(d)}\\ {\\Delta}t,\\ d = 1,2,...",
+    "raw_pandoc_latex": "\\begin{array}{r}\nq_{u,t}^{(d)}\\  = r_{u,t - 1}^{(d - 1)} - \\sum_{u,v:(u,v)\\mathcal{\\in E}}y_{u \\rightarrow v,t}^{(d)}\\ \\mathrm{\\Delta}t,\\ d = 1,2,...\n\\end{array}",
+    "source_locator": "P0041",
+    "source_omml_sha256": "578723fb997a19f451e8de829b8cd0c6dbf67b1d42d298305b5639d2cdfac4e1",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup",
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0026": {
+    "latex": "q_{v,t}^{(d)}\\  = r_{v,t - 1}^{(d - 1)} + \\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t}^{(d)}\\ {\\Delta}t,\\ d = 1,2,...",
+    "raw_pandoc_latex": "\\begin{array}{r}\nq_{v,t}^{(d)}\\  = r_{v,t - 1}^{(d - 1)} + \\sum_{u,v:(u,v)\\mathcal{\\in E}}y_{u \\rightarrow v,t}^{(d)}\\ \\mathrm{\\Delta}t,\\ d = 1,2,...\n\\end{array}",
+    "source_locator": "P0042",
+    "source_omml_sha256": "3483410ef51e25b21694939b06cb9b3129f33d7e130dded6c021c68a4c18ec08",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation",
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup",
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0027": {
+    "latex": "r_{\\omega,t}^{(d)} = q_{\\omega,t}^{(d)} - p_{\\omega,t}^{(d)}{\\Delta}t,r_{\\omega,t}^{(d)} \\geq 0,\\ \\forall d",
+    "raw_pandoc_latex": "\\begin{array}{r}\nr_{\\omega,t}^{(d)} = q_{\\omega,t}^{(d)} - p_{\\omega,t}^{(d)}\\mathrm{\\Delta}t,r_{\\omega,t}^{(d)} \\geq 0,\\ \\forall d\n\\end{array}\n",
+    "source_locator": "P0043",
+    "source_omml_sha256": "bcc55185deaaac1a81cb402df3b0a633ef699d18ecb20b728e1c3d8bcefd50b3",
+    "typographic_changes": [
+      "Removed redundant mathrm wrapper around Delta to avoid a missing glyph in the MDPI font setup",
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0028": {
+    "latex": "y_{u \\rightarrow v,t} = \\sum_{d = 0}^{D}y_{u \\rightarrow v,t}^{(d)},\\ \\forall d",
+    "raw_pandoc_latex": "\\begin{array}{r}\ny_{u \\rightarrow v,t} = \\sum_{d = 0}^{D}y_{u \\rightarrow v,t}^{(d)},\\ \\forall d\n\\end{array}",
+    "source_locator": "P0044",
+    "source_omml_sha256": "7e6182703f12c6437fc586ce4e7c0e65cfd3840f56416468140ebc92ae4ca573",
+    "typographic_changes": [
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0029": {
+    "latex": "p_{\\omega,t} = \\sum_{d = 0}^{D}{p_{\\omega,t}^{(d)}{,p}_{\\omega,t} \\geq 0,}p_{\\omega,t} \\leq {\\overset{-}{p}}_{\\omega}\\forall\\omega \\in U_{i} \\cup V_{j},t \\in T",
+    "raw_pandoc_latex": "\\begin{array}{r}\np_{\\omega,t} = \\sum_{d = 0}^{D}{p_{\\omega,t}^{(d)}{,p}_{\\omega,t} \\geq 0,}p_{\\omega,t} \\leq {\\overset{-}{p}}_{\\omega}\\forall\\omega \\in U_{i} \\cup V_{j},t \\in T\n\\end{array}",
+    "source_locator": "P0045",
+    "source_omml_sha256": "c0218e02b4b3b230840013d1d45195a60f5c1f6cd83ebf734569b1f7643a6aa6",
+    "typographic_changes": [
+      "Removed single-row array wrapper only"
+    ]
+  },
+  "M0030": {
+    "latex": "a_{\\omega,t}",
+    "raw_pandoc_latex": "a_{\\omega,t}",
+    "source_locator": "P0046",
+    "source_omml_sha256": "41d89ee83198f9340cc728414758baf9fdcc12aac061f61398e1c0b1f394bb64",
+    "typographic_changes": []
+  },
+  "M0031": {
+    "latex": "q_{\\omega,t}^{(d)}",
+    "raw_pandoc_latex": "q_{\\omega,t}^{(d)}\\ ",
+    "source_locator": "P0046",
+    "source_omml_sha256": "067281d9061cdfacd60cdbaf5b5008b498a154040ae7ed2be8b40a3f5974176c",
+    "typographic_changes": [
+      "Removed trailing escaped space from inline math"
+    ]
+  },
+  "M0032": {
+    "latex": "r_{\\omega,t}^{(d)}",
+    "raw_pandoc_latex": "r_{\\omega,t}^{(d)}",
+    "source_locator": "P0046",
+    "source_omml_sha256": "62eebc306de7f8da7dd34202a61af952fc4306e24c84f7fbf111c46c76248f33",
+    "typographic_changes": []
+  },
+  "M0033": {
+    "latex": "\\omega",
+    "raw_pandoc_latex": "\\omega",
+    "source_locator": "P0046",
+    "source_omml_sha256": "d9e841366b8d61673758fad7484891ad6a203d59eb6aedd41efad4f78bd1806c",
+    "typographic_changes": []
+  },
+  "M0034": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0046",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0035": {
+    "latex": "d",
+    "raw_pandoc_latex": "d",
+    "source_locator": "P0046",
+    "source_omml_sha256": "fc226d05af19948226a7a31152b8b2b0a755b9f408ed10325230298822b0f26c",
+    "typographic_changes": []
+  },
+  "M0036": {
+    "latex": "p_{\\omega,t}",
+    "raw_pandoc_latex": "p_{\\omega,t}",
+    "source_locator": "P0046",
+    "source_omml_sha256": "35247bee51cd8e896a2480779311b28f6262f2364e08bd3ef95f2ef98c8e5618",
+    "typographic_changes": []
+  },
+  "M0037": {
+    "latex": "{\\overset{-}{p}}_{\\omega}",
+    "raw_pandoc_latex": "{\\overset{-}{p}}_{\\omega}",
+    "source_locator": "P0046",
+    "source_omml_sha256": "a89319f94509895a8ebcaf27a1859adf5360b401e7b363d6bbeb4e8e6e31ef92",
+    "typographic_changes": []
+  },
+  "M0038": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0046",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0039": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0046",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0040": {
+    "latex": "y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "y_{u \\rightarrow v,t}",
+    "source_locator": "P0046",
+    "source_omml_sha256": "90cec5c54673cf2e9a19d112f1c25ea8fdc0dacb4f762c31f251bbc9e211a6d8",
+    "typographic_changes": []
+  },
+  "M0041": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0046",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0042": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0046",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0043": {
+    "latex": "s",
+    "raw_pandoc_latex": "s",
+    "source_locator": "P0047",
+    "source_omml_sha256": "314e41b6e295a3ddd8749a85beb940af7c8bffcf0dc0d0f1b781d041e15fbee2",
+    "typographic_changes": []
+  },
+  "M0044": {
+    "latex": "{\\overset{-}{B}}_{uv}",
+    "raw_pandoc_latex": "{\\overset{-}{B}}_{uv}",
+    "source_locator": "P0047",
+    "source_omml_sha256": "3f4687ce3b8f75ae9eacc21e8b51297cd49d889afe9cd4f6b9bb4758c6cd6879",
+    "typographic_changes": []
+  },
+  "M0045": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0047",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0046": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0047",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0047": {
+    "latex": "\\tau_{tx,uv,t}",
+    "raw_pandoc_latex": "\\tau_{tx,uv,t}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "33333f5d11edb34848f723494044467decc1476b1375664c0bbda0d472b41b47",
+    "typographic_changes": []
+  },
+  "M0048": {
+    "latex": "\\tau_{prop,uv}",
+    "raw_pandoc_latex": "\\tau_{prop,uv}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "5bf5cd5487ebfe874faa02e1c821bb0c573ee28d752c26e2a8532cd56e1966fe",
+    "typographic_changes": []
+  },
+  "M0049": {
+    "latex": "\\varepsilon_{send,u}",
+    "raw_pandoc_latex": "\\varepsilon_{send,u}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "be232411925f07809cf5fcd7bb3667dbe925fb74a3f91edfd3e7c494c997edcb",
+    "typographic_changes": []
+  },
+  "M0050": {
+    "latex": "\\varepsilon_{recv,v}",
+    "raw_pandoc_latex": "\\varepsilon_{recv,v}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "044b2adc884835f6377c56385e9c56277e9b6d3436875201b22901a154e0f459",
+    "typographic_changes": []
+  },
+  "M0051": {
+    "latex": "d_{uv}",
+    "raw_pandoc_latex": "d_{uv}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "0cffbcceb3bf60dc99ebe848a556532af48ffd2944c94c3b3b0d2ca8fd2ccebc",
+    "typographic_changes": []
+  },
+  "M0052": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0048",
+    "source_omml_sha256": "ce770e5df7317851c4abe5a68d1775d704e4901d976c0369a4014d96d9b965de",
+    "typographic_changes": []
+  },
+  "M0053": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0048",
+    "source_omml_sha256": "5c086b610c11428769f424d7e11555bba9a336b16c20a375237a4c5f7114fc86",
+    "typographic_changes": []
+  },
+  "M0054": {
+    "latex": "c_{f}",
+    "raw_pandoc_latex": "c_{f}",
+    "source_locator": "P0048",
+    "source_omml_sha256": "f9a3782a76a42d26775fea4a55a310033889e2ad543991d92fc4c47881722189",
+    "typographic_changes": []
+  },
+  "M0055": {
+    "latex": "P_{\\omega,t}",
+    "raw_pandoc_latex": "P_{\\omega,t}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "01ccc950cc017500c7b2781e81252ee144cbed4c13d2458824b16c29065113f8",
+    "typographic_changes": []
+  },
+  "M0056": {
+    "latex": "\\omega",
+    "raw_pandoc_latex": "\\omega",
+    "source_locator": "P0049",
+    "source_omml_sha256": "d9e841366b8d61673758fad7484891ad6a203d59eb6aedd41efad4f78bd1806c",
+    "typographic_changes": []
+  },
+  "M0057": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0049",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0058": {
+    "latex": "\\alpha_{\\omega,t}",
+    "raw_pandoc_latex": "\\alpha_{\\omega,t}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "8b33ab4c8856607c805d540ccc63c1bcf6eb4c4a2b38414bafb3737d24dd08f9",
+    "typographic_changes": []
+  },
+  "M0059": {
+    "latex": "\\beta_{\\omega,t}",
+    "raw_pandoc_latex": "\\beta_{\\omega,t}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "0c35dffea7f270d10281901b64f057518a7786d5f7a21112bb7e6a3f971bf4cf",
+    "typographic_changes": []
+  },
+  "M0060": {
+    "latex": "a_{\\omega,t}^{acc}",
+    "raw_pandoc_latex": "a_{\\omega,t}^{acc}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "5968b6a2e1f855f690bc0d00400f80e1a8774e03b69478ed8db36f1e2944196f",
+    "typographic_changes": []
+  },
+  "M0061": {
+    "latex": "a_{\\omega,t}^{rej}",
+    "raw_pandoc_latex": "a_{\\omega,t}^{rej}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "723cec9d6e987e124ed5d7ce476aed5ec63935aa0cc09891838a9393854586cf",
+    "typographic_changes": []
+  },
+  "M0062": {
+    "latex": "q_{u,t}^{(0)}",
+    "raw_pandoc_latex": "q_{u,t}^{(0)}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "b575b7a540b5236f598b72f773aeab950a5442bb2e3c872356c809a69eeb8c9e",
+    "typographic_changes": []
+  },
+  "M0063": {
+    "latex": "q_{v,t}^{(0)}",
+    "raw_pandoc_latex": "q_{v,t}^{(0)}",
+    "source_locator": "P0049",
+    "source_omml_sha256": "149a1380961b2bc16663c986e284c811729851741c4140f9973f5b4a9342dedf",
+    "typographic_changes": []
+  },
+  "M0064": {
+    "latex": "M_{u \\rightarrow v}^{i \\rightarrow j}(t) = y_{u \\rightarrow v,t} \\cdot \\alpha_{u,t},u \\in U_{i},v \\in V_{j}",
+    "raw_pandoc_latex": "M_{u \\rightarrow v}^{i \\rightarrow j}(t) = y_{u \\rightarrow v,t} \\cdot \\alpha_{u,t},u \\in U_{i},v \\in V_{j}",
+    "source_locator": "P0052",
+    "source_omml_sha256": "fdbb381c611ee25c52d9f375532591e8ddbf3fd66cc6c3a6793e03a591aa9f42",
+    "typographic_changes": []
+  },
+  "M0065": {
+    "latex": "M_{total}^{i \\rightarrow j}(t) = \\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t} \\cdot \\alpha_{u,t}",
+    "raw_pandoc_latex": "M_{total}^{i \\rightarrow j}(t) = \\sum_{u,v:(u,v)\\mathcal{\\in E}}y_{u \\rightarrow v,t} \\cdot \\alpha_{u,t}",
+    "source_locator": "P0053",
+    "source_omml_sha256": "ff5ba844763c29bdcf3a5d00476c71ee201f5cf7cacb37eb8c555700a920f7d9",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation"
+    ]
+  },
+  "M0066": {
+    "latex": "M_{u \\rightarrow v}^{i \\rightarrow j}(t)",
+    "raw_pandoc_latex": "M_{u \\rightarrow v}^{i \\rightarrow j}(t)",
+    "source_locator": "P0054",
+    "source_omml_sha256": "65157659d59d40465b9acc276398e49dd8de7812cbfe88e50d16e2f61244c56d",
+    "typographic_changes": []
+  },
+  "M0067": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0054",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0068": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0054",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0069": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0054",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0070": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0054",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0071": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0054",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0072": {
+    "latex": "M_{total}^{i \\rightarrow j}(t)",
+    "raw_pandoc_latex": "M_{total}^{i \\rightarrow j}(t)",
+    "source_locator": "P0054",
+    "source_omml_sha256": "564102b3075cf76d534fa00154aa8528fb4f986bb0f21dfeae539852f581b819",
+    "typographic_changes": []
+  },
+  "M0073": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0054",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0074": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0054",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0075": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0054",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0076": {
+    "latex": "M",
+    "raw_pandoc_latex": "M",
+    "source_locator": "P0056",
+    "source_omml_sha256": "92d0f81de5c6c601c59332352c2ac1f45fd9968998f3272cbad96277a264d57c",
+    "typographic_changes": []
+  },
+  "M0077": {
+    "latex": "m",
+    "raw_pandoc_latex": "m",
+    "source_locator": "P0056",
+    "source_omml_sha256": "c7fabda8cfa09829c52a461d5411ff178454adc073ef2101e2d471177d583185",
+    "typographic_changes": []
+  },
+  "M0078": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0056",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0079": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0056",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0080": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0056",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0081": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0056",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0082": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0056",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0083": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0056",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0084": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0056",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0085": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0056",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0086": {
+    "latex": "R_{release}^{i,u}(t) = \\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "R_{release}^{i,u}(t) = \\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "source_locator": "P0057",
+    "source_omml_sha256": "9d82e0f7616ea2a3eb2edb3b59b70541aecef44e326e0b4fb24c8fa5b90325b6",
+    "typographic_changes": []
+  },
+  "M0087": {
+    "latex": "R_{release}^{i}(t) = \\sum_{u,v:(u,v)\\in\\mathcal{E}}\\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "R_{release}^{i}(t) = \\sum_{u,v:(u,v)\\mathcal{\\in E}}\\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "source_locator": "P0058",
+    "source_omml_sha256": "4513b9bde99489b42a070333220bea561a74d49e418e387e1b77f723a18ab9b4",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation"
+    ]
+  },
+  "M0088": {
+    "latex": "R_{consume}^{j,v}(t) = \\alpha_{v,t} \\cdot \\sum_{u,v:(u,v)\\in\\mathcal{E}}^{}y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "R_{consume}^{j,v}(t) = \\alpha_{v,t} \\cdot \\sum_{u,v:(u,v)\\mathcal{\\in E}}^{}y_{u \\rightarrow v,t}",
+    "source_locator": "P0059",
+    "source_omml_sha256": "4e4e27553c83d4c41de98d2981874df34de945f662c7286f32aed9c9214be055",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation"
+    ]
+  },
+  "M0089": {
+    "latex": "R_{consume}^{j}(t) = \\sum_{v \\in V_{j}}\\alpha_{v,t} \\cdot \\sum_{u,v:(u,v)\\in\\mathcal{E}}^{}y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "R_{consume}^{j}(t) = \\sum_{v \\in V_{j}}\\alpha_{v,t} \\cdot \\sum_{u,v:(u,v)\\mathcal{\\in E}}^{}y_{u \\rightarrow v,t}",
+    "source_locator": "P0060",
+    "source_omml_sha256": "209b1814252511d71395ceff974094cd834d093d54197823c0b4b2ad2523b01b",
+    "typographic_changes": [
+      "Math font scope normalized: membership sign outside calligraphic E; same symbol and relation"
+    ]
+  },
+  "M0090": {
+    "latex": "R_{consume}^{j}(t) \\leq \\sum_{g \\in G_{j}}R_{g,t}^{gen}",
+    "raw_pandoc_latex": "R_{consume}^{j}(t) \\leq \\sum_{g \\in G_{j}}R_{g,t}^{gen}",
+    "source_locator": "P0061",
+    "source_omml_sha256": "06478003c6937b37203ad5bc3c9537252e422d020bdbe34e9686fa2863c1ca15",
+    "typographic_changes": []
+  },
+  "M0091": {
+    "latex": "R_{release}^{i,u}(t)",
+    "raw_pandoc_latex": "R_{release}^{i,u}(t)",
+    "source_locator": "P0062",
+    "source_omml_sha256": "7bfe60ad8ddde0c289db0e52e909d9afba19a70af42d5b17cb058736caf7cc1e",
+    "typographic_changes": []
+  },
+  "M0092": {
+    "latex": "R_{release}^{i}(t)",
+    "raw_pandoc_latex": "R_{release}^{i}(t)",
+    "source_locator": "P0062",
+    "source_omml_sha256": "0d5e5756aa171a7a88ad6ddac08f43e9ef9ba448f5097e4ea74a2a4f041ad496",
+    "typographic_changes": []
+  },
+  "M0093": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0062",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0094": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0062",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0095": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0062",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0096": {
+    "latex": "R_{consume}^{j,v}(t)",
+    "raw_pandoc_latex": "R_{consume}^{j,v}(t)",
+    "source_locator": "P0062",
+    "source_omml_sha256": "b30d37c29c877a873cc9b9ed7462d1b8bb628f8656667984da153997060d3cf4",
+    "typographic_changes": []
+  },
+  "M0097": {
+    "latex": "R_{consume}^{j}(t)",
+    "raw_pandoc_latex": "R_{consume}^{j}(t)",
+    "source_locator": "P0062",
+    "source_omml_sha256": "b36f87eeffe1a50a96e01a6e32d7a82bec4707159fb288f8c549d7eed2faaab6",
+    "typographic_changes": []
+  },
+  "M0098": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0062",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0099": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0062",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0100": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0062",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0101": {
+    "latex": "\\alpha_{v,t}",
+    "raw_pandoc_latex": "\\alpha_{v,t}",
+    "source_locator": "P0062",
+    "source_omml_sha256": "784711d70a631f840b0182de057646b7547a3ecd43685740a137ddfb1fc20d52",
+    "typographic_changes": []
+  },
+  "M0102": {
+    "latex": "v",
+    "raw_pandoc_latex": "v",
+    "source_locator": "P0062",
+    "source_omml_sha256": "9911591bf50616a5b26c7530124e22775a93c01f7b9fc0d796687f3cbcc48a2b",
+    "typographic_changes": []
+  },
+  "M0103": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0062",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0104": {
+    "latex": "G_{j}",
+    "raw_pandoc_latex": "G_{j}",
+    "source_locator": "P0062",
+    "source_omml_sha256": "4652375976b09fdacc3256cf38ea2d51f41c6221c674ddea62ee53fc63619d0f",
+    "typographic_changes": []
+  },
+  "M0105": {
+    "latex": "R_{g,t}^{gen}",
+    "raw_pandoc_latex": "R_{g,t}^{gen}",
+    "source_locator": "P0062",
+    "source_omml_sha256": "3045e5a15ca0b6bd61f5e6efa836b8cbe690b96b47fe5a65bcd71eb7f3e9f01a",
+    "typographic_changes": []
+  },
+  "M0106": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0062",
+    "source_omml_sha256": "0d3acafbd3109c7788f319f6704cb59e25d19b60c6aef5a2f22ee32e37529563",
+    "typographic_changes": []
+  },
+  "M0107": {
+    "latex": "m",
+    "raw_pandoc_latex": "m",
+    "source_locator": "P0063",
+    "source_omml_sha256": "c7fabda8cfa09829c52a461d5411ff178454adc073ef2101e2d471177d583185",
+    "typographic_changes": []
+  },
+  "M0108": {
+    "latex": "\\mathcal{E}_{m}",
+    "raw_pandoc_latex": "\\mathcal{E}_{m}",
+    "source_locator": "P0063",
+    "source_omml_sha256": "e9ef5a60d2027f9d04f9d39d3ca125202109dbf013e5fb94787f3cdca210f48f",
+    "typographic_changes": []
+  },
+  "M0109": {
+    "latex": "\\max_{\\substack{y_{u\\rightarrow v,t}\\\\(u,v)\\in\\mathcal{E}_m}}R_{virtual}^{i \\leftarrow j}(t) = \\sum_{u,v:(u,v) \\in \\mathcal{E}_{m}}\\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "\\max_{\\begin{array}{r}\nu \\rightarrow v,t \\\\\nu,v:(u,v) \\in \\mathcal{E}_{m}\n\\end{array}}R_{virtual}^{i \\leftarrow j}(t) = \\sum_{u,v:(u,v) \\in \\mathcal{E}_{m}}\\alpha_{u,t} \\cdot y_{u \\rightarrow v,t}",
+    "source_locator": "P0064",
+    "source_omml_sha256": "abbafbb6f5c577fc9320d5d5d0ae49aa5b4b32d0adae0e6ac468004ca448a609",
+    "typographic_changes": [
+      "User-authorized correction: specify migration rate y as the maximization variable while retaining the consortium path condition"
+    ]
+  },
+  "M0110": {
+    "latex": "R_{virtual}^{i \\leftarrow j}(t)",
+    "raw_pandoc_latex": "R_{virtual}^{i \\leftarrow j}(t)",
+    "source_locator": "P0066",
+    "source_omml_sha256": "f0d00d0acab6c7cd845629d388ffc894ff342e7a1e263cf80222bcff1e84bf0c",
+    "typographic_changes": []
+  },
+  "M0111": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0066",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0112": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0066",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0113": {
+    "latex": "y_{u\\rightarrow v,t}",
+    "raw_pandoc_latex": "q_{v,t}",
+    "source_locator": "P0066",
+    "source_omml_sha256": "dd6cbd1510f0e62ddeb2f6aff8df5dd300e6236e977db87b08ee07f3c7fbca1d",
+    "typographic_changes": [
+      "User-authorized correction: replace q with the migration-rate symbol in the explanation after Eq. 23"
+    ]
+  },
+  "M0114": {
+    "latex": "u",
+    "raw_pandoc_latex": "u",
+    "source_locator": "P0066",
+    "source_omml_sha256": "fc358622dc617f578709d994087cc640cbe8b3d43c9502845be925a23a0431a3",
+    "typographic_changes": []
+  },
+  "M0115": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0066",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  }
+}

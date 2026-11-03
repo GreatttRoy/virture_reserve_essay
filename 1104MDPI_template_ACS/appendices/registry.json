@@ -1,5 +1,5 @@
 {
-  "status": "structure_prepared_entries_not_yet_verified",
+  "status": "chapter_2_entries_prepared_for_user_review",
   "primary_groups": [
     "集合与索引",
     "参数",
@@ -23,17 +23,174 @@
     {
       "primary": "集合与索引",
       "secondary": "数据中心",
-      "entries": []
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "U_i",
+          "definition_en": "Set of data centers in the task-exporting region $i$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0005"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "V_j",
+          "definition_en": "Set of data centers in the task-importing region $j$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0008"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\mathcal{E}",
+          "definition_en": "Set of data center pairs with communication connections between the two regions.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0009"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\mathcal{E}_m",
+          "definition_en": "Data center paths associated with consortium operator $m$.",
+          "unit": "1",
+          "first_source_locator": "P0063",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0108"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "u,\\ v",
+          "definition_en": "Data center indices on the task-exporting and task-importing sides, respectively.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0004,M0007"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\omega",
+          "definition_en": "Generic data center index in $U_i\\cup V_j$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0013"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "t",
+          "definition_en": "Scheduling period index.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0014"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "T",
+          "definition_en": "Scheduling horizon; also used as a time-index set in Equation~(15).",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "Source uses T as both upper index and set; not unified"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "d",
+          "definition_en": "Task delay level.",
+          "unit": "1",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Delay index; distinct from the distance d_uv"
+        }
+      ]
     },
     {
       "primary": "集合与索引",
       "secondary": "电网与备用",
-      "entries": []
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "i,\\ j",
+          "definition_en": "Task-exporting and task-importing region indices, respectively.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0001,M0002"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "G_j",
+          "definition_en": "Set of reserve generating units in region $j$.",
+          "unit": "1",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "M0090,M0104"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "g",
+          "definition_en": "Generating unit index.",
+          "unit": "1",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "M0090,M0106"
+        }
+      ]
     },
     {
       "primary": "集合与索引",
       "secondary": "市场交易与成本",
-      "entries": []
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "M",
+          "definition_en": "Set of consortium operators.",
+          "unit": "1",
+          "first_source_locator": "P0056",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0076; plain M retained"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "m",
+          "definition_en": "Consortium operator index.",
+          "unit": "1",
+          "first_source_locator": "P0056",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0077"
+        }
+      ]
     },
     {
       "primary": "集合与索引",
@@ -43,12 +200,168 @@
     {
       "primary": "参数",
       "secondary": "数据中心",
-      "entries": []
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "s",
+          "definition_en": "Bandwidth occupied per unit task quantity, as described in the source.",
+          "unit": "GB/task",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "P0047 describes bandwidth, although the stated unit is data per task"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "{\\overset{-}{B}}_{uv},\\ {\\bar B}_{uv}",
+          "definition_en": "Bandwidth limit between data centers $u$ and $v$.",
+          "unit": "GB/h",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "Overset-minus form in Eq1; bar form in Eq5, both source forms retained"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "{\\overset{-}{p}}_{\\omega}",
+          "definition_en": "Maximum task processing rate.",
+          "unit": "task/h",
+          "first_source_locator": "P0045",
+          "first_occurrence": "Eq.~(15)",
+          "chapter": "2",
+          "notes": "Rate unit follows GB/h, GB/task and Eq1; P0046 refers to center u despite omega index"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\varepsilon_{send,u}",
+          "definition_en": "Coefficient mapping the sending-end task migration rate to additional power consumption.",
+          "unit": "$\\mathrm{MWh}/\\mathrm{task}$",
+          "first_source_locator": "P0033",
+          "first_occurrence": "Eq.~(3)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; sending-end role preserved"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\varepsilon_{recv,v}",
+          "definition_en": "Coefficient mapping the receiving-end task migration rate to additional power consumption.",
+          "unit": "$\\mathrm{MWh}/\\mathrm{task}$",
+          "first_source_locator": "P0034",
+          "first_occurrence": "Eq.~(4)",
+          "chapter": "2",
+          "notes": "Unit follows source T09"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "d_{uv}",
+          "definition_en": "Distance between data centers $u$ and $v$.",
+          "unit": "Length",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "Chapter2 does not fix a numerical length/time conversion basis"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "c_f",
+          "definition_en": "Speed of light.",
+          "unit": "Length/time",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "No numerical value or computational time unit supplied in Chapter2"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\alpha_{\\omega,t}",
+          "definition_en": "Coefficient mapping task processing rate to power consumption.",
+          "unit": "$\\mathrm{MW}/(\\mathrm{task}/\\mathrm{h})$",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; includes alpha_u,t and alpha_v,t specializations"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\beta_{\\omega,t}",
+          "definition_en": "Power consumption coefficient for the additive term in Equation~(7).",
+          "unit": "MW",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; not renamed as idle power without explicit source definition"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\Delta t",
+          "definition_en": "Duration of a scheduling period.",
+          "unit": "h",
+          "first_source_locator": "P0032",
+          "first_occurrence": "Eq.~(2)",
+          "chapter": "2",
+          "notes": "Time unit inferred from Eq2 with the stated GB/h bandwidth; no value assigned here"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "D",
+          "definition_en": "Upper delay level in the summations in Equations~(14) and (15).",
+          "unit": "1",
+          "first_source_locator": "P0044",
+          "first_occurrence": "Eq.~(14)",
+          "chapter": "2",
+          "notes": "User confirmed D as the upper delay level; dimensionless index"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}",
+          "definition_en": "Task arrivals at data center $\\omega$ in period $t$.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Arriving quantity is distinct from task processing rate"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\tau_{prop,uv}",
+          "definition_en": "Propagation delay between data centers $u$ and $v$.",
+          "unit": "Time",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "Derived from fixed distance and light speed; computational time basis not specified"
+        }
+      ]
     },
     {
       "primary": "参数",
       "secondary": "电网与备用",
-      "entries": []
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{g,t}^{gen}",
+          "definition_en": "Available reserve capacity of generating unit $g$.",
+          "unit": "MW",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "Classified as an available-capacity input to the migration-capacity bound; source does not separately define a unit dispatch decision here"
+        }
+      ]
     },
     {
       "primary": "参数",
@@ -63,12 +376,234 @@
     {
       "primary": "变量",
       "secondary": "数据中心",
-      "entries": []
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "y_{u\\rightarrow v,t}",
+          "definition_en": "Task migration rate from data center $u$ to data center $v$ in period $t$.",
+          "unit": "task/h",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "Decision quantity in the migration model"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "y_{u\\rightarrow v,t}^{(d)}",
+          "definition_en": "Task migration rate at delay level $d$.",
+          "unit": "task/h",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Includes d=0 in Eqs9 and10"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "S_{u\\rightarrow v,t},\\ S_{uv,t}",
+          "definition_en": "Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5).",
+          "unit": "GB",
+          "first_source_locator": "P0032",
+          "first_occurrence": "Eq.~(2)",
+          "chapter": "2",
+          "notes": "GB follows dimensions of Eq2; prose calls this task quantity, not silently corrected"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{send,u,t}",
+          "definition_en": "Additional power consumption for sending migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0033",
+          "first_occurrence": "Eq.~(3)",
+          "chapter": "2",
+          "notes": "Derived variable"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{recv,v,t}",
+          "definition_en": "Additional power consumption for receiving migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0034",
+          "first_occurrence": "Eq.~(4)",
+          "chapter": "2",
+          "notes": "Derived variable"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "\\tau_{tx,uv,t}",
+          "definition_en": "Transmission delay for migrated tasks.",
+          "unit": "Time",
+          "first_source_locator": "P0035",
+          "first_occurrence": "Eq.~(5)",
+          "chapter": "2",
+          "notes": "Derived variable; source states s or ms orders without fixing the calculation time basis"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{\\omega,t}",
+          "definition_en": "Power consumption of data center $\\omega$ in period $t$.",
+          "unit": "MW",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}^{acc}",
+          "definition_en": "Task quantity accepted into the processing queue.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Accepted amount"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}^{rej}",
+          "definition_en": "Rejected task quantity.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Rejected amount"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "q_{\\omega,t}^{(d)}",
+          "definition_en": "Task quantity waiting for processing at delay level $d$.",
+          "unit": "task",
+          "first_source_locator": "P0039",
+          "first_occurrence": "Eq.~(9)",
+          "chapter": "2",
+          "notes": "u and v forms in Eqs9-12; generic omega definition in P0046"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "r_{\\omega,t}^{(d)}",
+          "definition_en": "Task quantity remaining after processing at delay level $d$.",
+          "unit": "task",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Generic definition in P0046"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "p_{\\omega,t}",
+          "definition_en": "Total task processing rate.",
+          "unit": "task/h",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "P0046 refers to center u despite omega index; preserved in translation"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "p_{\\omega,t}^{(d)}",
+          "definition_en": "Task processing rate at delay level $d$.",
+          "unit": "task/h",
+          "first_source_locator": "P0043",
+          "first_occurrence": "Eq.~(13)",
+          "chapter": "2",
+          "notes": "Includes d=0 in the sum of Eq15"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "M_{u\\rightarrow v}^{i\\rightarrow j}(t)",
+          "definition_en": "Migratable load capacity between the specified data centers and regions.",
+          "unit": "MW",
+          "first_source_locator": "P0052",
+          "first_occurrence": "Eq.~(16)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "M_{total}^{i\\rightarrow j}(t)",
+          "definition_en": "Total migrated load capacity from region $i$ to region $j$.",
+          "unit": "MW",
+          "first_source_locator": "P0053",
+          "first_occurrence": "Eq.~(17)",
+          "chapter": "2",
+          "notes": "Distinct from plain M denoting consortium operator set"
+        }
+      ]
     },
     {
       "primary": "变量",
       "secondary": "电网与备用",
-      "entries": []
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{release}^{i,u}(t)",
+          "definition_en": "Load that can be released by data center $u$ in region $i$.",
+          "unit": "MW",
+          "first_source_locator": "P0057",
+          "first_occurrence": "Eq.~(18)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{release}^{i}(t)",
+          "definition_en": "Load that can be released by all data centers in region $i$.",
+          "unit": "MW",
+          "first_source_locator": "P0058",
+          "first_occurrence": "Eq.~(19)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{consume}^{j,v}(t)",
+          "definition_en": "Additional electricity consumption of data center $v$ in region $j$ due to migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0059",
+          "first_occurrence": "Eq.~(20)",
+          "chapter": "2",
+          "notes": "Source summation index retained without narrowing it to a fixed v"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{consume}^{j}(t)",
+          "definition_en": "Additional electricity consumption of all data centers in region $j$ due to migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0060",
+          "first_occurrence": "Eq.~(21)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{virtual}^{i\\leftarrow j}(t)",
+          "definition_en": "Virtual reserve capacity obtained by region $i$ from region $j$.",
+          "unit": "MW",
+          "first_source_locator": "P0064",
+          "first_occurrence": "Eq.~(23)",
+          "chapter": "2",
+          "notes": "Direction i<-j preserved, distinct from task migration i->j"
+        }
+      ]
     },
     {
       "primary": "变量",
@@ -103,6 +638,11 @@
       "math_symbols": 0,
       "numeric_parameter_tables": 0,
       "status": "no_entries_required"
+    },
+    "batch_02": {
+      "chapter": "2",
+      "symbol_entries": 48,
+      "status": "awaiting_user_review"
     }
   }
 }

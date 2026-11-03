@@ -1,0 +1,55 @@
+% English translation of the specified 1104 Word manuscript.
+% Current review batch: Abstract and Section 1 only.
+% Title and keywords supplied by the user in the conversation.
+% Authors, affiliations, and funding remain absent from the source.
+\documentclass[energies,article,submit,moreauthors]{Definitions/mdpi}
+
+% Template internal commands, retained from the supplied example.
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+% Accommodate the template's two-line submission header without moving body text.
+\setlength{\headheight}{20pt}
+\addtolength{\topmargin}{-8pt}
+
+% No manuscript DOI was supplied; suppress the template's example DOI footer.
+% Bibliographic DOI links remain enabled.
+\fancyfoot[R]{}
+\makeatletter
+\apptocmd{\ps@plain}{\fancyfoot[R]{}}{}{%
+  \PackageError{manuscript}{Could not suppress example DOI footer}{}%
+}
+\makeatother
+
+\Title{Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers}
+\Author{}
+\AuthorNames{}
+\address{}
+\corres{}
+\keyword{virtual reserve service; AI computing center; spatial task migration; conditional value-at-risk; joint pricing; robust optimization}
+
+\input{sections/00_abstract}
+
+\begin{document}
+
+\input{sections/01_introduction}
+
+% Subsequent chapters and the nomenclature appendix are added after review.
+% First-batch references follow the supplied template's external BibTeX route.
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\end{adjustwidth}
+
+\end{document}

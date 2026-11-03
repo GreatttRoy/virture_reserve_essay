@@ -177,4 +177,24 @@ Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q.
 \newblock {\em IEEE Trans. Netw. Sci. Eng.} {\bf 2023}, {\em 10},~1766--1778.
 \newblock {\url{https://doi.org/10.1109/TNSE.2023.3234445}}.
 
+\bibitem[Palais(2005)]{ref25}
+Palais, J.C.
+\newblock {\em {Fiber Optic Communications}}, 5th ed.; Pearson/Prentice Hall:
+  Upper Saddle River, NJ, USA,  2005.
+\newblock ISBN 978-0-13-008510-8.
+
+\bibitem[Chen et~al.(2021{\natexlab{a}})Chen, Gao, Shahidehpour, and Li]{ref26}
+Chen, M.; Gao, C.; Shahidehpour, M.; Li, Z.
+\newblock {Incentive-Compatible Demand Response for Spatially Coupled Internet
+  Data Centers in Electricity Markets}.
+\newblock {\em IEEE Trans. Smart Grid} {\bf 2021}, {\em 12},~3056--3069.
+\newblock {\url{https://doi.org/10.1109/TSG.2021.3053433}}.
+
+\bibitem[Chen et~al.(2021{\natexlab{b}})]{ref27}
+Chen, M.;  et~al.
+\newblock {Aggregated Model of Data Network for the Provision of Demand
+  Response in Generation and Transmission Expansion Planning}.
+\newblock {\em IEEE Trans. Smart Grid} {\bf 2021}, {\em 12},~512--523.
+\newblock {\url{https://doi.org/10.1109/TSG.2020.3015475}}.
+
 \end{thebibliography}

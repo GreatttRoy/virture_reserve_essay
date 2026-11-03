@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-处理计划和 translate-journal 门禁2已通过，术语按用户修改锁定。摘要与第1章共51句正文已翻译、编译并校核；审阅稿为 `../manuscript.pdf`，共5页。当前等待本批用户审阅，第2—6章未开始翻译。
+处理计划和 translate-journal 门禁2已通过，术语按用户修改锁定。摘要与第1章已获用户确认；第二章已完成，等待审阅。当前 `../manuscript.pdf` 为12页累计稿，含第二章、符号和数值附录及27条参考文献；第3—6章尚未翻译。已确认首批5页版本保存在 `review/batch01_approved/`。
 
 首批为原稿已有摘要及第1章。题名和6项关键词已按用户随后提供的英文填入，来源记录见 `frontmatter.json`；关键词中的 joint pricing 保留用户原文，正文仍按已确认术语使用 joint bidding。此后逐章提交，每章经用户确认后继续。
 
@@ -14,9 +14,12 @@
 - `source/中文原文索引.md`：原文段落和表格单元格的稳定定位。
 - `source/paragraphs.json`、`source/tables.json`：原文、样式、章节、单元格结构。
 - `source/document.xml`、`source/math_objects.json`：原始 Word 内容及366个数学对象的 OMML，供保真转换。
-- `alignment/sentences.json`：全文逐句对照记录；已填入首批59个单元（51句正文＋8个标题），后续章节英文栏仍空。
+- `alignment/sentences.json`：全文逐句对照记录；首批59个单元已获确认，第二章32个非空单元（29个文字单元＋3个标题）已翻译，另保留1个纯空白记录；后续章节英文栏仍空。
 - `alignment/摘要与第1章逐句对照.md`：本批全部中英对照。
 - `review/摘要与第1章校核报告.md`：本批完整性、术语、引用及5页PDF视觉校核结果。
+- `alignment/第2章逐句对照.md`、`review/第2章校核报告.md`：第二章文字、23个公式及当前附录的对照与校核。
+- `source/chapter_02_math_map.json`：115个数学对象的原始转换、目标LaTeX、排版变更说明和OMML哈希。
+- `../appendices/nomenclature.tex`、`../appendices/registry.json`：48个符号条目，以及3项本章明确数值的登记与排版；式(23)后原有疑似错误的q条目已按用户指示移除。
 - `review/待确认问题.md`：术语以外的原稿问题，不自动修正。
 - `source/figure_assets.json`：复制图片的原路径、目标路径和哈希；所有图片的术语审查仍为 pending。
 - `review/自校核0至4.md`：当前阶段校核结果与指标。
@@ -31,7 +34,7 @@
 - `alignment/`：每批可直接审阅的逐句中英对照。
 - `review/`：逐章完整性、术语、数值、引用及版式校核。
 
-模板已包含三线表及 tabularx 支持。12张表须逐张重建为可编辑表格；当前仅提取原始内容和结构，未宣称完成排版。
+模板已包含三线表及 tabularx 支持。原稿12张正文表尚待对应章节逐张重建；当前已完成10张附录表（A1—A9、B1），均为可编辑三线表。
 
 ## 可复现准备
 
@@ -44,14 +47,14 @@ python 1104MDPI_template_ACS/translation/tools/build_terminology.py
 
 准备脚本验证保护文件哈希，不覆盖已修订的图片；已有英文或非初始状态的逐句记录不会被清空。术语构建脚本不修改正文或对照记录；正式批准后修改术语必须经过版本复核。
 
-重建首批译文、编译及核对：
+首批构建命令保留供历史复现；获确认后不再运行该脚本覆盖当前引用库或登记表。重建当前第二章、编译及核对：
 
 ```sh
-python 1104MDPI_template_ACS/translation/tools/build_batch_01.py
+python 1104MDPI_template_ACS/translation/tools/build_batch_02.py
 cd 1104MDPI_template_ACS
 latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=build manuscript.tex
 cd ..
-python 1104MDPI_template_ACS/translation/tools/audit_batch_01.py
+python 1104MDPI_template_ACS/translation/tools/audit_batch_02.py
 ```
 
 编译输出位于 `build/manuscript.pdf`；根目录 `manuscript.pdf` 是已校验的审阅副本。修改译文后须重新编译、执行核对并渲染全部页面检查，才更新审阅副本。PDF文本检查使用当前环境已有的PyMuPDF；LaTeX工程本身只依赖模板、章节文件及引用库。

@@ -7,7 +7,7 @@
     "role": "heading",
     "zh_original": "摘要",
     "en": "Abstract",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0002-S01",
@@ -17,7 +17,7 @@
     "role": "prose",
     "zh_original": "针对高比例可再生能源接入下跨区域备用共享受输电容量限制、备用成本较高的问题，本文提出基于数据中心空间可转移负荷的跨区域虚拟备用服务设计方法。",
     "en": "To address the transmission capacity constraints and high reserve offer costs associated with cross-regional reserve sharing under high renewable energy penetration, this paper proposes a method for designing cross-regional virtual reserve services based on spatially transferable loads in data centers.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0002-S02",
@@ -27,7 +27,7 @@
     "role": "prose",
     "zh_original": "首先，建立考虑任务队列、传输带宽、处理能力及截止时间约束的数据中心任务迁移模型以量化任务迁出侧负荷削减、任务迁入侧新增用电与机组配套备用容量之间的关系。",
     "en": "First, a data center task migration model that considers task queues, transmission bandwidth, processing capacity, and deadline constraints is established to quantify the relationship among load reduction on the task-exporting side, additional electricity consumption on the task-importing side, and the reserve capacity of supporting generating units.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0002-S03",
@@ -37,7 +37,7 @@
     "role": "prose",
     "zh_original": "其次，创新性地提出了跨区域虚拟备用联合体（CRVRC）商业模式，通过联合报价与收益分配，激励数据中心与配套机组协同提供跨区域备用。",
     "en": "Second, a novel Cross-Regional Virtual Reserve Consortium (CRVRC) business model is proposed to incentivize data centers and supporting generating units to jointly provide cross-regional reserve through joint bidding and revenue allocation.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0002-S04",
@@ -47,7 +47,7 @@
     "role": "prose",
     "zh_original": "然后，建立考虑可再生能源出力不确定性的电能量与备用鲁棒联合出清模型，采用Benders分解算法求解。",
     "en": "Then, a robust joint clearing model for energy and reserve that considers uncertainty in renewable energy output is established and solved using the Benders decomposition algorithm.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0002-S05",
@@ -57,7 +57,7 @@
     "role": "prose",
     "zh_original": "最后，基于改进的IEEE 14节点系统开展算例验证，相较于基线，所提方法使联合出清成本降低5.02%、备用成本降低3.60%、数据中心净利润提高89.73%，并使风电偏差下跨区域联络线均保留传输裕度。",
     "en": "Finally, case studies based on a modified IEEE 14-bus system show that, compared with the baseline, the proposed method reduces the joint clearing cost by 5.02% and the reserve offer cost by 3.60%, increases data center net profit by 89.73%, and maintains transmission margins on all cross-regional tie lines under wind power forecast deviations.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0003-S01",
@@ -67,7 +67,7 @@
     "role": "heading",
     "zh_original": "1 引言",
     "en": "Introduction",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0004-S01",
@@ -77,7 +77,7 @@
     "role": "heading",
     "zh_original": "1.1 研究背景与问题提出",
     "en": "Research Background and Problem Statement",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0005-S01",
@@ -87,7 +87,7 @@
     "role": "prose",
     "zh_original": "随着风电、光伏等可再生能源的大规模接入，电力系统对备用服务的需求不断增加，以应对预设故障场景以及新能源出力和负荷预测偏差 [1,2]。",
     "en": "With the large-scale integration of renewable energy sources such as wind and photovoltaics, power systems face a growing need for reserve services to cope with predefined contingency scenarios and forecast deviations in renewable energy output and load [1,2].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0005-S02",
@@ -97,7 +97,7 @@
     "role": "prose",
     "zh_original": "增加本地备用供给需要承担相应的容量建设和运行成本，跨区域调用发电备用则受到联络线输送能力的限制，且输电线路扩容还面临建设周期、投资和通道资源等约束。",
     "en": "Increasing local reserve supply entails corresponding capacity construction and operating costs, while cross-regional activation of generation reserves is constrained by tie-line transmission capability, and transmission line expansion also faces constraints related to construction periods, investment, and transmission corridor resources.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0005-S03",
@@ -107,7 +107,7 @@
     "role": "prose",
     "zh_original": "因此，有必要拓展备用供给方式，提高区域间灵活资源的协同利用能力。",
     "en": "Therefore, it is necessary to expand the means of reserve supply and improve the coordinated utilization of flexible resources across regions.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0006-S01",
@@ -117,7 +117,7 @@
     "role": "prose",
     "zh_original": "与此同时，辅助服务市场逐步向分布式资源开放，为利用需求侧灵活性补充传统发电侧调节能力提供了条件 [3]。",
     "en": "Meanwhile, ancillary service markets are gradually opening to distributed resources, creating conditions for using demand-side flexibility to supplement the regulation capability of conventional generation resources [3].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0006-S02",
@@ -127,7 +127,7 @@
     "role": "prose",
     "zh_original": "数据中心可将部分计算任务转移至其他区域处理，在任务迁出侧释放用电负荷，并由任务迁入侧的计算与发电资源承接新增需求，从而为任务迁出侧提供备用服务。",
     "en": "Data centers can migrate some computational tasks to other regions for processing, reducing electrical load on the task-exporting side while computing and generation resources on the task-importing side accommodate the additional demand, thereby providing reserve services to the task-exporting side.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0006-S03",
@@ -137,7 +137,7 @@
     "role": "prose",
     "zh_original": "这种方式利用任务迁移调整负荷的空间分布，为受输电能力限制的区域补充备用提供了新的途径。",
     "en": "This approach uses task migration to adjust the spatial distribution of load, providing a new way to supplement reserves in regions constrained by transmission capability.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0006-S04",
@@ -147,7 +147,7 @@
     "role": "prose",
     "zh_original": "其实现不仅取决于任务能否及时迁移，还需要协调任务迁出侧负荷削减与任务迁入侧发电支撑，并明确跨区域资源的交易和收益分配方式。",
     "en": "Its implementation depends not only on whether tasks can be migrated in a timely manner but also on coordinating load reduction on the task-exporting side with generation support on the task-importing side and specifying how cross-regional resources are traded and how revenues are allocated.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0006-S05",
@@ -157,7 +157,7 @@
     "role": "prose",
     "zh_original": "为此，本文研究数据中心与发电侧资源协同提供跨区域虚拟备用的容量关系、交易机制和参与条件。",
     "en": "To this end, this paper studies the capacity relationships, trading mechanisms, and participation conditions for the coordinated provision of cross-regional virtual reserve by data centers and generation resources.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0007-S01",
@@ -167,7 +167,7 @@
     "role": "heading",
     "zh_original": "1.2 相关研究进展",
     "en": "Related Research",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0008-S01",
@@ -177,7 +177,7 @@
     "role": "heading",
     "zh_original": "1.2.1 数据中心任务调度与灵活性评估",
     "en": "Data Center Task Scheduling and Flexibility Assessment",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0009-S01",
@@ -187,7 +187,7 @@
     "role": "prose",
     "zh_original": "数据中心可通过计算任务调度及用能设备运行调整参与电力系统调节。",
     "en": "Data centers can participate in power system regulation through computational task scheduling and adjustments to the operation of energy-consuming equipment.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0009-S02",
@@ -197,7 +197,7 @@
     "role": "prose",
     "zh_original": "Aikema 等 [4] 研究了数据中心提供辅助服务的可行性，Wang 等 [5] 利用计算负荷灵活性提供频率调节，Fu 等 [6] 进一步评估了数据中心提供调频服务的能力。",
     "en": "Aikema et al. [4] studied the feasibility of data centers providing ancillary services, Wang et al. [5] used computational load flexibility to provide frequency regulation, and Fu et al. [6] further assessed the capability of data centers to provide frequency regulation services.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0009-S03",
@@ -207,7 +207,7 @@
     "role": "prose",
     "zh_original": "Senga 等 [7] 分析了数据中心负荷灵活性对系统运行成本和碳排放的影响。",
     "en": "Senga et al. [7] analyzed the effects of data center load flexibility on system operating costs and carbon emissions.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0010-S01",
@@ -217,7 +217,7 @@
     "role": "prose",
     "zh_original": "相关研究进一步扩展至计算任务的时空调度。",
     "en": "Related research has further extended to the spatiotemporal scheduling of computational tasks.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0010-S02",
@@ -227,7 +227,7 @@
     "role": "prose",
     "zh_original": "Yang 等 [8]、Lindberg 等 [9] 和 Zhu 等 [10] 分别研究了任务时空迁移下的碳排放管理、地理负荷转移及迁移潜力。",
     "en": "Yang et al. [8], Lindberg et al. [9], and Zhu et al. [10] studied carbon emissions management, geographic load shifting, and migration potential under spatiotemporal task migration, respectively.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0010-S03",
@@ -237,7 +237,7 @@
     "role": "prose",
     "zh_original": "Hogade 等 [11] 将能源与通信网络条件纳入工作负荷管理，Wang 等 [12] 和 Li 等 [13] 分别将计算负荷转移与灵活任务调度纳入综合能源调度和日内最优潮流。",
     "en": "Hogade et al. [11] incorporated energy and communication network conditions into workload management, while Wang et al. [12] and Li et al. [13] incorporated computational load shifting and flexible task scheduling into integrated energy scheduling and intra-day optimal power flow, respectively.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0010-S04",
@@ -247,7 +247,7 @@
     "role": "prose",
     "zh_original": "Han 等 [14] 进一步考虑数据传输约束和工作负荷不确定性，评估跨区域数据中心集群的可调度容量。",
     "en": "Han et al. [14] further considered data transmission constraints and workload uncertainty to assess the dispatchable capacity of cross-regional data center clusters.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0011-S01",
@@ -257,7 +257,7 @@
     "role": "prose",
     "zh_original": "在利用任务时空调度调整区域用电需求方面，Wan 等 [15] 将交互型工作负荷的跨数据中心分配和批处理任务的时间调度纳入需求响应，分析其对电网转型与输电扩展规划的影响。",
     "en": "Regarding the use of spatiotemporal task scheduling to adjust regional electricity demand, Wan et al. [15] incorporated the allocation of interactive workloads across data centers and the temporal scheduling of batch tasks into demand response and analyzed their effects on electricity network transition and transmission expansion planning.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0011-S02",
@@ -267,7 +267,7 @@
     "role": "prose",
     "zh_original": "该研究与本文均利用数据中心的空间灵活性实现跨区域负荷调整，但其空间调节主要通过交互型请求的跨中心分配实现，本文则关注已到达的可中断计算任务通过迁移提供虚拟备用，需要进一步刻画传输、排队及截止完成情况，以确定任务迁出侧能否在备用响应窗口内形成并维持所需的负荷削减。",
     "en": "Both that study and this paper use the spatial flexibility of data centers to achieve cross-regional load adjustment, but the spatial adjustment in that study is achieved primarily through the allocation of interactive requests across data centers, whereas this paper focuses on providing virtual reserve by migrating interruptible computational tasks that have already arrived, requiring further characterization of transmission, queuing, and completion by the deadline to determine whether the task-exporting side can establish and sustain the required load reduction within the reserve response window.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0012-S01",
@@ -277,7 +277,7 @@
     "role": "prose",
     "zh_original": "综上，已有研究已将任务时空调度、通信约束和处理能力纳入数据中心灵活性分析，并考虑工作负荷不确定性对可调度容量的影响。",
     "en": "Taken together, existing studies have incorporated spatiotemporal task scheduling, communication constraints, and processing capacity into data center flexibility analysis and considered the effects of workload uncertainty on dispatchable capacity.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0012-S02",
@@ -287,7 +287,7 @@
     "role": "prose",
     "zh_original": "面向故障或预测偏差造成的区域备用缺额，任务迁移需要在规定的响应窗口内形成可持续的负荷削减，因此仅评估可迁移规模尚不足以确定可用备用。",
     "en": "To address regional reserve shortfalls caused by contingencies or forecast deviations, task migration must establish sustained load reduction within the specified response window; therefore, assessing the scale of migratable tasks alone is insufficient to determine available reserve.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0012-S03",
@@ -297,7 +297,7 @@
     "role": "prose",
     "zh_original": "为此，需要将传输、在途、排队和处理过程与截止要求相结合，计及迁移额外功耗，并明确迁移任务与交付量的对应关系，避免将未迁移任务的延迟执行或同一任务的重复计量纳入空间虚拟备用，为可交付容量的评估提供依据。",
     "en": "To this end, the transmission, in-transit, queuing, and processing stages must be combined with deadline requirements, additional power consumption due to migration must be accounted for, and the correspondence between migrated tasks and delivered quantities must be specified to avoid including the deferred execution of unmigrated tasks or the double counting of the same task in spatial virtual reserve, thereby providing a basis for assessing deliverable capacity.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0013-S01",
@@ -307,7 +307,7 @@
     "role": "heading",
     "zh_original": "1.2.2 数据中心与发电资源的协同调节",
     "en": "Coordinated Regulation of Data Centers and Generation Resources",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0014-S01",
@@ -317,7 +317,7 @@
     "role": "prose",
     "zh_original": "数据中心的协同调节既涉及不同中心之间的任务安排，也涉及与外部主体的协调。",
     "en": "Coordinated regulation involving data centers concerns both task arrangements across different centers and coordination with external entities.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0014-S02",
@@ -327,7 +327,7 @@
     "role": "prose",
     "zh_original": "Acun 等 [16] 提出多数据中心协同参与需求响应的框架，Zhang 等 [17] 研究数据中心与负荷聚合商之间的协调。",
     "en": "Acun et al. [16] proposed a framework for multiple data centers to participate collaboratively in demand response, while Zhang et al. [17] studied coordination between data centers and load aggregators.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0014-S03",
@@ -337,7 +337,7 @@
     "role": "prose",
     "zh_original": "在电网运行层面，Tsiligkaridis 等 [18] 将数据中心灵活性纳入分布式经济调度，Liu 等 [19] 通过数据中心与电网的双层协调支持关键负荷恢复。",
     "en": "At the grid operation level, Tsiligkaridis et al. [18] incorporated data center flexibility into distributed economic dispatch, while Liu et al. [19] supported critical load restoration through bilevel coordination between data centers and the power grid.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0014-S04",
@@ -347,7 +347,7 @@
     "role": "prose",
     "zh_original": "这些研究将数据中心的任务和负荷调整与其他主体的运行决策相结合，拓展了其灵活性的利用方式。",
     "en": "These studies combined task and load adjustments in data centers with the operating decisions of other entities, expanding the ways in which data center flexibility can be used.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0015-S01",
@@ -357,7 +357,7 @@
     "role": "prose",
     "zh_original": "综上，已有研究通过多中心协作和系统联合调度，将数据中心负荷调整与发电资源运行相结合。",
     "en": "Taken together, existing studies have combined data center load adjustments with the operation of generation resources through collaboration among multiple data centers and joint system dispatch.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0015-S02",
@@ -367,7 +367,7 @@
     "role": "prose",
     "zh_original": "在本地备用不足、跨区输电能力受限的情况下，利用任务迁移形成虚拟备用，需要进一步明确任务迁出侧削减、任务迁入侧增载与机组配套容量之间的关系，并结合机组出力裕度、爬坡能力和网络约束确定可用备用，避免仅依据任务迁出侧削减量评估跨区域服务能力。",
     "en": "When local reserve is insufficient and cross-regional transmission capability is limited, providing virtual reserve through task migration requires further specification of the relationship among load reduction on the task-exporting side, load increases on the task-importing side, and the capacity of supporting generating units, as well as determining available reserve in conjunction with generation headroom, ramping capability, and network constraints, to avoid assessing cross-regional service capability solely from load reduction on the task-exporting side.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0016-S01",
@@ -377,7 +377,7 @@
     "role": "heading",
     "zh_original": "1.2.3 数据中心市场参与、策略性行为与收益分配",
     "en": "Data Center Market Participation, Strategic Behavior, and Revenue Allocation",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0017-S01",
@@ -387,7 +387,7 @@
     "role": "prose",
     "zh_original": "资源之间的协调需要通过市场交易和收益分配形成参与动力，但数据中心的经济收益还取决于其负荷决策与市场价格之间的相互作用。",
     "en": "Coordination among resources requires market trading and revenue allocation to create participation incentives, but the economic returns of data centers also depend on the interaction between their load decisions and market prices.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0017-S02",
@@ -397,7 +397,7 @@
     "role": "prose",
     "zh_original": "Brenner 等 [20] 研究了大型数据中心策略性负荷转移对电力市场效率的影响，指出当负荷转移触发边际机组退出且降价收益超过转移成本时，数据中心可通过任务转移改变发电调度及边际发电机组，进而影响节点电价，使自身电费下降而系统发电成本上升。",
     "en": "Brenner et al. [20] studied the effects of strategic load shifting by large data centers on electricity market efficiency and noted that, when load shifting causes marginal generating units to withdraw and the benefits from price reductions exceed the shifting costs, data centers can alter generation dispatch and the marginal generating units through task migration, thereby affecting locational electricity prices and reducing their own electricity bills while increasing system generation costs.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0017-S03",
@@ -407,7 +407,7 @@
     "role": "prose",
     "zh_original": "该研究揭示了数据中心利用空间灵活性影响市场价格的可能性。",
     "en": "That study revealed the possibility of data centers using spatial flexibility to influence market prices.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0018-S01",
@@ -417,7 +417,7 @@
     "role": "prose",
     "zh_original": "当数据中心与发电资源联合参与市场时，需要通过联合报价协调不同资源的成本和容量约束。",
     "en": "When data centers and generation resources participate jointly in the market, joint bidding is needed to coordinate the costs and capacity constraints of different resources.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0018-S02",
@@ -427,7 +427,7 @@
     "role": "prose",
     "zh_original": "Mei 等 [21] 将动态需求响应价格与用户满意度纳入电能量和辅助服务联合竞价，Wang 等 [22] 研究了多能源虚拟电厂提供电能量与备用服务的协同调度，Li 等 [23] 提出了考虑不确定性的鲁棒报价方法。",
     "en": "Mei et al. [21] incorporated dynamic demand response prices and user satisfaction into joint bidding for energy and ancillary services, Wang et al. [22] studied the coordinated scheduling of a multi-energy virtual power plant providing energy and reserve services, and Li et al. [23] proposed a robust bidding method that considers uncertainty.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0018-S03",
@@ -437,7 +437,7 @@
     "role": "prose",
     "zh_original": "这些研究从成本、风险和容量约束等方面描述了不同资源的市场参与行为。",
     "en": "These studies described the market participation behavior of different resources in terms of costs, risks, and capacity constraints.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0019-S01",
@@ -447,7 +447,7 @@
     "role": "prose",
     "zh_original": "联合报价决定资源参与市场的方式，而收益分配关系到各方参与合作的经济激励。",
     "en": "Joint bidding determines how resources participate in the market, while revenue allocation concerns the economic incentives for each party to cooperate.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0019-S02",
@@ -457,7 +457,7 @@
     "role": "prose",
     "zh_original": "Wu 等 [24] 将数据中心工作负荷的时间与空间调度纳入电力系统优化，并通过电力系统运营机构与云服务企业之间的利润分享激励数据中心参与。",
     "en": "Wu et al. [24] incorporated the temporal and spatial scheduling of data center workloads into power system optimization and incentivized data center participation through profit sharing between power system operators and cloud service companies.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0019-S03",
@@ -467,7 +467,7 @@
     "role": "prose",
     "zh_original": "该研究已考虑任务转移与发电调度的协同，但两者主要通过系统功率平衡和统一调度相联系，未将任务迁出侧负荷释放、任务迁入侧新增用电与当地发电支撑之间的对应关系作为独立的容量匹配问题加以刻画。",
     "en": "That study considered the coordination of task migration and generation dispatch, but the two were linked primarily through system power balance and centralized dispatch, without characterizing the correspondence among electrical load released on the task-exporting side, additional electricity consumption on the task-importing side, and local generation support as an independent capacity matching problem.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0019-S04",
@@ -477,7 +477,7 @@
     "role": "prose",
     "zh_original": "对于数据中心与任务迁入侧机组联合提供虚拟备用的情形，还需将双方的容量匹配与联合报价、收入分配相衔接。",
     "en": "When data centers and generating units on the task-importing side jointly provide virtual reserve, the capacity matching between the two parties must also be linked to joint bidding and revenue allocation.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0020-S01",
@@ -487,7 +487,7 @@
     "role": "prose",
     "zh_original": "综上，已有研究从成本、风险、容量约束和收益分享等方面分析了数据中心及其他灵活资源的市场参与，并揭示了大型数据中心通过策略性负荷转移影响电价、使自身利益与系统经济运行产生偏差的可能性。",
     "en": "Taken together, existing studies have analyzed the market participation of data centers and other flexible resources in terms of costs, risks, capacity constraints, and revenue sharing, and revealed the possibility that large data centers may influence electricity prices through strategic load shifting, causing their own interests to diverge from economical system operation.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0020-S02",
@@ -497,7 +497,7 @@
     "role": "prose",
     "zh_original": "因此，评估数据中心参与虚拟备用的经济性，需要同时关注系统采购成本与参与者收益。",
     "en": "Therefore, assessing the economic performance of data center participation in virtual reserve requires attention to both system procurement costs and participant revenues.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0020-S03",
@@ -507,7 +507,7 @@
     "role": "prose",
     "zh_original": "对于数据中心与任务迁入侧机组联合提供备用的情形，双方的可用容量相互制约，承担的成本也存在差异，需将容量匹配与联合报价相衔接，并通过收益分配明确各自的经济回报。",
     "en": "When data centers and generating units on the task-importing side jointly provide reserve, the available capacities of the two parties constrain each other and their costs differ, making it necessary to link capacity matching to joint bidding and specify their respective economic returns through revenue allocation.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0020-S04",
@@ -517,7 +517,7 @@
     "role": "prose",
     "zh_original": "在此基础上，有必要建立相互衔接的申报、出清与分配机制，分析不同市场参与结构下的备用采购成本和成员收益，评价数据中心与发电机组协同提供虚拟备用的经济性。",
     "en": "On this basis, it is necessary to establish linked offer submission, clearing, and allocation mechanisms, analyze reserve procurement costs and member revenues under different market participation structures, and evaluate the economic performance of data centers and generating units jointly providing virtual reserve.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0021-S01",
@@ -527,7 +527,7 @@
     "role": "heading",
     "zh_original": "1.3 本文研究内容与主要贡献",
     "en": "Research Content and Main Contributions",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0022-S01",
@@ -537,7 +537,7 @@
     "role": "prose",
     "zh_original": "基于上述研究，本文提出基于数据中心空间可转移负荷的虚拟备用服务设计，主要贡献如下：",
     "en": "Based on the above research, this paper proposes a design for virtual reserve services based on spatially transferable loads in data centers, with the following main contributions:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0023-S01",
@@ -547,7 +547,7 @@
     "role": "prose",
     "zh_original": "建立统一考虑任务数据量、处理能力、带宽、传输与传播时间、任务队列、迁移完成时间和共同截止时间的任务迁移模型。",
     "en": "A task migration model is established that jointly considers task data volume, processing capacity, bandwidth, transmission and propagation times, task queues, migration completion time, and a common deadline.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0024-S01",
@@ -557,7 +557,7 @@
     "role": "prose",
     "zh_original": "设计数据中心与火电机组联合提供的跨区域虚拟备用服务，建立任务迁出侧负荷削减、任务迁入侧新增用电与任务迁入侧发电备用之间的容量关系，同时设计了数据中心和机组参与虚拟备用的准入条件以及提出约束策略性申报的措施。",
     "en": "A cross-regional virtual reserve service jointly provided by data centers and thermal generating units is designed, establishing the capacity relationship among load reduction on the task-exporting side, additional electricity consumption on the task-importing side, and generation reserve on the task-importing side, while also specifying eligibility conditions for data centers and generating units to participate in virtual reserve and proposing measures to constrain strategic offer submission.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0025-S01",
@@ -567,7 +567,7 @@
     "role": "prose",
     "zh_original": "构建综合考虑任务迁移成本、机会成本、任务截止时间违约风险和发电机组备用成本的联合报量报价与收益分配方法。",
     "en": "A joint capacity and price offer submission and revenue allocation method is developed that comprehensively considers task migration costs, opportunity costs, the risk of violating task deadlines, and reserve offer costs of generating units.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0026-S01",
@@ -577,7 +577,7 @@
     "role": "prose",
     "zh_original": "构建考虑可再生能源不确定性的跨区域备用调用场景，提出电能量与备用鲁棒联合优化模型。",
     "en": "Cross-regional reserve activation scenarios considering renewable energy uncertainty are constructed, and a robust joint optimization model for energy and reserve is proposed.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0026-S02",
@@ -587,7 +587,7 @@
     "role": "prose",
     "zh_original": "通过改进的 IEEE 14 节点多区域算例验证，所提方法能够缓解系统阻塞，使联合出清成本和备用成本分别降低 5.02% 和 3.60%，同时使数据中心净利润提高 89.73%。",
     "en": "Case studies using a modified IEEE 14-bus multi-region system demonstrate that the proposed method can alleviate system congestion, reduce the joint clearing cost and reserve offer cost by 5.02% and 3.60%, respectively, and increase data center net profit by 89.73%.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0027-S01",
@@ -596,8 +596,8 @@
     "section": "2 适配虚拟备用服务的数据中心负荷建模",
     "role": "heading",
     "zh_original": "2 适配虚拟备用服务的数据中心负荷建模",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Data Center Load Modeling for Virtual Reserve Services",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0028-S01",
@@ -606,8 +606,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "heading",
     "zh_original": "2.1 迁移能力与约束建模",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Modeling Migration Capability and Constraints",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0029-S01",
@@ -616,8 +616,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "数据中心负荷的时空转移特性是虚拟备用服务的基础,根据时间延迟敏感性，可将负荷划分为在线负载与离线负载两类。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The spatiotemporal transferability of data center loads forms the basis of virtual reserve services, and loads can be classified into online and offline workloads according to their sensitivity to time delays.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0029-S02",
@@ -626,8 +626,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "在线负载时间弹性低，参与虚拟备用的潜力有限；离线负载具有较强时间灵活性，其中计算密集型任务迁移成本较低、时空弹性较高，是虚拟备用的主要资源。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Online workloads have low temporal flexibility and limited potential to participate in virtual reserve; offline workloads have greater temporal flexibility, among which compute-intensive tasks have lower migration costs and greater spatiotemporal flexibility, making them the main resource for virtual reserve.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0029-S03",
@@ -636,8 +636,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "本文考虑具有任务级可分割性、允许跨数据中心重新调度、满足截止时间约束的非实时计算任务，例如，离线批处理、独立科学计算、数据处理和部分AI训练实验。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper considers non-real-time computational tasks that have task-level divisibility, allow rescheduling across data centers, and satisfy deadline constraints, such as offline batch processing, independent scientific computing, data processing, and some AI training experiments.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0029-S04",
@@ -646,8 +646,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "本文采用任务级跨数据中心动态调度机制，任务的数据传输与计算执行可以并行进行，数据中心无需等待全部任务迁移完成即可逐步承接计算负荷。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper adopts a task-level dynamic scheduling mechanism across data centers, under which task data transmission and computational execution can proceed in parallel, allowing data centers to progressively accommodate computational loads without waiting for all task migration to be completed.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0030-S01",
@@ -656,8 +656,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "本文将任务迁移量建模为决策变量，并以单位服务器处理能力表征任务处理能力，构建任务迁移与数据中心功耗模型。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper models the task migration quantity as a decision variable and characterizes task processing capacity using per-server processing capacity to establish a task migration and data center power consumption model.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0030-S02",
@@ -666,8 +666,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "考虑任务迁出区域⟦M0001⟧和任务迁入区域⟦M0002⟧，其中区域⟦M0003⟧数据中心⟦M0004⟧的集合为⟦M0005⟧，区域⟦M0006⟧数据中心⟦M0007⟧的集合为⟦M0008⟧, ⟦M0009⟧为区域⟦M0010⟧和区域⟦M0011⟧之间存在通信连接的数据中心对⟦M0012⟧的集合，⟦M0013⟧泛指所有的两个区域的数据中心。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Consider a task-exporting region ⟦M0001⟧ and a task-importing region ⟦M0002⟧, where the set of data centers ⟦M0004⟧ in region ⟦M0003⟧ is ⟦M0005⟧, the set of data centers ⟦M0007⟧ in region ⟦M0006⟧ is ⟦M0008⟧, ⟦M0009⟧ is the set of data center pairs ⟦M0012⟧ with communication connections between regions ⟦M0010⟧ and ⟦M0011⟧, and ⟦M0013⟧ refers generically to all data centers in the two regions.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0030-S03",
@@ -676,8 +676,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "在考虑调度周期⟦M0014⟧，数据中心负荷迁移受到以下主要约束：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Over the scheduling horizon ⟦M0014⟧, data center load migration is subject to the following main constraints:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0046-S01",
@@ -686,8 +686,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "其中，⟦M0030⟧、⟦M0031⟧、⟦M0032⟧分别为数据中心⟦M0033⟧在⟦M0034⟧时段处到达的任务量、等候处理的延迟层数为⟦M0035⟧级的任务量和经处理剩余的任务量，⟦M0036⟧和⟦M0037⟧分别为数据中心⟦M0038⟧在⟦M0039⟧时段处的任务处理速率和最大任务处理速率，⟦M0040⟧为在时段t处从数据中心⟦M0041⟧至数据中心⟦M0042⟧的任务迁移速率。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0030⟧, ⟦M0031⟧, and ⟦M0032⟧ denote, respectively, the task arrivals at data center ⟦M0033⟧ in period ⟦M0034⟧, the quantity of tasks waiting for processing at delay level ⟦M0035⟧, and the quantity of tasks remaining after processing; ⟦M0036⟧ and ⟦M0037⟧ denote, respectively, the task processing rate and maximum task processing rate of data center ⟦M0038⟧ in period ⟦M0039⟧, and ⟦M0040⟧ is the task migration rate from data center ⟦M0041⟧ to data center ⟦M0042⟧ in period t.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0046-S02",
@@ -696,8 +696,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "本文假设任务仅允许从迁出侧向迁入侧数据中心迁移一次，后续不再进行迁移。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper assumes that tasks can be migrated only once from a data center on the task-exporting side to a data center on the task-importing side, with no subsequent migration.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0047-S01",
@@ -706,8 +706,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（1）为数据中心的任务传输带宽约束，其中，⟦M0043⟧为单位任务量占用的带宽，单位为GB/任务，⟦M0044⟧为数据中心⟦M0045⟧和⟦M0046⟧之间的带宽上限，单位为 GB/h。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (1) is the task transmission bandwidth constraint for data centers, where ⟦M0043⟧ is the bandwidth occupied per unit task quantity, measured in GB/task, and ⟦M0044⟧ is the bandwidth limit between data centers ⟦M0045⟧ and ⟦M0046⟧, measured in GB/h.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S01",
@@ -716,8 +716,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（2）为时段传输总任务量的计算方式。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (2) gives the calculation of the total task quantity transmitted in a period.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S02",
@@ -726,8 +726,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（3）和式（4）分别计算任务迁出和迁入的额外功耗，包括跨中心检查点保存、打包、发送、接收和恢复的能耗，但不重复计入正常任务执行及日常通信。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equations (3) and (4) calculate the additional power consumption for task export and import, respectively, including the energy consumed by cross-data-center checkpoint saving, packaging, sending, receiving, and restoration, without counting normal task execution and routine communication again.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S03",
@@ -736,8 +736,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（5）和式（6）分别为任务的传输时延⟦M0047⟧和传播时延⟦M0048⟧。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equations (5) and (6) give the task transmission delay ⟦M0047⟧ and propagation delay ⟦M0048⟧, respectively.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S04",
@@ -746,8 +746,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "⟦M0049⟧和⟦M0050⟧分别是发送端和接收端的任务迁移速率到任务迁移功耗的映射。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The coefficients ⟦M0049⟧ and ⟦M0050⟧ map the task migration rate to the power consumption of task migration at the sending and receiving ends, respectively.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S05",
@@ -756,8 +756,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "其中⟦M0051⟧为数据中心⟦M0052⟧和⟦M0053⟧的距离，⟦M0054⟧为光速，0.69 倍为本文采用的光在光纤中传播速度的近似值，依据折射率与传播速度的关系，以折射率约为 1.45 估算得到[25]。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0051⟧ is the distance between data centers ⟦M0052⟧ and ⟦M0053⟧, ⟦M0054⟧ is the speed of light, and a factor of 0.69 is used in this paper to approximate the propagation speed of light in optical fiber, estimated using a refractive index of approximately 1.45 according to the relationship between refractive index and propagation speed [25].",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0048-S06",
@@ -766,8 +766,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "由于本文假设每个任务的数据量为1GB，任务的数据传输与计算执行可以并行进行，单个任务的传输时延和传播时延均为s或ms级别，任务的处理和排队不受传输时延和传播时延影响，传输时延和传播时延相比能量调度时段来说较短，本文模型沿用其他主流建模方法忽略传输时延和传播时延[26,24,27]。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Under this paper's assumption of a data volume of 1 GB per task, task data transmission and computational execution can proceed in parallel, the transmission and propagation delays of an individual task are on the order of seconds or milliseconds and do not affect task processing or queuing, and these delays are short relative to the energy dispatch period; therefore, the model in this paper follows other mainstream modeling approaches in neglecting transmission and propagation delays [26,24,27].",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0049-S01",
@@ -776,8 +776,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（7）为任务处理速率到功耗的映射公式，⟦M0055⟧为数据中心⟦M0056⟧在时刻⟦M0057⟧的功耗， ⟦M0058⟧和⟦M0059⟧为功耗系数。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (7) maps the task processing rate to power consumption, where ⟦M0055⟧ is the power consumption of data center ⟦M0056⟧ at time ⟦M0057⟧, and ⟦M0058⟧ and ⟦M0059⟧ are power consumption coefficients.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0049-S02",
@@ -786,8 +786,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（8）将到达任务量划分为接收并进入处理队列的任务量⟦M0060⟧和和拒绝接收的任务量⟦M0061⟧。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (8) divides the task arrivals into the quantity of tasks accepted into the processing queue, ⟦M0060⟧, and the quantity of tasks rejected, ⟦M0061⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0049-S03",
@@ -796,8 +796,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（9）（10）分别表示迁出侧任务刚到达时的队列任务量⟦M0062⟧组成和迁入侧任务刚到达时的队列任务量⟦M0063⟧组成。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equations (9) and (10) describe the composition of the queue task quantities ⟦M0062⟧ and ⟦M0063⟧ when tasks have just arrived at data centers on the task-exporting and task-importing sides, respectively.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0049-S04",
@@ -806,8 +806,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（11）（12）分别分别描述迁出侧与迁入侧数据中心延迟层级为d的任务队列更新关系。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equations (11) and (12) describe the task queue updates at delay level d for data centers on the task-exporting and task-importing sides, respectively.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0049-S05",
@@ -816,8 +816,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（13）表示剩余任务量为队列任务量减去处理任务量，式（14）表示数据中心的任务传输速率组成，式（15）表示数据中心的任务处理速率上限。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (13) states that the remaining task quantity equals the queued task quantity minus the processed task quantity, Equation (14) gives the composition of the data center task transmission rate, and Equation (15) gives the upper limit on the data center task processing rate.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0051-S01",
@@ -826,8 +826,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "基于上述约束，定义跨区域数据中心迁移能力。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Based on the above constraints, the migration capability of cross-regional data centers is defined.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0051-S02",
@@ -836,8 +836,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "两个数据中心之间及区域间总迁移能力为： ",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The migration capability between two data centers and the total migration capability between regions are given by:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0054-S01",
@@ -846,8 +846,8 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "其中，⟦M0066⟧为时刻⟦M0067⟧从区域⟦M0068⟧的数据中心⟦M0069⟧迁移至区域⟦M0070⟧的数据中心⟦M0071⟧的可迁移负荷容量, ⟦M0072⟧为时刻⟦M0073⟧从区域⟦M0074⟧迁移至区域⟦M0075⟧的总迁移负荷容量。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0066⟧ is the migratable load capacity from data center ⟦M0069⟧ in region ⟦M0068⟧ to data center ⟦M0071⟧ in region ⟦M0070⟧ at time ⟦M0067⟧, and ⟦M0072⟧ is the total migrated load capacity from region ⟦M0074⟧ to region ⟦M0075⟧ at time ⟦M0073⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0054-S02",
@@ -857,7 +857,7 @@
     "role": "prose",
     "zh_original": " ",
     "en": "",
-    "status": "awaiting_terminology_approval"
+    "status": "source_whitespace_not_a_sentence"
   },
   {
     "id": "P0055-S01",
@@ -866,8 +866,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "heading",
     "zh_original": "2.2 跨区域机组—数据中心联合备用容量建模",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Modeling the Joint Reserve Capacity of Generating Units and Data Centers across Regions",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0056-S01",
@@ -876,8 +876,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "prose",
     "zh_original": "联合体运营商集合为⟦M0076⟧，运营商⟦M0077⟧，本文提出的虚拟备用服务是通过将区域⟦M0078⟧的数据中心负荷迁移至区域⟦M0079⟧，以减少区域⟦M0080⟧的负荷，同时利用区域⟦M0081⟧的发电备用机组为迁入区域⟦M0082⟧的负荷提供备用，从而实现对区域⟦M0083⟧提供跨区域虚拟备用支撑，而上述过程中区域⟦M0084⟧可释放的负荷即为区域⟦M0085⟧获得的虚拟备用容量，建立以下约束：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Let ⟦M0076⟧ be the set of consortium operators and ⟦M0077⟧ an operator; the virtual reserve service proposed in this paper migrates data center loads from region ⟦M0078⟧ to region ⟦M0079⟧ to reduce the load in region ⟦M0080⟧, while using reserve generating units in region ⟦M0081⟧ to provide reserve for the load migrated into region ⟦M0082⟧, thereby providing cross-regional virtual reserve support to region ⟦M0083⟧, with the load that can be released in region ⟦M0084⟧ during this process constituting the virtual reserve capacity obtained by region ⟦M0085⟧, yielding the following constraints:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0062-S01",
@@ -886,8 +886,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "prose",
     "zh_original": "其中，⟦M0091⟧、⟦M0092⟧分别为区域⟦M0093⟧数据中心⟦M0094⟧、全部数据中心在时刻⟦M0095⟧可释放负荷， ⟦M0096⟧、⟦M0097⟧分别为区域⟦M0098⟧数据中心⟦M0099⟧、全部数据中心在时刻⟦M0100⟧因接收迁移任务而增加的电力消耗，⟦M0101⟧为数据中心⟦M0102⟧单位任务量功耗系数，区域⟦M0103⟧备用机组集合为⟦M0104⟧，⟦M0105⟧为机组⟦M0106⟧可用备用容量。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0091⟧ and ⟦M0092⟧ denote the load that can be released by data center ⟦M0094⟧ and all data centers in region ⟦M0093⟧ at time ⟦M0095⟧, respectively; ⟦M0096⟧ and ⟦M0097⟧ denote the additional electricity consumption of data center ⟦M0099⟧ and all data centers in region ⟦M0098⟧ at time ⟦M0100⟧ due to receiving migrated tasks, respectively; ⟦M0101⟧ is the power consumption coefficient per unit task quantity of data center ⟦M0102⟧, ⟦M0104⟧ is the set of reserve generating units in region ⟦M0103⟧, and ⟦M0105⟧ is the available reserve capacity of generating unit ⟦M0106⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0063-S01",
@@ -896,8 +896,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "prose",
     "zh_original": "对于单个联合体运营商⟦M0107⟧而言，数据中心的通路定义为⟦M0108⟧，在参与虚拟备用服务之前需要评估旗下的数据中心最大可提供的容量，综合考虑上述约束，构建跨区域虚拟备用服务的最大备用容量优化模型：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "For an individual consortium operator ⟦M0107⟧, let ⟦M0108⟧ denote its data center paths; the maximum capacity that its data centers can provide must be assessed before participating in virtual reserve services, and an optimization model for the maximum reserve capacity of cross-regional virtual reserve services is established by considering all the above constraints:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0065-S01",
@@ -906,8 +906,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "prose",
     "zh_original": "约束条件：（1）—（4）、（7）—（22）",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Subject to: (1)–(4) and (7)–(22).",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0066-S01",
@@ -916,8 +916,8 @@
     "section": "2.2 跨区域机组—数据中心联合备用容量建模",
     "role": "prose",
     "zh_original": "其中，⟦M0110⟧为区域⟦M0111⟧从区域⟦M0112⟧获得的虚拟备用容量；⟦M0113⟧为数据中心⟦M0114⟧在⟦M0115⟧时段处到达的任务量。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0110⟧ is the virtual reserve capacity obtained by region ⟦M0111⟧ from region ⟦M0112⟧; ⟦M0113⟧ is the task migration rate from data center ⟦M0114⟧ to data center v in period ⟦M0115⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0067-S01",

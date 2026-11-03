@@ -1,0 +1,206 @@
+% Symbol definitions newly compiled from the approved source, through Chapter 2.
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section{Nomenclature}
+\label{app:nomenclature}
+The unit 1 denotes a dimensionless index or set; Length and Time denote dimensions where a consistent calculation unit is not specified in Section 2.
+
+\subsection{Sets and Indices}
+
+\subsubsection{Data Centers}
+\begin{table}[H]
+\small
+\caption{Sets and Indices for data centers.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$U_i$ & Set of data centers in the task-exporting region $i$. & 1 & Sec.~2.1\\
+$V_j$ & Set of data centers in the task-importing region $j$. & 1 & Sec.~2.1\\
+$\mathcal{E}$ & Set of data center pairs with communication connections between the two regions. & 1 & Sec.~2.1\\
+$\mathcal{E}_m$ & Data center paths associated with consortium operator $m$. & 1 & Sec.~2.2\\
+$u,\ v$ & Data center indices on the task-exporting and task-importing sides, respectively. & 1 & Sec.~2.1\\
+$\omega$ & Generic data center index in $U_i\cup V_j$. & 1 & Sec.~2.1\\
+$t$ & Scheduling period index. & 1 & Sec.~2.1\\
+$T$ & Scheduling horizon; also used as a time-index set in Equation~(15). & 1 & Sec.~2.1\\
+$d$ & Task delay level. & 1 & Eq.~(11)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Power Grid and Reserve}
+\begin{table}[H]
+\small
+\caption{Sets and Indices for power grid and reserve.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$i,\ j$ & Task-exporting and task-importing region indices, respectively. & 1 & Sec.~2.1\\
+$G_j$ & Set of reserve generating units in region $j$. & 1 & Eq.~(22)\\
+$g$ & Generating unit index. & 1 & Eq.~(22)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Market Transactions and Costs}
+\begin{table}[H]
+\small
+\caption{Sets and Indices for market transactions and costs.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$M$ & Set of consortium operators. & 1 & Sec.~2.2\\
+$m$ & Consortium operator index. & 1 & Sec.~2.2\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Parameters}
+
+\subsubsection{Data Centers}
+\begin{table}[H]
+\small
+\caption{Parameters for data centers.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$s$ & Bandwidth occupied per unit task quantity, as described in the source. & GB/task & Eq.~(1)\\
+${\overset{-}{B}}_{uv},\ {\bar B}_{uv}$ & Bandwidth limit between data centers $u$ and $v$. & GB/h & Eq.~(1)\\
+${\overset{-}{p}}_{\omega}$ & Maximum task processing rate. & task/h & Eq.~(15)\\
+$\varepsilon_{send,u}$ & Coefficient mapping the sending-end task migration rate to additional power consumption. & $\mathrm{MWh}/\mathrm{task}$ & Eq.~(3)\\
+$\varepsilon_{recv,v}$ & Coefficient mapping the receiving-end task migration rate to additional power consumption. & $\mathrm{MWh}/\mathrm{task}$ & Eq.~(4)\\
+$d_{uv}$ & Distance between data centers $u$ and $v$. & Length & Eq.~(6)\\
+$c_f$ & Speed of light. & Length/time & Eq.~(6)\\
+$\alpha_{\omega,t}$ & Coefficient mapping task processing rate to power consumption. & $\mathrm{MW}/(\mathrm{task}/\mathrm{h})$ & Eq.~(7)\\
+$\beta_{\omega,t}$ & Power consumption coefficient for the additive term in Equation~(7). & MW & Eq.~(7)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Parameters for data centers (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\Delta t$ & Duration of a scheduling period. & h & Eq.~(2)\\
+$D$ & Upper delay level in the summations in Equations~(14) and (15). & 1 & Eq.~(14)\\
+$a_{\omega,t}$ & Task arrivals at data center $\omega$ in period $t$. & task & Eq.~(8)\\
+$\tau_{prop,uv}$ & Propagation delay between data centers $u$ and $v$. & Time & Eq.~(6)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Power Grid and Reserve}
+\begin{table}[H]
+\small
+\caption{Parameters for power grid and reserve.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$R_{g,t}^{gen}$ & Available reserve capacity of generating unit $g$. & MW & Eq.~(22)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Variables}
+
+\subsubsection{Data Centers}
+\begin{table}[H]
+\small
+\caption{Variables for data centers.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$y_{u\rightarrow v,t}$ & Task migration rate from data center $u$ to data center $v$ in period $t$. & task/h & Eq.~(1)\\
+$y_{u\rightarrow v,t}^{(d)}$ & Task migration rate at delay level $d$. & task/h & Eq.~(11)\\
+$S_{u\rightarrow v,t},\ S_{uv,t}$ & Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5). & GB & Eq.~(2)\\
+$P_{send,u,t}$ & Additional power consumption for sending migrated tasks. & MW & Eq.~(3)\\
+$P_{recv,v,t}$ & Additional power consumption for receiving migrated tasks. & MW & Eq.~(4)\\
+$\tau_{tx,uv,t}$ & Transmission delay for migrated tasks. & Time & Eq.~(5)\\
+$P_{\omega,t}$ & Power consumption of data center $\omega$ in period $t$. & MW & Eq.~(7)\\
+$a_{\omega,t}^{acc}$ & Task quantity accepted into the processing queue. & task & Eq.~(8)\\
+$a_{\omega,t}^{rej}$ & Rejected task quantity. & task & Eq.~(8)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for data centers (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$q_{\omega,t}^{(d)}$ & Task quantity waiting for processing at delay level $d$. & task & Eq.~(9)\\
+$r_{\omega,t}^{(d)}$ & Task quantity remaining after processing at delay level $d$. & task & Eq.~(11)\\
+$p_{\omega,t}$ & Total task processing rate. & task/h & Eq.~(7)\\
+$p_{\omega,t}^{(d)}$ & Task processing rate at delay level $d$. & task/h & Eq.~(13)\\
+$M_{u\rightarrow v}^{i\rightarrow j}(t)$ & Migratable load capacity between the specified data centers and regions. & MW & Eq.~(16)\\
+$M_{total}^{i\rightarrow j}(t)$ & Total migrated load capacity from region $i$ to region $j$. & MW & Eq.~(17)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Power Grid and Reserve}
+\begin{table}[H]
+\small
+\caption{Variables for power grid and reserve.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$R_{release}^{i,u}(t)$ & Load that can be released by data center $u$ in region $i$. & MW & Eq.~(18)\\
+$R_{release}^{i}(t)$ & Load that can be released by all data centers in region $i$. & MW & Eq.~(19)\\
+$R_{consume}^{j,v}(t)$ & Additional electricity consumption of data center $v$ in region $j$ due to migrated tasks. & MW & Eq.~(20)\\
+$R_{consume}^{j}(t)$ & Additional electricity consumption of all data centers in region $j$ due to migrated tasks. & MW & Eq.~(21)\\
+$R_{virtual}^{i\leftarrow j}(t)$ & Virtual reserve capacity obtained by region $i$ from region $j$. & MW & Eq.~(23)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\section{Numerical Parameter Values}
+\label{app:parameter-values}
+\setcounter{table}{0}
+\renewcommand{\thetable}{B\arabic{table}}
+\subsection{Data Centers}
+\begin{table}[H]
+\small
+\caption{Numerical assumptions explicitly stated in Section 2.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.30\fulllength}p{0.13\fulllength}Xp{0.105\fulllength}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Context} & \textbf{Source}\\
+\midrule
+Data volume per task & 1 GB & Parallel task data transmission and execution. & Sec.~2.1\\
+Optical-fiber propagation speed factor & 0.69 & Multiplier of the speed of light in Equation~(6). & Sec.~2.1\\
+Approximate refractive index & 1.45 & Used to estimate the propagation speed factor. & Sec.~2.1\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
