@@ -1,0 +1,600 @@
+% Chapter 5: sentence-aligned translation from the designated Word manuscript.
+
+% P0227-S01
+\section{Simulation Validation}
+
+% P0228-S01
+\subsection{System and Parameter Settings}
+
+% P0229-S01
+This paper uses a modified IEEE 14-bus system to simulate joint energy and reserve clearing for a single 1 h trading period.
+% P0229-S02
+Single-period capacity and price offer submission for virtual reserve takes into account expected task operations over multiple subsequent periods.
+% P0229-S03
+To validate the economic performance of cross-regional virtual reserve services, a two-region virtual reserve simulation model is constructed, with the system topology shown in Figure~\ref{fig:1}.
+
+% P0230-S01
+The system comprises: 1) region 1, which has concentrated load and renewable energy resources, high reserve requirements, and low reserve offer costs, and contains 1 data center and 4 conventional units; and 2) region 2, a generation center with abundant reserve resources and high reserve offer costs, containing 1 data center and 2 conventional units.
+% P0230-S02
+Interregional tie lines 5-6, 7-9, and 4-9 jointly form a transmission interface.
+
+% P0231-S01
+Generating unit energy offers are divided into five blocks of 100 MW each, while reserve offers are divided into 3 blocks of 10 MW each.
+% P0231-S02
+The specific offer parameters are presented in Table~\ref{tab:3}, physical parameters in Table~\ref{tab:4}, wind generating unit parameters in Table~\ref{tab:5}, and load forecasts in Table~\ref{tab:6}.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=0.64\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_01.png}
+\end{adjustwidth}
+\caption{Topology of the modified IEEE-14-bus system.\label{fig:1}}
+\end{figure}
+
+\begin{table}[H]
+\small
+\caption{Generating unit buses and energy offers.\label{tab:3}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.080000\fulllength-1.920000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.080000\fulllength-1.920000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-3.360000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.370000\fulllength-8.880000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Region} & \textbf{Bus} & \textbf{Unit or resource} & \textbf{Five-block energy offer prices [CNY/(MW·h)]} & \textbf{Three-block upward/downward reserve offer prices [CNY/(MW·h)]}\\
+\midrule
+1 & 1 & G1 & 186, 211, 236, 261, 286 & 155, 169, 197\\
+1 & 2 & G2 & 181, 221, 271, 331, 401 & 160, 180, 200\\
+1 & 3 & G3 & 117, 142, 172, 209, 252 & 142, 159, 176\\
+1 & 8 & G8 & 120, 134, 154, 179, 208 & 234, 254, 284\\
+1 & 4 & W4 & --- & ---\\
+2 & 6 & G6 & 302, 341, 360, 380, 399 & 363, 386, 431\\
+2 & 9 & G9 & 451, 507, 534, 562, 590 & 306, 325, 362\\
+2 & 13 & W13 & --- & ---\\
+2 & 10 & V10 & --- & 181, 191, 212\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Physical parameter settings of generating units.\label{tab:4}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.130000\fulllength-6.240000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.760000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.107143\fulllength-5.142857pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Unit or resource} & \textbf{Type} & \textbf{$P_{g,0}$\newline / MW} & \textbf{$P_{g}^{min}$/ MW} & \textbf{$P_{g}^{\max}$\newline / MW} & \textbf{$P_{g}^{up}$\newline / (MW/h)} & \textbf{$P_{g}^{down}$\newline / (MW/h)} & \textbf{$R_{g}^{+}$/ MW} & \textbf{$R_{g}^{-},$\newline / MW}\\
+\midrule
+G1 & Thermal & 0 & 0 & 500 & 100 & 100 & 30 & 30\\
+G2 & Thermal & 50 & 0 & 500 & 100 & 100 & 30 & 30\\
+G3 & Thermal & 25 & 0 & 500 & 100 & 100 & 30 & 30\\
+G8 & Thermal & 75 & 0 & 500 & 100 & 100 & 30 & 30\\
+G6 & Thermal & 225 & 0 & 500 & 100 & 100 & 30 & 30\\
+G9 & Thermal & 200 & 0 & 500 & 100 & 100 & 30 & 30\\
+V10 & Virtual reserve & --- & --- & --- & --- & --- & 30 & 0\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Parameter settings of wind generating units.\label{tab:5}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.080000\fulllength-3.360000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.150000\fulllength-6.300000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130000\fulllength-5.460000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.128000\fulllength-5.376000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.128000\fulllength-5.376000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.128000\fulllength-5.376000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.128000\fulllength-5.376000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Region} & \textbf{Regional total load\newline / MW} & \textbf{Wind connection bus} & \textbf{${\widetilde{w}}_{g}$\newline / MW} & \textbf{$W_{g,min}$\newline / MW} & \textbf{$W_{g,max}$\newline / MW} & \textbf{$R_{a}^{+}$\newline / MW} & \textbf{$R_{a}^{-}$\newline / MW}\\
+\midrule
+1 & 147.20 & 4 & 100.00 & \ensuremath{-}5.36 & +5.29 & 6.00 & 6.00\\
+2 & 425.68 & 13 & 180.00 & \ensuremath{-}159.27 & +6.64 & 160.00 & 10.00\\
+Total system & 572.87 & - & 280.00 & \ensuremath{-}164.63 & +11.93 & 166.00 & 16.00\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Regional load forecasts and load reserve requirements.\label{tab:6}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.160000\fulllength-6.720000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.120000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Bus} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{7} & \textbf{8}\\
+\midrule
+Load / MW & 0.00 & 18.65 & 80.94 & 41.07 & 6.53 & 0.00 & 0.00\\
+\textbf{Bus} & \textbf{6} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14}\\
+\midrule
+Load / MW & 52.04 & 137.07 & 60.00 & 16.26 & 28.34 & 62.73 & 69.23\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+% P0242-S01
+This section compares joint clearing costs, reserve offer costs, and data center profits before and after the introduction of virtual reserve.
+% P0242-S02
+Data center profit is defined as the amount allocated to the DCO from market settlement revenue minus the DCO offer cost corresponding to the actually awarded capacity:
+
+% P0243 / M0341
+\begin{equation}
+\label{eq:89}
+F_{DCO} = \sum_{k}^{}\left( \phi_{DCO}^{m,k}r_{m}^{k}(\tau)\Delta t\pi_{a}^{R +} - r_{m}^{k}(\tau)\Delta t\lambda_{DCO,m,\tau}^{(k)} \right)
+\end{equation}
+
+% P0244-S01
+To validate the effects of virtual reserve services, two schemes are established, with generating unit availability settings shown in Table~\ref{tab:7}.
+% P0244-S02
+In Scheme 1, data centers participate in demand response and the consortium does not participate in virtual reserve services, while the supporting reserve unit G2 participates in conventional joint energy and reserve clearing; in Scheme 2, the consortium participates in virtual reserve services and the supporting reserve unit G2 participates in regular virtual reserve services.
+
+% P0245-S01
+In Scheme 1, data centers do not participate in virtual reserve but participate in demand response by exploiting the deferrability of task processing, without task migration, and their profit is:
+
+% P0246 / M0342
+\begin{equation}
+\label{eq:90}
+\max F_{DR,t} = \sum_{\omega \in U_{i} \cup V_{j}}^{}{\lambda_{t}^{DR}\Delta P_{\omega,t}\Delta t - C_{risk,t}}
+\end{equation}
+
+% P0247 / M0343
+\begin{equation}
+\label{eq:91}
+\Delta P_{\omega,t}(p_{\omega,t}) = P_{\omega,t}^{base}(p_{\omega,t}^{base}) - P_{\omega,t}(p_{\omega,t})\ \forall\omega \in U_{i} \cup V_{j\ \ \ }
+\end{equation}
+
+% P0248 / M0344
+\begin{equation}
+\label{eq:92}
+0 \leq \Delta P_{\omega,t}(p_{\omega,t}) \leq \overline{\Delta P_{\omega,t}},\quad t \in T_{DR}\ \forall\omega \in U_{i} \cup V_{j}
+\end{equation}
+
+% P0250-S01
+Equation~\eqref{eq:90} maximizes demand response revenue minus the risk cost of task deferral, with risk cost calculated using Equations~\eqref{eq:29}--\eqref{eq:31}.
+% P0250-S02
+The task processing rate satisfies Equation~\eqref{eq:15}, power consumption is calculated using Equation~\eqref{eq:7}, and task queues and deferred processing satisfy Equations~\eqref{eq:8}--\eqref{eq:13}.
+% P0250-S03
+The load reduction and its upper bound are determined by Equations~\eqref{eq:91} and \eqref{eq:92}, respectively, and the task migration quantity is set to zero according to Equation~\eqref{eq:93}:
+
+% P0251 / M0345
+\begin{equation}
+\label{eq:93}
+y_{u \rightarrow v,t} = 0\ \forall(u,v) \in \mathcal{E}
+\end{equation}
+
+% P0252-S01
+Here, $P_{\omega,t}^{base}(p_{\omega,t}^{base})$ is the power baseline corresponding to the baseline task processing profile of a data center, $\Delta P_{\omega,t}$ is the data center power reduction, $\overline{\Delta P_{t}}$ is the upper limit of the demand response requirement, and $\lambda_{\omega,t}^{DR}$ is the demand response price.
+
+% P0253-S01
+The parameters for data center participation in demand response and data center cost parameters are presented in Tables~\ref{tab:8}--11.
+% P0253-S02
+The case study includes two data centers, with task arrival profiles shown in Figure~\ref{fig:2} and the random samples used to calculate risk cost shown in Figure~\ref{fig:3}, and hour 14 is selected to generate the virtual reserve capacity-price curve.
+
+% P0254-S01
+For testing, the consortium selects the thermal generating unit at bus 2 as the supporting unit for the data center at bus 2, with bus 2 serving as the connection bus of the data center on the task-importing side and bus 10 as the connection bus of the data center on the task-exporting side, which is also the connection bus of the virtual reserve unit.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_02.pdf}
+\end{adjustwidth}
+\caption{Typical AI computing task arrivals and power profiles of data centers.\label{fig:2}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_03.pdf}
+\end{adjustwidth}
+\caption{Random samples for risk cost calculation.\label{fig:3}}
+\end{figure}
+
+\begin{table}[H]
+\small
+\caption{Generating unit availability settings under different schemes.\label{tab:7}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.080000\fulllength-2.400000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.240000\fulllength-7.200000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.190000\fulllength-5.700000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.160000\fulllength-4.800000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.150000\fulllength-4.500000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Units providing conventional reserve} & \textbf{Consortium supporting unit} & \textbf{Virtual reserve} & \textbf{Wind units} & \textbf{Demand response}\\
+\midrule
+1 & G1, G2, G3, G6, G8, G9 & None & Not participating & W4, W13 & Participating\\
+2 & G1, G3, G6, G8, G9 & G2 & V10 & W4, W13 & Not participating\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Data center demand response parameter settings.\label{tab:8}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.230000\fulllength-6.900000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154000\fulllength-4.620000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154000\fulllength-4.620000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154000\fulllength-4.620000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154000\fulllength-4.620000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data center} & \textbf{$\lambda_{t}^{DR}$ /(CNY/MWh)} & \textbf{$\overline{\Delta P_{\omega,t}}$\newline / MW} & \textbf{$\Delta t$\newline / h} & \textbf{Response period index} & \textbf{$D$/ h}\\
+\midrule
+Task-exporting side & 35 & 6.6 & 1 & 14 & 4\\
+Task-importing side & 35 & 6.6 & 1 & 14 & 4\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Data center task and power consumption parameters.\label{tab:9}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.190000\fulllength-5.700000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.180000\fulllength-5.400000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130000\fulllength-3.900000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.220000\fulllength-6.600000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.150000\fulllength-4.500000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data center} & \textbf{$\alpha$\newline / [MW/(equivalent tasks/h)]} & \textbf{$\beta$\newline / MW} & \textbf{$\varepsilon_{send,u}$, $\varepsilon_{recv,v}$/(MWh/equivalent task)} & \textbf{s\newline / (GB/equivalent task)} & \textbf{$D$\newline / h}\\
+\midrule
+Task-exporting side & 1.00 & 10.00 & 0.002 & 1.00 & 4\\
+Task-importing side & 1.00 & 2.00 & 0.002 & 1.00 & 4\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Data center task migration parameters.\label{tab:10}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.090000\fulllength-3.240000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.190000\fulllength-6.840000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.160000\fulllength-5.760000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.190000\fulllength-6.840000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.100000\fulllength-3.600000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{$\Delta t$/ h} & \textbf{Task arrival horizon\newline / h} & \textbf{Service period index} & \textbf{${\overset{-}{B}}_{uv}$ /(GB/h)} & \textbf{$d_{uv}$\newline / km} & \textbf{$L$} & \textbf{$k_\sigma$}\\
+\midrule
+1 & 24 & 14 & 50 & 150 & 100 & 0.10\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Data center cost and risk parameters.\label{tab:11}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.200000\fulllength-6.000000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.190000\fulllength-5.700000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.150000\fulllength-4.500000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200000\fulllength-6.000000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.160000\fulllength-4.800000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data center} & \textbf{$\pi_{u,t}$, $\pi_{v,t}$ /(CNY/MWh)} & \textbf{$\overline{g}$ /(CNY/equivalent task)} & \textbf{$\kappa_{m}^{(0)}$ /[CNY/(equivalent task·overdue hour)]} & \textbf{Risk coefficient growth parameter} & \textbf{$\theta$}\\
+\midrule
+Task-exporting and task-importing sides & 400 & 5 & 20 & 0.5 & 0.9\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+% P0269-S01
+\subsection{Analysis of the Effects of Virtual Reserve Services}
+
+% P0270-S01
+\subsubsection{Clearing Results}
+
+% P0271-S01
+Joint energy and reserve clearing is performed separately for Schemes 1 and 2, with costs summarized in Table~\ref{tab:12} and Figure~\ref{fig:4}, energy and reserve clearing results shown in Figures~\ref{fig:5} and 6, respectively, and the convergence of the Benders decomposition algorithm shown in Figure~\ref{fig:7}.
+
+% P0272-S01
+Comparing Schemes S1 and S2, the total system joint clearing cost decreases from CNY 140,608.62 to CNY 133,549.60, a reduction of CNY 7,059.02, or approximately 5.02\%.
+% P0272-S02
+Of this reduction, energy cost decreases by approximately CNY 5,500.75 and reserve offer cost by approximately CNY 1,558.27, jointly contributing to the reduction in total system clearing cost.
+
+% P0273-S01
+In terms of energy cost, the cost in region 1 increases from CNY 6,309.39 to CNY 7,941.20, an increase of CNY 1,631.81, while that in region 2 decreases from CNY 90,957.56 to CNY 83,825.00, a reduction of CNY 7,132.56.
+% P0273-S02
+Comparing Figures~\ref{fig:5}(b) and 5(d), G3 output in region 1 increases from 49.08 MW to 67.87 MW and G8 output decreases from 4.72 MW to 0, while G9 output in region 2 decreases from 114.07 MW to 100.00 MW and G6 output remains unchanged at 125.00 MW.
+% P0273-S03
+In both schemes, the awarded energy offer price of G3 is CNY 117/(MW·h), below the CNY 120/(MW·h) offer price of G8 and the offer prices of the awarded blocks of G9.
+% P0273-S04
+Thus, the increase in G3 output and the decreases in G8 and G9 output raise energy cost in region 1 but produce a greater cost reduction in region 2, ultimately reducing total system energy cost.
+
+% P0274-S01
+In terms of reserve offer cost, the cost in region 1 decreases from CNY 22,087.11 to CNY 20,074.00, a reduction of CNY 2,013.11, while that in region 2 increases from CNY 21,254.56 to CNY 21,709.40, an increase of CNY 454.84.
+% P0274-S02
+Comparing Figures~\ref{fig:6}(b) and 6(f), the cost reduction in region 1 is mainly attributable to G2 no longer providing conventional upward reserve in Scheme S2, for which its original 30 MW of upward reserve cost CNY 5,400.00; meanwhile, the awarded upward reserve capacity of G8 increases from 20 MW to 30 MW, increasing cost by CNY 2,840.00, and the downward reserve offer cost of G3 increases by approximately CNY 546.89.
+% P0274-S03
+After these changes offset one another, reserve offer cost in region 1 decreases.
+
+\begin{table}[H]
+\small
+\caption{Clearing results of Schemes 1 and 2.\label{tab:12}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.160000\fulllength-5.760000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.140000\fulllength-5.040000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Region 1 joint clearing cost} & \textbf{Region 2 joint clearing cost} & \textbf{Total joint clearing cost} & \textbf{Region 1 energy cost} & \textbf{Region 2 energy cost} & \textbf{Total energy cost}\\
+\midrule
+S1 & 28,396.50 & 112,212.12 & 140,608.62 & 6,309.39 & 90,957.56 & 97,266.94\\
+S2 & 28,015.20 & 105,534.40 & 133,549.60 & 7,941.20 & 83,825.00 & 91,766.20\\
+Difference (S2 \ensuremath{-} S1) & \ensuremath{-}381.30 & \ensuremath{-}6,677.72 & \ensuremath{-}7,059.02 & +1,631.81 & \ensuremath{-}7,132.56 & \ensuremath{-}5,500.74\\
+\bottomrule
+\end{tabularx}
+\par\medskip\noindent
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.220000\fulllength-3.960000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.260000\fulllength-4.680000pt\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.260000\fulllength-4.680000pt\relax}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Region 1 reserve offer cost} & \textbf{Region 2 reserve offer cost} & \textbf{Total reserve offer cost}\\
+\midrule
+S1 & 22,087.11 & 21,254.56 & 43,341.67\\
+S2 & 20,074.00 & 21,709.40 & 41,783.40\\
+Difference (S2 \ensuremath{-} S1) & \ensuremath{-}2,013.11 & +454.84 & \ensuremath{-}1,558.27\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\noindent{\small All costs are in CNY.}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_04.pdf}
+\end{adjustwidth}
+\caption{Regional and total system joint clearing costs.\label{fig:4}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_05.pdf}
+\end{adjustwidth}
+\caption{Energy clearing results.\label{fig:5}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.90\textheight,keepaspectratio]{figures/figure_06.pdf}
+\end{adjustwidth}
+\caption{Reserve clearing results.\label{fig:6}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_07.pdf}
+\end{adjustwidth}
+\caption{Benders convergence for the two schemes.\label{fig:7}}
+\end{figure}
+
+% P0286-S01
+\subsubsection{Congestion Relief}
+
+% P0287-S01
+Robust optimization requires the dispatch solution to satisfy constraints throughout the admissible wind power deviation intervals; to illustrate power flows under different deviations, the wind power deviations in the two regions are each set to the lower negative bound, zero, and the upper positive bound, producing nine representative combinations that include interval endpoints and zero-deviation cases.
+
+% P0288-S01
+Figure~\ref{fig:8} shows that tie lines reach their transmission limits in some of the nine wind power deviation scenarios under Scheme S1, whereas all three tie lines retain margins in every scenario under Scheme S2.
+% P0288-S02
+Figure~\ref{fig:8}(d) shows that, across the nine wind power deviation scenarios, Scheme S2 has a higher share of baseline energy transfer power and depends less on cross-regional reserve response when region 2 experiences a large negative wind power deviation.
+
+% P0289-S01
+Figure~\ref{fig:9} shows that, in the scenario where the wind power deviation in region 1 reaches its upper positive bound and that in region 2 reaches its lower negative bound, lines 7--9 and 4--9 reach their transmission limits under Scheme S1, whereas neither reaches its limit under Scheme S2; baseline energy transfer power across the interface increases from 6.61 MW to 20.68 MW.
+% P0289-S02
+Virtual reserve V10 in region 2 provides local support, helping reduce dependence on cross-regional reserve.
+
+% P0290-S01
+Figure~\ref{fig:10} shows that the energy prices at tie-line buses differ under Scheme S1, creating price differences between buses; under Scheme S2, the price at every bus is approximately CNY 117.00/(MW·h), the price differences disappear, and the tie lines are uncongested.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_08.pdf}
+\end{adjustwidth}
+\caption{Tie-line power flows.\label{fig:8}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_09.pdf}
+\end{adjustwidth}
+\caption{Regional tie-line and interface power flow decomposition in the max/min scenario.\label{fig:9}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_10.pdf}
+\end{adjustwidth}
+\caption{Energy prices at tie-line buses.\label{fig:10}}
+\end{figure}
+
+% P0297-S01
+\subsubsection{Analysis of Data Center Revenues}
+
+% P0298-S01
+Figure~\ref{fig:11} shows that data center net profit under Scheme S2 is CNY 438.27, an increase of CNY 207.27, or approximately 89.7\%, over the CNY 231.00 under S1.
+% P0298-S02
+V10 participates in reserve clearing under S2, and the higher upward reserve settlement price contributes to higher allocated revenue and profit.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_11.pdf}
+\end{adjustwidth}
+\caption{Comparison of data center revenue, cost, and profit.\label{fig:11}}
+\end{figure}
+
+% P0301-S01
+Taken together, under the offer and operating conditions specified in this paper, introducing virtual reserve reduces the joint energy and reserve clearing cost calculated from submitted offers by approximately 5.02\% and reserve offer cost by approximately 3.60\%, while relieving cross-regional congestion in the scenarios examined, indicating that the proposed design can improve cross-regional resource allocation and clearing cost performance in this case study.
+% P0301-S02
+The increase in data center profit reflects the economic incentive to participate in virtual reserve services.
+
+% P0302-S01
+\subsection{Sensitivity Analysis}
+
+% P0303-S01
+\subsubsection{Transmission Bandwidth}
+
+% P0304-S01
+This section examines how transmission bandwidth affects the maximum adjustable capacity of the consortium and, in turn, joint clearing cost and data center net profit.
+% P0304-S02
+To prevent the capacity offer block limit from masking the effect of increased bandwidth, bandwidth and the offered capacity limit are adjusted simultaneously to analyze their effects on adjustable capacity, joint clearing cost, and data center net profit.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_12.pdf}
+\end{adjustwidth}
+\caption{Sensitivity of joint clearing cost to bandwidth and the capacity block limit.\label{fig:12}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_13.pdf}
+\end{adjustwidth}
+\caption{Sensitivity of data center profit to bandwidth and the capacity block limit.\label{fig:13}}
+\end{figure}
+
+% P0310-S01
+Figures~\ref{fig:12} and 13 show that relaxing bandwidth and increasing the offered capacity limit generally help reduce total system clearing cost and increase data center net profit.
+% P0310-S02
+With a capacity limit of 40 MW, increasing bandwidth from 3000 GB/h to 4000 GB/h raises the awarded virtual reserve capacity from 30 MW to 40 MW and reduces total system clearing cost from CNY 127,603.60 to CNY 126,257.71.
+% P0310-S03
+Further bandwidth increases leave system cost unchanged because of the 40 MW supporting capacity limit.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_14.pdf}
+\end{adjustwidth}
+\caption{Capacity-price clearing comparison with both offered and supporting capacity limits of 40 MW and bandwidths of 3000 and 4000 GB/h.\label{fig:14}}
+\end{figure}
+
+% P0313-S01
+However, data center net profit does not always increase with capacity.
+% P0313-S02
+Increasing bandwidth from 3000 GB/h to 4000 GB/h reduces net profit from CNY 388.91 to CNY 359.04.
+% P0313-S03
+As shown in Figure~\ref{fig:14}, the upward reserve clearing price decreases from CNY 362.23/(MW·h) to CNY 325.16/(MW·h); although the revenue allocated to data centers increases, their offer cost increases more, leading to lower net profit.
+
+% P0314-S01
+\subsubsection{Task Arrivals}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_15.pdf}
+\end{adjustwidth}
+\caption{Sensitivity of adjustable capacity and profit to task arrivals.\label{fig:15}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_16.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of adjustable capacity, awarded capacity, total profit, and rejected tasks.\label{fig:16}}
+\end{figure}
+
+% P0319-S01
+As shown in Figures~\ref{fig:15} and 16, task arrivals on the two sides affect virtual reserve capability through different mechanisms.
+% P0319-S02
+The task quantity on the task-exporting side determines the quantity available for export: under the original constraints, increasing its arrival multiplier from 0.25 to 0.45 raises the offerable capacity from 27.87 MW to 50 MW; further increases leave capacity unchanged because bandwidth, supporting generating units, offered capacity limits, and nodal limits jointly constrain it.
+% P0319-S03
+After these limits are relaxed, the migratable load potential on the task-exporting side increases to 111.49 MW at a task-exporting-side arrival multiplier of 1.
+
+% P0320-S01
+In Figures~\ref{fig:15}(a) and (b), capacity remains unchanged as the task-importing-side arrival multiplier increases because the model makes processing capacity available for imported tasks through task queuing and a lower acceptance ratio for local tasks, while the task-importing-side deadline constraint does not become a capacity bottleneck over the tested range.
+% P0320-S02
+With the task-exporting-side arrival multiplier fixed at 1, increasing the task-importing-side arrival multiplier from 0.75 to 1 leaves the offerable capacity at 50 MW, but reduces the local task acceptance ratio under full-capacity activation from 100\% to 92.57\%, causing approximately 6377 additional equivalent tasks to be rejected relative to the no-migration baseline and increasing opportunity cost to CNY 318.83; data center net profit increases from CNY 58.34 to CNY 353.55 over the same range, a change also affected by the revenue allocation mechanism.
+% P0320-S03
+Thus, unchanged capacity does not mean that the task-importing side incurs no additional cost.
+
+% P0321-S01
+\subsubsection{Reserve Requirements}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_17.pdf}
+\end{adjustwidth}
+\caption{Joint clearing cost of Scheme 2 under different upward reserve requirements.\label{fig:17}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_18.pdf}
+\end{adjustwidth}
+\caption{Reserve prices in region 2 and data center net profit under different upward reserve requirements.\label{fig:18}}
+\end{figure}
+
+% P0326-S01
+As shown in Figures~\ref{fig:17} and 18, increasing total system upward reserve requirements from 20 MW to 180 MW raises the joint clearing cost of Scheme 2 from CNY 95,009.93 to CNY 139,618.15 and the marginal upward reserve price in region 2 from CNY 155.00/(MW·h) to CNY 431.00/(MW·h).
+% P0326-S02
+At requirements of 20--50 MW, virtual reserve is not awarded capacity and data center net profit is 0; when requirements increase to 60 MW, virtual reserve is awarded capacity for the first time, at 10 MW, yielding net profit of CNY 10.66.
+% P0326-S03
+At requirements of 130 MW and 140 MW, net profit under Scheme 2 is CNY 226.43 and CNY 311.58, respectively, with the latter exceeding the Scheme 1 demand response profit of CNY 231.00; when requirements increase to 180 MW, net profit reaches CNY 531.73.
+
+% P0327-S01
+\subsubsection{Generating Unit Availability}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_19.pdf}
+\end{adjustwidth}
+\caption{Joint clearing cost and data center revenue under generating unit withdrawal.\label{fig:19}}
+\end{figure}
+
+% P0330-S01
+As shown in Figure~\ref{fig:19}, the baseline joint clearing cost of Scheme 2 is CNY 213,651.28, increasing to CNY 225,114.08, CNY 217,261.08, and CNY 214,148.92 when G3, G1, and G8 withdraw, respectively; G3 withdrawal has the greatest impact because its original 200 MW of energy output and 20.8 MW each of upward and downward reserve must be replaced by other units.
+% P0330-S02
+In every operating case, the awarded virtual reserve capacity is 30 MW and the upward reserve price in region 2 is CNY 320/(MW·h), so data center net profit remains at CNY 301.20.
+% P0330-S03
+The simulation results show that, after generating units in region 2 withdraw, the system cannot meet load and reserve requirements simultaneously and the model is infeasible; therefore, these results are not presented in detail.
+
+% P0331-S01
+\subsubsection{Virtual Reserve Offers and Profit Potential}
+
+% P0332-S01
+To analyze the effects of consortium offers on awarded virtual reserve capacity and data center revenue, the data center offer multiplier and the consortium profit-term multiplier are varied separately while task samples, offerable capacity, and supporting generating unit offers are held fixed.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_20.pdf}
+\end{adjustwidth}
+\caption{Effects of data center offers and the consortium profit term on data center net profit.\label{fig:20}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_21.pdf}
+\end{adjustwidth}
+\caption{Data center revenue, offer cost, and net profit under typical offer scenarios.\label{fig:21}}
+\end{figure}
+
+% P0337-S01
+As shown in Figure~\ref{fig:20}, net profit generally first rises and then falls as the data center offer multiplier increases; as the consortium profit-term multiplier increases, net profit changes little at low multipliers and generally decreases at higher multipliers.
+% P0337-S02
+Across the tested scenarios shown in the figure, net profit ranges from CNY \ensuremath{-}191.65 to CNY 1,662.59, with a maximum improvement of CNY 1,224.32 relative to the baseline profit of CNY 438.27.
+% P0337-S03
+This result indicates that increasing joint bidding prices does not necessarily lead to a sustained increase in data center revenue.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\fulllength,height=0.82\textheight,keepaspectratio]{figures/figure_22.pdf}
+\end{adjustwidth}
+\caption{Capacity-price curves and clearing outcomes under three typical scenarios.\label{fig:22}}
+\end{figure}
+
+% P0339-S01
+Figures~\ref{fig:21} and 22 show that, with the profit term held at 1 times its baseline value, increasing the data center offer multiplier from 1 to 7 leaves awarded virtual reserve capacity at 30 MW and increases net profit from CNY 438.27 to CNY 1,419.90; increasing it further to 12 still leaves awarded capacity at 30 MW, but the increase in offer cost exceeds the increase in allocated revenue, reducing net profit to CNY 1,098.60.
+% P0339-S02
+With the data center offer multiplier held at 1, increasing the profit-term multiplier from 1 to 8 leaves net profit at CNY 438.27; increasing it to 11 reduces awarded virtual reserve capacity to 26 MW and net profit to CNY 415.76.
+% P0339-S03
+Therefore, the consortium must balance offer revenues against its ability to obtain awarded capacity.

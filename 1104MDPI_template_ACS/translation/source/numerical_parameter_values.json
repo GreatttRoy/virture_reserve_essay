@@ -1,0 +1,394 @@
+[
+  {
+    "group": "Data Centers",
+    "quantity_en": "Data volume per task",
+    "value": "1 GB",
+    "scenario": "Parallel task data transmission and execution.",
+    "source": "Sec. 2.1"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "Optical-fiber propagation speed factor",
+    "value": "0.69",
+    "scenario": "Multiplier of the speed of light.",
+    "source": "Eq. (6)"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "Approximate refractive index",
+    "value": "1.45",
+    "scenario": "Propagation speed approximation.",
+    "source": "Sec. 2.1"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Trading period duration",
+    "value": "1 h",
+    "scenario": "Single-period joint energy and reserve clearing.",
+    "source": "Sec. 3.3; Sec. 5.1"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "186, 211, 236, 261, 286 CNY/(MW·h)",
+    "scenario": "G1, region 1, bus 1.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "155, 169, 197 CNY/(MW·h)",
+    "scenario": "G1, region 1, bus 1.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "181, 221, 271, 331, 401 CNY/(MW·h)",
+    "scenario": "G2, region 1, bus 2.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "160, 180, 200 CNY/(MW·h)",
+    "scenario": "G2, region 1, bus 2.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "117, 142, 172, 209, 252 CNY/(MW·h)",
+    "scenario": "G3, region 1, bus 3.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "142, 159, 176 CNY/(MW·h)",
+    "scenario": "G3, region 1, bus 3.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "120, 134, 154, 179, 208 CNY/(MW·h)",
+    "scenario": "G8, region 1, bus 8.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "234, 254, 284 CNY/(MW·h)",
+    "scenario": "G8, region 1, bus 8.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "302, 341, 360, 380, 399 CNY/(MW·h)",
+    "scenario": "G6, region 2, bus 6.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "363, 386, 431 CNY/(MW·h)",
+    "scenario": "G6, region 2, bus 6.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer prices",
+    "value": "451, 507, 534, 562, 590 CNY/(MW·h)",
+    "scenario": "G9, region 2, bus 9.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "306, 325, 362 CNY/(MW·h)",
+    "scenario": "G9, region 2, bus 9.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer prices",
+    "value": "181, 191, 212 CNY/(MW·h)",
+    "scenario": "V10, region 2, bus 10.",
+    "source": "Table 3"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Energy offer blocks",
+    "value": "5 blocks; 100 MW per block",
+    "scenario": "Conventional generating units.",
+    "source": "Sec. 5.1"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "Reserve offer blocks",
+    "value": "3 blocks; 10 MW per block",
+    "scenario": "Reserve capacity offers.",
+    "source": "Sec. 5.1"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0329⟧ / MW",
+    "value": "G1: 0; G2: 50; G3: 25; G8: 75; G6: 225; G9: 200; V10: —",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0330⟧/ MW",
+    "value": "G1: 0; G2: 0; G3: 0; G8: 0; G6: 0; G9: 0; V10: —",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0331⟧ / MW",
+    "value": "G1: 500; G2: 500; G3: 500; G8: 500; G6: 500; G9: 500; V10: —",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0332⟧ / (MW/h)",
+    "value": "G1: 100; G2: 100; G3: 100; G8: 100; G6: 100; G9: 100; V10: —",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0333⟧ / (MW/h)",
+    "value": "G1: 100; G2: 100; G3: 100; G8: 100; G6: 100; G9: 100; V10: —",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0334⟧/ MW",
+    "value": "G1: 30; G2: 30; G3: 30; G8: 30; G6: 30; G9: 30; V10: 30",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0335⟧ / MW",
+    "value": "G1: 30; G2: 30; G3: 30; G8: 30; G6: 30; G9: 30; V10: 0",
+    "scenario": "Generating unit physical limits; dash means not given.",
+    "source": "Table 4"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "Regional total load / MW",
+    "value": "Region 1: 147.20; Region 2: 425.68; Total system: 572.87",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0336⟧ / MW",
+    "value": "Region 1: 100.00; Region 2: 180.00; Total system: 280.00",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0337⟧ / MW",
+    "value": "Region 1: −5.36; Region 2: −159.27; Total system: −164.63",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0338⟧ / MW",
+    "value": "Region 1: +5.29; Region 2: +6.64; Total system: +11.93",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0339⟧ / MW",
+    "value": "Region 1: 6.00; Region 2: 160.00; Total system: 166.00",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "⟦M0340⟧ / MW",
+    "value": "Region 1: 6.00; Region 2: 10.00; Total system: 16.00",
+    "scenario": "Wind and regional reserve settings; displayed totals retained.",
+    "source": "Table 5"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "Bus load forecasts / MW",
+    "value": "Bus 1: 0.00; Bus 2: 18.65; Bus 3: 80.94; Bus 4: 41.07; Bus 5: 6.53; Bus 7: 0.00; Bus 8: 0.00",
+    "scenario": "Forecast loads at the listed buses.",
+    "source": "Table 6"
+  },
+  {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "Bus load forecasts / MW",
+    "value": "Bus 6: 52.04; Bus 9: 137.07; Bus 10: 60.00; Bus 11: 16.26; Bus 12: 28.34; Bus 13: 62.73; Bus 14: 69.23",
+    "scenario": "Forecast loads at the listed buses.",
+    "source": "Table 6"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0350⟧ /(CNY/MWh)",
+    "value": "Task-exporting side: 35; Task-importing side: 35",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 8"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0351⟧ / MW",
+    "value": "Task-exporting side: 6.6; Task-importing side: 6.6",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 8"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0352⟧ / h",
+    "value": "Task-exporting side: 1; Task-importing side: 1",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 8"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "Response period index",
+    "value": "Task-exporting side: 14; Task-importing side: 14",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 8"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0353⟧/ h",
+    "value": "Task-exporting side: 4; Task-importing side: 4",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 8"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "α / [MW/(equivalent tasks/h)]",
+    "value": "Task-exporting side: 1.00; Task-importing side: 1.00",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 9"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "β / MW",
+    "value": "Task-exporting side: 10.00; Task-importing side: 2.00",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 9"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0354⟧, ⟦M0355⟧/(MWh/equivalent task)",
+    "value": "Task-exporting side: 0.002; Task-importing side: 0.002",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 9"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "s / (GB/equivalent task)",
+    "value": "Task-exporting side: 1.00; Task-importing side: 1.00",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 9"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0356⟧ / h",
+    "value": "Task-exporting side: 4; Task-importing side: 4",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 9"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0357⟧/ h",
+    "value": "1",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "Task arrival horizon / h",
+    "value": "24",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "Service period index",
+    "value": "14",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0358⟧ /（GB/h）",
+    "value": "50",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Data Centers",
+    "quantity_en": "⟦M0359⟧ / km",
+    "value": "150",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Uncertainty and Solution Algorithms",
+    "quantity_en": "⟦M0360⟧",
+    "value": "100",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Uncertainty and Solution Algorithms",
+    "quantity_en": "⟦M0361⟧",
+    "value": "0.10",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 10"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "⟦M0362⟧, ⟦M0363⟧ /(CNY/MWh)",
+    "value": "Task-exporting and task-importing sides: 400",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 11"
+  },
+  {
+    "group": "Market Transactions and Costs",
+    "quantity_en": "⟦M0364⟧ /(CNY/equivalent task)",
+    "value": "Task-exporting and task-importing sides: 5",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 11"
+  },
+  {
+    "group": "Uncertainty and Solution Algorithms",
+    "quantity_en": "⟦M0365⟧ /[CNY/(equivalent task·overdue hour)]",
+    "value": "Task-exporting and task-importing sides: 20",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 11"
+  },
+  {
+    "group": "Uncertainty and Solution Algorithms",
+    "quantity_en": "Risk coefficient growth parameter",
+    "value": "Task-exporting and task-importing sides: 0.5",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 11"
+  },
+  {
+    "group": "Uncertainty and Solution Algorithms",
+    "quantity_en": "⟦M0366⟧",
+    "value": "Task-exporting and task-importing sides: 0.9",
+    "scenario": "Case-study data center settings; equivalent-task units retained.",
+    "source": "Table 11"
+  }
+]

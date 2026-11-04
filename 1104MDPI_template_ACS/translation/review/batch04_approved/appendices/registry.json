@@ -1,0 +1,1741 @@
+{
+  "status": "through_chapter_4_prepared_for_review",
+  "primary_groups": [
+    "集合与索引",
+    "参数",
+    "变量"
+  ],
+  "secondary_groups": [
+    "数据中心",
+    "电网与备用",
+    "市场交易与成本",
+    "不确定性与求解算法"
+  ],
+  "fields": [
+    "symbol_omml_or_latex",
+    "definition_en",
+    "unit",
+    "first_source_locator",
+    "chapter",
+    "conflicts"
+  ],
+  "groups": [
+    {
+      "primary": "集合与索引",
+      "secondary": "数据中心",
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "U_i",
+          "definition_en": "Set of data centers in the task-exporting region $i$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0005"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "V_j",
+          "definition_en": "Set of data centers in the task-importing region $j$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0008"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\mathcal{E}",
+          "definition_en": "Set of data center pairs with communication connections between the two regions.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0009"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\mathcal{E}_m",
+          "definition_en": "Data center paths associated with consortium operator $m$.",
+          "unit": "1",
+          "first_source_locator": "P0063",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0108"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "u,\\ v",
+          "definition_en": "Data center indices on the task-exporting and task-importing sides, respectively.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0004,M0007"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "\\omega",
+          "definition_en": "Generic data center index in $U_i\\cup V_j$.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0013"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "t",
+          "definition_en": "Scheduling period index.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0014"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "T",
+          "definition_en": "Scheduling horizon; also used as a time-index set in Equation~(15).",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "Source uses T as both upper index and set; not unified"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "d",
+          "definition_en": "Task delay level.",
+          "unit": "1",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Delay index; distinct from the distance d_uv"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "V_m",
+          "definition_en": "Data center set used in the unfinished-task aggregation for consortium $m$.",
+          "unit": "1",
+          "first_source_locator": "P0097",
+          "first_occurrence": "Eq.~(29)",
+          "chapter": "3",
+          "notes": "Set is used but not explicitly defined in the source"
+        }
+      ]
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "电网与备用",
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "i,\\ j",
+          "definition_en": "Task-exporting and task-importing region indices, respectively.",
+          "unit": "1",
+          "first_source_locator": "P0030",
+          "first_occurrence": "Sec.~2.1",
+          "chapter": "2",
+          "notes": "M0001,M0002"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "G_j",
+          "definition_en": "Set of reserve generating units in region $j$.",
+          "unit": "1",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "M0090,M0104"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "g",
+          "definition_en": "Generating unit index.",
+          "unit": "1",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "M0090,M0106"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathrm{A},\\ A",
+          "definition_en": "Set of regions.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Original uses Greek capital Alpha in prose and Latin A in sums; retained visually"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "a",
+          "definition_en": "Region index.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Original region summation ranges are retained"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathcal G,\\ G",
+          "definition_en": "Set of nodes, with one generator at each node in the simplified formulation.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Plain and calligraphic G occur in source; not merged"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "g,\\ h",
+          "definition_en": "Node and generating unit indices.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Same node and generator index is assumed in source"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathcal G^V",
+          "definition_en": "Set of units participating in virtual reserve.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Virtual units provide upward reserve only"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathcal G^C",
+          "definition_en": "Set of generating units on the task-importing side.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Retained as defined"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathcal G^T",
+          "definition_en": "Set of conventional thermal generating units.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Retained as defined"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\mathcal G^a",
+          "definition_en": "Set of generating units in region $a$.",
+          "unit": "1",
+          "first_source_locator": "P0153",
+          "first_occurrence": "Sec.~4.1",
+          "chapter": "4",
+          "notes": "Not substituted for unqualified G in source sums"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "F",
+          "definition_en": "Set of lines or transmission interfaces.",
+          "unit": "1",
+          "first_source_locator": "P0204",
+          "first_occurrence": "Eq.~(77)",
+          "chapter": "4",
+          "notes": "Inferred from the summation index; no separate source definition"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "电网与备用",
+          "symbol_latex": "f,\\ l",
+          "definition_en": "Line or transmission interface indices, including interregional tie lines.",
+          "unit": "1",
+          "first_source_locator": "P0166",
+          "first_occurrence": "Eq.~(55)",
+          "chapter": "4",
+          "notes": "Source mixes f and l; not unified"
+        }
+      ]
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "市场交易与成本",
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "M",
+          "definition_en": "Set of consortium operators.",
+          "unit": "1",
+          "first_source_locator": "P0056",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0076; plain M retained"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "m",
+          "definition_en": "Consortium operator index.",
+          "unit": "1",
+          "first_source_locator": "P0056",
+          "first_occurrence": "Sec.~2.2",
+          "chapter": "2",
+          "notes": "M0077"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "k,\\ n",
+          "definition_en": "Offer block indices, retained as written in the source.",
+          "unit": "1",
+          "first_source_locator": "P0109",
+          "first_occurrence": "Eq.~(33)",
+          "chapter": "3",
+          "notes": "The source alternates between k and n"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\tau",
+          "definition_en": "Capacity and price offer submission period index.",
+          "unit": "1",
+          "first_source_locator": "P0109",
+          "first_occurrence": "Eq.~(33)",
+          "chapter": "3",
+          "notes": "The source also uses t for offer periods"
+        }
+      ]
+    },
+    {
+      "primary": "集合与索引",
+      "secondary": "不确定性与求解算法",
+      "entries": [
+        {
+          "primary": "集合与索引",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "S",
+          "definition_en": "Task arrival sample index set, including the nominal sample.",
+          "unit": "1",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Source writes e in S{0,1,...,L} without an equality sign"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "e",
+          "definition_en": "Task arrival sample index; zero denotes the nominal sample.",
+          "unit": "1",
+          "first_source_locator": "P0090",
+          "first_occurrence": "Eq.~(25)",
+          "chapter": "3",
+          "notes": "Definition occurs in P0094"
+        }
+      ]
+    },
+    {
+      "primary": "参数",
+      "secondary": "数据中心",
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "s",
+          "definition_en": "Data volume per task.",
+          "unit": "GB/task",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "User confirmed name as 单位任务数据量 and retained GB/task"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "{\\overset{-}{B}}_{uv},\\ {\\bar B}_{uv}",
+          "definition_en": "Bandwidth limit between data centers $u$ and $v$.",
+          "unit": "GB/h",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "Overset-minus form in Eq1; bar form in Eq5, both source forms retained"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "{\\overset{-}{p}}_{\\omega}",
+          "definition_en": "Maximum task processing rate.",
+          "unit": "task/h",
+          "first_source_locator": "P0045",
+          "first_occurrence": "Eq.~(15)",
+          "chapter": "2",
+          "notes": "Rate unit follows GB/h, GB/task and Eq1; P0046 refers to center u despite omega index"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\varepsilon_{send,u}",
+          "definition_en": "Coefficient mapping the sending-end task migration rate to additional power consumption.",
+          "unit": "$\\mathrm{MWh}/\\mathrm{task}$",
+          "first_source_locator": "P0033",
+          "first_occurrence": "Eq.~(3)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; sending-end role preserved"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\varepsilon_{recv,v}",
+          "definition_en": "Coefficient mapping the receiving-end task migration rate to additional power consumption.",
+          "unit": "$\\mathrm{MWh}/\\mathrm{task}$",
+          "first_source_locator": "P0034",
+          "first_occurrence": "Eq.~(4)",
+          "chapter": "2",
+          "notes": "Unit follows source T09"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "d_{uv}",
+          "definition_en": "Distance between data centers $u$ and $v$.",
+          "unit": "Length",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "Chapter2 does not fix a numerical length/time conversion basis"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "c_f",
+          "definition_en": "Speed of light.",
+          "unit": "Length/time",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "No numerical value or computational time unit supplied in Chapter2"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\alpha_{\\omega,t}",
+          "definition_en": "Coefficient mapping task processing rate to power consumption.",
+          "unit": "$\\mathrm{MW}/(\\mathrm{task}/\\mathrm{h})$",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; includes alpha_u,t and alpha_v,t specializations"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\beta_{\\omega,t}",
+          "definition_en": "Power consumption coefficient for the additive term in Equation~(7).",
+          "unit": "MW",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09; not renamed as idle power without explicit source definition"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\Delta t",
+          "definition_en": "Duration of a scheduling period.",
+          "unit": "h",
+          "first_source_locator": "P0032",
+          "first_occurrence": "Eq.~(2)",
+          "chapter": "2",
+          "notes": "Time unit inferred from Eq2 with the stated GB/h bandwidth; no value assigned here"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "D",
+          "definition_en": "Upper delay level in the summations in Equations~(14) and (15).",
+          "unit": "1",
+          "first_source_locator": "P0044",
+          "first_occurrence": "Eq.~(14)",
+          "chapter": "2",
+          "notes": "User confirmed D as the upper delay level; dimensionless index"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}",
+          "definition_en": "Task arrivals at data center $\\omega$ in period $t$.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Arriving quantity is distinct from task processing rate"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\tau_{prop,uv}",
+          "definition_en": "Propagation delay between data centers $u$ and $v$.",
+          "unit": "Time",
+          "first_source_locator": "P0036",
+          "first_occurrence": "Eq.~(6)",
+          "chapter": "2",
+          "notes": "Derived from fixed distance and light speed; computational time basis not specified"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\overline p_{v,t}",
+          "definition_en": "Processing limit on the task-importing side used in the delivery eligibility condition.",
+          "unit": "task/h",
+          "first_source_locator": "P0081",
+          "first_occurrence": "Sec.~3.1.3",
+          "chapter": "3",
+          "notes": "Time-indexed variant of the processing bound; prose calls it a processed quantity"
+        }
+      ]
+    },
+    {
+      "primary": "参数",
+      "secondary": "电网与备用",
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{g,t}^{gen}",
+          "definition_en": "Available reserve capacity of generating unit $g$.",
+          "unit": "MW",
+          "first_source_locator": "P0061",
+          "first_occurrence": "Eq.~(22)",
+          "chapter": "2",
+          "notes": "Classified as an available-capacity input to the migration-capacity bound; source does not separately define a unit dispatch decision here"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "RU_g,\\ RD_g",
+          "definition_en": "Upward and downward ramping rates of generating unit $g$.",
+          "unit": "MW/h",
+          "first_source_locator": "T01-R03C03-P01",
+          "first_occurrence": "Table~1",
+          "chapter": "3",
+          "notes": "Units follow source generating-unit parameters; eligibility table also uses MW/min for measured response"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_g^{\\min}",
+          "definition_en": "Minimum generating unit output.",
+          "unit": "MW",
+          "first_source_locator": "P0082",
+          "first_occurrence": "Sec.~3.1.3",
+          "chapter": "3",
+          "notes": "Source minimum-output symbol retained"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\widetilde d_g",
+          "definition_en": "Forecast bus load power at node $g$.",
+          "unit": "MW",
+          "first_source_locator": "P0158",
+          "first_occurrence": "Eq.~(47)",
+          "chapter": "4",
+          "notes": "Tilde retained for forecast values"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_g^{\\max},\\ P_g^{\\min}",
+          "definition_en": "Generation output upper and lower limits, respectively, as used in the constraints.",
+          "unit": "MW",
+          "first_source_locator": "P0159",
+          "first_occurrence": "Eq.~(48)",
+          "chapter": "4",
+          "notes": "Maximum and minimum prose descriptions corrected per author"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_g^+,\\ R_g^-",
+          "definition_en": "Maximum offered upward and downward load reserve capacities, respectively.",
+          "unit": "MW",
+          "first_source_locator": "P0161",
+          "first_occurrence": "Eq.~(50)",
+          "chapter": "4",
+          "notes": "Per-period offered capacity bounds"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_g^{up},\\ P_g^{down}",
+          "definition_en": "Upward and downward ramping limits, respectively.",
+          "unit": "MW",
+          "first_source_locator": "P0161",
+          "first_occurrence": "Eq.~(50)",
+          "chapter": "4",
+          "notes": "Bounds are power changes per model period, not independently specified ramp rates"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_{g,0}",
+          "definition_en": "Generating unit output in the preceding period.",
+          "unit": "MW",
+          "first_source_locator": "P0164",
+          "first_occurrence": "Eq.~(53)",
+          "chapter": "4",
+          "notes": "Given in a single-period problem"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_f^{\\min},\\ P_f^{\\max}",
+          "definition_en": "Lower and upper line or transmission interface power flow limits, respectively.",
+          "unit": "MW",
+          "first_source_locator": "P0166",
+          "first_occurrence": "Eq.~(55)",
+          "chapter": "4",
+          "notes": "Interregional tie lines are included"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "G_{f-g},\\ G_{f-h}",
+          "definition_en": "Power transfer distribution factors from a node to a line or interface.",
+          "unit": "1",
+          "first_source_locator": "P0166",
+          "first_occurrence": "Eq.~(55)",
+          "chapter": "4",
+          "notes": "Same mapping is indexed by g or h"
+        },
+        {
+          "primary": "参数",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_a^+,\\ R_a^-",
+          "definition_en": "Regional upward and downward reserve requirements, respectively.",
+          "unit": "MW",
+          "first_source_locator": "P0169",
+          "first_occurrence": "Eq.~(56)",
+          "chapter": "4",
+          "notes": "Inferred from the regional reserve constraints"
+        }
+      ]
+    },
+    {
+      "primary": "参数",
+      "secondary": "市场交易与成本",
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\pi_{u,t},\\ \\pi_{v,t}",
+          "definition_en": "Energy prices at the sending and receiving data center nodes.",
+          "unit": "CNY/MWh",
+          "first_source_locator": "P0090",
+          "first_occurrence": "Eq.~(25)",
+          "chapter": "3",
+          "notes": "Held fixed during capacity offer submission"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\overline g",
+          "definition_en": "Profit rate used to value additional rejected tasks.",
+          "unit": "CNY/task",
+          "first_source_locator": "P0093",
+          "first_occurrence": "Eq.~(27)",
+          "chapter": "3",
+          "notes": "The source numerical parameter table writes g without an overbar"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "K,\\ K_m",
+          "definition_en": "Number of offer blocks, including the consortium-specific count.",
+          "unit": "1",
+          "first_source_locator": "P0111",
+          "first_occurrence": "Eq.~(34)",
+          "chapter": "3",
+          "notes": "Original generic and consortium-specific forms retained"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_{GO-j}^{(k)}(\\tau)",
+          "definition_en": "Reserve generating unit offer price in block $k$.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0115",
+          "first_occurrence": "Eq.~(35)",
+          "chapter": "3",
+          "notes": "Source also uses GO and GO-j,m variants"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_{profit,m,\\tau}^{(k)}",
+          "definition_en": "Consortium profit component in the block offer price.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0129",
+          "first_occurrence": "Eq.~(38)",
+          "chapter": "3",
+          "notes": "No additional profit-allocation rule inferred"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "F(\\cdot)",
+          "definition_en": "Energy quantity and price offer cost function.",
+          "unit": "Not stated",
+          "first_source_locator": "P0155",
+          "first_occurrence": "Eq.~(46)",
+          "chapter": "4",
+          "notes": "Source calls it an offer curve and uses it as a cost in the objective; currency and time basis not specified here"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R(\\cdot)",
+          "definition_en": "Reserve capacity and price offer cost function.",
+          "unit": "Not stated",
+          "first_source_locator": "P0155",
+          "first_occurrence": "Eq.~(46)",
+          "chapter": "4",
+          "notes": "Distinct from reserve quantities R_g and R_a; source cost time basis is not specified"
+        }
+      ]
+    },
+    {
+      "primary": "参数",
+      "secondary": "不确定性与求解算法",
+      "entries": [
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\widetilde a_{u,t}",
+          "definition_en": "Forecast task arrivals.",
+          "unit": "task",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Forecast values consistently use tilde per author correction"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "k_\\sigma",
+          "definition_en": "Scaling coefficient for the forecast error standard deviation.",
+          "unit": "1",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "No numerical value assigned in this chapter"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\sigma_u",
+          "definition_en": "Forecast error standard deviation.",
+          "unit": "task",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Defined by k_sigma times the sample standard deviation"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "L",
+          "definition_en": "Number of random task arrival samples.",
+          "unit": "1",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Nominal sample is indexed separately by zero"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\pi_e",
+          "definition_en": "Probability assigned to random sample $e$.",
+          "unit": "1",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Source specifies 1/L and separately includes e=0 in the index set"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\theta",
+          "definition_en": "CVaR confidence level.",
+          "unit": "1",
+          "first_source_locator": "P0099",
+          "first_occurrence": "Eq.~(30)",
+          "chapter": "3",
+          "notes": "Distinct from the later Benders auxiliary variable using the same symbol"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\kappa_m^{(d)}",
+          "definition_en": "Risk cost coefficient increasing with delay level $d$.",
+          "unit": "CNY/(task h)",
+          "first_source_locator": "P0103",
+          "first_occurrence": "Eq.~(31)",
+          "chapter": "3",
+          "notes": "Unit follows source T11; no numerical coefficient inferred"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\widetilde w_g",
+          "definition_en": "Forecast renewable energy output.",
+          "unit": "MW",
+          "first_source_locator": "P0184",
+          "first_occurrence": "Eq.~(66)",
+          "chapter": "4",
+          "notes": "Forecast symbol retained with tilde"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "W_{g,min},\\ W_{g,max}",
+          "definition_en": "Lower and upper bounds of renewable energy forecast error.",
+          "unit": "MW",
+          "first_source_locator": "P0184",
+          "first_occurrence": "Eq.~(66)",
+          "chapter": "4",
+          "notes": "Output interval adds forecast output to both forecast-error bounds"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "q",
+          "definition_en": "Subproblem objective coefficient vector.",
+          "unit": "Mixed",
+          "first_source_locator": "P0210",
+          "first_occurrence": "Eq.~(79)",
+          "chapter": "4",
+          "notes": "Distinct from data center queue variables; individual component units are not specified"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "W",
+          "definition_en": "Subproblem constraint matrix.",
+          "unit": "Mixed",
+          "first_source_locator": "P0211",
+          "first_occurrence": "Eq.~(80)",
+          "chapter": "4",
+          "notes": "Distinct from renewable energy forecast error W_g and W_a"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "b",
+          "definition_en": "Subproblem right-hand-side vector.",
+          "unit": "Mixed",
+          "first_source_locator": "P0211",
+          "first_occurrence": "Eq.~(80)",
+          "chapter": "4",
+          "notes": "Component definitions are not supplied in source"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "T",
+          "definition_en": "Matrix coupling master problem decisions to subproblem constraints.",
+          "unit": "Mixed",
+          "first_source_locator": "P0211",
+          "first_occurrence": "Eq.~(80)",
+          "chapter": "4",
+          "notes": "Distinct from the scheduling horizon symbol in earlier chapters"
+        }
+      ]
+    },
+    {
+      "primary": "变量",
+      "secondary": "数据中心",
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "y_{u\\rightarrow v,t}",
+          "definition_en": "Task migration rate from data center $u$ to data center $v$ in period $t$.",
+          "unit": "task/h",
+          "first_source_locator": "P0031",
+          "first_occurrence": "Eq.~(1)",
+          "chapter": "2",
+          "notes": "Decision quantity in the migration model"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "y_{u\\rightarrow v,t}^{(d)}",
+          "definition_en": "Task migration rate at delay level $d$.",
+          "unit": "task/h",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Includes d=0 in Eqs9 and10"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "S_{u\\rightarrow v,t},\\ S_{uv,t}",
+          "definition_en": "Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5).",
+          "unit": "GB",
+          "first_source_locator": "P0032",
+          "first_occurrence": "Eq.~(2)",
+          "chapter": "2",
+          "notes": "GB follows dimensions of Eq2; prose calls this task quantity, not silently corrected"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{send,u,t}",
+          "definition_en": "Additional power consumption for sending migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0033",
+          "first_occurrence": "Eq.~(3)",
+          "chapter": "2",
+          "notes": "Derived variable"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{recv,v,t}",
+          "definition_en": "Additional power consumption for receiving migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0034",
+          "first_occurrence": "Eq.~(4)",
+          "chapter": "2",
+          "notes": "Derived variable"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "\\tau_{tx,uv,t}",
+          "definition_en": "Transmission delay for migrated tasks.",
+          "unit": "Time",
+          "first_source_locator": "P0035",
+          "first_occurrence": "Eq.~(5)",
+          "chapter": "2",
+          "notes": "Derived variable; source states s or ms orders without fixing the calculation time basis"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{\\omega,t}",
+          "definition_en": "Power consumption of data center $\\omega$ in period $t$.",
+          "unit": "MW",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "Unit follows source T09"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}^{acc}",
+          "definition_en": "Task quantity accepted into the processing queue.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Accepted amount"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "a_{\\omega,t}^{rej}",
+          "definition_en": "Rejected task quantity.",
+          "unit": "task",
+          "first_source_locator": "P0038",
+          "first_occurrence": "Eq.~(8)",
+          "chapter": "2",
+          "notes": "Rejected amount"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "q_{\\omega,t}^{(d)}",
+          "definition_en": "Task quantity waiting for processing at delay level $d$.",
+          "unit": "task",
+          "first_source_locator": "P0039",
+          "first_occurrence": "Eq.~(9)",
+          "chapter": "2",
+          "notes": "u and v forms in Eqs9-12; generic omega definition in P0046"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "r_{\\omega,t}^{(d)}",
+          "definition_en": "Task quantity remaining after processing at delay level $d$.",
+          "unit": "task",
+          "first_source_locator": "P0041",
+          "first_occurrence": "Eq.~(11)",
+          "chapter": "2",
+          "notes": "Generic definition in P0046"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "p_{\\omega,t}",
+          "definition_en": "Total task processing rate.",
+          "unit": "task/h",
+          "first_source_locator": "P0037",
+          "first_occurrence": "Eq.~(7)",
+          "chapter": "2",
+          "notes": "P0046 refers to center u despite omega index; preserved in translation"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "p_{\\omega,t}^{(d)}",
+          "definition_en": "Task processing rate at delay level $d$.",
+          "unit": "task/h",
+          "first_source_locator": "P0043",
+          "first_occurrence": "Eq.~(13)",
+          "chapter": "2",
+          "notes": "Includes d=0 in the sum of Eq15"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "M_{u\\rightarrow v}^{i\\rightarrow j}(t)",
+          "definition_en": "Migratable load capacity between the specified data centers and regions.",
+          "unit": "MW",
+          "first_source_locator": "P0052",
+          "first_occurrence": "Eq.~(16)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "M_{total}^{i\\rightarrow j}(t)",
+          "definition_en": "Total migrated load capacity from region $i$ to region $j$.",
+          "unit": "MW",
+          "first_source_locator": "P0053",
+          "first_occurrence": "Eq.~(17)",
+          "chapter": "2",
+          "notes": "Distinct from plain M denoting consortium operator set"
+        }
+      ]
+    },
+    {
+      "primary": "变量",
+      "secondary": "电网与备用",
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{release}^{i,u}(t)",
+          "definition_en": "Load that can be released by data center $u$ in region $i$.",
+          "unit": "MW",
+          "first_source_locator": "P0057",
+          "first_occurrence": "Eq.~(18)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{release}^{i}(t)",
+          "definition_en": "Load that can be released by all data centers in region $i$.",
+          "unit": "MW",
+          "first_source_locator": "P0058",
+          "first_occurrence": "Eq.~(19)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{consume}^{j,v}(t)",
+          "definition_en": "Additional electricity consumption of data center $v$ in region $j$ due to migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0059",
+          "first_occurrence": "Eq.~(20)",
+          "chapter": "2",
+          "notes": "Source summation index retained without narrowing it to a fixed v"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{consume}^{j}(t)",
+          "definition_en": "Additional electricity consumption of all data centers in region $j$ due to migrated tasks.",
+          "unit": "MW",
+          "first_source_locator": "P0060",
+          "first_occurrence": "Eq.~(21)",
+          "chapter": "2",
+          "notes": "Derived capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "R_{virtual}^{i\\leftarrow j}(t)",
+          "definition_en": "Virtual reserve capacity obtained by region $i$ from region $j$.",
+          "unit": "MW",
+          "first_source_locator": "P0064",
+          "first_occurrence": "Eq.~(23)",
+          "chapter": "2",
+          "notes": "Direction i<-j preserved, distinct from task migration i->j"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_g",
+          "definition_en": "Scheduled generating unit output.",
+          "unit": "MW",
+          "first_source_locator": "P0155",
+          "first_occurrence": "Eq.~(46)",
+          "chapter": "4",
+          "notes": "Capitalized per author correction"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "r_g^+,\\ r_g^-",
+          "definition_en": "Upward and downward reserve capacities provided by generating unit $g$.",
+          "unit": "MW",
+          "first_source_locator": "P0155",
+          "first_occurrence": "Eq.~(46)",
+          "chapter": "4",
+          "notes": "Virtual reserve units have zero downward reserve"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "r_{ga}^+,\\ r_{ga}^-",
+          "definition_en": "Upward and downward reserve capacities assigned from unit $g$ to region $a$.",
+          "unit": "MW",
+          "first_source_locator": "P0169",
+          "first_occurrence": "Eq.~(56)",
+          "chapter": "4",
+          "notes": "Regional assignment variables"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "P_g^w",
+          "definition_en": "Generating unit output after reserve activation.",
+          "unit": "MW",
+          "first_source_locator": "P0174",
+          "first_occurrence": "Eq.~(59)",
+          "chapter": "4",
+          "notes": "Superscript w retained from source"
+        },
+        {
+          "primary": "变量",
+          "secondary": "电网与备用",
+          "symbol_latex": "\\chi_g",
+          "definition_en": "Load reserve participation adjustment coefficient of generating unit $g$.",
+          "unit": "1",
+          "first_source_locator": "P0173",
+          "first_occurrence": "Sec.~4.2",
+          "chapter": "4",
+          "notes": "Affine control participation coefficient"
+        }
+      ]
+    },
+    {
+      "primary": "变量",
+      "secondary": "市场交易与成本",
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "x^c,\\ x^{base}",
+          "definition_en": "Data center scheduling quantities with and without task migration.",
+          "unit": "Mixed",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Contain p,q,r,y with different units"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{total,t}",
+          "definition_en": "Total cross-regional virtual reserve service cost.",
+          "unit": "CNY",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Arguments xc and xbase omitted only in this symbol listing"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{mig,t}",
+          "definition_en": "Migration cost, including migration energy consumption costs.",
+          "unit": "CNY",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Consortium-indexed form appears in Eq32"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{opp,t}",
+          "definition_en": "Opportunity cost associated with additional rejected tasks.",
+          "unit": "CNY",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Prose P0110 repeats the risk symbol for this quantity; not corrected"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{risk,t}",
+          "definition_en": "Risk cost associated with the CVaR increase of overdue unfinished tasks.",
+          "unit": "CNY",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Original risk-cost summation retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{gen,t}",
+          "definition_en": "Cost paid by the CRVRC to purchase generating unit reserve services.",
+          "unit": "CNY",
+          "first_source_locator": "P0087",
+          "first_occurrence": "Eq.~(24)",
+          "chapter": "3",
+          "notes": "Payment cost kept distinct from clearing objective costs"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\Delta a_v^{rej}",
+          "definition_en": "Increase in rejected task quantity relative to the no-migration baseline.",
+          "unit": "task",
+          "first_source_locator": "P0092",
+          "first_occurrence": "Eq.~(26)",
+          "chapter": "3",
+          "notes": "Original scenario and baseline subscripts retained in the equation"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "C_{DCO,m,t},\\ C_{GO,m,t}",
+          "definition_en": "Offered cost contributions of the selected DCO and GO resources.",
+          "unit": "CNY",
+          "first_source_locator": "P0108",
+          "first_occurrence": "Eq.~(32)",
+          "chapter": "3",
+          "notes": "DCO cost first appears in Eq32; the two-party interpretation is in P0137"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\Delta C_{DCO,m,\\tau}^{(k)}",
+          "definition_en": "Incremental DCO cost for offer block $k$.",
+          "unit": "CNY",
+          "first_source_locator": "P0109",
+          "first_occurrence": "Eq.~(33)",
+          "chapter": "3",
+          "notes": "Source numerator has an additional comma in its subscript"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\Delta R_{bid,m,\\tau}^{(k)}",
+          "definition_en": "Incremental offered reserve capacity in block $k$.",
+          "unit": "MW",
+          "first_source_locator": "P0109",
+          "first_occurrence": "Eq.~(33)",
+          "chapter": "3",
+          "notes": "Not merged with cumulative offered capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_{DCO,m,\\tau}^{(k)}",
+          "definition_en": "DCO offer price in block $k$.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0109",
+          "first_occurrence": "Eq.~(33)",
+          "chapter": "3",
+          "notes": "Derived from incremental cost and capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_{bid,m,\\tau}^{(k)}",
+          "definition_en": "Offer price notation used in the DCO cost explanation.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0110",
+          "first_occurrence": "Sec.~3.2.2",
+          "chapter": "3",
+          "notes": "Source distinction from lambda_DCO retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "Curve_{DCO,m}(\\tau)",
+          "definition_en": "DCO stepwise capacity-price offer curve.",
+          "unit": "Mixed",
+          "first_source_locator": "P0111",
+          "first_occurrence": "Eq.~(34)",
+          "chapter": "3",
+          "notes": "Capacity-price pairs have different units"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "Curve_{GO-j}(\\tau)",
+          "definition_en": "Generating unit stepwise capacity-price offer curve.",
+          "unit": "Mixed",
+          "first_source_locator": "P0115",
+          "first_occurrence": "Eq.~(35)",
+          "chapter": "3",
+          "notes": "Source name retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_{bid}^{i\\leftarrow j}(\\tau)",
+          "definition_en": "Reserve capacity offered by the consortium for region $i$.",
+          "unit": "MW",
+          "first_source_locator": "P0120",
+          "first_occurrence": "Sec.~3.2.4",
+          "chapter": "3",
+          "notes": "Capacity upper bound is the solution of Eq23"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_{virtual}^{i\\leftarrow j*}(t)",
+          "definition_en": "Optimal virtual reserve capacity from Equation~(23).",
+          "unit": "MW",
+          "first_source_locator": "P0121",
+          "first_occurrence": "Eq.~(36)",
+          "chapter": "3",
+          "notes": "Source switches between t and tau"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "Curve_m(t)",
+          "definition_en": "Consortium capacity-price offer curve.",
+          "unit": "Mixed",
+          "first_source_locator": "P0125",
+          "first_occurrence": "Eq.~(37)",
+          "chapter": "3",
+          "notes": "Source uses t on the curve and tau inside its capacity-price pairs"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_m^k(t)",
+          "definition_en": "Cumulative reserve capacity in consortium offer block $k$.",
+          "unit": "MW",
+          "first_source_locator": "P0125",
+          "first_occurrence": "Eq.~(37)",
+          "chapter": "3",
+          "notes": "Distinct from incremental Delta R and awarded r"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_m^k(t)",
+          "definition_en": "Consortium offer price for the corresponding capacity block.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0125",
+          "first_occurrence": "Eq.~(37)",
+          "chapter": "3",
+          "notes": "Source also writes lambda_m^(k)(tau)"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "r_m^k(t)",
+          "definition_en": "Awarded capacity in consortium block $k$.",
+          "unit": "MW",
+          "first_source_locator": "P0130",
+          "first_occurrence": "Sec.~3.2.4",
+          "chapter": "3",
+          "notes": "User-approved term awarded capacity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_{clear}(t)",
+          "definition_en": "Uniform market reserve clearing price.",
+          "unit": "CNY/(MW h)",
+          "first_source_locator": "P0131",
+          "first_occurrence": "Eq.~(39)",
+          "chapter": "3",
+          "notes": "Original revenue equation omits explicit Delta t; not altered"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_{revenue}^{m,k}(\\tau)",
+          "definition_en": "Consortium revenue from offer block $k$.",
+          "unit": "Not stated",
+          "first_source_locator": "P0131",
+          "first_occurrence": "Eq.~(39)",
+          "chapter": "3",
+          "notes": "Equation omits explicit Delta t, so its time basis is left unresolved"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\phi_{DCO}^{m,k},\\ \\phi_{GO-j}^{m,k}",
+          "definition_en": "DCO and GO revenue allocation weights.",
+          "unit": "1",
+          "first_source_locator": "P0137",
+          "first_occurrence": "Sec.~3.3",
+          "chapter": "3",
+          "notes": "P0137 also uses phi_DCO,m,t; GO numerator and denominator notation unified per author correction"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_{revenue}^{DCO,m,k}(\\tau),\\ R_{revenue}^{GO-j,m,k}(\\tau)",
+          "definition_en": "DCO and GO block revenues, respectively.",
+          "unit": "Not stated",
+          "first_source_locator": "P0138",
+          "first_occurrence": "Eq.~(40)",
+          "chapter": "3",
+          "notes": "Equation 40 corrected per author image"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "R_{revenue}^{DCO,m}(\\tau),\\ R_{revenue}^{GO-j,m}(\\tau)",
+          "definition_en": "Total revenues allocated to the DCO and GO.",
+          "unit": "Not stated",
+          "first_source_locator": "P0144",
+          "first_occurrence": "Eq.~(44)",
+          "chapter": "3",
+          "notes": "Original revenue time basis retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda",
+          "definition_en": "Lagrange multiplier of system load balance.",
+          "unit": "Cost/MW",
+          "first_source_locator": "P0158",
+          "first_occurrence": "Eq.~(47)",
+          "chapter": "4",
+          "notes": "Equality-constraint multiplier is unrestricted in sign; price sign depends on Lagrangian convention"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\rho_a^+,\\ \\rho_a^-",
+          "definition_en": "Nonnegative Lagrange multipliers of regional upward and downward reserve requirements.",
+          "unit": "Cost/MW",
+          "first_source_locator": "P0169",
+          "first_occurrence": "Eq.~(56)",
+          "chapter": "4",
+          "notes": "Divide by Delta t to obtain reserve marginal prices"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\pi_a^{R+},\\ \\pi_a^{R-}",
+          "definition_en": "Regional marginal upward and downward reserve prices, respectively.",
+          "unit": "Cost/(MW h)",
+          "first_source_locator": "P0181",
+          "first_occurrence": "Eq.~(65)",
+          "chapter": "4",
+          "notes": "Cost currency follows offer functions; time unit follows Delta t in hours"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\overline\\mu_f,\\ \\underline\\mu_f",
+          "definition_en": "Nonnegative Lagrange multipliers of upper and lower line power flow constraints.",
+          "unit": "Cost/MW",
+          "first_source_locator": "P0198",
+          "first_occurrence": "Eq.~(73)",
+          "chapter": "4",
+          "notes": "Constraint signs and price expression retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\pi_g^E",
+          "definition_en": "Marginal energy price at node $g$.",
+          "unit": "Cost/(MW h)",
+          "first_source_locator": "P0204",
+          "first_occurrence": "Eq.~(77)",
+          "chapter": "4",
+          "notes": "Source price expression retained"
+        }
+      ]
+    },
+    {
+      "primary": "变量",
+      "secondary": "不确定性与求解算法",
+      "entries": [
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\xi_{u,t,e}",
+          "definition_en": "Task arrival forecast error in sample $e$.",
+          "unit": "task",
+          "first_source_locator": "P0094",
+          "first_occurrence": "Sec.~3.2.1",
+          "chapter": "3",
+          "notes": "Normally distributed by assumption"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "a_{u,t,e}",
+          "definition_en": "Task arrivals in sample $e$.",
+          "unit": "task",
+          "first_source_locator": "P0095",
+          "first_occurrence": "Eq.~(28)",
+          "chapter": "3",
+          "notes": "Forecast plus forecast error"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "H_{m,t,e}^{(d)}(x^c)",
+          "definition_en": "Overdue unfinished task quantity for consortium $m$ in sample $e$.",
+          "unit": "task",
+          "first_source_locator": "P0097",
+          "first_occurrence": "Eq.~(29)",
+          "chapter": "3",
+          "notes": "The summand lacks a v index in the source"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\mathcal{R}_m^{(d)}(x^c)",
+          "definition_en": "CVaR quantity used to evaluate unfinished-task risk.",
+          "unit": "task",
+          "first_source_locator": "P0099",
+          "first_occurrence": "Eq.~(30)",
+          "chapter": "3",
+          "notes": "Prose describes incremental CVaR; baseline difference appears in Eq31"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\eta_m",
+          "definition_en": "Threshold for unfinished task quantity in the CVaR representation.",
+          "unit": "task",
+          "first_source_locator": "P0099",
+          "first_occurrence": "Eq.~(30)",
+          "chapter": "3",
+          "notes": "Auxiliary optimization quantity"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\zeta_{m,e}",
+          "definition_en": "Auxiliary variable for the CVaR representation.",
+          "unit": "task",
+          "first_source_locator": "P0099",
+          "first_occurrence": "Eq.~(30)",
+          "chapter": "3",
+          "notes": "Nonnegative excess over eta"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "w_g^w",
+          "definition_en": "Actual renewable energy output.",
+          "unit": "MW",
+          "first_source_locator": "P0158",
+          "first_occurrence": "Eq.~(47)",
+          "chapter": "4",
+          "notes": "Uncertain input in the robust formulation"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "W_g",
+          "definition_en": "Renewable energy forecast error at node $g$.",
+          "unit": "MW",
+          "first_source_locator": "P0184",
+          "first_occurrence": "Eq.~(66)",
+          "chapter": "4",
+          "notes": "Uncertain input, not a controllable dispatch variable"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "W_a",
+          "definition_en": "Aggregate renewable energy forecast deviation in region $a$.",
+          "unit": "MW",
+          "first_source_locator": "P0174",
+          "first_occurrence": "Eq.~(59)",
+          "chapter": "4",
+          "notes": "Original unqualified generator sum retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "A_{f,g}",
+          "definition_en": "Coefficient of renewable energy forecast error in the robust flow reformulation.",
+          "unit": "1",
+          "first_source_locator": "P0195",
+          "first_occurrence": "Eq.~(72)",
+          "chapter": "4",
+          "notes": "Equation 72 index corrected by author"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "y_{f,g+},\\ y_{f,g-}",
+          "definition_en": "Positive and negative auxiliary parts of the robust power flow coefficient.",
+          "unit": "1",
+          "first_source_locator": "P0197",
+          "first_occurrence": "Sec.~4.3",
+          "chapter": "4",
+          "notes": "Source definitions and inequality directions preserved"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "x",
+          "definition_en": "Master problem decision vector, containing scheduled generation $P$.",
+          "unit": "MW",
+          "first_source_locator": "P0211",
+          "first_occurrence": "Eq.~(80)",
+          "chapter": "4",
+          "notes": "Distinct from data center schedule x in earlier chapters"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "y",
+          "definition_en": "Subproblem decision vector containing reserve capacities, participation coefficients, and flow auxiliaries; its nonnegative last component is $-y^-$.",
+          "unit": "Mixed",
+          "first_source_locator": "P0210",
+          "first_occurrence": "Eq.~(79)",
+          "chapter": "4",
+          "notes": "Distinct from task migration rate; objective coefficients and matrix columns follow the substitution"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\theta",
+          "definition_en": "Auxiliary variable representing subproblem cost in the master problem.",
+          "unit": "Cost",
+          "first_source_locator": "P0209",
+          "first_occurrence": "Sec.~4.3",
+          "chapter": "4",
+          "notes": "Distinct from the CVaR confidence level in Section 3"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\lambda",
+          "definition_en": "Dual vector of the linear programming subproblem.",
+          "unit": "Mixed",
+          "first_source_locator": "P0214",
+          "first_occurrence": "Eq.~(81)",
+          "chapter": "4",
+          "notes": "Distinct from the scalar system load balance multiplier"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\lambda_P",
+          "definition_en": "Optimal extreme point of the dual subproblem when a finite optimum exists; used for Benders optimality cuts.",
+          "unit": "Mixed",
+          "first_source_locator": "P0217",
+          "first_occurrence": "Eq.~(83)",
+          "chapter": "4",
+          "notes": "Definition supplied by the author"
+        },
+        {
+          "primary": "变量",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\lambda_R",
+          "definition_en": "Extreme ray of the dual subproblem when the subproblem is infeasible; used for Benders feasibility cuts.",
+          "unit": "Mixed",
+          "first_source_locator": "P0220",
+          "first_occurrence": "Eq.~(85)",
+          "chapter": "4",
+          "notes": "Definition supplied by author; symbol lambda_R confirmed"
+        }
+      ]
+    }
+  ],
+  "raw_math_inventory": "../translation/source/math_objects.json",
+  "raw_parameter_tables": [
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T08",
+    "T09",
+    "T10",
+    "T11"
+  ],
+  "raw_table_inventory": "../translation/source/tables.json",
+  "note": "仅准备分类结构；符号定义、单位、取值及重名问题须随逐章翻译人工核验，不把数学文本拼接结果当作 LaTeX。",
+  "reviewed_batches": {
+    "batch_01": {
+      "chapters": [
+        "front",
+        "1"
+      ],
+      "math_symbols": 0,
+      "numeric_parameter_tables": 0,
+      "status": "no_entries_required"
+    },
+    "batch_02": {
+      "chapter": "2",
+      "symbol_entries": 48,
+      "status": "approved_by_user"
+    },
+    "batch_03": {
+      "chapter": "3",
+      "symbol_entries": 51,
+      "status": "approved_by_user"
+    },
+    "batch_04": {
+      "chapter": "4",
+      "symbol_entries": 47,
+      "status": "awaiting_user_review"
+    }
+  }
+}

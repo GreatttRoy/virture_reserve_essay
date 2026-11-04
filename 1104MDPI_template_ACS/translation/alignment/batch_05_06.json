@@ -1,0 +1,4332 @@
+[
+  {
+    "id": "P0227-S01",
+    "source_locator": "P0227",
+    "chapter": "5",
+    "section": "仿真验证",
+    "role": "heading",
+    "zh_original": "仿真验证",
+    "en": "Simulation Validation",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0228-S01",
+    "source_locator": "P0228",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "heading",
+    "zh_original": "系统与参数设置",
+    "en": "System and Parameter Settings",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0229-S01",
+    "source_locator": "P0229",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "本文采用改进的IEEE 14节点系统，对单个1 h交易时段开展电能量与备用联合出清仿真。",
+    "en": "This paper uses a modified IEEE 14-bus system to simulate joint energy and reserve clearing for a single 1 h trading period.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0229-S02",
+    "source_locator": "P0229",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "虚拟备用的单时段报量报价综合考虑后续多个时段的预期任务运行情况。",
+    "en": "Single-period capacity and price offer submission for virtual reserve takes into account expected task operations over multiple subsequent periods.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0229-S03",
+    "source_locator": "P0229",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "为验证跨区域虚拟备用服务的经济性，构建两区域虚拟备用仿真模型，系统拓扑见图1。",
+    "en": "To validate the economic performance of cross-regional virtual reserve services, a two-region virtual reserve simulation model is constructed, with the system topology shown in Figure 1.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0230-S01",
+    "source_locator": "P0230",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "系统包括：1) 区域1：负荷与可再生能源富集地，备用需求较大，备用成本较低，包含1个数据中心和4个传统机组；2) 区域2：电源中心，备用资源充裕，备用成本较高，包含1个数据中心和2台常规机组。",
+    "en": "The system comprises: 1) region 1, which has concentrated load and renewable energy resources, high reserve requirements, and low reserve offer costs, and contains 1 data center and 4 conventional units; and 2) region 2, a generation center with abundant reserve resources and high reserve offer costs, containing 1 data center and 2 conventional units.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0230-S02",
+    "source_locator": "P0230",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "区域联络线5-6、7-9和4-9共同形成断面。",
+    "en": "Interregional tie lines 5-6, 7-9, and 4-9 jointly form a transmission interface.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0231-S01",
+    "source_locator": "P0231",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "机组电能量报价分为五档，每档100MW，备用报价分为3档，每档10MW。",
+    "en": "Generating unit energy offers are divided into five blocks of 100 MW each, while reserve offers are divided into 3 blocks of 10 MW each.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0231-S02",
+    "source_locator": "P0231",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "具体报价参数如表3所示，物理参数设置如表4所示，风电机组的参数如表5所示，负荷预测值如表6所示。",
+    "en": "The specific offer parameters are presented in Table 3, physical parameters in Table 4, wind generating unit parameters in Table 5, and load forecasts in Table 6.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0233-S01",
+    "source_locator": "P0233",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "图1 改进IEEE-14节点系统拓扑图",
+    "en": "Topology of the modified IEEE-14-bus system",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0235-S01",
+    "source_locator": "P0235",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表3 机组所处节点、电能量报价",
+    "en": "Generating unit buses and energy offers",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R01C01-P01-S01",
+    "source_locator": "T03-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "区域",
+    "en": "Region",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R01C02-P01-S01",
+    "source_locator": "T03-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "节点",
+    "en": "Bus",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R01C03-P01-S01",
+    "source_locator": "T03-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "机组或资源",
+    "en": "Unit or resource",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R01C04-P01-S01",
+    "source_locator": "T03-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "电能量五档报价〔元/(MW·h)〕",
+    "en": "Five-block energy offer prices [CNY/(MW·h)]",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R01C05-P01-S01",
+    "source_locator": "T03-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "正、负备用三档报价〔元/(MW·h)〕",
+    "en": "Three-block upward/downward reserve offer prices [CNY/(MW·h)]",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R02C01-P01-S01",
+    "source_locator": "T03-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R02C02-P01-S01",
+    "source_locator": "T03-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R02C03-P01-S01",
+    "source_locator": "T03-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G1",
+    "en": "G1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R02C04-P01-S01",
+    "source_locator": "T03-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "186、211、236、261、286",
+    "en": "186, 211, 236, 261, 286",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R02C05-P01-S01",
+    "source_locator": "T03-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "155、169、197",
+    "en": "155, 169, 197",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R03C01-P01-S01",
+    "source_locator": "T03-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R03C02-P01-S01",
+    "source_locator": "T03-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R03C03-P01-S01",
+    "source_locator": "T03-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G2",
+    "en": "G2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R03C04-P01-S01",
+    "source_locator": "T03-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "181、221、271、331、401",
+    "en": "181, 221, 271, 331, 401",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R03C05-P01-S01",
+    "source_locator": "T03-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "160、180、200",
+    "en": "160, 180, 200",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R04C01-P01-S01",
+    "source_locator": "T03-R04C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R04C02-P01-S01",
+    "source_locator": "T03-R04C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "3",
+    "en": "3",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R04C03-P01-S01",
+    "source_locator": "T03-R04C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G3",
+    "en": "G3",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R04C04-P01-S01",
+    "source_locator": "T03-R04C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "117、142、172、209、252",
+    "en": "117, 142, 172, 209, 252",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R04C05-P01-S01",
+    "source_locator": "T03-R04C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "142、159、176",
+    "en": "142, 159, 176",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R05C01-P01-S01",
+    "source_locator": "T03-R05C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R05C02-P01-S01",
+    "source_locator": "T03-R05C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "8",
+    "en": "8",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R05C03-P01-S01",
+    "source_locator": "T03-R05C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G8",
+    "en": "G8",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R05C04-P01-S01",
+    "source_locator": "T03-R05C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "120、134、154、179、208",
+    "en": "120, 134, 154, 179, 208",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R05C05-P01-S01",
+    "source_locator": "T03-R05C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "234、254、284",
+    "en": "234, 254, 284",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R06C01-P01-S01",
+    "source_locator": "T03-R06C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R06C02-P01-S01",
+    "source_locator": "T03-R06C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R06C03-P01-S01",
+    "source_locator": "T03-R06C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "W4",
+    "en": "W4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R06C04-P01-S01",
+    "source_locator": "T03-R06C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R06C05-P01-S01",
+    "source_locator": "T03-R06C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R07C01-P01-S01",
+    "source_locator": "T03-R07C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R07C02-P01-S01",
+    "source_locator": "T03-R07C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6",
+    "en": "6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R07C03-P01-S01",
+    "source_locator": "T03-R07C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G6",
+    "en": "G6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R07C04-P01-S01",
+    "source_locator": "T03-R07C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "302、341、360、380、399",
+    "en": "302, 341, 360, 380, 399",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R07C05-P01-S01",
+    "source_locator": "T03-R07C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "363、386、431",
+    "en": "363, 386, 431",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R08C01-P01-S01",
+    "source_locator": "T03-R08C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R08C02-P01-S01",
+    "source_locator": "T03-R08C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "9",
+    "en": "9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R08C03-P01-S01",
+    "source_locator": "T03-R08C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G9",
+    "en": "G9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R08C04-P01-S01",
+    "source_locator": "T03-R08C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "451、507、534、562、590",
+    "en": "451, 507, 534, 562, 590",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R08C05-P01-S01",
+    "source_locator": "T03-R08C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "306、325、362",
+    "en": "306, 325, 362",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R09C01-P01-S01",
+    "source_locator": "T03-R09C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R09C02-P01-S01",
+    "source_locator": "T03-R09C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "13",
+    "en": "13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R09C03-P01-S01",
+    "source_locator": "T03-R09C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "W13",
+    "en": "W13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R09C04-P01-S01",
+    "source_locator": "T03-R09C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R09C05-P01-S01",
+    "source_locator": "T03-R09C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R10C01-P01-S01",
+    "source_locator": "T03-R10C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R10C02-P01-S01",
+    "source_locator": "T03-R10C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "10",
+    "en": "10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R10C03-P01-S01",
+    "source_locator": "T03-R10C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "V10",
+    "en": "V10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R10C04-P01-S01",
+    "source_locator": "T03-R10C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T03-R10C05-P01-S01",
+    "source_locator": "T03-R10C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "181、191、212",
+    "en": "181, 191, 212",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0236-S01",
+    "source_locator": "P0236",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表4 机组物理参数设置",
+    "en": "Physical parameter settings of generating units",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C01-P01-S01",
+    "source_locator": "T04-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "机组或资源",
+    "en": "Unit or resource",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C02-P01-S01",
+    "source_locator": "T04-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "类型",
+    "en": "Type",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C03-P01-S01",
+    "source_locator": "T04-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0329⟧ / MW",
+    "en": "⟦M0329⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C04-P01-S01",
+    "source_locator": "T04-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0330⟧/ MW",
+    "en": "⟦M0330⟧/ MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C05-P01-S01",
+    "source_locator": "T04-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0331⟧ / MW",
+    "en": "⟦M0331⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C06-P01-S01",
+    "source_locator": "T04-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0332⟧ / (MW/h)",
+    "en": "⟦M0332⟧ / (MW/h)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C07-P01-S01",
+    "source_locator": "T04-R01C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0333⟧ / (MW/h)",
+    "en": "⟦M0333⟧ / (MW/h)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C08-P01-S01",
+    "source_locator": "T04-R01C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0334⟧/ MW",
+    "en": "⟦M0334⟧/ MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R01C09-P01-S01",
+    "source_locator": "T04-R01C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0335⟧ / MW",
+    "en": "⟦M0335⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C01-P01-S01",
+    "source_locator": "T04-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G1",
+    "en": "G1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C02-P01-S01",
+    "source_locator": "T04-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C03-P01-S01",
+    "source_locator": "T04-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C04-P01-S01",
+    "source_locator": "T04-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C05-P01-S01",
+    "source_locator": "T04-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C06-P01-S01",
+    "source_locator": "T04-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C07-P01-S01",
+    "source_locator": "T04-R02C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C08-P01-S01",
+    "source_locator": "T04-R02C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R02C09-P01-S01",
+    "source_locator": "T04-R02C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C01-P01-S01",
+    "source_locator": "T04-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G2",
+    "en": "G2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C02-P01-S01",
+    "source_locator": "T04-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C03-P01-S01",
+    "source_locator": "T04-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "50",
+    "en": "50",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C04-P01-S01",
+    "source_locator": "T04-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C05-P01-S01",
+    "source_locator": "T04-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C06-P01-S01",
+    "source_locator": "T04-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C07-P01-S01",
+    "source_locator": "T04-R03C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C08-P01-S01",
+    "source_locator": "T04-R03C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R03C09-P01-S01",
+    "source_locator": "T04-R03C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C01-P01-S01",
+    "source_locator": "T04-R04C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G3",
+    "en": "G3",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C02-P01-S01",
+    "source_locator": "T04-R04C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C03-P01-S01",
+    "source_locator": "T04-R04C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "25",
+    "en": "25",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C04-P01-S01",
+    "source_locator": "T04-R04C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C05-P01-S01",
+    "source_locator": "T04-R04C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C06-P01-S01",
+    "source_locator": "T04-R04C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C07-P01-S01",
+    "source_locator": "T04-R04C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C08-P01-S01",
+    "source_locator": "T04-R04C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R04C09-P01-S01",
+    "source_locator": "T04-R04C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C01-P01-S01",
+    "source_locator": "T04-R05C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G8",
+    "en": "G8",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C02-P01-S01",
+    "source_locator": "T04-R05C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C03-P01-S01",
+    "source_locator": "T04-R05C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "75",
+    "en": "75",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C04-P01-S01",
+    "source_locator": "T04-R05C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C05-P01-S01",
+    "source_locator": "T04-R05C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C06-P01-S01",
+    "source_locator": "T04-R05C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C07-P01-S01",
+    "source_locator": "T04-R05C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C08-P01-S01",
+    "source_locator": "T04-R05C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R05C09-P01-S01",
+    "source_locator": "T04-R05C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C01-P01-S01",
+    "source_locator": "T04-R06C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G6",
+    "en": "G6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C02-P01-S01",
+    "source_locator": "T04-R06C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C03-P01-S01",
+    "source_locator": "T04-R06C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "225",
+    "en": "225",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C04-P01-S01",
+    "source_locator": "T04-R06C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C05-P01-S01",
+    "source_locator": "T04-R06C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C06-P01-S01",
+    "source_locator": "T04-R06C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C07-P01-S01",
+    "source_locator": "T04-R06C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C08-P01-S01",
+    "source_locator": "T04-R06C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R06C09-P01-S01",
+    "source_locator": "T04-R06C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C01-P01-S01",
+    "source_locator": "T04-R07C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G9",
+    "en": "G9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C02-P01-S01",
+    "source_locator": "T04-R07C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "火电",
+    "en": "Thermal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C03-P01-S01",
+    "source_locator": "T04-R07C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "200",
+    "en": "200",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C04-P01-S01",
+    "source_locator": "T04-R07C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C05-P01-S01",
+    "source_locator": "T04-R07C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "500",
+    "en": "500",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C06-P01-S01",
+    "source_locator": "T04-R07C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C07-P01-S01",
+    "source_locator": "T04-R07C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C08-P01-S01",
+    "source_locator": "T04-R07C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R07C09-P01-S01",
+    "source_locator": "T04-R07C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C01-P01-S01",
+    "source_locator": "T04-R08C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "V10",
+    "en": "V10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C02-P01-S01",
+    "source_locator": "T04-R08C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "虚拟备用",
+    "en": "Virtual reserve",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C03-P01-S01",
+    "source_locator": "T04-R08C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C04-P01-S01",
+    "source_locator": "T04-R08C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C05-P01-S01",
+    "source_locator": "T04-R08C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C06-P01-S01",
+    "source_locator": "T04-R08C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C07-P01-S01",
+    "source_locator": "T04-R08C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "—",
+    "en": "—",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C08-P01-S01",
+    "source_locator": "T04-R08C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "30",
+    "en": "30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T04-R08C09-P01-S01",
+    "source_locator": "T04-R08C09-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0",
+    "en": "0",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0238-S01",
+    "source_locator": "P0238",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表5 风电机组的参数设置",
+    "en": "Parameter settings of wind generating units",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C01-P01-S01",
+    "source_locator": "T05-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "区域",
+    "en": "Region",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C02-P01-S01",
+    "source_locator": "T05-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "区域总负荷 / MW",
+    "en": "Regional total load / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C03-P01-S01",
+    "source_locator": "T05-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "风电接入节点",
+    "en": "Wind connection bus",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C04-P01-S01",
+    "source_locator": "T05-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0336⟧ / MW",
+    "en": "⟦M0336⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C05-P01-S01",
+    "source_locator": "T05-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0337⟧ / MW",
+    "en": "⟦M0337⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C06-P01-S01",
+    "source_locator": "T05-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0338⟧ / MW",
+    "en": "⟦M0338⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C07-P01-S01",
+    "source_locator": "T05-R01C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0339⟧ / MW",
+    "en": "⟦M0339⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R01C08-P01-S01",
+    "source_locator": "T05-R01C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0340⟧ / MW",
+    "en": "⟦M0340⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C01-P01-S01",
+    "source_locator": "T05-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C02-P01-S01",
+    "source_locator": "T05-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "147.20",
+    "en": "147.20",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C03-P01-S01",
+    "source_locator": "T05-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C04-P01-S01",
+    "source_locator": "T05-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100.00",
+    "en": "100.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C05-P01-S01",
+    "source_locator": "T05-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "−5.36",
+    "en": "−5.36",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C06-P01-S01",
+    "source_locator": "T05-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "+5.29",
+    "en": "+5.29",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C07-P01-S01",
+    "source_locator": "T05-R02C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6.00",
+    "en": "6.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R02C08-P01-S01",
+    "source_locator": "T05-R02C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6.00",
+    "en": "6.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C01-P01-S01",
+    "source_locator": "T05-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C02-P01-S01",
+    "source_locator": "T05-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "425.68",
+    "en": "425.68",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C03-P01-S01",
+    "source_locator": "T05-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "13",
+    "en": "13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C04-P01-S01",
+    "source_locator": "T05-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "180.00",
+    "en": "180.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C05-P01-S01",
+    "source_locator": "T05-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "−159.27",
+    "en": "−159.27",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C06-P01-S01",
+    "source_locator": "T05-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "+6.64",
+    "en": "+6.64",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C07-P01-S01",
+    "source_locator": "T05-R03C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "160.00",
+    "en": "160.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R03C08-P01-S01",
+    "source_locator": "T05-R03C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "10.00",
+    "en": "10.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C01-P01-S01",
+    "source_locator": "T05-R04C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "全系统",
+    "en": "Total system",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C02-P01-S01",
+    "source_locator": "T05-R04C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "572.87",
+    "en": "572.87",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C03-P01-S01",
+    "source_locator": "T05-R04C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "-",
+    "en": "-",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C04-P01-S01",
+    "source_locator": "T05-R04C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "280.00",
+    "en": "280.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C05-P01-S01",
+    "source_locator": "T05-R04C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "−164.63",
+    "en": "−164.63",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C06-P01-S01",
+    "source_locator": "T05-R04C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "+11.93",
+    "en": "+11.93",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C07-P01-S01",
+    "source_locator": "T05-R04C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "166.00",
+    "en": "166.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T05-R04C08-P01-S01",
+    "source_locator": "T05-R04C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "16.00",
+    "en": "16.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0240-S01",
+    "source_locator": "P0240",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表6 区域负荷预测值和负荷备用需求",
+    "en": "Regional load forecasts and load reserve requirements",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C01-P01-S01",
+    "source_locator": "T06-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "节点",
+    "en": "Bus",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C02-P01-S01",
+    "source_locator": "T06-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C03-P01-S01",
+    "source_locator": "T06-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C04-P01-S01",
+    "source_locator": "T06-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "3",
+    "en": "3",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C05-P01-S01",
+    "source_locator": "T06-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C06-P01-S01",
+    "source_locator": "T06-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "5",
+    "en": "5",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C07-P01-S01",
+    "source_locator": "T06-R01C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "7",
+    "en": "7",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R01C08-P01-S01",
+    "source_locator": "T06-R01C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "8",
+    "en": "8",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C01-P01-S01",
+    "source_locator": "T06-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "负荷 / MW",
+    "en": "Load / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C02-P01-S01",
+    "source_locator": "T06-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.00",
+    "en": "0.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C03-P01-S01",
+    "source_locator": "T06-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "18.65",
+    "en": "18.65",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C04-P01-S01",
+    "source_locator": "T06-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "80.94",
+    "en": "80.94",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C05-P01-S01",
+    "source_locator": "T06-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "41.07",
+    "en": "41.07",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C06-P01-S01",
+    "source_locator": "T06-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6.53",
+    "en": "6.53",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C07-P01-S01",
+    "source_locator": "T06-R02C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.00",
+    "en": "0.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R02C08-P01-S01",
+    "source_locator": "T06-R02C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.00",
+    "en": "0.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C01-P01-S01",
+    "source_locator": "T06-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "节点",
+    "en": "Bus",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C02-P01-S01",
+    "source_locator": "T06-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6",
+    "en": "6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C03-P01-S01",
+    "source_locator": "T06-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "9",
+    "en": "9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C04-P01-S01",
+    "source_locator": "T06-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "10",
+    "en": "10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C05-P01-S01",
+    "source_locator": "T06-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "11",
+    "en": "11",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C06-P01-S01",
+    "source_locator": "T06-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "12",
+    "en": "12",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C07-P01-S01",
+    "source_locator": "T06-R03C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "13",
+    "en": "13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R03C08-P01-S01",
+    "source_locator": "T06-R03C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "14",
+    "en": "14",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C01-P01-S01",
+    "source_locator": "T06-R04C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "负荷 / MW",
+    "en": "Load / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C02-P01-S01",
+    "source_locator": "T06-R04C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "52.04",
+    "en": "52.04",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C03-P01-S01",
+    "source_locator": "T06-R04C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "137.07",
+    "en": "137.07",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C04-P01-S01",
+    "source_locator": "T06-R04C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "60.00",
+    "en": "60.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C05-P01-S01",
+    "source_locator": "T06-R04C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "16.26",
+    "en": "16.26",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C06-P01-S01",
+    "source_locator": "T06-R04C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "28.34",
+    "en": "28.34",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C07-P01-S01",
+    "source_locator": "T06-R04C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "62.73",
+    "en": "62.73",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T06-R04C08-P01-S01",
+    "source_locator": "T06-R04C08-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "69.23",
+    "en": "69.23",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0242-S01",
+    "source_locator": "P0242",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "本节比较引入虚拟备用前后的系统出清成本、备用成本和数据中心利润。",
+    "en": "This section compares joint clearing costs, reserve offer costs, and data center profits before and after the introduction of virtual reserve.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0242-S02",
+    "source_locator": "P0242",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "数据中心的利润定义为DCO 从市场结算收入中分得的金额，减去实际中标部分对应的 DCO 报价成本：",
+    "en": "Data center profit is defined as the amount allocated to the DCO from market settlement revenue minus the DCO offer cost corresponding to the actually awarded capacity:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0244-S01",
+    "source_locator": "P0244",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "为了验证虚拟备用服务的效果，设置了两个方案，机组可用性设置见表7。",
+    "en": "To validate the effects of virtual reserve services, two schemes are established, with generating unit availability settings shown in Table 7.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0244-S02",
+    "source_locator": "P0244",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "方案1数据中心参与需求侧响应，联合体不参与虚拟备用服务，配套备用机组G2参与正常的电能量备用联合出清；方案2联合体参与虚拟备用服务，配套备用机组G2参与正常的虚拟备用服务。",
+    "en": "In Scheme 1, data centers participate in demand response and the consortium does not participate in virtual reserve services, while the supporting reserve unit G2 participates in conventional joint energy and reserve clearing; in Scheme 2, the consortium participates in virtual reserve services and the supporting reserve unit G2 participates in regular virtual reserve services.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0245-S01",
+    "source_locator": "P0245",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "在方案1中的数据中心不参与虚拟备用，利用任务可以推迟处理的特性，参与需求响应，不进行任务迁移，数据中心的利润为:",
+    "en": "In Scheme 1, data centers do not participate in virtual reserve but participate in demand response by exploiting the deferrability of task processing, without task migration, and their profit is:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0250-S01",
+    "source_locator": "P0250",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "式（90）以需求响应收入扣除任务延期风险成本为目标，风险成本按式（29）—（31）计算。",
+    "en": "Equation (90) maximizes demand response revenue minus the risk cost of task deferral, with risk cost calculated using Equations (29)–(31).",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0250-S02",
+    "source_locator": "P0250",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "任务处理速率满足式（15），功耗按式（7）计算，任务队列及延期处理满足式（8）—（13）。",
+    "en": "The task processing rate satisfies Equation (15), power consumption is calculated using Equation (7), and task queues and deferred processing satisfy Equations (8)–(13).",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0250-S03",
+    "source_locator": "P0250",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "负荷削减量及其上限分别由式（91）和式（92）确定，并按式（93）将任务迁移量设为零：",
+    "en": "The load reduction and its upper bound are determined by Equations (91) and (92), respectively, and the task migration quantity is set to zero according to Equation (93):",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0252-S01",
+    "source_locator": "P0252",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "其中，⟦M0346⟧为数据中心基线任务处理曲线的功率基线，⟦M0347⟧为数据中心功率削减量，⟦M0348⟧为需求侧响应需求量上限，⟦M0349⟧为需求响应价格。",
+    "en": "Here, ⟦M0346⟧ is the power baseline corresponding to the baseline task processing profile of a data center, ⟦M0347⟧ is the data center power reduction, ⟦M0348⟧ is the upper limit of the demand response requirement, and ⟦M0349⟧ is the demand response price.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0253-S01",
+    "source_locator": "P0253",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "数据中心参与需求响应的参数和数据中心的成本参数设置如表8—表11所示。",
+    "en": "The parameters for data center participation in demand response and data center cost parameters are presented in Tables 8–11.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0253-S02",
+    "source_locator": "P0253",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "算例设置两个数据中心，任务到达曲线如图2所示，风险成本计算采用的随机样本如图3所示，选用14时生成虚拟备用的报量报价曲线。",
+    "en": "The case study includes two data centers, with task arrival profiles shown in Figure 2 and the random samples used to calculate risk cost shown in Figure 3, and hour 14 is selected to generate the virtual reserve capacity-price curve.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0254-S01",
+    "source_locator": "P0254",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "prose",
+    "zh_original": "联合体选用节点2的火电机组作为节点2的数据中心的配套机组进行测试，节点2作为任务迁入侧数据中心接入节点，节点10作为任务迁出侧数据中心接入节点，同时也是虚拟备用机组接入节点。",
+    "en": "For testing, the consortium selects the thermal generating unit at bus 2 as the supporting unit for the data center at bus 2, with bus 2 serving as the connection bus of the data center on the task-importing side and bus 10 as the connection bus of the data center on the task-exporting side, which is also the connection bus of the virtual reserve unit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0256-S01",
+    "source_locator": "P0256",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "图2 数据中心典型智算任务到达与功率曲线",
+    "en": "Typical AI computing task arrivals and power profiles of data centers",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0258-S01",
+    "source_locator": "P0258",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "图3 风险成本的随机样本",
+    "en": "Random samples for risk cost calculation",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0259-S01",
+    "source_locator": "P0259",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表7 不同方案的机组可用性设置方案",
+    "en": "Generating unit availability settings under different schemes",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C01-P01-S01",
+    "source_locator": "T07-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "方案",
+    "en": "Scheme",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C02-P01-S01",
+    "source_locator": "T07-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "常规备用参与机组",
+    "en": "Units providing conventional reserve",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C03-P01-S01",
+    "source_locator": "T07-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "联合体配套机组",
+    "en": "Consortium supporting unit",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C04-P01-S01",
+    "source_locator": "T07-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "虚拟备用",
+    "en": "Virtual reserve",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C05-P01-S01",
+    "source_locator": "T07-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "风电机组",
+    "en": "Wind units",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R01C06-P01-S01",
+    "source_locator": "T07-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "需求响应",
+    "en": "Demand response",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C01-P01-S01",
+    "source_locator": "T07-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C02-P01-S01",
+    "source_locator": "T07-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G1、G2、G3、G6、G8、G9",
+    "en": "G1, G2, G3, G6, G8, G9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C03-P01-S01",
+    "source_locator": "T07-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "无",
+    "en": "None",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C04-P01-S01",
+    "source_locator": "T07-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "不参与",
+    "en": "Not participating",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C05-P01-S01",
+    "source_locator": "T07-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "W4、W13",
+    "en": "W4, W13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R02C06-P01-S01",
+    "source_locator": "T07-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "参与",
+    "en": "Participating",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C01-P01-S01",
+    "source_locator": "T07-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2",
+    "en": "2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C02-P01-S01",
+    "source_locator": "T07-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G1、G3、G6、G8、G9",
+    "en": "G1, G3, G6, G8, G9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C03-P01-S01",
+    "source_locator": "T07-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "G2",
+    "en": "G2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C04-P01-S01",
+    "source_locator": "T07-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "V10",
+    "en": "V10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C05-P01-S01",
+    "source_locator": "T07-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "W4、W13",
+    "en": "W4, W13",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T07-R03C06-P01-S01",
+    "source_locator": "T07-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "不参与",
+    "en": "Not participating",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0261-S01",
+    "source_locator": "P0261",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表8 数据中心需求响应参数设置",
+    "en": "Data center demand response parameter settings",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C01-P01-S01",
+    "source_locator": "T08-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "数据中心",
+    "en": "Data center",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C02-P01-S01",
+    "source_locator": "T08-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0350⟧ /（元/MWh）",
+    "en": "⟦M0350⟧ /(CNY/MWh)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C03-P01-S01",
+    "source_locator": "T08-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0351⟧ / MW",
+    "en": "⟦M0351⟧ / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C04-P01-S01",
+    "source_locator": "T08-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0352⟧ / h",
+    "en": "⟦M0352⟧ / h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C05-P01-S01",
+    "source_locator": "T08-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "响应时段编号",
+    "en": "Response period index",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R01C06-P01-S01",
+    "source_locator": "T08-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0353⟧/ h",
+    "en": "⟦M0353⟧/ h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C01-P01-S01",
+    "source_locator": "T08-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "迁出侧",
+    "en": "Task-exporting side",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C02-P01-S01",
+    "source_locator": "T08-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "35",
+    "en": "35",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C03-P01-S01",
+    "source_locator": "T08-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6.6",
+    "en": "6.6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C04-P01-S01",
+    "source_locator": "T08-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C05-P01-S01",
+    "source_locator": "T08-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "14",
+    "en": "14",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R02C06-P01-S01",
+    "source_locator": "T08-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C01-P01-S01",
+    "source_locator": "T08-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "迁入侧",
+    "en": "Task-importing side",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C02-P01-S01",
+    "source_locator": "T08-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "35",
+    "en": "35",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C03-P01-S01",
+    "source_locator": "T08-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "6.6",
+    "en": "6.6",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C04-P01-S01",
+    "source_locator": "T08-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C05-P01-S01",
+    "source_locator": "T08-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "14",
+    "en": "14",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T08-R03C06-P01-S01",
+    "source_locator": "T08-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0263-S01",
+    "source_locator": "P0263",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表9 数据中心任务与功耗参数",
+    "en": "Data center task and power consumption parameters",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C01-P01-S01",
+    "source_locator": "T09-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "数据中心",
+    "en": "Data center",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C02-P01-S01",
+    "source_locator": "T09-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "α /〔MW/(等效任务/h)〕",
+    "en": "α / [MW/(equivalent tasks/h)]",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C03-P01-S01",
+    "source_locator": "T09-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": " β / MW",
+    "en": "β / MW",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C04-P01-S01",
+    "source_locator": "T09-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": " ⟦M0354⟧、⟦M0355⟧/（MWh/等效任务）",
+    "en": "⟦M0354⟧, ⟦M0355⟧/(MWh/equivalent task)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C05-P01-S01",
+    "source_locator": "T09-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "s /（GB/等效任务）",
+    "en": "s / (GB/equivalent task)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R01C06-P01-S01",
+    "source_locator": "T09-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0356⟧ / h",
+    "en": "⟦M0356⟧ / h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C01-P01-S01",
+    "source_locator": "T09-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "迁出侧",
+    "en": "Task-exporting side",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C02-P01-S01",
+    "source_locator": "T09-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1.00",
+    "en": "1.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C03-P01-S01",
+    "source_locator": "T09-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "10.00",
+    "en": "10.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C04-P01-S01",
+    "source_locator": "T09-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.002",
+    "en": "0.002",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C05-P01-S01",
+    "source_locator": "T09-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1.00",
+    "en": "1.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R02C06-P01-S01",
+    "source_locator": "T09-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C01-P01-S01",
+    "source_locator": "T09-R03C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "迁入侧",
+    "en": "Task-importing side",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C02-P01-S01",
+    "source_locator": "T09-R03C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1.00",
+    "en": "1.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C03-P01-S01",
+    "source_locator": "T09-R03C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "2.00",
+    "en": "2.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C04-P01-S01",
+    "source_locator": "T09-R03C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.002",
+    "en": "0.002",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C05-P01-S01",
+    "source_locator": "T09-R03C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1.00",
+    "en": "1.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T09-R03C06-P01-S01",
+    "source_locator": "T09-R03C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "4",
+    "en": "4",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0265-S01",
+    "source_locator": "P0265",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表10 数据中心任务迁移参数",
+    "en": "Data center task migration parameters",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C01-P01-S01",
+    "source_locator": "T10-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": " ⟦M0357⟧/ h",
+    "en": "⟦M0357⟧/ h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C02-P01-S01",
+    "source_locator": "T10-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "任务到达时段数 / h",
+    "en": "Task arrival horizon / h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C03-P01-S01",
+    "source_locator": "T10-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "服务时段编号",
+    "en": "Service period index",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C04-P01-S01",
+    "source_locator": "T10-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0358⟧ /（GB/h）",
+    "en": "⟦M0358⟧ /（GB/h）",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C05-P01-S01",
+    "source_locator": "T10-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0359⟧ / km",
+    "en": "⟦M0359⟧ / km",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C06-P01-S01",
+    "source_locator": "T10-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0360⟧",
+    "en": "⟦M0360⟧",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R01C07-P01-S01",
+    "source_locator": "T10-R01C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0361⟧",
+    "en": "⟦M0361⟧",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C01-P01-S01",
+    "source_locator": "T10-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "1",
+    "en": "1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C02-P01-S01",
+    "source_locator": "T10-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "24",
+    "en": "24",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C03-P01-S01",
+    "source_locator": "T10-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "14",
+    "en": "14",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C04-P01-S01",
+    "source_locator": "T10-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "50",
+    "en": "50",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C05-P01-S01",
+    "source_locator": "T10-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "150",
+    "en": "150",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C06-P01-S01",
+    "source_locator": "T10-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "100",
+    "en": "100",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T10-R02C07-P01-S01",
+    "source_locator": "T10-R02C07-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.10",
+    "en": "0.10",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0267-S01",
+    "source_locator": "P0267",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "caption",
+    "zh_original": "表11 数据中心成本与风险参数",
+    "en": "Data center cost and risk parameters",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C01-P01-S01",
+    "source_locator": "T11-R01C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "数据中心",
+    "en": "Data center",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C02-P01-S01",
+    "source_locator": "T11-R01C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0362⟧、⟦M0363⟧ /（元/MWh）",
+    "en": "⟦M0362⟧, ⟦M0363⟧ /(CNY/MWh)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C03-P01-S01",
+    "source_locator": "T11-R01C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0364⟧ /（元/等效任务）",
+    "en": "⟦M0364⟧ /(CNY/equivalent task)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C04-P01-S01",
+    "source_locator": "T11-R01C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0365⟧ /〔元/(等效任务·逾期小时)〕",
+    "en": "⟦M0365⟧ /[CNY/(equivalent task·overdue hour)]",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C05-P01-S01",
+    "source_locator": "T11-R01C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "风险系数增长参数",
+    "en": "Risk coefficient growth parameter",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R01C06-P01-S01",
+    "source_locator": "T11-R01C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "⟦M0366⟧",
+    "en": "⟦M0366⟧",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C01-P01-S01",
+    "source_locator": "T11-R02C01-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "迁出侧、迁入侧",
+    "en": "Task-exporting and task-importing sides",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C02-P01-S01",
+    "source_locator": "T11-R02C02-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "400",
+    "en": "400",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C03-P01-S01",
+    "source_locator": "T11-R02C03-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "5",
+    "en": "5",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C04-P01-S01",
+    "source_locator": "T11-R02C04-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "20",
+    "en": "20",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C05-P01-S01",
+    "source_locator": "T11-R02C05-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.5",
+    "en": "0.5",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T11-R02C06-P01-S01",
+    "source_locator": "T11-R02C06-P01",
+    "chapter": "5",
+    "section": "系统与参数设置",
+    "role": "table_cell",
+    "zh_original": "0.9",
+    "en": "0.9",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0269-S01",
+    "source_locator": "P0269",
+    "chapter": "5",
+    "section": "虚拟备用服务效果分析",
+    "role": "heading",
+    "zh_original": "虚拟备用服务效果分析",
+    "en": "Analysis of the Effects of Virtual Reserve Services",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0270-S01",
+    "source_locator": "P0270",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "heading",
+    "zh_original": "出清结果",
+    "en": "Clearing Results",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0271-S01",
+    "source_locator": "P0271",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "对方案1和方案2分别进行电能量与备用联合出清，成本汇总见表12和图4，电能量与备用出清结果分别见图5和图6，Benders分解算法的收敛过程见图7。",
+    "en": "Joint energy and reserve clearing is performed separately for Schemes 1 and 2, with costs summarized in Table 12 and Figure 4, energy and reserve clearing results shown in Figures 5 and 6, respectively, and the convergence of the Benders decomposition algorithm shown in Figure 7.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0272-S01",
+    "source_locator": "P0272",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "对比方案 S1 和方案 S2，全系统联合调度成本由 140,608.62 元降至 133,549.60 元，减少 7,059.02 元，降幅约为 5.02%。",
+    "en": "Comparing Schemes S1 and S2, the total system joint clearing cost decreases from CNY 140,608.62 to CNY 133,549.60, a reduction of CNY 7,059.02, or approximately 5.02%.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0272-S02",
+    "source_locator": "P0272",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "其中，电能量成本减少约 5,500.75 元，备用成本减少约 1,558.27 元，两部分共同促成了全系统出清成本下降。",
+    "en": "Of this reduction, energy cost decreases by approximately CNY 5,500.75 and reserve offer cost by approximately CNY 1,558.27, jointly contributing to the reduction in total system clearing cost.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0273-S01",
+    "source_locator": "P0273",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "从电能量成本看，区域 1 的电能量成本由 6,309.39 元增至 7,941.20 元，增加 1,631.81 元；区域 2 则由 90,957.56 元降至 83,825.00 元，减少 7,132.56 元。",
+    "en": "In terms of energy cost, the cost in region 1 increases from CNY 6,309.39 to CNY 7,941.20, an increase of CNY 1,631.81, while that in region 2 decreases from CNY 90,957.56 to CNY 83,825.00, a reduction of CNY 7,132.56.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0273-S02",
+    "source_locator": "P0273",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "对比图5(b)和图5(d)，区域 1 的 G3 出力由 49.08 MW增至 67.87 MW，G8 出力由 4.72 MW降至 0；区域 2 的 G9 出力由 114.07 MW降至 100.00 MW，G6 出力保持 125.00 MW不变。",
+    "en": "Comparing Figures 5(b) and 5(d), G3 output in region 1 increases from 49.08 MW to 67.87 MW and G8 output decreases from 4.72 MW to 0, while G9 output in region 2 decreases from 114.07 MW to 100.00 MW and G6 output remains unchanged at 125.00 MW.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0273-S03",
+    "source_locator": "P0273",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "两方案中 G3 的中标电能量报价为 117 元/(MW·h)，低于 G8 的 120 元/(MW·h) 和 G9 已中标档位的报价。",
+    "en": "In both schemes, the awarded energy offer price of G3 is CNY 117/(MW·h), below the CNY 120/(MW·h) offer price of G8 and the offer prices of the awarded blocks of G9.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0273-S04",
+    "source_locator": "P0273",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "因此，G3 出力增加、G8 和 G9 出力减少，使区域 1 的电能量成本有所增加，同时使区域 2 的成本降幅更大，最终全系统电能量成本下降。",
+    "en": "Thus, the increase in G3 output and the decreases in G8 and G9 output raise energy cost in region 1 but produce a greater cost reduction in region 2, ultimately reducing total system energy cost.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0274-S01",
+    "source_locator": "P0274",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "从备用成本看，区域 1 的备用成本由 22,087.11 元降至 20,074.00 元，减少 2,013.11 元；区域 2 则由 21,254.56 元增至 21,709.40 元，增加 454.84 元。",
+    "en": "In terms of reserve offer cost, the cost in region 1 decreases from CNY 22,087.11 to CNY 20,074.00, a reduction of CNY 2,013.11, while that in region 2 increases from CNY 21,254.56 to CNY 21,709.40, an increase of CNY 454.84.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0274-S02",
+    "source_locator": "P0274",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "对比图6(b)和图6(f)，区域 1 成本下降主要是因为方案 S2 中 G2 不再提供普通正备用，其原有 30 MW正备用成本为 5,400.00 元；与此同时，G8 的正备用中标量由 20 MW增至 30 MW，成本增加 2,840.00 元，G3 的负备用成本增加约 546.89 元。",
+    "en": "Comparing Figures 6(b) and 6(f), the cost reduction in region 1 is mainly attributable to G2 no longer providing conventional upward reserve in Scheme S2, for which its original 30 MW of upward reserve cost CNY 5,400.00; meanwhile, the awarded upward reserve capacity of G8 increases from 20 MW to 30 MW, increasing cost by CNY 2,840.00, and the downward reserve offer cost of G3 increases by approximately CNY 546.89.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0274-S03",
+    "source_locator": "P0274",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "prose",
+    "zh_original": "上述变化相互抵消后，区域 1 备用成本下降。",
+    "en": "After these changes offset one another, reserve offer cost in region 1 decreases.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0275-S01",
+    "source_locator": "P0275",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "caption",
+    "zh_original": "表12 方案1和2的出清结果",
+    "en": "Clearing results of Schemes 1 and 2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C01-P01-S01",
+    "source_locator": "T12-R01C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "方案",
+    "en": "Scheme",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C02-P01-S01",
+    "source_locator": "T12-R01C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 1 出清成本",
+    "en": "Region 1 joint clearing cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C03-P01-S01",
+    "source_locator": "T12-R01C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 2 出清成本",
+    "en": "Region 2 joint clearing cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C04-P01-S01",
+    "source_locator": "T12-R01C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "出清成本合计",
+    "en": "Total joint clearing cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C05-P01-S01",
+    "source_locator": "T12-R01C05-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 1 电能量成本",
+    "en": "Region 1 energy cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C06-P01-S01",
+    "source_locator": "T12-R01C06-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 2 电能量成本",
+    "en": "Region 2 energy cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R01C07-P01-S01",
+    "source_locator": "T12-R01C07-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "电能量成本合计",
+    "en": "Total energy cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C01-P01-S01",
+    "source_locator": "T12-R02C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "S1",
+    "en": "S1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C02-P01-S01",
+    "source_locator": "T12-R02C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "28,396.50",
+    "en": "28,396.50",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C03-P01-S01",
+    "source_locator": "T12-R02C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "112,212.12",
+    "en": "112,212.12",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C04-P01-S01",
+    "source_locator": "T12-R02C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "140,608.62",
+    "en": "140,608.62",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C05-P01-S01",
+    "source_locator": "T12-R02C05-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "6,309.39",
+    "en": "6,309.39",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C06-P01-S01",
+    "source_locator": "T12-R02C06-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "90,957.56",
+    "en": "90,957.56",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R02C07-P01-S01",
+    "source_locator": "T12-R02C07-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "97,266.94",
+    "en": "97,266.94",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C01-P01-S01",
+    "source_locator": "T12-R03C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "S2",
+    "en": "S2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C02-P01-S01",
+    "source_locator": "T12-R03C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "28,015.20",
+    "en": "28,015.20",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C03-P01-S01",
+    "source_locator": "T12-R03C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "105,534.40",
+    "en": "105,534.40",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C04-P01-S01",
+    "source_locator": "T12-R03C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "133,549.60",
+    "en": "133,549.60",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C05-P01-S01",
+    "source_locator": "T12-R03C05-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "7,941.20",
+    "en": "7,941.20",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C06-P01-S01",
+    "source_locator": "T12-R03C06-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "83,825.00",
+    "en": "83,825.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R03C07-P01-S01",
+    "source_locator": "T12-R03C07-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "91,766.20",
+    "en": "91,766.20",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C01-P01-S01",
+    "source_locator": "T12-R04C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "差值（S2 − S1）",
+    "en": "Difference (S2 − S1)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C02-P01-S01",
+    "source_locator": "T12-R04C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−381.30",
+    "en": "−381.30",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C03-P01-S01",
+    "source_locator": "T12-R04C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−6,677.72",
+    "en": "−6,677.72",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C04-P01-S01",
+    "source_locator": "T12-R04C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−7,059.02",
+    "en": "−7,059.02",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C05-P01-S01",
+    "source_locator": "T12-R04C05-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "+1,631.81",
+    "en": "+1,631.81",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C06-P01-S01",
+    "source_locator": "T12-R04C06-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−7,132.56",
+    "en": "−7,132.56",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R04C07-P01-S01",
+    "source_locator": "T12-R04C07-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−5,500.74",
+    "en": "−5,500.74",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R05C01-P01-S01",
+    "source_locator": "T12-R05C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "方案",
+    "en": "Scheme",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R05C02-P01-S01",
+    "source_locator": "T12-R05C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 1 备用成本",
+    "en": "Region 1 reserve offer cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R05C03-P01-S01",
+    "source_locator": "T12-R05C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "区域 2 备用成本",
+    "en": "Region 2 reserve offer cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R05C04-P01-S01",
+    "source_locator": "T12-R05C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "备用成本合计",
+    "en": "Total reserve offer cost",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R06C01-P01-S01",
+    "source_locator": "T12-R06C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "S1",
+    "en": "S1",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R06C02-P01-S01",
+    "source_locator": "T12-R06C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "22,087.11",
+    "en": "22,087.11",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R06C03-P01-S01",
+    "source_locator": "T12-R06C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "21,254.56",
+    "en": "21,254.56",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R06C04-P01-S01",
+    "source_locator": "T12-R06C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "43,341.67",
+    "en": "43,341.67",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R07C01-P01-S01",
+    "source_locator": "T12-R07C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "S2",
+    "en": "S2",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R07C02-P01-S01",
+    "source_locator": "T12-R07C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "20,074.00",
+    "en": "20,074.00",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R07C03-P01-S01",
+    "source_locator": "T12-R07C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "21,709.40",
+    "en": "21,709.40",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R07C04-P01-S01",
+    "source_locator": "T12-R07C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "41,783.40",
+    "en": "41,783.40",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R08C01-P01-S01",
+    "source_locator": "T12-R08C01-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "差值（S2 − S1）",
+    "en": "Difference (S2 − S1)",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R08C02-P01-S01",
+    "source_locator": "T12-R08C02-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−2,013.11",
+    "en": "−2,013.11",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R08C03-P01-S01",
+    "source_locator": "T12-R08C03-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "+454.84",
+    "en": "+454.84",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "T12-R08C04-P01-S01",
+    "source_locator": "T12-R08C04-P01",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "table_cell",
+    "zh_original": "−1,558.27",
+    "en": "−1,558.27",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0279-S01",
+    "source_locator": "P0279",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "caption",
+    "zh_original": "图4 区域与全系统联合调度成本",
+    "en": "Regional and total system joint clearing costs",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0281-S01",
+    "source_locator": "P0281",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "caption",
+    "zh_original": "图5 电能量出清结果",
+    "en": "Energy clearing results",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0283-S01",
+    "source_locator": "P0283",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "caption",
+    "zh_original": "图6 备用出清结果",
+    "en": "Reserve clearing results",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0285-S01",
+    "source_locator": "P0285",
+    "chapter": "5",
+    "section": "出清结果",
+    "role": "caption",
+    "zh_original": "图7 两方案Benders收敛",
+    "en": "Benders convergence for the two schemes",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0286-S01",
+    "source_locator": "P0286",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "heading",
+    "zh_original": "阻塞缓解效果",
+    "en": "Congestion Relief",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0287-S01",
+    "source_locator": "P0287",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "鲁棒优化要求调度方案在风电偏差允许区间内满足约束；为展示不同偏差下的潮流，将两个区域的风电偏差分别取负偏差下限、零和正偏差上限，组合得到九种代表场景，其中包含区间端点及零偏差情形。",
+    "en": "Robust optimization requires the dispatch solution to satisfy constraints throughout the admissible wind power deviation intervals; to illustrate power flows under different deviations, the wind power deviations in the two regions are each set to the lower negative bound, zero, and the upper positive bound, producing nine representative combinations that include interval endpoints and zero-deviation cases.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0288-S01",
+    "source_locator": "P0288",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "观察图8，方案 S1 在九个风电偏差场景中有联络线达到传输限额，而方案 S2 的每个场景中三条联络线均保留裕度。",
+    "en": "Figure 8 shows that tie lines reach their transmission limits in some of the nine wind power deviation scenarios under Scheme S1, whereas all three tie lines retain margins in every scenario under Scheme S2.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0288-S02",
+    "source_locator": "P0288",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "由图8(d) 可知，在九个风电偏差场景中，方案 S2 的基准电能量输送功率占比较高，在区域 2 风电负偏差较大时对跨区备用响应的依赖较低。",
+    "en": "Figure 8(d) shows that, across the nine wind power deviation scenarios, Scheme S2 has a higher share of baseline energy transfer power and depends less on cross-regional reserve response when region 2 experiences a large negative wind power deviation.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0289-S01",
+    "source_locator": "P0289",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "由图9 可知，区域 1 风电正偏差达到上限，区域 2 风电负偏差达到下限场景下，方案 S1 的线路 7–9 和 4–9 达到传输上限，方案 S2 则均未达到限额；断面基准输送电能量功率由 6.61 MW 增至 20.68 MW。",
+    "en": "Figure 9 shows that, in the scenario where the wind power deviation in region 1 reaches its upper positive bound and that in region 2 reaches its lower negative bound, lines 7–9 and 4–9 reach their transmission limits under Scheme S1, whereas neither reaches its limit under Scheme S2; baseline energy transfer power across the interface increases from 6.61 MW to 20.68 MW.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0289-S02",
+    "source_locator": "P0289",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "区域 2 的虚拟备用 V10 在本地提供支撑，有助于减少对跨区备用的依赖。",
+    "en": "Virtual reserve V10 in region 2 provides local support, helping reduce dependence on cross-regional reserve.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0290-S01",
+    "source_locator": "P0290",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "prose",
+    "zh_original": "由图10 可知，方案 S1 中联络线相关节点的电能量价格不同，存在节点间价差；方案 S2 中各节点电价均约为 117.00 元/(MW·h)，节点间价差消失，联络线不存在阻塞。",
+    "en": "Figure 10 shows that the energy prices at tie-line buses differ under Scheme S1, creating price differences between buses; under Scheme S2, the price at every bus is approximately CNY 117.00/(MW·h), the price differences disappear, and the tie lines are uncongested.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0292-S01",
+    "source_locator": "P0292",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "caption",
+    "zh_original": "图8 联络线潮流",
+    "en": "Tie-line power flows",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0294-S01",
+    "source_locator": "P0294",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "caption",
+    "zh_original": "图9 场景max/min区域联络线与断面潮流分解",
+    "en": "Regional tie-line and interface power flow decomposition in the max/min scenario",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0296-S01",
+    "source_locator": "P0296",
+    "chapter": "5",
+    "section": "阻塞缓解效果",
+    "role": "caption",
+    "zh_original": "图10 联络线相关节点电能量价格",
+    "en": "Energy prices at tie-line buses",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0297-S01",
+    "source_locator": "P0297",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "heading",
+    "zh_original": "数据中心收益分析",
+    "en": "Analysis of Data Center Revenues",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0298-S01",
+    "source_locator": "P0298",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "prose",
+    "zh_original": "观察图11，方案 S2 的数据中心净利润为 438.27 元，较 S1 的 231.00 元增加 207.27 元，增幅约 89.7%。",
+    "en": "Figure 11 shows that data center net profit under Scheme S2 is CNY 438.27, an increase of CNY 207.27, or approximately 89.7%, over the CNY 231.00 under S1.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0298-S02",
+    "source_locator": "P0298",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "prose",
+    "zh_original": "S2 中 V10 参与备用出清，结合更高的正备用结算价格，形成了更高的分成收入和利润。",
+    "en": "V10 participates in reserve clearing under S2, and the higher upward reserve settlement price contributes to higher allocated revenue and profit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0300-S01",
+    "source_locator": "P0300",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "caption",
+    "zh_original": "图11 数据中心收入、成本与利润对比",
+    "en": "Comparison of data center revenue, cost, and profit",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0301-S01",
+    "source_locator": "P0301",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "prose",
+    "zh_original": "综合上述结果，在本文给定报价及运行条件下，引入虚拟备用后，按申报报价计算的电能量与备用联合出清成本降低约 5.02%，备用成本降低约 3.60%，所考察场景下的跨区域阻塞得到缓解，表明所提设计能够改善该算例中的跨区域资源配置和出清经济性。",
+    "en": "Taken together, under the offer and operating conditions specified in this paper, introducing virtual reserve reduces the joint energy and reserve clearing cost calculated from submitted offers by approximately 5.02% and reserve offer cost by approximately 3.60%, while relieving cross-regional congestion in the scenarios examined, indicating that the proposed design can improve cross-regional resource allocation and clearing cost performance in this case study.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0301-S02",
+    "source_locator": "P0301",
+    "chapter": "5",
+    "section": "数据中心收益分析",
+    "role": "prose",
+    "zh_original": "数据中心利润的增加则体现了其参与虚拟备用服务的经济激励。",
+    "en": "The increase in data center profit reflects the economic incentive to participate in virtual reserve services.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0302-S01",
+    "source_locator": "P0302",
+    "chapter": "5",
+    "section": "敏感性分析",
+    "role": "heading",
+    "zh_original": "敏感性分析",
+    "en": "Sensitivity Analysis",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0303-S01",
+    "source_locator": "P0303",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "heading",
+    "zh_original": "传输带宽",
+    "en": "Transmission Bandwidth",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0304-S01",
+    "source_locator": "P0304",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "本节观察传输带宽影响联合体的最大可调容量进而影响联合出清成本和数据中心净收益。",
+    "en": "This section examines how transmission bandwidth affects the maximum adjustable capacity of the consortium and, in turn, joint clearing cost and data center net profit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0304-S02",
+    "source_locator": "P0304",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "为避免报量档位上限掩盖带宽增加的作用，本节同时调整带宽与报量上限，分析其对可调容量、系统出清成本和数据中心净收益的影响。",
+    "en": "To prevent the capacity offer block limit from masking the effect of increased bandwidth, bandwidth and the offered capacity limit are adjusted simultaneously to analyze their effects on adjustable capacity, joint clearing cost, and data center net profit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0306-S01",
+    "source_locator": "P0306",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "caption",
+    "zh_original": "图12 系统成本对带宽和档位上限的敏感性",
+    "en": "Sensitivity of joint clearing cost to bandwidth and the capacity block limit",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0308-S01",
+    "source_locator": "P0308",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "caption",
+    "zh_original": "图13 数据中心利润对带宽和档位上限的敏感性",
+    "en": "Sensitivity of data center profit to bandwidth and the capacity block limit",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0310-S01",
+    "source_locator": "P0310",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "由图12 和图13 可知，带宽放宽及报量上限提高总体上有利于降低全系统出清成本、提高数据中心净收益。",
+    "en": "Figures 12 and 13 show that relaxing bandwidth and increasing the offered capacity limit generally help reduce total system clearing cost and increase data center net profit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0310-S02",
+    "source_locator": "P0310",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "在容量上限为 40 MW 时，带宽由 3000 GB/h 增至 4000 GB/h，虚拟备用中标量由 30 MW 增至 40 MW，全系统出清成本由 127,603.60 元降至 126,257.71 元。",
+    "en": "With a capacity limit of 40 MW, increasing bandwidth from 3000 GB/h to 4000 GB/h raises the awarded virtual reserve capacity from 30 MW to 40 MW and reduces total system clearing cost from CNY 127,603.60 to CNY 126,257.71.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0310-S03",
+    "source_locator": "P0310",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "此后继续增加带宽，受 40 MW 配套容量上限约束，系统成本保持不变。",
+    "en": "Further bandwidth increases leave system cost unchanged because of the 40 MW supporting capacity limit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0312-S01",
+    "source_locator": "P0312",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "caption",
+    "zh_original": "图14 报量及配套上限均为40 MW、带宽分别为3000和4000 GB/h的量价出清对比",
+    "en": "Capacity-price clearing comparison with both offered and supporting capacity limits of 40 MW and bandwidths of 3000 and 4000 GB/h",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0313-S01",
+    "source_locator": "P0313",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "但数据中心净收益并非始终随容量增加而上升。",
+    "en": "However, data center net profit does not always increase with capacity.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0313-S02",
+    "source_locator": "P0313",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "带宽由 3000 GB/h 增至 4000 GB/h 时，净收益由 388.91 元降至 359.04 元。",
+    "en": "Increasing bandwidth from 3000 GB/h to 4000 GB/h reduces net profit from CNY 388.91 to CNY 359.04.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0313-S03",
+    "source_locator": "P0313",
+    "chapter": "5",
+    "section": "传输带宽",
+    "role": "prose",
+    "zh_original": "结合图14，正备用出清价由 362.23 元/(MW·h) 降至 325.16 元/(MW·h)；虽然数据中心分成收入增加，但报价成本增幅更大，导致净收益下降。",
+    "en": "As shown in Figure 14, the upward reserve clearing price decreases from CNY 362.23/(MW·h) to CNY 325.16/(MW·h); although the revenue allocated to data centers increases, their offer cost increases more, leading to lower net profit.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0314-S01",
+    "source_locator": "P0314",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "heading",
+    "zh_original": "任务到达",
+    "en": "Task Arrivals",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0316-S01",
+    "source_locator": "P0316",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "caption",
+    "zh_original": "图15 任务到达对调节容量和利润的敏感性分析",
+    "en": "Sensitivity of adjustable capacity and profit to task arrivals",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0318-S01",
+    "source_locator": "P0318",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "caption",
+    "zh_original": "图16 可调容量与中标容量、总利润和被拒绝的任务敏感性分析",
+    "en": "Sensitivity analysis of adjustable capacity, awarded capacity, total profit, and rejected tasks",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0319-S01",
+    "source_locator": "P0319",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "如图15 和图16 所示，两侧任务到达通过不同机制影响虚拟备用能力。",
+    "en": "As shown in Figures 15 and 16, task arrivals on the two sides affect virtual reserve capability through different mechanisms.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0319-S02",
+    "source_locator": "P0319",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "任务迁出侧任务量决定可迁出规模：在原约束下，任务迁出侧倍率由 0.25 增至 0.45 时，可申报容量由 27.87 MW 增至 50 MW；继续增加倍率时，容量受带宽、配套机组、报量及节点上限共同限制而保持不变。",
+    "en": "The task quantity on the task-exporting side determines the quantity available for export: under the original constraints, increasing its arrival multiplier from 0.25 to 0.45 raises the offerable capacity from 27.87 MW to 50 MW; further increases leave capacity unchanged because bandwidth, supporting generating units, offered capacity limits, and nodal limits jointly constrain it.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0319-S03",
+    "source_locator": "P0319",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "放宽这些限制后，任务迁出侧倍率为 1 时的资任务迁出侧潜力增至 111.49 MW。",
+    "en": "After these limits are relaxed, the migratable load potential on the task-exporting side increases to 111.49 MW at a task-exporting-side arrival multiplier of 1.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0320-S01",
+    "source_locator": "P0320",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "图15(a)、(b) 中，任务迁入侧到达倍率增大时容量保持不变，是因为模型通过任务排队和降低本地任务接收比例，为迁入任务腾出处理能力，任务迁入侧截止约束在所测范围内未成为容量瓶颈。",
+    "en": "In Figures 15(a) and (b), capacity remains unchanged as the task-importing-side arrival multiplier increases because the model makes processing capacity available for imported tasks through task queuing and a lower acceptance ratio for local tasks, while the task-importing-side deadline constraint does not become a capacity bottleneck over the tested range.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0320-S02",
+    "source_locator": "P0320",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "固定任务迁出侧倍率为 1，任务迁入侧倍率由 0.75 增至 1 时，可申报容量仍为 50 MW，但全容量调用时本地任务接收比例由 100% 降至 92.57%，相对于无迁移基线新增拒绝约 6377 个等效任务，机会成本增加至 318.83 元；同期数据中心净利润由 58.34 元增至 353.55 元，这一变化还受到收益分成机制影响。",
+    "en": "With the task-exporting-side arrival multiplier fixed at 1, increasing the task-importing-side arrival multiplier from 0.75 to 1 leaves the offerable capacity at 50 MW, but reduces the local task acceptance ratio under full-capacity activation from 100% to 92.57%, causing approximately 6377 additional equivalent tasks to be rejected relative to the no-migration baseline and increasing opportunity cost to CNY 318.83; data center net profit increases from CNY 58.34 to CNY 353.55 over the same range, a change also affected by the revenue allocation mechanism.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0320-S03",
+    "source_locator": "P0320",
+    "chapter": "5",
+    "section": "任务到达",
+    "role": "prose",
+    "zh_original": "可见，容量保持不变并不意味着任务迁入侧无需承担额外代价。",
+    "en": "Thus, unchanged capacity does not mean that the task-importing side incurs no additional cost.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0321-S01",
+    "source_locator": "P0321",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "heading",
+    "zh_original": "备用需求",
+    "en": "Reserve Requirements",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0323-S01",
+    "source_locator": "P0323",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "caption",
+    "zh_original": "图17 不同正备用需求下方案 2 的联合出清成本",
+    "en": "Joint clearing cost of Scheme 2 under different upward reserve requirements",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0325-S01",
+    "source_locator": "P0325",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "caption",
+    "zh_original": "图18 不同正备用需求下区域 2 的备用价格与数据中心净利润",
+    "en": "Reserve prices in region 2 and data center net profit under different upward reserve requirements",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0326-S01",
+    "source_locator": "P0326",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "prose",
+    "zh_original": "如图 17 和图 18 所示，随着全系统正备用需求由 20 MW 增至 180 MW，方案 2 的联合出清成本由 95,009.93 元增至 139,618.15 元，区域 2 正备用边际价格由 155.00 元/(MW·h) 升至 431.00 元/(MW·h)。",
+    "en": "As shown in Figures 17 and 18, increasing total system upward reserve requirements from 20 MW to 180 MW raises the joint clearing cost of Scheme 2 from CNY 95,009.93 to CNY 139,618.15 and the marginal upward reserve price in region 2 from CNY 155.00/(MW·h) to CNY 431.00/(MW·h).",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0326-S02",
+    "source_locator": "P0326",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "prose",
+    "zh_original": "当需求为 20～50 MW 时，虚拟备用未中标，数据中心净利润为 0；需求增至 60 MW 时，虚拟备用首次中标 10 MW，净利润为 10.66 元。",
+    "en": "At requirements of 20–50 MW, virtual reserve is not awarded capacity and data center net profit is 0; when requirements increase to 60 MW, virtual reserve is awarded capacity for the first time, at 10 MW, yielding net profit of CNY 10.66.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0326-S03",
+    "source_locator": "P0326",
+    "chapter": "5",
+    "section": "备用需求",
+    "role": "prose",
+    "zh_original": "需求为 130 MW 和 140 MW 时，方案 2 的净利润分别为 226.43 元和 311.58 元，后者超过方案 1 需求响应利润 231.00 元；需求增至 180 MW 时，净利润达到 531.73 元。",
+    "en": "At requirements of 130 MW and 140 MW, net profit under Scheme 2 is CNY 226.43 and CNY 311.58, respectively, with the latter exceeding the Scheme 1 demand response profit of CNY 231.00; when requirements increase to 180 MW, net profit reaches CNY 531.73.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0327-S01",
+    "source_locator": "P0327",
+    "chapter": "5",
+    "section": "机组可用性",
+    "role": "heading",
+    "zh_original": "机组可用性",
+    "en": "Generating Unit Availability",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0329-S01",
+    "source_locator": "P0329",
+    "chapter": "5",
+    "section": "机组可用性",
+    "role": "caption",
+    "zh_original": "图19 机组退出的联合出清成本和数据中心收益",
+    "en": "Joint clearing cost and data center revenue under generating unit withdrawal",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0330-S01",
+    "source_locator": "P0330",
+    "chapter": "5",
+    "section": "机组可用性",
+    "role": "prose",
+    "zh_original": "如图 19 所示，方案 2 基准联合出清成本为 213,651.28 元，G3、G1 和 G8 分别退出后，成本增至 225,114.08、217,261.08 和 214,148.92 元；其中 G3 退出影响最大，因为其原有的 200 MW 电能量及 正、负备用各20.8 MW 需要由其他机组替代。",
+    "en": "As shown in Figure 19, the baseline joint clearing cost of Scheme 2 is CNY 213,651.28, increasing to CNY 225,114.08, CNY 217,261.08, and CNY 214,148.92 when G3, G1, and G8 withdraw, respectively; G3 withdrawal has the greatest impact because its original 200 MW of energy output and 20.8 MW each of upward and downward reserve must be replaced by other units.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0330-S02",
+    "source_locator": "P0330",
+    "chapter": "5",
+    "section": "机组可用性",
+    "role": "prose",
+    "zh_original": "各工况下虚拟备用中标量均为 30 MW、区域 2 正备用价格均为 320 元/(MW·h)，因此数据中心净收益保持在 301.20 元。",
+    "en": "In every operating case, the awarded virtual reserve capacity is 30 MW and the upward reserve price in region 2 is CNY 320/(MW·h), so data center net profit remains at CNY 301.20.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0330-S03",
+    "source_locator": "P0330",
+    "chapter": "5",
+    "section": "机组可用性",
+    "role": "prose",
+    "zh_original": "仿真结果表明，区域2机组退出后，系统无法同时满足负荷与备用需求，模型无可行解，故不再详细展示。",
+    "en": "The simulation results show that, after generating units in region 2 withdraw, the system cannot meet load and reserve requirements simultaneously and the model is infeasible; therefore, these results are not presented in detail.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0331-S01",
+    "source_locator": "P0331",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "heading",
+    "zh_original": "虚拟备用报价与利润空间",
+    "en": "Virtual Reserve Offers and Profit Potential",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0332-S01",
+    "source_locator": "P0332",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "为分析联合体报价对虚拟备用中标及数据中心收益的影响，在固定任务样本、可申报容量和配套机组报价的条件下，分别调整数据中心报价倍率和联合体利润项倍率。",
+    "en": "To analyze the effects of consortium offers on awarded virtual reserve capacity and data center revenue, the data center offer multiplier and the consortium profit-term multiplier are varied separately while task samples, offerable capacity, and supporting generating unit offers are held fixed.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0334-S01",
+    "source_locator": "P0334",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "caption",
+    "zh_original": "图20 数据中心报价与联合体利润项对数据中心净利润的影响",
+    "en": "Effects of data center offers and the consortium profit term on data center net profit",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0336-S01",
+    "source_locator": "P0336",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "caption",
+    "zh_original": "图21 典型报价情景下数据中心的收入、报价成本与净利润",
+    "en": "Data center revenue, offer cost, and net profit under typical offer scenarios",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0337-S01",
+    "source_locator": "P0337",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "如图20 所示，随着数据中心报价倍率增加，净利润总体呈现先升后降的趋势；随着联合体利润项倍率增加，净利润在较低倍率下变化较小，倍率较高时总体下降。",
+    "en": "As shown in Figure 20, net profit generally first rises and then falls as the data center offer multiplier increases; as the consortium profit-term multiplier increases, net profit changes little at low multipliers and generally decreases at higher multipliers.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0337-S02",
+    "source_locator": "P0337",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "图中展示的已测情景下，净利润为 −191.65～1,662.59 元；相对于基准利润 438.27 元，最大利润改善为 1,224.32 元。",
+    "en": "Across the tested scenarios shown in the figure, net profit ranges from CNY −191.65 to CNY 1,662.59, with a maximum improvement of CNY 1,224.32 relative to the baseline profit of CNY 438.27.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0337-S03",
+    "source_locator": "P0337",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "该结果表明，提高联合报价并不一定持续增加数据中心收益。",
+    "en": "This result indicates that increasing joint bidding prices does not necessarily lead to a sustained increase in data center revenue.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0338-S01",
+    "source_locator": "P0338",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "caption",
+    "zh_original": "图22 三种典型场景的量价曲线和出清效果",
+    "en": "Capacity-price curves and clearing outcomes under three typical scenarios",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0339-S01",
+    "source_locator": "P0339",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "结合图21 和图22，保持利润项为 1 倍时，数据中心报价由 1 倍增至 7 倍，虚拟备用中标量均为 30 MW，净利润由 438.27 元增至 1,419.90 元；继续增至 12 倍时，虽然中标量仍为 30 MW，但报价成本增幅超过分成收入增幅，净利润降至 1,098.60 元。",
+    "en": "Figures 21 and 22 show that, with the profit term held at 1 times its baseline value, increasing the data center offer multiplier from 1 to 7 leaves awarded virtual reserve capacity at 30 MW and increases net profit from CNY 438.27 to CNY 1,419.90; increasing it further to 12 still leaves awarded capacity at 30 MW, but the increase in offer cost exceeds the increase in allocated revenue, reducing net profit to CNY 1,098.60.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0339-S02",
+    "source_locator": "P0339",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "保持数据中心报价为 1 倍时，利润项由 1 倍增至 8 倍，净利润保持 438.27 元；增至 11 倍时，虚拟备用中标量降至 26 MW，净利润降至 415.76 元。",
+    "en": "With the data center offer multiplier held at 1, increasing the profit-term multiplier from 1 to 8 leaves net profit at CNY 438.27; increasing it to 11 reduces awarded virtual reserve capacity to 26 MW and net profit to CNY 415.76.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0339-S03",
+    "source_locator": "P0339",
+    "chapter": "5",
+    "section": "虚拟备用报价与利润空间",
+    "role": "prose",
+    "zh_original": "因此，联合体需要在报价收益与中标能力之间进行权衡。",
+    "en": "Therefore, the consortium must balance offer revenues against its ability to obtain awarded capacity.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0340-S01",
+    "source_locator": "P0340",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "heading",
+    "zh_original": "6 结论",
+    "en": "Conclusions",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0341-S01",
+    "source_locator": "P0341",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "本文针对高比例可再生能源电网中跨区域备用资源共享面临的挑战，提出了基于数据中心空间可转移负荷的虚拟备用服务设计方法。",
+    "en": "To address the challenges of cross-regional reserve resource sharing in power grids with high renewable energy penetration, this paper proposes a design method for virtual reserve services based on spatially transferable loads in data centers.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0341-S02",
+    "source_locator": "P0341",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "主要工作与创新点总结如下：",
+    "en": "The main work and contributions are summarized as follows:",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0342-S01",
+    "source_locator": "P0342",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "一、建立数据中心任务队列模型，地通过任务迁移量化了数据中心在不同区域间可作为备用容量的可迁移负荷，为虚拟备用服务提供了理论基础；",
+    "en": "First, a data center task queue model is established, and task migration is used to quantify migratable data center loads that can serve as reserve capacity across regions, providing a theoretical basis for virtual reserve services;",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0343-S01",
+    "source_locator": "P0343",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "二、创新性地提出了跨区域虚拟备用联合体（CRVRC）商业模式，将数据中心运营商与备用机组运营商整合为利益共同体。",
+    "en": "Second, a novel Cross-Regional Virtual Reserve Consortium (CRVRC) business model is proposed, integrating data center operators and reserve generating unit operators into a community of shared interests.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0343-S02",
+    "source_locator": "P0343",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "设计了虚拟备用服务品种的准入条件和防止主体滥用市场力的机制，设计了联合报量报价机制，确保联合体申报容量在技术上和经济上可行；",
+    "en": "Eligibility conditions for the virtual reserve service product and mechanisms to prevent participants from abusing market power are designed, along with a joint capacity and price offer submission mechanism that ensures the technical and economic feasibility of the capacity offered by the consortium;",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0344-S01",
+    "source_locator": "P0344",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "三、建立考虑可再生能源出力不确定性的跨区域电能量与备用鲁棒联合出清模型。",
+    "en": "Third, a robust joint clearing model for cross-regional energy and reserve is established, accounting for uncertainty in renewable energy output.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0344-S02",
+    "source_locator": "P0344",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "算例结果表明，在给定报价及运行条件下，所提方法使联合出清成本降低5.02%、备用报价成本降低3.60%、数据中心净利润提高89.73%，并缓解跨区域输电阻塞，改善资源配置和出清经济性。",
+    "en": "The case study results show that, under the specified offer and operating conditions, the proposed method reduces joint clearing cost by 5.02% and reserve offer cost by 3.60%, increases data center net profit by 89.73%, and relieves cross-regional transmission congestion, improving resource allocation and clearing cost performance.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0344-S03",
+    "source_locator": "P0344",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "进一步分析传输带宽、任务到达量、备用需求、机组可用性及报价参数对出清结果与参与收益的影响。",
+    "en": "The effects of transmission bandwidth, task arrivals, reserve requirements, generating unit availability, and offer parameters on clearing results and participation revenues are further analyzed.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0345-S01",
+    "source_locator": "P0345",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "本文研究依旧存在许多不足，未来将在以下多个方面进一步深入研究。",
+    "en": "This study still has several limitations, and future research will explore the following aspects in greater depth.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0346-S01",
+    "source_locator": "P0346",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "一、本文仿真设计未考虑多个联合体在报量报价时的博弈关系，尚未验证策略性报价条件下的资源配置效率与社会福利效果，后续需结合多主体博弈及市场力约束进一步分析考虑联合体间竞争及其策略性报价对市场出清价格和参与主体收益的影响。",
+    "en": "First, the simulation design does not consider game-theoretic interactions among multiple consortia during capacity and price offer submission and has not validated resource allocation efficiency or social welfare outcomes under strategic offers; future work should incorporate multi-participant games and market power constraints to further analyze inter-consortium competition and the effects of their strategic offers on market clearing prices and participant revenues.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0347-S01",
+    "source_locator": "P0347",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "二、本文未考虑单个联合体中可存在多个数据中心与多台配套火电机组的博弈研究，未考虑多个数据中心与多台机组之间的协作关系。",
+    "en": "Second, this paper does not study games involving multiple data centers and multiple supporting thermal generating units within a single consortium or consider cooperation among multiple data centers and generating units.",
+    "status": "translated_awaiting_user_review"
+  },
+  {
+    "id": "P0347-S02",
+    "source_locator": "P0347",
+    "chapter": "6",
+    "section": "6 结论",
+    "role": "prose",
+    "zh_original": "未来可考虑各成员的容量约束、成本差异及边际贡献，优化联合体内的容量匹配与收益分配机制。",
+    "en": "Future work could account for members’ capacity constraints, cost differences, and marginal contributions to optimize capacity matching and revenue allocation within the consortium.",
+    "status": "translated_awaiting_user_review"
+  }
+]

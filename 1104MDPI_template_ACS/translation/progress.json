@@ -1,8 +1,8 @@
 {
-  "phase": "awaiting_batch_04_review",
+  "phase": "awaiting_chapters_5_6_review",
   "gate_1": "approved_in_conversation",
   "gate_2": "approved_with_user_overrides",
-  "gate_3": "not_started",
+  "gate_3": "report_prepared_pending_user_review",
   "translation_started": true,
   "first_batch": {
     "chapters": [
@@ -38,7 +38,10 @@
     "batch_04_latex_warnings": 0,
     "batch_04_all_27_pages_visually_inspected": false,
     "batch_04_all_pages_portrait_rotation_zero": true,
-    "batch_04_revised_affected_pages_visually_inspected": true
+    "batch_04_revised_affected_pages_visually_inspected": true,
+    "batch_05_06_all_55_pages_visually_inspected": true,
+    "batch_05_06_latex_warnings": 0,
+    "portable_project_compilation": "passed_55_pages_text_matches"
   },
   "batches": [
     {
@@ -55,15 +58,15 @@
     },
     {
       "chapter": 4,
-      "status": "translated_verified_awaiting_user_review"
+      "status": "approved_by_user"
     },
     {
       "chapter": 5,
-      "status": "not_started"
+      "status": "translated_awaiting_user_review"
     },
     {
       "chapter": 6,
-      "status": "not_started"
+      "status": "translated_awaiting_user_review"
     }
   ],
   "frontmatter": {
@@ -100,7 +103,7 @@
   },
   "fourth_batch": {
     "chapter": 4,
-    "status": "awaiting_user_review",
+    "status": "approved_by_user",
     "aligned_units": 43,
     "prose_units": 39,
     "headings": 4,
@@ -110,9 +113,25 @@
     "body_figures": 0,
     "symbol_entries_cumulative": 146,
     "references_cumulative": 40,
-    "pdf": "manuscript_ch04_review.pdf",
+    "pdf": "translation/review/batch04_approved/manuscript.pdf",
     "cumulative_pdf_pages": 28,
     "review_report": "translation/review/第4章校核报告.md",
     "revision_report": "translation/review/第4章修订记录.md"
+  },
+  "combined_batch_05_06": {
+    "chapters": [
+      5,
+      6
+    ],
+    "status": "translated_awaiting_user_review",
+    "pdf": "manuscript_ch05_06_review.pdf",
+    "cumulative_pdf_pages": 55,
+    "aligned_units": 433,
+    "notes": "Sentence alignments, chapter review reports, source issues and reviewed PDF are available; chapters 5 and 6 await user review.",
+    "chapter_5_report": "translation/review/第5章校核报告.md",
+    "chapter_6_report": "translation/review/第6章校核报告.md",
+    "source_issues": "translation/review/第5-6章原稿疑点.md",
+    "full_review_report": "translation/review/全文校对报告_待审阅.md",
+    "portable_project": "Energies_English_Review_Project.zip"
   }
 }

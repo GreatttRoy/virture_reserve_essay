@@ -1,0 +1,11 @@
+{
+  "Task transfer bandwidth": "Task migration bandwidth",
+  "Source arrival multiplier": "Task-exporting side\\narrival multiplier",
+  "Target arrival multiplier": "Task-importing side\\narrival multiplier",
+  "System dispatch offer cost": "Joint clearing cost",
+  "System dispatch cost": "Joint clearing cost",
+  "System offer cost": "Joint clearing cost",
+  "Offer cost (CNY)": "Joint clearing cost (CNY)",
+  "Allocated income": "Allocated revenue",
+  "Gross income": "Gross revenue"
+}

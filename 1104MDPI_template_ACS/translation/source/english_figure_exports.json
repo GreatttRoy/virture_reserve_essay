@@ -1,0 +1,232 @@
+[
+  {
+    "path": "figures/figure_02.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_01.png",
+    "sha256": "b838817447abd1fc12f84589039e031afacf6c74d0e8756332d32457725d1997"
+  },
+  {
+    "path": "figures/figure_02.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_01.png",
+    "sha256": "350232edff732ff882136d6197d4e545b8ea6d4ed3af156e327e1f1cf3f3a8f4"
+  },
+  {
+    "path": "figures/figure_03.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_02.png",
+    "sha256": "17a5fda2d6d97c48c374b15fd7e70fde6ca9f7c3fdc4bb618b58530159d51b1d"
+  },
+  {
+    "path": "figures/figure_03.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_02.png",
+    "sha256": "0df0ea7f12d8739d26420988a2fd1620a5a9ee353d47612ec455ea9e4a059524"
+  },
+  {
+    "path": "figures/figure_04.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_03_cost.png",
+    "sha256": "426ee116749012ec35faf8ab122cb63f181e6bdc814546ae7ebe34aca52a2ae9"
+  },
+  {
+    "path": "figures/figure_04.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_03_cost.png",
+    "sha256": "9140d57d3ecd6159d782c7fd6d16a2b259066fa7310294d24267d63e5953abb2"
+  },
+  {
+    "path": "figures/figure_07.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_06_benders.png",
+    "sha256": "0f70f3576f89521e5506d52188aa62e6af5bb2f7f971ee123e729f08cdd4861d"
+  },
+  {
+    "path": "figures/figure_07.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_06_benders.png",
+    "sha256": "4f34c55c8d197f37590ac1db6271fa59621f49926ad5571ab9997d30a03f4cf4"
+  },
+  {
+    "path": "figures/figure_08.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_06_four_decomposition.png",
+    "sha256": "42142f4420d8e21d549e3fadff40656452bf48b13e99dbef6e4bcb6419a51c04"
+  },
+  {
+    "path": "figures/figure_08.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_06_four_decomposition.png",
+    "sha256": "c9b81098b2e8bb480b68528ff0e9730dd0c36cb76a4025d637a507fb7bf99430"
+  },
+  {
+    "path": "figures/figure_09.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_05.png",
+    "sha256": "b1db99127113b8f28be06f0d71a4536aa801c197fd7f51599778d92f34587fd2"
+  },
+  {
+    "path": "figures/figure_09.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_05.png",
+    "sha256": "eb42dd61dd1884700f7f66410ecc083c1e09414c37b7efd1e82c5c23dae56b38"
+  },
+  {
+    "path": "figures/figure_10.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_07.png",
+    "sha256": "348ab0db03f95d0a04372c09b1eb5f54c0872d6db06defe9a83c098eb471fbc7"
+  },
+  {
+    "path": "figures/figure_10.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_07.png",
+    "sha256": "b040d328f4d7488294b5bef767e07af7c52c7efa89a465dfe56f372fe732fc85"
+  },
+  {
+    "path": "figures/figure_11.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_09_profit.png",
+    "sha256": "5e20975238b5ad1a3ee77c8063a1076d0d3e022d6c83cb242ce43bf46741508c"
+  },
+  {
+    "path": "figures/figure_11.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_09_profit.png",
+    "sha256": "b2ef05e41f8a6777e3f4058e07ddee757711c82c397067e90acf8f2aab56468c"
+  },
+  {
+    "path": "figures/figure_12.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_13_bandwidth.png",
+    "sha256": "6d61c627ee9a3539471c0b6b01208978ac6f67087bbe207fe5a33ace2488f66f"
+  },
+  {
+    "path": "figures/figure_12.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_13_bandwidth.png",
+    "sha256": "f0147448cef233ae971a793e16c964797c295f8735c8b84bc38d5b91428c34c9"
+  },
+  {
+    "path": "figures/figure_13.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_14_bandwidth.png",
+    "sha256": "b70c53a43f78e325dfb4b02ab06237f6be304559acf8a9fb1e005c32bf5ace60"
+  },
+  {
+    "path": "figures/figure_13.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_14_bandwidth.png",
+    "sha256": "d466e463a5f922906af2a5b7f3ec373ce116d82abc41e363b0e351c9e47b2e46"
+  },
+  {
+    "path": "figures/supplement_01.pdf",
+    "original_save_target": "outputs/paper_figures/edited/arrival_detail/capacity_detail.png",
+    "sha256": "f24bbee39ba2e0ece3db96b8aa6915d60ca05fbef7c279b04eba38a1d92b5451"
+  },
+  {
+    "path": "figures/supplement_01.png",
+    "original_save_target": "outputs/paper_figures/edited/arrival_detail/capacity_detail.png",
+    "sha256": "b63784aa8430d78f5fc85be1fa7250f3ce3fae9eff9469680f9d5c05ff4b0778"
+  },
+  {
+    "path": "figures/supplement_02.pdf",
+    "original_save_target": "outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png",
+    "sha256": "bd5d70244b85fe79e652ea37decc47c1a3d8d2b9c0392dd3a24c3049de025590"
+  },
+  {
+    "path": "figures/supplement_02.png",
+    "original_save_target": "outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png",
+    "sha256": "8f65be0916f6aad7767db02316bc69e05579ded4ada80bcf0869dc5f29476343"
+  },
+  {
+    "path": "figures/figure_15.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_14_arrival_capacity_profit.png",
+    "sha256": "17c7d9a96e0c9c25b4c4946fb11e020cbab88dc307397d852aea214e89fb8491"
+  },
+  {
+    "path": "figures/figure_15.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_14_arrival_capacity_profit.png",
+    "sha256": "fa801d4cc5ddc64aafb57ebc4d11ba4b0f37d78970d53818926b9a75aaeed7c0"
+  },
+  {
+    "path": "figures/figure_16.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_15_arrival_target_effect.png",
+    "sha256": "5816254878896a118d0504540569ba054c9885e7d325203ab33de2205db14af5"
+  },
+  {
+    "path": "figures/figure_16.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_15_arrival_target_effect.png",
+    "sha256": "a37b1f0f5bbb344cd4299cace3accb0249b70848a729c04a7894c2a5b54c9cca"
+  },
+  {
+    "path": "figures/figure_17.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_17_reserve_system_cost.png",
+    "sha256": "78a7dd950f77ba75ee197f2a19f5305177deb7e69d98575ec8c24d19d4219e3f"
+  },
+  {
+    "path": "figures/figure_17.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_17_reserve_system_cost.png",
+    "sha256": "4569c6a207317578a09ca0746ccf7e5ad20ea0f4bf7e55188aadede095666381"
+  },
+  {
+    "path": "figures/figure_18.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_18_region2_price_profit.png",
+    "sha256": "88ac43732a0eb785069fe8b5a4457b6bd69bfb86fed8ee025164b0d3dfb0990c"
+  },
+  {
+    "path": "figures/figure_18.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_18_region2_price_profit.png",
+    "sha256": "f6c239059cc93117bf1caee70fb0c38afa2e32e9a4ee23cf5efb39cb48d0a7c4"
+  },
+  {
+    "path": "figures/figure_19.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_19_generator_withdrawal.png",
+    "sha256": "fa67de8df556c73632e2cb06055228140e96c08423f2cc4f4a2d963a0cd82bc7"
+  },
+  {
+    "path": "figures/figure_19.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_19_generator_withdrawal.png",
+    "sha256": "c652301e15b44350f5cbbc260841dba071d9778a567f9f2076d1b5ea26e8f022"
+  },
+  {
+    "path": "figures/figure_20.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_20_dco_profit_heatmap.png",
+    "sha256": "19da652e27cee6566b2f099deb7b0b337f4050fc28ec1d9c000a90e176c4d275"
+  },
+  {
+    "path": "figures/figure_20.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_20_dco_profit_heatmap.png",
+    "sha256": "689d333eccbfe5097af10b2517905e17c2edb6ab1b102781affcd3170bd3b73e"
+  },
+  {
+    "path": "figures/figure_21.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_21_dco_profit_scenarios.png",
+    "sha256": "33f2f8e78dad0862f93949b8890f9784a9696fa3433440937d0289e515db444b"
+  },
+  {
+    "path": "figures/figure_21.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_21_dco_profit_scenarios.png",
+    "sha256": "e6bd302e7ac548c2870d1cac1584c3929142c3d021ff17fa5e4372d2fe400546"
+  },
+  {
+    "path": "figures/figure_05.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_03.png",
+    "sha256": "8020b1fb8669ccd1d7577559723d78def6ebcdcc7f6843198cafa545685f2603"
+  },
+  {
+    "path": "figures/figure_05.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_03.png",
+    "sha256": "5c31baed33f1d2fe519f371041c19a530ae1b191aa66f059e4f6663ef7d815b4"
+  },
+  {
+    "path": "figures/figure_06.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_04.png",
+    "sha256": "9a10e08c1aee5c9081c5992c07d54947825b475be2368af48107623da4550a5f"
+  },
+  {
+    "path": "figures/figure_06.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_04.png",
+    "sha256": "0e0c9fa08377c0b5c4df01dffafcabd818fb43f7b0e5b043edbef15bf6c13084"
+  },
+  {
+    "path": "figures/figure_14.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_15_bandwidth.png",
+    "sha256": "10b01cfacef71828d8a85591bcc7e0e7568c353c5d70cb2c50650c127b10a748"
+  },
+  {
+    "path": "figures/figure_14.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_15_bandwidth.png",
+    "sha256": "7e55dc23fb6f31fed1745619fadeb3708a8c188bdb0adc117a3efd2889fc22e7"
+  },
+  {
+    "path": "figures/figure_22.pdf",
+    "original_save_target": "outputs/paper_figures/edited/figure_22_reserve_clearing_scenarios.png",
+    "sha256": "ebe221361d21fdb62440aacf67d374d09d17e422b6f0ff7ed801e8a9d951def5"
+  },
+  {
+    "path": "figures/figure_22.png",
+    "original_save_target": "outputs/paper_figures/edited/figure_22_reserve_clearing_scenarios.png",
+    "sha256": "d847a1172b99a357b5ad46535786f717e4f8b6c617d4f2803020cc842a93d9b6"
+  }
+]

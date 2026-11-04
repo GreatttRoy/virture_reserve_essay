@@ -1,0 +1,14 @@
+# primary|secondary|symbol|definition|unit|source|first use|notes
+集合与索引|数据中心|T_{DR}|Set of demand response periods.|1|P0248|Eq.~(92)|Set notation retained from source
+参数|数据中心|D|Delay setting reported in the case-study parameter tables.|h (source tables)|T08-R01C06-P01|Table~8|Earlier model defines D as an upper delay level; tables give hours; both source conventions retained for review
+参数|数据中心|\alpha,\ \beta|Coefficients of task processing power in the case study.|MW/(equivalent tasks/h); MW|T09-R01C02-P01|Table~9|Table notation omits node subscripts used in the model
+参数|数据中心|\varepsilon_{send,u},\ \varepsilon_{recv,v}|Migration energy consumption per equivalent task at sending and receiving data centers.|MWh/equivalent task|T09-R01C04-P01|Table~9|Case-study equivalent-task units retained
+参数|数据中心|s|Data volume per equivalent task in the case study.|GB/equivalent task|T09-R01C05-P01|Table~9|Consistent with data volume per task; equivalent-task scaling is not inferred
+参数|市场交易与成本|\lambda_t^{DR},\ \lambda_{\omega,t}^{DR}|Demand response price as indexed in the source objective and prose.|CNY/MWh|P0246|Eq.~(90)|Source t versus omega,t index difference retained
+参数|数据中心|\overline{\Delta P_{\omega,t}},\ \overline{\Delta P_t}|Upper limit of demand response power reduction.|MW|P0248|Eq.~(92)|Source node-dependent and period-only notation both retained
+参数|不确定性与求解算法|k_\sigma|Scaling coefficient for task arrival forecast-error standard deviation.|1|T10-R01C07-P01|Table~10|User confirmed replacement of original sigma_u heading; value 0.10 unchanged
+参数|不确定性与求解算法|\kappa_m^{(0)}|Base risk cost coefficient in the case study.|CNY/(equivalent task overdue hour)|T11-R01C04-P01|Table~11|Value retained; source superscript zero not renamed
+变量|市场交易与成本|F_{DCO}|Data center profit from allocated settlement revenue minus the offer cost of awarded capacity.|CNY|P0243|Eq.~(89)|Profit definition retained without recomputing case-study data
+变量|市场交易与成本|F_{DR,t}|Demand response profit in period $t$.|CNY|P0246|Eq.~(90)|Revenue less task deferral risk cost
+变量|数据中心|\Delta P_{\omega,t}(p_{\omega,t})|Data center power reduction as a function of task processing rate.|MW|P0247|Eq.~(91)|Function notation retained
+变量|数据中心|P_{\omega,t}^{base}(p_{\omega,t}^{base})|Power baseline corresponding to the baseline task processing profile.|MW|P0247|Eq.~(91)|Baseline task processing and associated power

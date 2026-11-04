@@ -1,5 +1,5 @@
 {
-  "status": "through_chapter_4_prepared_for_review",
+  "status": "through_chapters_5_6_prepared_for_review",
   "primary_groups": [
     "集合与索引",
     "参数",
@@ -133,6 +133,17 @@
           "first_occurrence": "Eq.~(29)",
           "chapter": "3",
           "notes": "Set is used but not explicitly defined in the source"
+        },
+        {
+          "primary": "集合与索引",
+          "secondary": "数据中心",
+          "symbol_latex": "T_{DR}",
+          "definition_en": "Set of demand response periods.",
+          "unit": "1",
+          "first_source_locator": "P0248",
+          "first_occurrence": "Eq.~(92)",
+          "chapter": "5",
+          "notes": "Set notation retained from source"
         }
       ]
     },
@@ -520,6 +531,61 @@
           "first_occurrence": "Sec.~3.1.3",
           "chapter": "3",
           "notes": "Time-indexed variant of the processing bound; prose calls it a processed quantity"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "D",
+          "definition_en": "Delay setting reported in the case-study parameter tables.",
+          "unit": "h (source tables)",
+          "first_source_locator": "T08-R01C06-P01",
+          "first_occurrence": "Table~8",
+          "chapter": "5",
+          "notes": "Earlier model defines D as an upper delay level; tables give hours; both source conventions retained for review"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\alpha,\\ \\beta",
+          "definition_en": "Coefficients of task processing power in the case study.",
+          "unit": "MW/(equivalent tasks/h); MW",
+          "first_source_locator": "T09-R01C02-P01",
+          "first_occurrence": "Table~9",
+          "chapter": "5",
+          "notes": "Table notation omits node subscripts used in the model"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\varepsilon_{send,u},\\ \\varepsilon_{recv,v}",
+          "definition_en": "Migration energy consumption per equivalent task at sending and receiving data centers.",
+          "unit": "MWh/equivalent task",
+          "first_source_locator": "T09-R01C04-P01",
+          "first_occurrence": "Table~9",
+          "chapter": "5",
+          "notes": "Case-study equivalent-task units retained"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "s",
+          "definition_en": "Data volume per equivalent task in the case study.",
+          "unit": "GB/equivalent task",
+          "first_source_locator": "T09-R01C05-P01",
+          "first_occurrence": "Table~9",
+          "chapter": "5",
+          "notes": "Consistent with data volume per task; equivalent-task scaling is not inferred"
+        },
+        {
+          "primary": "参数",
+          "secondary": "数据中心",
+          "symbol_latex": "\\overline{\\Delta P_{\\omega,t}},\\ \\overline{\\Delta P_t}",
+          "definition_en": "Upper limit of demand response power reduction.",
+          "unit": "MW",
+          "first_source_locator": "P0248",
+          "first_occurrence": "Eq.~(92)",
+          "chapter": "5",
+          "notes": "Source node-dependent and period-only notation both retained"
         }
       ]
     },
@@ -730,6 +796,17 @@
           "first_occurrence": "Eq.~(46)",
           "chapter": "4",
           "notes": "Distinct from reserve quantities R_g and R_a; source cost time basis is not specified"
+        },
+        {
+          "primary": "参数",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "\\lambda_t^{DR},\\ \\lambda_{\\omega,t}^{DR}",
+          "definition_en": "Demand response price as indexed in the source objective and prose.",
+          "unit": "CNY/MWh",
+          "first_source_locator": "P0246",
+          "first_occurrence": "Eq.~(90)",
+          "chapter": "5",
+          "notes": "Source t versus omega,t index difference retained"
         }
       ]
     },
@@ -879,6 +956,28 @@
           "first_occurrence": "Eq.~(80)",
           "chapter": "4",
           "notes": "Distinct from the scheduling horizon symbol in earlier chapters"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "k_\\sigma",
+          "definition_en": "Scaling coefficient for task arrival forecast-error standard deviation.",
+          "unit": "1",
+          "first_source_locator": "T10-R01C07-P01",
+          "first_occurrence": "Table~10",
+          "chapter": "5",
+          "notes": "User confirmed replacement of original sigma_u heading; value 0.10 unchanged"
+        },
+        {
+          "primary": "参数",
+          "secondary": "不确定性与求解算法",
+          "symbol_latex": "\\kappa_m^{(0)}",
+          "definition_en": "Base risk cost coefficient in the case study.",
+          "unit": "CNY/(equivalent task overdue hour)",
+          "first_source_locator": "T11-R01C04-P01",
+          "first_occurrence": "Table~11",
+          "chapter": "5",
+          "notes": "Value retained; source superscript zero not renamed"
         }
       ]
     },
@@ -1050,6 +1149,28 @@
           "first_occurrence": "Eq.~(17)",
           "chapter": "2",
           "notes": "Distinct from plain M denoting consortium operator set"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "\\Delta P_{\\omega,t}(p_{\\omega,t})",
+          "definition_en": "Data center power reduction as a function of task processing rate.",
+          "unit": "MW",
+          "first_source_locator": "P0247",
+          "first_occurrence": "Eq.~(91)",
+          "chapter": "5",
+          "notes": "Function notation retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "数据中心",
+          "symbol_latex": "P_{\\omega,t}^{base}(p_{\\omega,t}^{base})",
+          "definition_en": "Power baseline corresponding to the baseline task processing profile.",
+          "unit": "MW",
+          "first_source_locator": "P0247",
+          "first_occurrence": "Eq.~(91)",
+          "chapter": "5",
+          "notes": "Baseline task processing and associated power"
         }
       ]
     },
@@ -1502,6 +1623,28 @@
           "first_occurrence": "Eq.~(77)",
           "chapter": "4",
           "notes": "Source price expression retained"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "F_{DCO}",
+          "definition_en": "Data center profit from allocated settlement revenue minus the offer cost of awarded capacity.",
+          "unit": "CNY",
+          "first_source_locator": "P0243",
+          "first_occurrence": "Eq.~(89)",
+          "chapter": "5",
+          "notes": "Profit definition retained without recomputing case-study data"
+        },
+        {
+          "primary": "变量",
+          "secondary": "市场交易与成本",
+          "symbol_latex": "F_{DR,t}",
+          "definition_en": "Demand response profit in period $t$.",
+          "unit": "CNY",
+          "first_source_locator": "P0246",
+          "first_occurrence": "Eq.~(90)",
+          "chapter": "5",
+          "notes": "Revenue less task deferral risk cost"
         }
       ]
     },
@@ -1735,6 +1878,11 @@
     "batch_04": {
       "chapter": "4",
       "symbol_entries": 47,
+      "status": "approved_by_user"
+    },
+    "batch_05_06": {
+      "chapter": "5",
+      "symbol_entries": 13,
       "status": "awaiting_user_review"
     }
   }

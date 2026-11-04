@@ -1,0 +1,854 @@
+{
+  "M0215": {
+    "latex": "\\mathrm{A}",
+    "raw_pandoc_latex": "Α",
+    "source_locator": "P0153",
+    "source_omml_sha256": "790dbaf8793bf53b4ee27dfd6bf6bb923fcb4ce8c49ca069e0f319fbee57ddbc",
+    "typographic_changes": [
+      "Typography or mathematical text translation: Α -> \\mathrm{A}"
+    ]
+  },
+  "M0216": {
+    "latex": "\\mathcal{G}",
+    "raw_pandoc_latex": "\\mathcal{G}",
+    "source_locator": "P0153",
+    "source_omml_sha256": "ba47ceea639b51a7f44f33dd8d8f4ee8eb2a3c878f1b063efe6e0946fff90dd5",
+    "typographic_changes": []
+  },
+  "M0217": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0153",
+    "source_omml_sha256": "da192123ed5ad10d089e954ad418abe3ede0353ed2e8b8c2afb60a04d6ec2277",
+    "typographic_changes": []
+  },
+  "M0218": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0153",
+    "source_omml_sha256": "da192123ed5ad10d089e954ad418abe3ede0353ed2e8b8c2afb60a04d6ec2277",
+    "typographic_changes": []
+  },
+  "M0219": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0153",
+    "source_omml_sha256": "da192123ed5ad10d089e954ad418abe3ede0353ed2e8b8c2afb60a04d6ec2277",
+    "typographic_changes": []
+  },
+  "M0220": {
+    "latex": "\\mathcal{G}^{V}",
+    "raw_pandoc_latex": "\\mathcal{G}^{V}",
+    "source_locator": "P0153",
+    "source_omml_sha256": "18c29d62cf17d67ec3f7950564b953a3bab8d345672566bdefb82deba9416a7d",
+    "typographic_changes": []
+  },
+  "M0221": {
+    "latex": "\\mathcal{G}^{C}",
+    "raw_pandoc_latex": "\\mathcal{G}^{C}",
+    "source_locator": "P0153",
+    "source_omml_sha256": "49a8b0e487f454153b143cae28f0f99382d6fc7c4e2b28f34c4c1532ae66af8a",
+    "typographic_changes": []
+  },
+  "M0222": {
+    "latex": "\\mathcal{G}^{T}",
+    "raw_pandoc_latex": "\\mathcal{G}^{T}",
+    "source_locator": "P0153",
+    "source_omml_sha256": "1fe281e84a38c25b292a5e62e3bb2058e143e9419da97e8fdd8cfe3e839a54a7",
+    "typographic_changes": []
+  },
+  "M0223": {
+    "latex": "\\mathcal{G}^{a}",
+    "raw_pandoc_latex": "\\mathcal{G}^{a}",
+    "source_locator": "P0153",
+    "source_omml_sha256": "69b20e81bd5681e0ae76d6fdd3b19d61458956dee32d354a88277c93d480573e",
+    "typographic_changes": []
+  },
+  "M0224": {
+    "latex": "\\min\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack F(P_{g}) + R(r_{g}^{+}) + R(r_{g}^{-}) \\right\\rbrack",
+    "raw_pandoc_latex": "\\min\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack F(P_{g}) + R(r_{g}^{+}) + R(r_{g}^{-}) \\right\\rbrack",
+    "source_locator": "P0155",
+    "source_omml_sha256": "48021261ac43bc935f08b339d276103ee4adc9ab175bd335fc615325be4cb16a",
+    "typographic_changes": []
+  },
+  "M0225": {
+    "latex": "F(P_{g})",
+    "raw_pandoc_latex": "F(P_{g})",
+    "source_locator": "P0156",
+    "source_omml_sha256": "7e43291aac82d9470182d74fc8c613b2d511516e1c17fb5b13c2ef702887df68",
+    "typographic_changes": []
+  },
+  "M0226": {
+    "latex": "R(r_{g}^{+})",
+    "raw_pandoc_latex": "R(r_{g}^{+})",
+    "source_locator": "P0156",
+    "source_omml_sha256": "8a48efe70a5a3d47f59deb58816f7234080829e574e0a2b16ba59afa5bac4bb0",
+    "typographic_changes": []
+  },
+  "M0227": {
+    "latex": "R(r_{g}^{-})",
+    "raw_pandoc_latex": "R(r_{g}^{-})",
+    "source_locator": "P0156",
+    "source_omml_sha256": "4c0409960d100b6a460cb95a15ea1dd701a52d7d2a0073b0dadc851279c4778f",
+    "typographic_changes": []
+  },
+  "M0228": {
+    "latex": "\\sum_{g \\in \\mathcal{G}}^{}P_{g} + \\sum_{g \\in \\mathcal{G}}^{}w_{g}^{w} = \\sum_{g \\in \\mathcal{G}}^{}{\\widetilde{d}}_{g}:\\lambda",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}P_{g} + \\sum_{g \\in \\mathcal{G}}^{}w_{g}^{w} = \\sum_{g \\in \\mathcal{G}}^{}{\\widetilde{d}}_{g}:\\lambda",
+    "source_locator": "P0158",
+    "source_omml_sha256": "c0a4026025e5a7abbfd2263c044cf4a291c5ef15cbda76c6e2ddff1a874411df",
+    "typographic_changes": []
+  },
+  "M0229": {
+    "latex": "P_{g} + r_{g}^{+} \\leq P_{g}^{\\max},\\forall g",
+    "raw_pandoc_latex": "P_{g} + r_{g}^{+} \\leq P_{g}^{\\max},\\forall g",
+    "source_locator": "P0159",
+    "source_omml_sha256": "63699be45734428417a8ad32fe307a24e708337db377f6267d39a4837d1c9ee0",
+    "typographic_changes": []
+  },
+  "M0230": {
+    "latex": "P_{g} - r_{g}^{-} \\geq P_{g}^{\\min},\\forall g",
+    "raw_pandoc_latex": "P_{g} - r_{g}^{-} \\geq P_{g}^{\\min},\\forall g",
+    "source_locator": "P0160",
+    "source_omml_sha256": "dcc95a19faa5d58801240bcab4084dd0171a1b74a97d8d8ffaa861b2b805bd6a",
+    "typographic_changes": []
+  },
+  "M0231": {
+    "latex": "0 \\leq r_{g}^{+} \\leq min(R_{g}^{+},P_{g}^{up}),\\forall g",
+    "raw_pandoc_latex": "0 \\leq r_{g}^{+} \\leq min(R_{g}^{+},P_{g}^{up}),\\forall g",
+    "source_locator": "P0161",
+    "source_omml_sha256": "0cbfe737c9bc66e3d1abf9eb78d32d6acb9268ca5a82c8cf8e03395131aac786",
+    "typographic_changes": []
+  },
+  "M0232": {
+    "latex": "0 \\leq r_{g}^{-} \\leq min(R_{g}^{-},P_{g}^{down}),\\forall g",
+    "raw_pandoc_latex": "0 \\leq r_{g}^{-} \\leq min(R_{g}^{-},P_{g}^{down}),\\forall g",
+    "source_locator": "P0162",
+    "source_omml_sha256": "c45f2fff4e0289bb239c8ebff12635e7a1738ddd9902eb293161b4025dd235ad",
+    "typographic_changes": []
+  },
+  "M0233": {
+    "latex": "r_{g}^{-} = 0,\\forall g \\in \\mathcal{G}^{V}",
+    "raw_pandoc_latex": "r_{g}^{-} = 0,\\forall g \\in \\mathcal{G}^{V}",
+    "source_locator": "P0163",
+    "source_omml_sha256": "865bf500aa60f081fccb3ff26d6d025107206b3afb57b7bec8df3f5988d71a9d",
+    "typographic_changes": []
+  },
+  "M0234": {
+    "latex": "P_{g} - P_{g,0} \\leq P_{g}^{up},\\ \\ \\ \\ \\forall g",
+    "raw_pandoc_latex": "P_{g} - P_{g,0} \\leq P_{g}^{up},\\ \\ \\ \\ \\forall g",
+    "source_locator": "P0164",
+    "source_omml_sha256": "c396be0d86520f8e684a348c0996f27f81ff5c24ce894292a3075dfdb6db74a8",
+    "typographic_changes": []
+  },
+  "M0235": {
+    "latex": "P_{g,0} - P_{g} \\leq P_{g}^{down},\\quad\\ \\ \\ \\ \\ \\forall g",
+    "raw_pandoc_latex": "P_{g,0} - P_{g} \\leq P_{g}^{down},\\quad\\ \\ \\ \\ \\ \\forall g",
+    "source_locator": "P0165",
+    "source_omml_sha256": "a8ac814a57d698d35c93fd206717f847e5fcc181e87dd6e746b656257a3c5e0c",
+    "typographic_changes": []
+  },
+  "M0236": {
+    "latex": "P_{f}^{\\min} \\leq \\sum_{g \\in \\mathcal{G}}^{}{G_{f - g}\\left( P_{g} + w_{g}^{w} - {\\widetilde{d}}_{g} \\right)} \\leq P_{f}^{\\max},\\quad\\forall f",
+    "raw_pandoc_latex": "P_{f}^{\\min} \\leq \\sum_{g \\in \\mathcal{G}}^{}{G_{f - g}\\left( P_{g} + w_{g}^{w} - {\\widetilde{d}}_{g} \\right)} \\leq P_{f}^{\\max}\\forall f",
+    "source_locator": "P0166",
+    "source_omml_sha256": "cfd885f2d548068dee0be4081ae1ef1ef0c2379220a182929a848acc4c7a0246",
+    "typographic_changes": [
+      "Author: add comma before the universal quantifier"
+    ]
+  },
+  "M0237": {
+    "latex": "\\lambda",
+    "raw_pandoc_latex": "\\lambda",
+    "source_locator": "P0167",
+    "source_omml_sha256": "41388c1fa6f437c562aad83b9cfe30ec5e0eb8ec6ec7990ce79a419c75ceb327",
+    "typographic_changes": []
+  },
+  "M0238": {
+    "latex": "w_{g}^{w}",
+    "raw_pandoc_latex": "w_{g}^{w}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "24a848fb1a9f46d4477a68218a3f004b5aea7c3894084f934363f499adc0d8d4",
+    "typographic_changes": []
+  },
+  "M0239": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0240": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0241": {
+    "latex": "{\\widetilde{d}}_{g}",
+    "raw_pandoc_latex": "{\\widetilde{d}}_{g}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "0400805c2e9a3aa08be9045511ac4b64253d1e5b2d277812c8238579ae882f63",
+    "typographic_changes": []
+  },
+  "M0242": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0243": {
+    "latex": "P_{g}^{\\max}",
+    "raw_pandoc_latex": "P_{g}^{\\max}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "d5893b2be2872c1d45d83faf2288b4a6987343b72018b518cdb10fc02988730d",
+    "typographic_changes": []
+  },
+  "M0244": {
+    "latex": "P_{g}^{\\min}",
+    "raw_pandoc_latex": "P_{g}^{\\min}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "4032634d68e4a394c0c3cc3486fea9df6cde646c1d275c550c4b146f8a2c3367",
+    "typographic_changes": []
+  },
+  "M0245": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0246": {
+    "latex": "R_{g}^{+}",
+    "raw_pandoc_latex": "R_{g}^{+}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "9f7974659074028bc33c84d24429d06d94f017dde03c0825ea68d5e35bf7d0a9",
+    "typographic_changes": []
+  },
+  "M0247": {
+    "latex": "R_{g}^{-}",
+    "raw_pandoc_latex": "R_{g}^{-}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "9f5cac5530873a8bc7a18ff487b4ce03c1f287e6e0be358079c1d282d42ff3d7",
+    "typographic_changes": []
+  },
+  "M0248": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "5c93779f768bac59e8e0928948db59c815e149c774018d3fa0d2a11695cc2c9f",
+    "typographic_changes": []
+  },
+  "M0249": {
+    "latex": "P_{g}^{up}",
+    "raw_pandoc_latex": "P_{g}^{up}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "be0d74e686f569dc71838babc385e440aa6d76f5ba1a24d8baea996d676568c4",
+    "typographic_changes": []
+  },
+  "M0250": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0251": {
+    "latex": "P_{g}^{down}",
+    "raw_pandoc_latex": "P_{g}^{down}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "fdfb47f10ede38655671a3f196b72a57429681c8d467a78f62e78c9b8d2e85b2",
+    "typographic_changes": []
+  },
+  "M0252": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0253": {
+    "latex": "P_{g,0}",
+    "raw_pandoc_latex": "P_{g,0}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "ed221f0abf0e0eb59430f8f89d8919e9072887bc0e695898971125a0aee6cea6",
+    "typographic_changes": []
+  },
+  "M0254": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0255": {
+    "latex": "P_{f}^{\\min}",
+    "raw_pandoc_latex": "P_{f}^{\\min}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "5a6e6b564f0146a518d926d68949d8ba779e81a95fa85628f643568335f0359d",
+    "typographic_changes": []
+  },
+  "M0256": {
+    "latex": "P_{f}^{\\max}",
+    "raw_pandoc_latex": "P_{f}^{\\max}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "ffc1ee2bf1d255bdcf170a2a71b5f6513d5835323eab3afdb419626b5be0f195",
+    "typographic_changes": []
+  },
+  "M0257": {
+    "latex": "f",
+    "raw_pandoc_latex": "f",
+    "source_locator": "P0167",
+    "source_omml_sha256": "d7ea47eca737c9384c0d1fbff4b00e734446fe6a6b02011f7eab322960789c88",
+    "typographic_changes": []
+  },
+  "M0258": {
+    "latex": "G_{f - g}",
+    "raw_pandoc_latex": "G_{f - g}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "c5f5026729e15d619c5a501d4b73c0f97b87c60e52db7385d83fd0e8964d4806",
+    "typographic_changes": []
+  },
+  "M0259": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0260": {
+    "latex": "f",
+    "raw_pandoc_latex": "f",
+    "source_locator": "P0167",
+    "source_omml_sha256": "d7ea47eca737c9384c0d1fbff4b00e734446fe6a6b02011f7eab322960789c88",
+    "typographic_changes": []
+  },
+  "M0261": {
+    "latex": "f",
+    "raw_pandoc_latex": "f",
+    "source_locator": "P0167",
+    "source_omml_sha256": "d7ea47eca737c9384c0d1fbff4b00e734446fe6a6b02011f7eab322960789c88",
+    "typographic_changes": []
+  },
+  "M0262": {
+    "latex": "r_{g}^{+}",
+    "raw_pandoc_latex": "r_{g}^{+}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "c7a37b360af83f2a80c9fcf7c2b8389e73d8919bee96ed9c5afad47c6026be05",
+    "typographic_changes": []
+  },
+  "M0263": {
+    "latex": "r_{g}^{-}",
+    "raw_pandoc_latex": "r_{g}^{-}",
+    "source_locator": "P0167",
+    "source_omml_sha256": "b5e0da802c1f5ac32cd5dca07cab25b1fd1fe11f0142fe191e9cb425357fd54f",
+    "typographic_changes": []
+  },
+  "M0264": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0167",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0265": {
+    "latex": "\\sum_{g \\in G}^{}r_{ga}^{+} \\geq R_{a}^{+}\\ :\\ \\rho_{a}^{+},\\quad\\forall a",
+    "raw_pandoc_latex": "\\sum_{g \\in G}^{}r_{ga}^{+} \\geq R_{a}^{+}\\ :\\ \\rho_{a}^{+}\\forall a",
+    "source_locator": "P0169",
+    "source_omml_sha256": "b1a9bc5cc7b755da3124f5c4275de6ba6bcd64817fc89a382446cde692e63877",
+    "typographic_changes": [
+      "Author: add comma before the universal quantifier"
+    ]
+  },
+  "M0266": {
+    "latex": "\\sum_{g \\in G}^{}r_{ga}^{-} \\geq R_{a}^{-}\\ :\\ \\rho_{a}^{-},\\quad\\forall a",
+    "raw_pandoc_latex": "\\sum_{g \\in G}^{}r_{ga}^{-}, \\geq R_{a}^{-}\\ :\\ \\rho_{a}^{-}\\ \\ \\ \\forall a",
+    "source_locator": "P0170",
+    "source_omml_sha256": "dbc43e8aa567ad990d64c73d9999e57f87a28c1de38f4e3ab7ef2662ff1eba27",
+    "typographic_changes": [
+      "Author: remove extra comma in Equation 57",
+      "Author: add comma before the universal quantifier"
+    ]
+  },
+  "M0267": {
+    "latex": "\\sum_{a \\in A}^{}{r_{ga}^{+} = r_{g}^{+}},\\ \\sum_{a \\in A}^{}{r_{ga}^{-} = r_{g}^{-}},\\quad\\forall g",
+    "raw_pandoc_latex": "\\sum_{a \\in A}^{}{r_{ga}^{+} = r_{g}^{+}},\\ \\sum_{a \\in A}^{}{r_{ga}^{-} = r_{g}^{-}}\\forall g",
+    "source_locator": "P0171",
+    "source_omml_sha256": "921d93f9c244c2dd66efd6efa3eadbf1e93420f760c8d96e459f566bc3ed2f30",
+    "typographic_changes": [
+      "Author: add comma before the universal quantifier"
+    ]
+  },
+  "M0268": {
+    "latex": "\\sum_{g \\in G}^{}r_{ga}^{+} - R_{a}^{+} \\geq 0\\text{ and }\\sum_{g \\in G}^{}r_{ga}^{-} - R_{a}^{-} \\geq 0",
+    "raw_pandoc_latex": "\\sum_{g \\in G}^{}r_{ga}^{+} - R_{a}^{+} \\geq 0和\\sum_{g \\in G}^{}r_{ga}^{-} - R_{a}^{-} \\geq 0",
+    "source_locator": "P0172",
+    "source_omml_sha256": "c25411ac86685cc0252c1f2ef844f8fc2389f10a6e9bcb73f973e51580823ec7",
+    "typographic_changes": [
+      "Typography or mathematical text translation: 和 -> \\text{ and }"
+    ]
+  },
+  "M0269": {
+    "latex": "\\rho_{a}^{+},\\ \\rho_{a}^{-}",
+    "raw_pandoc_latex": "\\rho_{a}^{+}、\\rho_{a}^{-}",
+    "source_locator": "P0172",
+    "source_omml_sha256": "ab506ec172b1be6c527090a17e05f1bdc736d5663a998721d2678a57d89d126d",
+    "typographic_changes": [
+      "Typography or mathematical text translation: 、 -> ,\\ "
+    ]
+  },
+  "M0270": {
+    "latex": "\\chi_{g}",
+    "raw_pandoc_latex": "\\chi_{g}",
+    "source_locator": "P0173",
+    "source_omml_sha256": "471b25bf3c8c7a7c7161d7276f31bf6fb65f24ce257f7325775e2a29b65ebe2f",
+    "typographic_changes": []
+  },
+  "M0271": {
+    "latex": "P_{g}^{w} = P_{g} - \\sum_{a \\in A}^{}{\\chi_{g}W_{a}},\\forall a",
+    "raw_pandoc_latex": "p_{g}^{w} = p_{g} - \\sum_{a \\in A}^{}{\\chi_{g}W_{a}},\\forall a",
+    "source_locator": "P0174",
+    "source_omml_sha256": "7d2bf70e91cbc9d506e7bb6ada0b519f59ac25b025f2645c85c72c6039393d74",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation"
+    ]
+  },
+  "M0272": {
+    "latex": "\\sum_{g \\in \\mathcal{G}}^{}\\chi_{g} = 1,\\forall g",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}\\chi_{g} = 1,\\forall g",
+    "source_locator": "P0175",
+    "source_omml_sha256": "a45b85056b0b9b15357294325c3611e4c25a26b434e7d7ed15a9eaf70669d436",
+    "typographic_changes": []
+  },
+  "M0273": {
+    "latex": "0 \\leq \\chi_{g} \\leq 1,\\quad\\forall g",
+    "raw_pandoc_latex": "0 \\leq \\chi_{g} \\leq 1,\\quad\\forall g",
+    "source_locator": "P0176",
+    "source_omml_sha256": "b549afcdbe0bdc618127238e9b2adc26d09541996986164010ab709fdb3707f5",
+    "typographic_changes": []
+  },
+  "M0274": {
+    "latex": "- r_{g}^{+} \\leq \\chi_{g}W_{a} \\leq r_{g}^{-},\\quad\\forall g,\\ \\ \\ \\forall a",
+    "raw_pandoc_latex": "- r_{g}^{+} \\leq \\chi_{g}W_{a} \\leq r_{g}^{-},\\quad\\forall g,\\ \\ \\ \\forall a",
+    "source_locator": "P0177",
+    "source_omml_sha256": "e78645cc7d218c3d1a85cd83515205e9929bf060063e080a93877571e8205fae",
+    "typographic_changes": []
+  },
+  "M0275": {
+    "latex": "P_{f}^{\\min} \\leq \\sum_{g \\in \\mathcal{G}}^{}{G_{f - g}\\left( P_{g}^{w} + w_{g}^{w} - {\\widetilde{d}}_{g} \\right)} \\leq P_{f}^{\\max},\\quad\\forall f,",
+    "raw_pandoc_latex": "P_{g}^{\\min} \\leq \\sum_{g \\in \\mathcal{G}}^{}{G_{f - g}\\left( p_{g}^{w} + w_{g}^{w} - {\\widetilde{d}}_{g} \\right)} \\leq P_{g}^{\\max},\\quad\\forall l,",
+    "source_locator": "P0178",
+    "source_omml_sha256": "e05bad04ee9ca35e44ae5e7d768c4176ad234d5f456b6cad31ae5b3386c3f3c3",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation",
+      "Author clarification: retain sum over g; use f for line bounds and quantifier"
+    ]
+  },
+  "M0276": {
+    "latex": "- r_{g}^{+} \\leq \\chi_{g}W_{a} \\leq 0,\\quad\\forall g \\in \\mathcal{G}^{V}",
+    "raw_pandoc_latex": "- r_{g}^{+} \\leq \\chi_{g}W_{a} \\leq 0,\\quad\\forall g \\in \\mathcal{G}^{V}",
+    "source_locator": "P0179",
+    "source_omml_sha256": "c56ba166c79516b4a657aa6934698edcd4d69c5fe2033b386218da525dca51a3",
+    "typographic_changes": []
+  },
+  "M0277": {
+    "latex": "P_{g}^{w}",
+    "raw_pandoc_latex": "p_{g}^{w}",
+    "source_locator": "P0180",
+    "source_omml_sha256": "7fe1f67714df1c73a42346b29002fff2e4b17e5714e0f4dcf835040650d5025f",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation"
+    ]
+  },
+  "M0278": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0180",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0279": {
+    "latex": "\\chi_{g}",
+    "raw_pandoc_latex": "\\chi_{g}",
+    "source_locator": "P0180",
+    "source_omml_sha256": "e7bb7158a3b7f6dac83ff24484763c5bee4f50387b0e631695f19ebc89d2e313",
+    "typographic_changes": []
+  },
+  "M0280": {
+    "latex": "\\ g",
+    "raw_pandoc_latex": "\\ g",
+    "source_locator": "P0180",
+    "source_omml_sha256": "6d77ff6b20486a7dadefc5a3d33ac1bb0a1e152f91e2e7548a471014f54ae9a1",
+    "typographic_changes": []
+  },
+  "M0281": {
+    "latex": "W_{a}",
+    "raw_pandoc_latex": "W_{a}",
+    "source_locator": "P0180",
+    "source_omml_sha256": "8aa363ee9fc09da2ca84c89a03d97d7530fd9fe674418ce20e1531f341f4f07d",
+    "typographic_changes": []
+  },
+  "M0282": {
+    "latex": "w_{g}^{w}",
+    "raw_pandoc_latex": "w_{g}^{w}",
+    "source_locator": "P0180",
+    "source_omml_sha256": "24a848fb1a9f46d4477a68218a3f004b5aea7c3894084f934363f499adc0d8d4",
+    "typographic_changes": []
+  },
+  "M0283": {
+    "latex": "a",
+    "raw_pandoc_latex": "a",
+    "source_locator": "P0180",
+    "source_omml_sha256": "0934d21330c89e3faaba99ef8873625519fa2b439196df3a27a9a747957d1b72",
+    "typographic_changes": []
+  },
+  "M0284": {
+    "latex": "\\pi_{a}^{R +} = \\frac{\\rho_{a}^{+}}{\\Delta t},\\pi_{a}^{R -} = \\frac{\\rho_{a}^{-}}{\\Delta t},\\ \\forall a",
+    "raw_pandoc_latex": "\\pi_{a}^{R +} = \\frac{\\rho_{a}^{+}}{\\Delta t},\\pi_{a}^{R -} = \\frac{\\rho_{a}^{-}}{\\Delta t},\\ \\forall a",
+    "source_locator": "P0181",
+    "source_omml_sha256": "c1f154f82e410565036d6b8703d180d84d20681c46fe44a37ba7f79ead584e8d",
+    "typographic_changes": []
+  },
+  "M0285": {
+    "latex": "w_{g}^{w} = {\\widetilde{w}}_{g} + W_{g},\\quad W_{g} \\in \\left\\lbrack W_{g,min},W_{g,max} \\right\\rbrack,\\quad\\forall g",
+    "raw_pandoc_latex": "w_{g}^{w} = {\\widetilde{w}}_{g} + W_{g},\\quad W_{g} \\in \\left\\lbrack W_{g,min},W_{g,max} \\right\\rbrack",
+    "source_locator": "P0184",
+    "source_omml_sha256": "ca7398da43df780e6e11e6b4d09e23ce457e521b2f0c33e3ba2b236957f4e379",
+    "typographic_changes": [
+      "Author: add forall g in Equation 66"
+    ]
+  },
+  "M0286": {
+    "latex": "W_{g}",
+    "raw_pandoc_latex": "W_{g}",
+    "source_locator": "P0185",
+    "source_omml_sha256": "bd1212f41c7c7c4cbc87ba7e785da1e2df96b8b3dbd1e2e4a77ed307246dd878",
+    "typographic_changes": []
+  },
+  "M0287": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0185",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0288": {
+    "latex": "\\left\\lbrack {\\widetilde{w}}_{g}+W_{g,min},{\\widetilde{w}}_{g}+W_{g,max} \\right\\rbrack",
+    "raw_pandoc_latex": "\\left\\lbrack W_{g,min},W_{g,max} \\right\\rbrack",
+    "source_locator": "P0185",
+    "source_omml_sha256": "192e8f44b34a6c62e54efbbb148d45cd20d6a3e8af4a116e6136c74c11dc30a3",
+    "typographic_changes": [
+      "Author: add forecast output to both output-interval bounds"
+    ]
+  },
+  "M0289": {
+    "latex": "W_{a} = \\sum_{g \\in \\mathcal{G}}^{}W_{g},W_{a} \\in \\left\\lbrack \\sum_{g \\in \\mathcal{G}}^{}W_{g,min},\\sum_{g \\in \\mathcal{G}}^{}W_{g,max} \\right\\rbrack\\forall a,\\quad\\forall g",
+    "raw_pandoc_latex": "W_{a} = \\sum_{g \\in \\mathcal{G}}^{}W_{g},W_{a} \\in \\left\\lbrack \\sum_{g \\in \\mathcal{G}}^{}W_{g,min},\\sum_{g \\in \\mathcal{G}}^{}W_{g,max} \\right\\rbrack\\forall a",
+    "source_locator": "P0186",
+    "source_omml_sha256": "f00b95faba236d7a744f946ab2d991b228d25186fb6504a29088870dd63925a4",
+    "typographic_changes": [
+      "Author: add forall g in Equation 67; note g is also a bound summation index"
+    ]
+  },
+  "M0290": {
+    "latex": "W_{a}",
+    "raw_pandoc_latex": "W_{a}",
+    "source_locator": "P0187",
+    "source_omml_sha256": "8aa363ee9fc09da2ca84c89a03d97d7530fd9fe674418ce20e1531f341f4f07d",
+    "typographic_changes": []
+  },
+  "M0291": {
+    "latex": "\\chi_{g}\\sum_{g \\in \\mathcal{G}}^{}W_{g,max} \\leq r_{g}^{-},\\quad\\forall a",
+    "raw_pandoc_latex": "\\chi_{g}\\sum_{g \\in \\mathcal{G}}^{}W_{g,max} \\leq r_{g}^{-},\\quad\\forall a",
+    "source_locator": "P0188",
+    "source_omml_sha256": "10776121057e9b006849af33f5aed4782546bc4e5733b993c894969552698ea5",
+    "typographic_changes": []
+  },
+  "M0292": {
+    "latex": "\\chi_{g}\\sum_{g \\in \\mathcal{G}}^{}W_{g,min} \\geq - r_{g}^{+},\\quad\\forall a",
+    "raw_pandoc_latex": "\\chi_{g}\\sum_{g \\in \\mathcal{G}}^{}W_{g,min} \\geq - r_{g}^{+},\\quad\\forall a",
+    "source_locator": "P0189",
+    "source_omml_sha256": "a7f3d8251f3d900c8d31415aee486fe8a70cfd6889147ecdc3ac81e0ba3e95d5",
+    "typographic_changes": []
+  },
+  "M0293": {
+    "latex": "\\chi_{g}",
+    "raw_pandoc_latex": "\\chi_{g}",
+    "source_locator": "P0190",
+    "source_omml_sha256": "e7bb7158a3b7f6dac83ff24484763c5bee4f50387b0e631695f19ebc89d2e313",
+    "typographic_changes": []
+  },
+  "M0294": {
+    "latex": "W_{g}",
+    "raw_pandoc_latex": "W_{g}",
+    "source_locator": "P0190",
+    "source_omml_sha256": "bd1212f41c7c7c4cbc87ba7e785da1e2df96b8b3dbd1e2e4a77ed307246dd878",
+    "typographic_changes": []
+  },
+  "M0295": {
+    "latex": "\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( P_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) + G_{f - g}\\left( - \\chi_{g}W_{a} + W_{g} \\right) \\right\\rbrack \\leq P_{f}^{\\max},\\quad\\forall a",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( P_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) + G_{f - g}\\left( - \\chi_{g}W_{a} + W_{g} \\right) \\right\\rbrack \\leq P_{f}^{\\max}\\ \\ \\forall a",
+    "source_locator": "P0191",
+    "source_omml_sha256": "cc57434b83c197b9804cbcf6eaedab0fc425bb7f3d7e6d0f71448644fce59eb6",
+    "typographic_changes": [
+      "Author: add comma before the universal quantifier"
+    ]
+  },
+  "M0296": {
+    "latex": "W_{a}",
+    "raw_pandoc_latex": "W_{a}",
+    "source_locator": "P0192",
+    "source_omml_sha256": "8aa363ee9fc09da2ca84c89a03d97d7530fd9fe674418ce20e1531f341f4f07d",
+    "typographic_changes": []
+  },
+  "M0297": {
+    "latex": "\\begin{aligned}\n&\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( P_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack\\\\\n&+ \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack \\left( - \\sum_{h \\in \\mathcal{G}}^{}{G_{f - h}\\chi_{h}} + G_{f - g} \\right)W_{g} \\right\\rbrack \\leq P_{f}^{\\max}\\forall a\n\\end{aligned}",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( p_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack + \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack \\left( - \\sum_{h \\in \\mathcal{G}}^{}{G_{f - h}\\chi_{h}} + G_{f - g} \\right)W_{g} \\right\\rbrack \\leq P_{f}^{\\max}\\forall a",
+    "source_locator": "P0193",
+    "source_omml_sha256": "408fcad3a9c343c245296fd5d1057db5ec5473ef3380fb3407398055a3d22828",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation",
+      "Two-line layout only"
+    ]
+  },
+  "M0298": {
+    "latex": "W_{g}",
+    "raw_pandoc_latex": "W_{g}",
+    "source_locator": "P0194",
+    "source_omml_sha256": "ec26fa816cf9be85acf64b030780e4e602c145f93d26fdf8b1c89ea3ce47feac",
+    "typographic_changes": []
+  },
+  "M0299": {
+    "latex": "A_{f,g} = - \\sum_{h \\in \\mathcal{G}}^{}{G_{f - h}\\chi_{h}} + G_{f - g},\\ \\ \\forall a",
+    "raw_pandoc_latex": "A_{l,g} = - \\sum_{h \\in \\mathcal{G}}^{}{G_{f - h}\\chi_{h}} + G_{f - g},\\ \\ \\forall a",
+    "source_locator": "P0195",
+    "source_omml_sha256": "c6780a82feab871376aeb776d82bce116027669665d543d51bd2e1a0b2034b23",
+    "typographic_changes": [
+      "Preserve author manual correction in Equation 72"
+    ]
+  },
+  "M0300": {
+    "latex": "A_{f,g}",
+    "raw_pandoc_latex": "A_{f,g}",
+    "source_locator": "P0196",
+    "source_omml_sha256": "901c423bda77d8b716f1eb4856059eb48558302c7537b0f82245c179fe3c19de",
+    "typographic_changes": []
+  },
+  "M0301": {
+    "latex": "A_{f,g}",
+    "raw_pandoc_latex": "A_{f,g}",
+    "source_locator": "P0196",
+    "source_omml_sha256": "901c423bda77d8b716f1eb4856059eb48558302c7537b0f82245c179fe3c19de",
+    "typographic_changes": []
+  },
+  "M0302": {
+    "latex": "y_{f,g +}",
+    "raw_pandoc_latex": "y_{f,g +}",
+    "source_locator": "P0197",
+    "source_omml_sha256": "b87364320b903432abe5af5a1156574449ad9134e755cf364ae708ddca543a8b",
+    "typographic_changes": []
+  },
+  "M0303": {
+    "latex": "\\max\\left( A_{f,g},0 \\right)",
+    "raw_pandoc_latex": "\\max\\left( A_{f,g},0 \\right)",
+    "source_locator": "P0197",
+    "source_omml_sha256": "7d16e354c74ebc2178af4fe8c8e933e82637bc1958d4443c966b8581628ee861",
+    "typographic_changes": []
+  },
+  "M0304": {
+    "latex": "y_{f,g -}",
+    "raw_pandoc_latex": "y_{g,g -}",
+    "source_locator": "P0197",
+    "source_omml_sha256": "84fa6a5f5032fc2f86905f83cc21e99796ca4a15462c265d35063e198c565a43",
+    "typographic_changes": [
+      "Preserve author manual correction in auxiliary variable definition"
+    ]
+  },
+  "M0305": {
+    "latex": "\\min\\left( A_{f,g},0 \\right)",
+    "raw_pandoc_latex": "\\min\\left( A_{f,g},0 \\right)",
+    "source_locator": "P0197",
+    "source_omml_sha256": "20379b1494b6bd0f5441f24e51bff7d03da93b6203e843dbf5ddbd968700eef2",
+    "typographic_changes": []
+  },
+  "M0306": {
+    "latex": "\\begin{aligned}\n&\\sum_{g \\in \\mathcal{G}}^{}\\left( y_{f,g +}W_{g,max} + y_{f,g -}W_{g,min} \\right)\\\\\n&\\leq P_{f}^{\\max} - \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( P_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack:{\\overline{\\mu}}_{f}\n\\end{aligned}",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}\\left( y_{f,g +}W_{g,max} + y_{f,g -}W_{g,min} \\right) \\leq P_{g}^{\\max} - \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( p_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack:{\\overline{\\mu}}_{f}",
+    "source_locator": "P0198",
+    "source_omml_sha256": "2305d382ffb1189d7ca593f6d49417a26c22c0d74c706e6d47b5b62e55466118",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation",
+      "Author: Equation 73 flow upper limit P_f max",
+      "Two-line layout; line limit corrected as requested by author"
+    ]
+  },
+  "M0307": {
+    "latex": "y_{f,g +} \\geq 0,y_{f,g +} \\geq A_{f,g}",
+    "raw_pandoc_latex": "y_{f,g +} \\geq 0,y_{f,g +} \\geq A_{f,g}",
+    "source_locator": "P0199",
+    "source_omml_sha256": "f945ac1fb0ed0a66374ac4a73d8e5624e91426aa9f9007cdc044aef97af9785b",
+    "typographic_changes": []
+  },
+  "M0308": {
+    "latex": "y_{f,g -} \\leq 0,y_{f,g -} \\leq A_{f,g}",
+    "raw_pandoc_latex": "y_{f,g -} \\leq 0,y_{f,g -} \\leq A_{f,g}",
+    "source_locator": "P0200",
+    "source_omml_sha256": "240365b5065a17b18c2932555128b3966afb5fcadc4d70b538ab0df178c494a3",
+    "typographic_changes": []
+  },
+  "M0309": {
+    "latex": "\\begin{aligned}\n&\\sum_{g \\in \\mathcal{G}}^{}\\left( y_{f,g +}W_{g,min} + y_{f,g -}W_{g,max} \\right)\\\\\n&\\geq P_{f}^{\\min} - \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( P_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack:{\\underline{\\mu}}_{f}\n\\end{aligned}",
+    "raw_pandoc_latex": "\\sum_{g \\in \\mathcal{G}}^{}\\left( y_{f,g +}W_{g,min} + y_{f,g -}W_{g,max} \\right) \\geq P_{l}^{\\min} - \\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack G_{f - g}\\left( p_{g} + {\\widetilde{w}}_{g} - {\\widetilde{d}}_{g} \\right) \\right\\rbrack:{\\underline{\\mu}}_{f}",
+    "source_locator": "P0202",
+    "source_omml_sha256": "ab72b84c00c6290bf1dd418f27c5867f029df0a6b428b9d81b72fd7e09b63581",
+    "typographic_changes": [
+      "Author: capitalize generating output P, including matching post-activation notation",
+      "Author: Equation 76 flow lower limit P_f min",
+      "Two-line layout; line limit corrected as requested by author"
+    ]
+  },
+  "M0310": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0203",
+    "source_omml_sha256": "da282b71436958d492a20d86ac6e5696575b28f956ac4ad6b2eb97a9988cb227",
+    "typographic_changes": []
+  },
+  "M0311": {
+    "latex": "\\pi_{g}^{E} = \\frac{\\lambda - \\sum_{f \\in F}^{}G_{f - g}\\left( {\\overline{\\mu}}_{f} - {\\underline{\\mu}}_{f} \\right)}{\\Delta t},\\ \\forall g",
+    "raw_pandoc_latex": "\\pi_{g}^{E} = \\frac{\\lambda - \\sum_{f \\in F}^{}G_{f - g}\\left( {\\overline{\\mu}}_{f} - {\\underline{\\mu}}_{f} \\right)}{\\Delta t},\\ \\forall g",
+    "source_locator": "P0204",
+    "source_omml_sha256": "c27bffbbd1460244e2e632ef1f1607b77af70f08b50ca8b6abf428beff1f7c7e",
+    "typographic_changes": []
+  },
+  "M0312": {
+    "latex": "{\\overline{\\mu}}_{f},{\\underline{\\mu}}_{f}",
+    "raw_pandoc_latex": "{\\overline{\\mu}}_{f},{\\underline{\\mu}}_{f}",
+    "source_locator": "P0205",
+    "source_omml_sha256": "dfda943eef8dc782cd89a7d26e91e4cac495e386f665809dfb186804935bc9e9",
+    "typographic_changes": []
+  },
+  "M0313": {
+    "latex": "(73)\\text{ and }(76)",
+    "raw_pandoc_latex": "(73)和(76)",
+    "source_locator": "P0205",
+    "source_omml_sha256": "dc92a67c2c3be7f863208dee9469e97be41dc176ad9a9fc367e7ce734772505c",
+    "typographic_changes": [
+      "Typography or mathematical text translation: 和 -> \\text{ and }"
+    ]
+  },
+  "M0314": {
+    "latex": "SP:\\min\\sum_{g \\in \\mathcal{G}}^{}{R(r_{g}^{+}) + R(r_{g}^{-})}",
+    "raw_pandoc_latex": "SP:\\min\\sum_{g \\in \\mathcal{G}}^{}{R(r_{g}^{+}) + R(r_{g}^{-})}",
+    "source_locator": "P0207",
+    "source_omml_sha256": "a2b7798330e26497d357d971d30a5654d5026dcdfdb1827a33768a554f1ba6e4",
+    "typographic_changes": []
+  },
+  "M0315": {
+    "latex": "\\mathrm{s.t.}",
+    "raw_pandoc_latex": "s.t.式",
+    "source_locator": "P0208",
+    "source_omml_sha256": "cb2c23cf6b0356d74084350d9b754f9ebe14e87abb86e55ba03ebcce74ce0cf2",
+    "typographic_changes": [
+      "Translate constraint introduction; equation references remain in the aligned prose"
+    ]
+  },
+  "M0316": {
+    "latex": "\\theta",
+    "raw_pandoc_latex": "\\theta",
+    "source_locator": "P0209",
+    "source_omml_sha256": "b8cc3af26196d70ebe3ac1c6bf462315bfad185e9613ce0142a706c613df704f",
+    "typographic_changes": []
+  },
+  "M0317": {
+    "latex": "\\min q^{T}y",
+    "raw_pandoc_latex": "\\min q^{T}y",
+    "source_locator": "P0210",
+    "source_omml_sha256": "b5922e5313c2088c9ec684ba36470edc29f224f018312548fb278c63cb69e795",
+    "typographic_changes": []
+  },
+  "M0318": {
+    "latex": "s.t.Wy = b - Tx,\\quad y \\geq 0",
+    "raw_pandoc_latex": "s.t.Wy = b - Tx,\\quad y \\geq 0",
+    "source_locator": "P0211",
+    "source_omml_sha256": "aad0dd098f6175507c455153ba41340c29cda5b891da1868635a887c6ff77808",
+    "typographic_changes": []
+  },
+  "M0319": {
+    "latex": "y = \\left\\lbrack r^{+},r^{-},\\chi,y^{+},-y^{-} \\right\\rbrack ,\\quad x = \\lbrack P\\rbrack",
+    "raw_pandoc_latex": "y = \\left\\lbrack r^{+},r^{-},\\chi,y^{+},y^{-} \\right\\rbrack ，x = \\lbrack P\\rbrack",
+    "source_locator": "P0212",
+    "source_omml_sha256": "df584f0f34883001ad6d45864ec6b6eabebc7dc22f92c456a776eaa9e302ab7f",
+    "typographic_changes": [
+      "Typography or mathematical text translation: ， -> ,\\quad ",
+      "Author: represent the nonpositive auxiliary component by -y^- in the nonnegative LP vector"
+    ]
+  },
+  "M0320": {
+    "latex": "\\max_{\\lambda}\\lambda^{T}(b - Tx)",
+    "raw_pandoc_latex": "\\max_{\\lambda}\\lambda^{T}(b - Tx)",
+    "source_locator": "P0214",
+    "source_omml_sha256": "d7683d4a5bdfd7d6b7e1a9f321d911d33cffc231b23d69bb2fc78986f0542a11",
+    "typographic_changes": []
+  },
+  "M0321": {
+    "latex": "s.t.W^{T}\\lambda \\leq q",
+    "raw_pandoc_latex": "s.t.W^{T}\\lambda \\leq q",
+    "source_locator": "P0215",
+    "source_omml_sha256": "d51b9e62c79a02d59dcd83b9795657da6f23f0db2e212eb441c41160ca0c08e0",
+    "typographic_changes": []
+  },
+  "M0322": {
+    "latex": "\\theta \\geq \\lambda_{P}^{T}(b - Tx)",
+    "raw_pandoc_latex": "\\theta \\geq \\lambda_{P}^{T}(b - Tx)",
+    "source_locator": "P0217",
+    "source_omml_sha256": "d8681054bf9ac2216b87353027ab690123f7d5458e4f3a9397a47a88cc8cf336",
+    "typographic_changes": []
+  },
+  "M0323": {
+    "latex": "\\lambda_{P}^{T}b \\leq \\theta + \\lambda_{P}^{T}Tx",
+    "raw_pandoc_latex": "\\lambda_{P}^{T}b \\leq \\theta + \\lambda_{P}^{T}Tx",
+    "source_locator": "P0218",
+    "source_omml_sha256": "a22c3726f8fd8e892c4a37b9f16f9a7a97aba53c0441df873e4a753403f3535e",
+    "typographic_changes": []
+  },
+  "M0324": {
+    "latex": "\\lambda_{R}^{T}(b - Tx) \\leq 0",
+    "raw_pandoc_latex": "\\lambda_{R}^{T}(b - Tx) \\leq 0",
+    "source_locator": "P0220",
+    "source_omml_sha256": "1f4335f514058dd10233948afdb921c3207fbc416534b01155bdd5994ebc2054",
+    "typographic_changes": []
+  },
+  "M0325": {
+    "latex": "MP:\\min{\\quad\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack F(P_{g}) \\right\\rbrack} + \\theta",
+    "raw_pandoc_latex": "MP:\\min{\\quad\\sum_{g \\in \\mathcal{G}}^{}\\left\\lbrack F(P_{g}) \\right\\rbrack} + \\theta",
+    "source_locator": "P0222",
+    "source_omml_sha256": "26f431b4c1b307d6328b5ca050c428e5352a96502ad7f269b92a5938ce39b034",
+    "typographic_changes": []
+  },
+  "M0326": {
+    "latex": "\\mathrm{s.t.}",
+    "raw_pandoc_latex": "s.t.式",
+    "source_locator": "P0223",
+    "source_omml_sha256": "cb2c23cf6b0356d74084350d9b754f9ebe14e87abb86e55ba03ebcce74ce0cf2",
+    "typographic_changes": [
+      "Translate constraint introduction; equation references remain in the aligned prose"
+    ]
+  },
+  "M0327": {
+    "latex": "\\lambda_{P}^{T}b \\leq \\theta + \\lambda_{P}^{T}Tx",
+    "raw_pandoc_latex": "\\lambda_{P}^{T}b \\leq \\theta + \\lambda_{P}^{T}Tx",
+    "source_locator": "P0224",
+    "source_omml_sha256": "a22c3726f8fd8e892c4a37b9f16f9a7a97aba53c0441df873e4a753403f3535e",
+    "typographic_changes": []
+  },
+  "M0328": {
+    "latex": "\\lambda_{R}^{T}(b - Tx) \\leq 0",
+    "raw_pandoc_latex": "\\lambda_{R}^{T}(b - Tx) \\leq 0",
+    "source_locator": "P0225",
+    "source_omml_sha256": "1f4335f514058dd10233948afdb921c3207fbc416534b01155bdd5994ebc2054",
+    "typographic_changes": []
+  }
+}
