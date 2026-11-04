@@ -51,16 +51,25 @@ for i,cell in enumerate(notebook['cells']):
     current.update(stem=stem,cell=i,title=heading)
     exec(compile(source,f'论文图片.ipynb:cell_{i}','exec'),namespace)
     plt.close('all')
-expected=sum(any('image/png' in o.get('data',{}) for o in c.get('outputs',[])) for c in notebook['cells'])
-assert len(records)==expected,(len(records),expected)
+    if stem != 'figure_01' and not any(r['stem'] == stem for r in records):
+        raise RuntimeError(f'No figure exported from {heading}')
 with (OUT/'figure_manifest.csv').open('w',newline='',encoding='utf-8-sig') as f:
-    w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
+    w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n");w.writeheader();w.writerows(records)
 (OUT/'figure_manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
 lines=['% Add \\usepackage{graphicx} in the preamble.','% Paths below assume compilation from the project root.','']
+lines += [
+    r'\begin{figure}[htbp]',
+    r'  \centering',
+    r'  \includegraphics[width=7cm]{outputs/paper_figures/edited/figure_01_topology.png}',
+    r'  \caption{Topology of the modified IEEE-14-bus system.}',
+    r'  \label{fig:figure-01}',
+    r'\end{figure}',
+    '',
+]
 for r in records:
     lines += [f"% {r['title']}",r'\begin{figure}[htbp]',r'  \centering',
-              f"  \\includegraphics[width=\\linewidth]{{outputs/paper_figures/latex_hd/{r['pdf']}}}",
+              f"  \\includegraphics[scale=1]{{outputs/paper_figures/latex_hd/{r['pdf']}}}",
               r'  \caption{Replace with the final manuscript caption.}',f"  \\label{{fig:{r['stem'].replace('_','-')}}}",r'\end{figure}','']
 (OUT/'include_figures.tex').write_text('\n'.join(lines))
-(OUT/'README.txt').write_text('本文件夹包含论文图片.ipynb的全部23幅图片：正文图2—图22共21幅，补充图2幅。\n每幅提供矢量PDF和600 dpi PNG，依据笔记本绘图代码及已保存数据重新生成，未重新运行仿真。\nLaTeX优先使用PDF，坐标、曲线与文字保持矢量；热力图数据层可含栅格，按600 dpi导出。\nfigure_manifest.csv/json记录图号、标题、笔记本单元格、像素及原路径。\ninclude_figures.tex为插图示例，路径以项目根目录为编译目录，caption需要替换为正文图注。\n图号沿用本笔记本。figure_01.png为用户手工新增图，始终保留，不覆盖、不删除；导出时不清空目录。\n重新导出：/opt/anaconda3/bin/python scripts/export_paper_figures_hd.py\n')
+(OUT/'README.txt').write_text('本文件夹包含论文图片.ipynb的全部23幅图片：正文图2—图22共21幅，补充图2幅。\n每幅提供矢量PDF和600 dpi PNG，依据笔记本绘图代码及已保存数据重新生成，未重新运行仿真。\nLaTeX优先使用PDF，坐标、曲线与文字保持矢量；热力图数据层可含栅格，按600 dpi导出。\nfigure_manifest.csv/json记录图号、标题、笔记本单元格、像素及原路径。\ninclude_figures.tex为插图示例，路径以项目根目录为编译目录，caption需要替换为正文图注。\n图1以本目录的最新 figure_01.png 为源图，7 cm 方形版另存于 edited/figure_01_topology.png。\n重新导出：/opt/anaconda3/bin/python scripts/export_paper_figures_hd.py\n')
 print(f'COMPLETE: {len(records)} figures, {len(records)*2} image files; {OUT}',flush=True)
