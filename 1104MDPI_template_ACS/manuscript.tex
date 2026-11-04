@@ -1,8 +1,10 @@
 % English translation of the specified 1104 Word manuscript.
-% Current review batch: Section 2; Abstract and Section 1 approved.
+% Current review batch: Section 3; Abstract and Sections 1-2 approved.
 % Title and keywords supplied by the user in the conversation.
 % Authors, affiliations, and funding remain absent from the source.
 \documentclass[energies,article,submit,moreauthors]{Definitions/mdpi}
+% Explicit portrait-page rotation metadata for PDF viewers.
+\pdfpageattr{/Rotate 0}
 
 % Template internal commands, retained from the supplied example.
 \firstpage{1}
@@ -45,6 +47,7 @@
 
 \input{sections/01_introduction}
 \input{sections/02_data_center_model}
+\input{sections/03_virtual_reserve_design}
 
 \input{appendices/nomenclature}
 
@@ -52,6 +55,7 @@
 % References follow the supplied template's external BibTeX route.
 \begin{adjustwidth}{-\extralength}{0cm}
 \reftitle{References}
+\raggedright
 \bibliography{references}
 \end{adjustwidth}
 

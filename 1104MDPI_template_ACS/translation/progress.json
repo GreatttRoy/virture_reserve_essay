@@ -1,5 +1,5 @@
 {
-  "phase": "awaiting_batch_02_review",
+  "phase": "awaiting_batch_03_review",
   "gate_1": "approved_in_conversation",
   "gate_2": "approved_with_user_overrides",
   "gate_3": "not_started",
@@ -29,7 +29,11 @@
     "batch_01_latex_warnings": 0,
     "batch_02_source_and_chapter_1_integrity": true,
     "batch_02_latex_warnings": 0,
-    "batch_02_all_12_pages_visually_inspected": true
+    "batch_02_all_12_pages_visually_inspected": true,
+    "batch_03_source_and_approved_chapters_integrity": true,
+    "batch_03_latex_warnings": 0,
+    "batch_03_all_20_pages_visually_inspected": true,
+    "batch_03_all_pages_portrait_rotation_zero": true
   },
   "batches": [
     {
@@ -38,11 +42,11 @@
     },
     {
       "chapter": 2,
-      "status": "translated_verified_awaiting_user_review"
+      "status": "approved_by_user"
     },
     {
       "chapter": 3,
-      "status": "not_started"
+      "status": "translated_verified_awaiting_user_review"
     },
     {
       "chapter": 4,
@@ -64,16 +68,29 @@
   },
   "second_batch": {
     "chapter": 2,
-    "status": "translated_verified_awaiting_user_review",
+    "status": "approved_by_user",
     "nonempty_text_units": 29,
     "headings": 3,
     "equations": 23,
     "math_objects": 115,
     "symbol_entries": 48,
-    "pdf": "manuscript.pdf",
+    "pdf": "translation/review/batch02_approved/build/manuscript.pdf",
     "cumulative_pdf_pages": 12,
     "review_report": "translation/review/第2章校核报告.md",
-    "unit_s": "awaiting_user_clarification",
+    "unit_s": "data_volume_per_task_GB_per_task_confirmed",
     "corrections": "eq23_y_and_D_applied"
+  },
+  "third_batch": {
+    "chapter": 3,
+    "status": "awaiting_user_review",
+    "aligned_units": 123,
+    "prose_units": 71,
+    "equations": 22,
+    "body_tables": 2,
+    "symbol_entries_cumulative": 99,
+    "references_cumulative": 38,
+    "pdf": "manuscript_ch03_review.pdf",
+    "cumulative_pdf_pages": 20,
+    "review_report": "translation/review/第3章校核报告.md"
   }
 }

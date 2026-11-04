@@ -1,19 +1,17 @@
-% Symbol definitions newly compiled from the approved source, through Chapter 2.
 \appendixtitles{yes}
 \appendixstart
 \appendix
 \section{Nomenclature}
 \label{app:nomenclature}
-The unit 1 denotes a dimensionless index or set; Length and Time denote dimensions where a consistent calculation unit is not specified in Section 2.
+The unit 1 denotes a dimensionless quantity; Length and Time indicate dimensions where the calculation unit is not specified, and Mixed denotes quantities with different units.
 
 \subsection{Sets and Indices}
-
 \subsubsection{Data Centers}
 \begin{table}[H]
 \small
 \caption{Sets and Indices for data centers.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
@@ -21,11 +19,25 @@ $U_i$ & Set of data centers in the task-exporting region $i$. & 1 & Sec.~2.1\\
 $V_j$ & Set of data centers in the task-importing region $j$. & 1 & Sec.~2.1\\
 $\mathcal{E}$ & Set of data center pairs with communication connections between the two regions. & 1 & Sec.~2.1\\
 $\mathcal{E}_m$ & Data center paths associated with consortium operator $m$. & 1 & Sec.~2.2\\
-$u,\ v$ & Data center indices on the task-exporting and task-importing sides, respectively. & 1 & Sec.~2.1\\
+$u$,\newline $v$ & Data center indices on the task-exporting and task-importing sides, respectively. & 1 & Sec.~2.1\\
 $\omega$ & Generic data center index in $U_i\cup V_j$. & 1 & Sec.~2.1\\
 $t$ & Scheduling period index. & 1 & Sec.~2.1\\
 $T$ & Scheduling horizon; also used as a time-index set in Equation~(15). & 1 & Sec.~2.1\\
 $d$ & Task delay level. & 1 & Eq.~(11)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Sets and Indices for data centers (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$V_m$ & Data center set used in the unfinished-task aggregation for consortium $m$. & 1 & Eq.~(29)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -36,11 +48,11 @@ $d$ & Task delay level. & 1 & Eq.~(11)\\
 \small
 \caption{Sets and Indices for power grid and reserve.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
-$i,\ j$ & Task-exporting and task-importing region indices, respectively. & 1 & Sec.~2.1\\
+$i$,\newline $j$ & Task-exporting and task-importing region indices, respectively. & 1 & Sec.~2.1\\
 $G_j$ & Set of reserve generating units in region $j$. & 1 & Eq.~(22)\\
 $g$ & Generating unit index. & 1 & Eq.~(22)\\
 \bottomrule
@@ -53,30 +65,47 @@ $g$ & Generating unit index. & 1 & Eq.~(22)\\
 \small
 \caption{Sets and Indices for market transactions and costs.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
 $M$ & Set of consortium operators. & 1 & Sec.~2.2\\
 $m$ & Consortium operator index. & 1 & Sec.~2.2\\
+$k$,\newline $n$ & Offer block indices, retained as written in the source. & 1 & Eq.~(33)\\
+$\tau$ & Capacity and price offer submission period index. & 1 & Eq.~(33)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Uncertainty and Solution Algorithms}
+\begin{table}[H]
+\small
+\caption{Sets and Indices for uncertainty and solution algorithms.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$S$ & Task arrival sample index set, including the nominal sample. & 1 & Sec.~3.2.1\\
+$e$ & Task arrival sample index; zero denotes the nominal sample. & 1 & Eq.~(25)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
 \end{table}
 
 \subsection{Parameters}
-
 \subsubsection{Data Centers}
 \begin{table}[H]
 \small
 \caption{Parameters for data centers.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
-$s$ & Bandwidth occupied per unit task quantity, as described in the source. & GB/task & Eq.~(1)\\
-${\overset{-}{B}}_{uv},\ {\bar B}_{uv}$ & Bandwidth limit between data centers $u$ and $v$. & GB/h & Eq.~(1)\\
+$s$ & Data volume per task. & GB/task & Eq.~(1)\\
+${\overset{-}{B}}_{uv}$,\newline ${\bar B}_{uv}$ & Bandwidth limit between data centers $u$ and $v$. & GB/h & Eq.~(1)\\
 ${\overset{-}{p}}_{\omega}$ & Maximum task processing rate. & task/h & Eq.~(15)\\
 $\varepsilon_{send,u}$ & Coefficient mapping the sending-end task migration rate to additional power consumption. & $\mathrm{MWh}/\mathrm{task}$ & Eq.~(3)\\
 $\varepsilon_{recv,v}$ & Coefficient mapping the receiving-end task migration rate to additional power consumption. & $\mathrm{MWh}/\mathrm{task}$ & Eq.~(4)\\
@@ -93,7 +122,7 @@ $\beta_{\omega,t}$ & Power consumption coefficient for the additive term in Equa
 \small
 \caption{Parameters for data centers (continued).}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
@@ -101,6 +130,7 @@ $\Delta t$ & Duration of a scheduling period. & h & Eq.~(2)\\
 $D$ & Upper delay level in the summations in Equations~(14) and (15). & 1 & Eq.~(14)\\
 $a_{\omega,t}$ & Task arrivals at data center $\omega$ in period $t$. & task & Eq.~(8)\\
 $\tau_{prop,uv}$ & Propagation delay between data centers $u$ and $v$. & Time & Eq.~(6)\\
+$\overline p_{v,t}$ & Processing limit on the task-importing side used in the delivery eligibility condition. & task/h & Sec.~3.1.3\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -111,30 +141,71 @@ $\tau_{prop,uv}$ & Propagation delay between data centers $u$ and $v$. & Time & 
 \small
 \caption{Parameters for power grid and reserve.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
 $R_{g,t}^{gen}$ & Available reserve capacity of generating unit $g$. & MW & Eq.~(22)\\
+$RU_g$,\newline $RD_g$ & Upward and downward ramping rates of generating unit $g$. & MW/h & Table~1\\
+$P_g^{\min}$ & Minimum generating unit output. & MW & Sec.~3.1.3\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Market Transactions and Costs}
+\begin{table}[H]
+\small
+\caption{Parameters for market transactions and costs.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\pi_{u,t}$,\newline $\pi_{v,t}$ & Energy prices at the sending and receiving data center nodes. & CNY/MWh & Eq.~(25)\\
+$\overline g$ & Profit rate used to value additional rejected tasks. & CNY/task & Eq.~(27)\\
+$K$,\newline $K_m$ & Number of offer blocks, including the consortium-specific count. & 1 & Eq.~(34)\\
+$\lambda_{GO-j}^{(k)}(\tau)$ & Reserve generating unit offer price in block $k$. & CNY/(MW h) & Eq.~(35)\\
+$\lambda_{profit,m,\tau}^{(k)}$ & Consortium profit component in the block offer price. & CNY/(MW h) & Eq.~(38)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Uncertainty and Solution Algorithms}
+\begin{table}[H]
+\small
+\caption{Parameters for uncertainty and solution algorithms.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\widetilde a_{u,t}$ & Forecast task arrivals. & task & Sec.~3.2.1\\
+$k_\sigma$ & Scaling coefficient for the forecast error standard deviation. & 1 & Sec.~3.2.1\\
+$\sigma_u$ & Forecast error standard deviation. & task & Sec.~3.2.1\\
+$L$ & Number of random task arrival samples. & 1 & Sec.~3.2.1\\
+$\pi_e$ & Probability assigned to random sample $e$. & 1 & Sec.~3.2.1\\
+$\theta$ & CVaR confidence level. & 1 & Eq.~(30)\\
+$\kappa_m^{(d)}$ & Risk cost coefficient increasing with delay level $d$. & CNY/(task h) & Eq.~(31)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
 \end{table}
 
 \subsection{Variables}
-
 \subsubsection{Data Centers}
 \begin{table}[H]
 \small
 \caption{Variables for data centers.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
 $y_{u\rightarrow v,t}$ & Task migration rate from data center $u$ to data center $v$ in period $t$. & task/h & Eq.~(1)\\
 $y_{u\rightarrow v,t}^{(d)}$ & Task migration rate at delay level $d$. & task/h & Eq.~(11)\\
-$S_{u\rightarrow v,t},\ S_{uv,t}$ & Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5). & GB & Eq.~(2)\\
+$S_{u\rightarrow v,t}$,\newline $S_{uv,t}$ & Quantity transmitted in a period in Equation~(2), with the alternative index form used in Equation~(5). & GB & Eq.~(2)\\
 $P_{send,u,t}$ & Additional power consumption for sending migrated tasks. & MW & Eq.~(3)\\
 $P_{recv,v,t}$ & Additional power consumption for receiving migrated tasks. & MW & Eq.~(4)\\
 $\tau_{tx,uv,t}$ & Transmission delay for migrated tasks. & Time & Eq.~(5)\\
@@ -150,7 +221,7 @@ $a_{\omega,t}^{rej}$ & Rejected task quantity. & task & Eq.~(8)\\
 \small
 \caption{Variables for data centers (continued).}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
@@ -170,7 +241,7 @@ $M_{total}^{i\rightarrow j}(t)$ & Total migrated load capacity from region $i$ t
 \small
 \caption{Variables for power grid and reserve.}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{@{}p{0.21\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
 \midrule
@@ -184,6 +255,91 @@ $R_{virtual}^{i\leftarrow j}(t)$ & Virtual reserve capacity obtained by region $
 \end{adjustwidth}
 \end{table}
 
+\subsubsection{Market Transactions and Costs}
+\begin{table}[H]
+\small
+\caption{Variables for market transactions and costs.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$x^c$,\newline $x^{base}$ & Data center scheduling quantities with and without task migration. & Mixed & Eq.~(24)\\
+$C_{total,t}$ & Total cross-regional virtual reserve service cost. & CNY & Eq.~(24)\\
+$C_{mig,t}$ & Migration cost, including migration energy consumption costs. & CNY & Eq.~(24)\\
+$C_{opp,t}$ & Opportunity cost associated with additional rejected tasks. & CNY & Eq.~(24)\\
+$C_{risk,t}$ & Risk cost associated with the CVaR increase of overdue unfinished tasks. & CNY & Eq.~(24)\\
+$C_{gen,t}$ & Cost paid by the CRVRC to purchase generating unit reserve services. & CNY & Eq.~(24)\\
+$\Delta a_v^{rej}$ & Increase in rejected task quantity relative to the no-migration baseline. & task & Eq.~(26)\\
+$C_{DCO,m,t}$,\newline $C_{GO,m,t}$ & Offered cost contributions of the selected DCO and GO resources. & CNY & Eq.~(32)\\
+$\Delta C_{DCO,m,\tau}^{(k)}$ & Incremental DCO cost for offer block $k$. & CNY & Eq.~(33)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for market transactions and costs (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\Delta R_{bid,m,\tau}^{(k)}$ & Incremental offered reserve capacity in block $k$. & MW & Eq.~(33)\\
+$\lambda_{DCO,m,\tau}^{(k)}$ & DCO offer price in block $k$. & CNY/(MW h) & Eq.~(33)\\
+$\lambda_{bid,m,\tau}^{(k)}$ & Offer price notation used in the DCO cost explanation. & CNY/(MW h) & Sec.~3.2.2\\
+$Curve_{DCO,m}(\tau)$ & DCO stepwise capacity-price offer curve. & Mixed & Eq.~(34)\\
+$Curve_{GO-j}(\tau)$ & Generating unit stepwise capacity-price offer curve. & Mixed & Eq.~(35)\\
+$R_{bid}^{i\leftarrow j}(\tau)$ & Reserve capacity offered by the consortium for region $i$. & MW & Sec.~3.2.4\\
+$R_{virtual}^{i\leftarrow j*}(t)$ & Optimal virtual reserve capacity from Equation~(23). & MW & Eq.~(36)\\
+$Curve_m(t)$ & Consortium capacity-price offer curve. & Mixed & Eq.~(37)\\
+$R_m^k(t)$ & Cumulative reserve capacity in consortium offer block $k$. & MW & Eq.~(37)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for market transactions and costs (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\lambda_m^k(t)$ & Consortium offer price for the corresponding capacity block. & CNY/(MW h) & Eq.~(37)\\
+$r_m^k(t)$ & Awarded capacity in consortium block $k$. & MW & Sec.~3.2.4\\
+$\lambda_{clear}(t)$ & Uniform market reserve clearing price. & CNY/(MW h) & Eq.~(39)\\
+$R_{revenue}^{m,k}(\tau)$ & Consortium revenue from offer block $k$. & Not stated & Eq.~(39)\\
+$\phi_{DCO}^{m,k}$,\newline $\phi_{GO-j}^{m,k}$ & DCO and GO revenue allocation weights. & 1 & Sec.~3.3\\
+$R_{revenue}^{DCO,m,k}(\tau)$,\newline $R_{revenue}^{GO-j,m,k}(\tau)$ & DCO and GO block revenues, respectively. & Not stated & Eq.~(40)\\
+$R_{revenue}^{DCO,m}(\tau)$,\newline $R_{revenue}^{GO-j,m}(\tau)$ & Total revenues allocated to the DCO and GO. & Not stated & Eq.~(44)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Uncertainty and Solution Algorithms}
+\begin{table}[H]
+\small
+\caption{Variables for uncertainty and solution algorithms.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\xi_{u,t,e}$ & Task arrival forecast error in sample $e$. & task & Sec.~3.2.1\\
+$a_{u,t,e}$ & Task arrivals in sample $e$. & task & Eq.~(28)\\
+$H_{m,t,e}^{(d)}(x^c)$ & Overdue unfinished task quantity for consortium $m$ in sample $e$. & task & Eq.~(29)\\
+$\mathcal{R}_m^{(d)}(x^c)$ & CVaR quantity used to evaluate unfinished-task risk. & task & Eq.~(30)\\
+$\eta_m$ & Threshold for unfinished task quantity in the CVaR representation. & task & Eq.~(30)\\
+$\zeta_{m,e}$ & Auxiliary variable for the CVaR representation. & task & Eq.~(30)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
 \section{Numerical Parameter Values}
 \label{app:parameter-values}
 \setcounter{table}{0}
@@ -191,7 +347,7 @@ $R_{virtual}^{i\leftarrow j}(t)$ & Virtual reserve capacity obtained by region $
 \subsection{Data Centers}
 \begin{table}[H]
 \small
-\caption{Numerical assumptions explicitly stated in Section 2.}
+\caption{Numerical assumptions explicitly stated in Sections 2 and 3.}
 \begin{adjustwidth}{-\extralength}{0cm}
 \begin{tabularx}{\fulllength}{@{}p{0.30\fulllength}p{0.13\fulllength}Xp{0.105\fulllength}@{}}
 \toprule
@@ -199,7 +355,8 @@ $R_{virtual}^{i\leftarrow j}(t)$ & Virtual reserve capacity obtained by region $
 \midrule
 Data volume per task & 1 GB & Parallel task data transmission and execution. & Sec.~2.1\\
 Optical-fiber propagation speed factor & 0.69 & Multiplier of the speed of light in Equation~(6). & Sec.~2.1\\
-Approximate refractive index & 1.45 & Used to estimate the propagation speed factor. & Sec.~2.1\\
+Approximate refractive index & 1.45 & Estimation of the propagation speed factor. & Sec.~2.1\\
+Trading period duration & 1 h & Time resolution of joint energy and reserve clearing. & Sec.~3.3\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}

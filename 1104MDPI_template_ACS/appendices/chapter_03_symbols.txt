@@ -1,0 +1,52 @@
+# Primary|Secondary|Symbol LaTeX|Definition|Unit LaTeX|Source locator|First occurrence|Notes
+集合与索引|数据中心|V_m|Data center set used in the unfinished-task aggregation for consortium $m$.|1|P0097|Eq.~(29)|Set is used but not explicitly defined in the source
+集合与索引|市场交易与成本|k,\ n|Offer block indices, retained as written in the source.|1|P0109|Eq.~(33)|The source alternates between k and n
+集合与索引|市场交易与成本|\tau|Capacity and price offer submission period index.|1|P0109|Eq.~(33)|The source also uses t for offer periods
+集合与索引|不确定性与求解算法|S|Task arrival sample index set, including the nominal sample.|1|P0094|Sec.~3.2.1|Source writes e in S{0,1,...,L} without an equality sign
+集合与索引|不确定性与求解算法|e|Task arrival sample index; zero denotes the nominal sample.|1|P0090|Eq.~(25)|Definition occurs in P0094
+参数|数据中心|\overline p_{v,t}|Processing limit on the task-importing side used in the delivery eligibility condition.|task/h|P0081|Sec.~3.1.3|Time-indexed variant of the processing bound; prose calls it a processed quantity
+参数|电网与备用|RU_g,\ RD_g|Upward and downward ramping rates of generating unit $g$.|MW/h|T01-R03C03-P01|Table~1|Units follow source generating-unit parameters; eligibility table also uses MW/min for measured response
+参数|电网与备用|P_g^{\min}|Minimum generating unit output.|MW|P0082|Sec.~3.1.3|Source minimum-output symbol retained
+参数|市场交易与成本|\pi_{u,t},\ \pi_{v,t}|Energy prices at the sending and receiving data center nodes.|CNY/MWh|P0090|Eq.~(25)|Held fixed during capacity offer submission
+参数|市场交易与成本|\overline g|Profit rate used to value additional rejected tasks.|CNY/task|P0093|Eq.~(27)|The source numerical parameter table writes g without an overbar
+参数|市场交易与成本|K,\ K_m|Number of offer blocks, including the consortium-specific count.|1|P0111|Eq.~(34)|Original generic and consortium-specific forms retained
+参数|市场交易与成本|\lambda_{GO-j}^{(k)}(\tau)|Reserve generating unit offer price in block $k$.|CNY/(MW h)|P0115|Eq.~(35)|Source also uses GO and GO-j,m variants
+参数|市场交易与成本|\lambda_{profit,m,\tau}^{(k)}|Consortium profit component in the block offer price.|CNY/(MW h)|P0129|Eq.~(38)|No additional profit-allocation rule inferred
+参数|不确定性与求解算法|\widetilde a_{u,t}|Forecast task arrivals.|task|P0094|Sec.~3.2.1|Forecast values consistently use tilde per author correction
+参数|不确定性与求解算法|k_\sigma|Scaling coefficient for the forecast error standard deviation.|1|P0094|Sec.~3.2.1|No numerical value assigned in this chapter
+参数|不确定性与求解算法|\sigma_u|Forecast error standard deviation.|task|P0094|Sec.~3.2.1|Defined by k_sigma times the sample standard deviation
+参数|不确定性与求解算法|L|Number of random task arrival samples.|1|P0094|Sec.~3.2.1|Nominal sample is indexed separately by zero
+参数|不确定性与求解算法|\pi_e|Probability assigned to random sample $e$.|1|P0094|Sec.~3.2.1|Source specifies 1/L and separately includes e=0 in the index set
+参数|不确定性与求解算法|\theta|CVaR confidence level.|1|P0099|Eq.~(30)|Distinct from the later Benders auxiliary variable using the same symbol
+参数|不确定性与求解算法|\kappa_m^{(d)}|Risk cost coefficient increasing with delay level $d$.|CNY/(task h)|P0103|Eq.~(31)|Unit follows source T11; no numerical coefficient inferred
+变量|市场交易与成本|x^c,\ x^{base}|Data center scheduling quantities with and without task migration.|Mixed|P0087|Eq.~(24)|Contain p,q,r,y with different units
+变量|市场交易与成本|C_{total,t}|Total cross-regional virtual reserve service cost.|CNY|P0087|Eq.~(24)|Arguments xc and xbase omitted only in this symbol listing
+变量|市场交易与成本|C_{mig,t}|Migration cost, including migration energy consumption costs.|CNY|P0087|Eq.~(24)|Consortium-indexed form appears in Eq32
+变量|市场交易与成本|C_{opp,t}|Opportunity cost associated with additional rejected tasks.|CNY|P0087|Eq.~(24)|Prose P0110 repeats the risk symbol for this quantity; not corrected
+变量|市场交易与成本|C_{risk,t}|Risk cost associated with the CVaR increase of overdue unfinished tasks.|CNY|P0087|Eq.~(24)|Original risk-cost summation retained
+变量|市场交易与成本|C_{gen,t}|Cost paid by the CRVRC to purchase generating unit reserve services.|CNY|P0087|Eq.~(24)|Payment cost kept distinct from clearing objective costs
+变量|市场交易与成本|\Delta a_v^{rej}|Increase in rejected task quantity relative to the no-migration baseline.|task|P0092|Eq.~(26)|Original scenario and baseline subscripts retained in the equation
+变量|市场交易与成本|C_{DCO,m,t},\ C_{GO,m,t}|Offered cost contributions of the selected DCO and GO resources.|CNY|P0108|Eq.~(32)|DCO cost first appears in Eq32; the two-party interpretation is in P0137
+变量|市场交易与成本|\Delta C_{DCO,m,\tau}^{(k)}|Incremental DCO cost for offer block $k$.|CNY|P0109|Eq.~(33)|Source numerator has an additional comma in its subscript
+变量|市场交易与成本|\Delta R_{bid,m,\tau}^{(k)}|Incremental offered reserve capacity in block $k$.|MW|P0109|Eq.~(33)|Not merged with cumulative offered capacity
+变量|市场交易与成本|\lambda_{DCO,m,\tau}^{(k)}|DCO offer price in block $k$.|CNY/(MW h)|P0109|Eq.~(33)|Derived from incremental cost and capacity
+变量|市场交易与成本|\lambda_{bid,m,\tau}^{(k)}|Offer price notation used in the DCO cost explanation.|CNY/(MW h)|P0110|Sec.~3.2.2|Source distinction from lambda_DCO retained
+变量|市场交易与成本|Curve_{DCO,m}(\tau)|DCO stepwise capacity-price offer curve.|Mixed|P0111|Eq.~(34)|Capacity-price pairs have different units
+变量|市场交易与成本|Curve_{GO-j}(\tau)|Generating unit stepwise capacity-price offer curve.|Mixed|P0115|Eq.~(35)|Source name retained
+变量|市场交易与成本|R_{bid}^{i\leftarrow j}(\tau)|Reserve capacity offered by the consortium for region $i$.|MW|P0120|Sec.~3.2.4|Capacity upper bound is the solution of Eq23
+变量|市场交易与成本|R_{virtual}^{i\leftarrow j*}(t)|Optimal virtual reserve capacity from Equation~(23).|MW|P0121|Eq.~(36)|Source switches between t and tau
+变量|市场交易与成本|Curve_m(t)|Consortium capacity-price offer curve.|Mixed|P0125|Eq.~(37)|Source uses t on the curve and tau inside its capacity-price pairs
+变量|市场交易与成本|R_m^k(t)|Cumulative reserve capacity in consortium offer block $k$.|MW|P0125|Eq.~(37)|Distinct from incremental Delta R and awarded r
+变量|市场交易与成本|\lambda_m^k(t)|Consortium offer price for the corresponding capacity block.|CNY/(MW h)|P0125|Eq.~(37)|Source also writes lambda_m^(k)(tau)
+变量|市场交易与成本|r_m^k(t)|Awarded capacity in consortium block $k$.|MW|P0130|Sec.~3.2.4|User-approved term awarded capacity
+变量|市场交易与成本|\lambda_{clear}(t)|Uniform market reserve clearing price.|CNY/(MW h)|P0131|Eq.~(39)|Original revenue equation omits explicit Delta t; not altered
+变量|市场交易与成本|R_{revenue}^{m,k}(\tau)|Consortium revenue from offer block $k$.|Not stated|P0131|Eq.~(39)|Equation omits explicit Delta t, so its time basis is left unresolved
+变量|市场交易与成本|\phi_{DCO}^{m,k},\ \phi_{GO-j}^{m,k}|DCO and GO revenue allocation weights.|1|P0137|Sec.~3.3|P0137 also uses phi_DCO,m,t; GO numerator and denominator notation unified per author correction
+变量|市场交易与成本|R_{revenue}^{DCO,m,k}(\tau),\ R_{revenue}^{GO-j,m,k}(\tau)|DCO and GO block revenues, respectively.|Not stated|P0138|Eq.~(40)|Equation 40 corrected per author image
+变量|市场交易与成本|R_{revenue}^{DCO,m}(\tau),\ R_{revenue}^{GO-j,m}(\tau)|Total revenues allocated to the DCO and GO.|Not stated|P0144|Eq.~(44)|Original revenue time basis retained
+变量|不确定性与求解算法|\xi_{u,t,e}|Task arrival forecast error in sample $e$.|task|P0094|Sec.~3.2.1|Normally distributed by assumption
+变量|不确定性与求解算法|a_{u,t,e}|Task arrivals in sample $e$.|task|P0095|Eq.~(28)|Forecast plus forecast error
+变量|不确定性与求解算法|H_{m,t,e}^{(d)}(x^c)|Overdue unfinished task quantity for consortium $m$ in sample $e$.|task|P0097|Eq.~(29)|The summand lacks a v index in the source
+变量|不确定性与求解算法|\mathcal{R}_m^{(d)}(x^c)|CVaR quantity used to evaluate unfinished-task risk.|task|P0099|Eq.~(30)|Prose describes incremental CVaR; baseline difference appears in Eq31
+变量|不确定性与求解算法|\eta_m|Threshold for unfinished task quantity in the CVaR representation.|task|P0099|Eq.~(30)|Auxiliary optimization quantity
+变量|不确定性与求解算法|\zeta_{m,e}|Auxiliary variable for the CVaR representation.|task|P0099|Eq.~(30)|Nonnegative excess over eta

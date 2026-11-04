@@ -13,7 +13,7 @@
 集合与索引|电网与备用|g|Generating unit index.|1|P0061|Eq.~(22)|M0090,M0106
 集合与索引|市场交易与成本|M|Set of consortium operators.|1|P0056|Sec.~2.2|M0076; plain M retained
 集合与索引|市场交易与成本|m|Consortium operator index.|1|P0056|Sec.~2.2|M0077
-参数|数据中心|s|Bandwidth occupied per unit task quantity, as described in the source.|GB/task|P0031|Eq.~(1)|P0047 describes bandwidth, although the stated unit is data per task
+参数|数据中心|s|Data volume per task.|GB/task|P0031|Eq.~(1)|User confirmed name as 单位任务数据量 and retained GB/task
 参数|数据中心|{\overset{-}{B}}_{uv},\ {\bar B}_{uv}|Bandwidth limit between data centers $u$ and $v$.|GB/h|P0031|Eq.~(1)|Overset-minus form in Eq1; bar form in Eq5, both source forms retained
 参数|数据中心|{\overset{-}{p}}_{\omega}|Maximum task processing rate.|task/h|P0045|Eq.~(15)|Rate unit follows GB/h, GB/task and Eq1; P0046 refers to center u despite omega index
 参数|数据中心|\varepsilon_{send,u}|Coefficient mapping the sending-end task migration rate to additional power consumption.|$\mathrm{MWh}/\mathrm{task}$|P0033|Eq.~(3)|Unit follows source T09; sending-end role preserved

@@ -1,0 +1,749 @@
+{
+  "M0116": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0071",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0117": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0071",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0118": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0071",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0119": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0071",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0120": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0071",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0121": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0074",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0122": {
+    "latex": "U_{i}",
+    "raw_pandoc_latex": "U_{i}",
+    "source_locator": "P0074",
+    "source_omml_sha256": "5e8fe74ea0def1c0ff6ffeebe170ebca3c3da12aa8af08b66d574e6545d185e8",
+    "typographic_changes": []
+  },
+  "M0123": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0074",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0124": {
+    "latex": "V_{j}",
+    "raw_pandoc_latex": "V_{j}",
+    "source_locator": "P0074",
+    "source_omml_sha256": "035a2918b6b5768e28e80d149f868d60a7154be74b7c069a411e11f92e19166e",
+    "typographic_changes": []
+  },
+  "M0125": {
+    "latex": "\\sum_{u,v:(u,v)\\in\\mathcal{E}}y_{u \\rightarrow v,t}",
+    "raw_pandoc_latex": "\\sum_{u,v:(v,u)\\mathcal{\\in E}}y_{v \\rightarrow u,t}",
+    "source_locator": "P0074",
+    "source_omml_sha256": "5506a7ae44ebb7b98c769825ad476ac780e07b97202ee36f9de299ab6459ecd3",
+    "typographic_changes": [
+      "Font/punctuation normalization: \\mathcal{\\in E} -> \\in\\mathcal{E}",
+      "Author correction: migration direction u to v, including path index"
+    ]
+  },
+  "M0126": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0074",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0127": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0074",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0128": {
+    "latex": "{\\overset{-}{B}}_{uv}",
+    "raw_pandoc_latex": "{\\overset{-}{B}}_{uv}",
+    "source_locator": "P0074",
+    "source_omml_sha256": "3f4687ce3b8f75ae9eacc21e8b51297cd49d889afe9cd4f6b9bb4758c6cd6879",
+    "typographic_changes": []
+  },
+  "M0129": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0075",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0130": {
+    "latex": "RU_{g}",
+    "raw_pandoc_latex": "RU_{g}",
+    "source_locator": "T01-R03C03-P01",
+    "source_omml_sha256": "3af52a9b296caeb4f0451999a662481e305ebdd9e81c322c1c2b5e1d0e8fa954",
+    "typographic_changes": []
+  },
+  "M0131": {
+    "latex": "\\tau_{tx,uv,t}",
+    "raw_pandoc_latex": "\\tau_{tx,uv,t}",
+    "source_locator": "P0079",
+    "source_omml_sha256": "33333f5d11edb34848f723494044467decc1476b1375664c0bbda0d472b41b47",
+    "typographic_changes": []
+  },
+  "M0132": {
+    "latex": "\\tau_{prop,uv}",
+    "raw_pandoc_latex": "\\tau_{prop,uv}",
+    "source_locator": "P0079",
+    "source_omml_sha256": "5bf5cd5487ebfe874faa02e1c821bb0c573ee28d752c26e2a8532cd56e1966fe",
+    "typographic_changes": []
+  },
+  "M0133": {
+    "latex": "{\\overline{p}}_{v,t}",
+    "raw_pandoc_latex": "{\\overline{p}}_{v,t}",
+    "source_locator": "P0081",
+    "source_omml_sha256": "0a970a9b2c3a0a63b62d0cc6117b72cbaf361bf16ebe99a76783bf4e3778f58e",
+    "typographic_changes": []
+  },
+  "M0134": {
+    "latex": "H_{u,t_{D},0} = 0",
+    "raw_pandoc_latex": "H_{u,t_{D},0} = 0",
+    "source_locator": "P0081",
+    "source_omml_sha256": "ffb8713bbf4d4988dd06a4e5c8c33f247ca126282c6777874c9ceba41cb0c042",
+    "typographic_changes": []
+  },
+  "M0135": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0082",
+    "source_omml_sha256": "0d3acafbd3109c7788f319f6704cb59e25d19b60c6aef5a2f22ee32e37529563",
+    "typographic_changes": []
+  },
+  "M0136": {
+    "latex": "RD_{g}",
+    "raw_pandoc_latex": "RD_{g}",
+    "source_locator": "P0082",
+    "source_omml_sha256": "e920f459b2d52eda36a990d7a0a74745801f0ee1edb1b32904c39b771b368c51",
+    "typographic_changes": []
+  },
+  "M0137": {
+    "latex": "P_{g}^{\\min}",
+    "raw_pandoc_latex": "P_{g}^{\\min}",
+    "source_locator": "P0082",
+    "source_omml_sha256": "f32d2c1b18e1976c4bb132049da0b578e7b0876826ec400111f635d6d9207e8d",
+    "typographic_changes": []
+  },
+  "M0138": {
+    "latex": "\\begin{aligned}\nC_{total,t}(x^{c};x^{base}) &= C_{mig,t}\\left( x^{c};x^{base} \\right) + C_{opp,t}\\left( x^{c};x^{base} \\right)\\\\\n&+ C_{risk,t}\\left( x^{c};x^{base} \\right) + C_{gen,t}\\left( x^{c};x^{base} \\right)\n\\end{aligned}",
+    "raw_pandoc_latex": "C_{total,t}(x^{c};x^{base}) = C_{mig,t}\\left( x^{c};x^{base} \\right) + C_{opp,t}\\left( x^{c};x^{base} \\right) + C_{risk,t}\\left( x^{c};x^{base} \\right) + C_{gen,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0087",
+    "source_omml_sha256": "af16abf347737e4289800948955fc386ee27d5fac696f8c105ab53b92dab73a5",
+    "typographic_changes": [
+      "Line break only in the cost sum"
+    ]
+  },
+  "M0139": {
+    "latex": "x^{c},\\quad x^{base}",
+    "raw_pandoc_latex": "x^{c}，x^{base}",
+    "source_locator": "P0088",
+    "source_omml_sha256": "51f82cc7f55dd3a69463bfaaea2238fc8e849af3a868ec0be7a782868ecae46c",
+    "typographic_changes": [
+      "Font/punctuation normalization: ， -> ,\\quad "
+    ]
+  },
+  "M0140": {
+    "latex": "\\left\\{ p,q,r,y \\right\\} ,\\quad C_{mig,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "\\left\\{ p,q,r,y \\right\\} ，C_{mig,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0088",
+    "source_omml_sha256": "227dc3643ccb45e3439a3b7f53a5a708157a45e0ce759c05e5e9a865c39d824a",
+    "typographic_changes": [
+      "Font/punctuation normalization: ， -> ,\\quad "
+    ]
+  },
+  "M0141": {
+    "latex": "C_{opp,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "C_{opp,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0088",
+    "source_omml_sha256": "e2395ce6b9b46638d3e6858019d24d8db2e1d47dbcacea35380cd417592c2805",
+    "typographic_changes": []
+  },
+  "M0142": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0088",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0143": {
+    "latex": "C_{risk,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "C_{risk,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0088",
+    "source_omml_sha256": "20e501495818d3561c7433c39170052822a1058cf3919d6fd746b59d9528c9f9",
+    "typographic_changes": []
+  },
+  "M0144": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0088",
+    "source_omml_sha256": "d0afaa2abf3548fee474a59386eb66a4886e94c9f9d3575b52f82fc587e77c69",
+    "typographic_changes": []
+  },
+  "M0145": {
+    "latex": "C_{gen,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "C_{gen,t}\\left( x^{c};x^{base} \\right)\\ ",
+    "source_locator": "P0088",
+    "source_omml_sha256": "63fe0bef7541839a324c2167ec0d25a7b9cd0ec27c66f2b1d650d0750b408e73",
+    "typographic_changes": [
+      "Removed trailing escaped space"
+    ]
+  },
+  "M0146": {
+    "latex": "C_{mig,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "C_{mig,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0089",
+    "source_omml_sha256": "2f1f82cbcd6ea08d782487a40ea54a8f1d6e61c64e2b055ec4bb092e9a36e032",
+    "typographic_changes": []
+  },
+  "M0147": {
+    "latex": "C_{mig,t}\\left( x^{c};x^{base} \\right) = \\sum_{(u,v) \\in \\mathcal{E}_{m}}^{}\\left\\lbrack \\pi_{u,t}P_{send,u,t,e}(x^{c}){\\Delta}t + \\pi_{v,t}P_{recv,v,t,e}(x^{c}){\\Delta}t \\right\\rbrack.",
+    "raw_pandoc_latex": "\\begin{array}{r}\nC_{mig,t}\\left( x^{c};x^{base} \\right) = \\sum_{(u,v) \\in \\mathcal{E}_{m}}^{}\\left\\lbrack \\pi_{u,t}P_{send,u,t,e}(x^{c})\\mathrm{\\Delta}t + \\pi_{v,t}P_{recv,v,t,e}(x^{c})\\mathrm{\\Delta}t \\right\\rbrack.\n\\end{array}",
+    "source_locator": "P0090",
+    "source_omml_sha256": "dbb7549f0fc2fae9d3ca750d5280b5f7b0831ec115cbb33e06ebbf5221691b88",
+    "typographic_changes": [
+      "Font/punctuation normalization: \\mathrm{\\Delta} -> {\\Delta}",
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0148": {
+    "latex": "C_{opp}(t)",
+    "raw_pandoc_latex": "C_{opp}(t)",
+    "source_locator": "P0091",
+    "source_omml_sha256": "f2127781d56ed013f68bec663964a95f2e165e217c7d27dd66868c214ac9ca2b",
+    "typographic_changes": []
+  },
+  "M0149": {
+    "latex": "\\Delta a_{v}^{rej} = a_{v}^{rej,c} - a_{v,t_{0},e}^{rej,base} \\geq 0.",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\Delta a_{v}^{rej} = a_{v}^{rej,c} - a_{v,t_{0},e}^{rej,base} \\geq 0.\n\\end{array}",
+    "source_locator": "P0092",
+    "source_omml_sha256": "9aa9c97608776b188d2654cc5869b43b3c1d20f84fdbf457d6df67cfc892f613",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0150": {
+    "latex": "C_{opp,t}\\left( x^{c};x^{base} \\right) = \\sum_{v \\in V_{j}}^{}{\\overline{g}\\Delta a}_{v,}^{rej}.",
+    "raw_pandoc_latex": "\\begin{array}{r}\nC_{opp,t}\\left( x^{c};x^{base} \\right) = \\sum_{v \\in V_{j}}^{}{\\overline{g}\\Delta a}_{v,}^{rej}.\n\\end{array}",
+    "source_locator": "P0093",
+    "source_omml_sha256": "b2c61b186caa9c4c2b30113622084400224b2e628171ba5cf50e96b764182ef5",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0151": {
+    "latex": "{\\widetilde{a}}_{u,t}",
+    "raw_pandoc_latex": "{\\widetilde{a}}_{u,t}",
+    "source_locator": "P0094",
+    "source_omml_sha256": "167d163c92e18eef79fe12b29edbbc9139d0b400fc5d9e80d38436b160577f95",
+    "typographic_changes": []
+  },
+  "M0152": {
+    "latex": "\\xi_{u,t,e}",
+    "raw_pandoc_latex": "\\xi_{u,t,e}",
+    "source_locator": "P0094",
+    "source_omml_sha256": "c6555f0f18fd6289f1339a3e25c98be4ad548143cf557d342e9a9dbd071a5fb5",
+    "typographic_changes": []
+  },
+  "M0153": {
+    "latex": "\\xi_{u,t,e} \\sim N\\left( 0,\\sigma_{u}^{2} \\right)",
+    "raw_pandoc_latex": "\\xi_{u,t,e} \\sim N\\left( 0,\\sigma_{u}^{2} \\right)",
+    "source_locator": "P0094",
+    "source_omml_sha256": "5e33cdea738c10340073ba0df44d398792e01c9e15511a7d5e135e3660445c86",
+    "typographic_changes": []
+  },
+  "M0154": {
+    "latex": "\\sigma_{u} = k_{\\sigma}Std\\left( {\\widetilde{a}}_{u,1},\\ldots,{\\widetilde{a}}_{u,24} \\right)",
+    "raw_pandoc_latex": "\\sigma_{u} = k_{\\sigma}Std\\left( {\\widehat{a}}_{u,1},\\ldots,{\\widehat{a}}_{u,24} \\right)",
+    "source_locator": "P0094",
+    "source_omml_sha256": "2644a4e4594deeb266c6be8f0ac571b5a7234bf8f80e4e33eccfefb4d1d87d52",
+    "typographic_changes": [
+      "Author correction: forecast values use tilde"
+    ]
+  },
+  "M0155": {
+    "latex": "k_{\\sigma}",
+    "raw_pandoc_latex": "k_{\\sigma}",
+    "source_locator": "P0094",
+    "source_omml_sha256": "d7d2f0e55510eb31d5303a672dd0a2bed8a2c756b6c4aec224ac44f52cb5d86a",
+    "typographic_changes": []
+  },
+  "M0156": {
+    "latex": "L",
+    "raw_pandoc_latex": "L",
+    "source_locator": "P0094",
+    "source_omml_sha256": "740b62296cbd423b22bf78cc611e4f6903c5fd811a2b470b3b53878df654d9d8",
+    "typographic_changes": []
+  },
+  "M0157": {
+    "latex": "e \\in S\\{ 0,1,2,...,L\\}",
+    "raw_pandoc_latex": "e \\in S\\{ 0,1,2,...,L\\}",
+    "source_locator": "P0094",
+    "source_omml_sha256": "8fce5d54d32af9359bcac17bd1d55a555352e7afb52bc7220be88ec4c8caa41d",
+    "typographic_changes": []
+  },
+  "M0158": {
+    "latex": "\\pi_{e} = 1/L",
+    "raw_pandoc_latex": "\\pi_{e} = 1/L",
+    "source_locator": "P0094",
+    "source_omml_sha256": "41ced0002e9366fec0d9dbca65393babb07caa397e2ab21b991bb4d7722f4830",
+    "typographic_changes": []
+  },
+  "M0159": {
+    "latex": "a_{u,t,e} = {\\widetilde{a}}_{u,t} + \\xi_{u,t,e}",
+    "raw_pandoc_latex": "a_{u,t,e} = {\\widetilde{a}}_{u,t} + \\xi_{u,t,e}",
+    "source_locator": "P0095",
+    "source_omml_sha256": "25767ff314815de67f7b78308e4ea9fe0339d0dccc0dfe4d3c6b177296a42d7f",
+    "typographic_changes": []
+  },
+  "M0160": {
+    "latex": "D",
+    "raw_pandoc_latex": "D",
+    "source_locator": "P0096",
+    "source_omml_sha256": "f393a650b51112e3ebab9e2f348461f61e7ec6db1556d8a2c41dbd6ff158ab27",
+    "typographic_changes": []
+  },
+  "M0161": {
+    "latex": "H_{m,t,e}^{(d)}\\left( x^{c} \\right) = \\sum_{v \\in V_{m}}^{}r_{v,t,e}^{(d)}\\left( x^{c} \\right),\\quad d \\geq D,\\quad e = 1,2,...,L.",
+    "raw_pandoc_latex": "\\begin{array}{r}\nH_{m,t,e}^{(d)}\\left( x^{c} \\right) = \\sum_{v \\in V_{m}}^{}r_{t,e}^{(d)}\\left( x^{c} \\right),\\quad d \\geq D，e = 1,2,...,L.\n\\end{array}",
+    "source_locator": "P0097",
+    "source_omml_sha256": "884e65520564e124711eb100ae14cc781c8c1c3581f727d81566bbfe61adfb40",
+    "typographic_changes": [
+      "Font/punctuation normalization: ， -> ,\\quad ",
+      "Removed single-row array wrapper",
+      "Author correction: add data center index v to r"
+    ]
+  },
+  "M0162": {
+    "latex": "\\begin{aligned}\n\\mathcal{R}_m^{(d)}(x^c)&=\\min_{\\eta_m,\\zeta_{m,e}}\\left\\{\\eta_m+\\frac{1}{(1-\\theta)L}\\sum_{e=1}^{L}\\zeta_{m,e}\\;\\middle|\\;\\right.\\\\\n&\\left.\\zeta_{m,e}\\ge H_{m,t,e}^{(d)}(x^c)-\\eta_m,\\ \\zeta_{m,e}\\ge0\\right\\},\\\\\n&e=1,2,\\ldots,L,\\quad d\\ge D\n\\end{aligned}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\mathcal{R}_{m}^{(d)}\\left( x^{c} \\right) = \\min_{\\eta_{m},\\zeta_{m,e}}\\left\\{ \\eta_{m} + \\frac{1}{(1 - \\theta)L}\\sum_{e = 1}^{L}\\zeta_{m,e}\\left| \\zeta_{m,e} \\geq H_{m,t,e}^{(d)}\\left( x^{c} \\right) - \\eta_{m},\\zeta_{m,e} \\geq 0 \\right.\\  \\right\\} \\\\\n,e = 1,2,...,L,d \\geq D\n\\end{array}",
+    "source_locator": "P0099",
+    "source_omml_sha256": "65151b372e06a98ae61d4fd6d8f4f3cfe2961a86eb3ddab651d10555abb78ba1",
+    "typographic_changes": [
+      "Reflowed the same CVaR objective and conditions across three lines"
+    ]
+  },
+  "M0163": {
+    "latex": "\\zeta_{m,e}",
+    "raw_pandoc_latex": "\\zeta_{m,e}",
+    "source_locator": "P0100",
+    "source_omml_sha256": "9166879c6bc6e2905f551b65ea23bd9f85712e16ada9af968b481fc4d4cbae42",
+    "typographic_changes": []
+  },
+  "M0164": {
+    "latex": "\\theta",
+    "raw_pandoc_latex": "\\theta",
+    "source_locator": "P0100",
+    "source_omml_sha256": "e0b7ab10a91efa8898fd8ee1dfe818aae5f0e172fc4ad511c9942776e3d911f5",
+    "typographic_changes": []
+  },
+  "M0165": {
+    "latex": "\\eta_{m}",
+    "raw_pandoc_latex": "\\eta_{m}",
+    "source_locator": "P0100",
+    "source_omml_sha256": "3eb6b34f48c485cd7fe1fa28943ab414d649ef1ebc34c97cdc7169cc96222467",
+    "typographic_changes": []
+  },
+  "M0166": {
+    "latex": "C_{risk,t}\\left( x^{c};x^{base} \\right)",
+    "raw_pandoc_latex": "C_{risk,t}\\left( x^{c};x^{base} \\right)",
+    "source_locator": "P0101",
+    "source_omml_sha256": "20e501495818d3561c7433c39170052822a1058cf3919d6fd746b59d9528c9f9",
+    "typographic_changes": []
+  },
+  "M0167": {
+    "latex": "C_{risk,t}\\left( x^{c};x^{base} \\right) = \\sum_{d}^{}{\\kappa_{m}^{(d)}max\\{\\left\\lbrack \\mathcal{R}_{m}^{(d)}\\left( x^{c} \\right) - \\mathcal{R}_{m}\\left( x^{base} \\right) \\right\\rbrack},0\\},\\forall d \\geq D",
+    "raw_pandoc_latex": "\\begin{array}{r}\nC_{risk,t}\\left( x^{c};x^{base} \\right) = \\sum_{d}^{}{\\kappa_{m}^{(d)}max\\{\\left\\lbrack \\mathcal{R}_{m}^{(d)}\\left( x^{c} \\right) - \\mathcal{R}_{m}\\left( x^{base} \\right) \\right\\rbrack},0\\},\\forall d \\geq D\n\\end{array}",
+    "source_locator": "P0103",
+    "source_omml_sha256": "90cb06b97a6e8d1eefadd1ed4c645bcec617fef0d5c5561464eb7f33f5c41791",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0168": {
+    "latex": "\\kappa_{m}^{(d)}",
+    "raw_pandoc_latex": "\\kappa_{m}^{(d)}",
+    "source_locator": "P0104",
+    "source_omml_sha256": "114785328abd473bf5359d121aeca3e72931b426ce9f3118729c60874c7b9366",
+    "typographic_changes": []
+  },
+  "M0169": {
+    "latex": "\\resizebox{0.84\\linewidth}{!}{$\\displaystyle C_{DCO,m,t}\\left( x^{c};x^{base} \\right) =  \nC_{mig,m,t}\\left( x^{c};x^{base} \\right) + C_{opp,m,t}\\left( x^{c};x^{base} \\right) + C_{risk,m,t}\\left( x^{c};x^{base} \\right)$}",
+    "raw_pandoc_latex": "\\begin{array}{r}\nC_{DCO,m,t}\\left( x^{c};x^{base} \\right) = \\\\\nC_{mig,m,t}\\left( x^{c};x^{base} \\right) + C_{opp,m,t}\\left( x^{c};x^{base} \\right) + C_{risk,m,t}\\left( x^{c};x^{base} \\right)\n\\end{array}",
+    "source_locator": "P0108",
+    "source_omml_sha256": "68ac72bfd97167d8ad2a92956eed00485ee7f0701e4856a791ee39f472d8531d",
+    "typographic_changes": [
+      "Author request: display Equation 32 on one line"
+    ]
+  },
+  "M0170": {
+    "latex": "\\lambda_{DCO,m,\\tau}^{(k)} = \\frac{\\Delta C_{DCO,m,\\tau}^{(k)}}{\\Delta R_{bid,m,\\tau}^{(k)}\\Delta t},\\quad\\Delta R_{bid,m,\\tau}^{(k)} > 0.",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\lambda_{DCO,m,\\tau}^{(k)} = \\frac{\\Delta C_{DCO,,m,\\tau}^{(k)}}{\\Delta R_{bid,m,\\tau}^{(k)}\\Delta t},\\quad\\Delta R_{bid,m,\\tau}^{(k)} > 0.\n\\end{array}",
+    "source_locator": "P0109",
+    "source_omml_sha256": "d4b7aeabee20dbf1dd708ac12c8a686ab7138b5147cc1140240ad848d0b6713e",
+    "typographic_changes": [
+      "Removed single-row array wrapper",
+      "Author correction: remove extra comma"
+    ]
+  },
+  "M0171": {
+    "latex": "\\tau",
+    "raw_pandoc_latex": "\\tau",
+    "source_locator": "P0110",
+    "source_omml_sha256": "f7b02bbe8150d6037c28e57e66cd70b6cc5174b4a256197c1caf6fa0ded554d5",
+    "typographic_changes": []
+  },
+  "M0172": {
+    "latex": "y_{u \\rightarrow v,t,e}\\Delta t",
+    "raw_pandoc_latex": "y_{u \\rightarrow v,t,e}\\Delta t",
+    "source_locator": "P0110",
+    "source_omml_sha256": "4bee978518646629c5983b2952f0a227facceba61348a019b1be33e68f39d13a",
+    "typographic_changes": []
+  },
+  "M0173": {
+    "latex": "C_{risk,t}",
+    "raw_pandoc_latex": "C_{risk,t}",
+    "source_locator": "P0110",
+    "source_omml_sha256": "df369a685cedc8b41a8b231d9148ac94e90af03f3d03b7ad17f37c92339ae4f3",
+    "typographic_changes": []
+  },
+  "M0174": {
+    "latex": "C_{risk,t}",
+    "raw_pandoc_latex": "C_{risk,t}",
+    "source_locator": "P0110",
+    "source_omml_sha256": "df369a685cedc8b41a8b231d9148ac94e90af03f3d03b7ad17f37c92339ae4f3",
+    "typographic_changes": []
+  },
+  "M0175": {
+    "latex": "\\lambda_{bid,m,\\tau}^{(k)}",
+    "raw_pandoc_latex": "\\lambda_{bid,m,\\tau}^{(k)}",
+    "source_locator": "P0110",
+    "source_omml_sha256": "1bd4136ece74bcdb182588f89fc95bd0e830fb58bc5a973536fdf6c26da341b2",
+    "typographic_changes": []
+  },
+  "M0176": {
+    "latex": "{Curve}_{DCO,m}(\\tau) = \\left\\{ \\left( \\Delta R_{bid,m,\\tau}^{(k)}(\\tau),\\lambda_{DCO,m,\\tau}^{(k)}(\\tau) \\right) \\mid k = 1,2,\\ldots,K \\right\\}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n{Curve}_{DCO,m}(\\tau) = \\left\\{ \\left( \\Delta R_{bid,m,\\tau}^{(k)}(\\tau),\\lambda_{DCO,m,\\tau}^{(k)}(\\tau) \\right) \\mid k = 1,2,\\ldots,K \\right\\}\n\\end{array}",
+    "source_locator": "P0111",
+    "source_omml_sha256": "2110ba1e937e842a616b346cbb84c4e4eb74c7177dcac7b734c859dd33c6078a",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0177": {
+    "latex": "\\lambda_{DCO}^{1}(t) < \\lambda_{DCO}^{2}(\\tau) < \\ldots < \\lambda_{DCO}^{K}(\\tau)",
+    "raw_pandoc_latex": "\\lambda_{DCO}^{1}(t) < \\lambda_{DCO}^{2}(\\tau) < \\ldots < \\lambda_{DCO}^{K}(\\tau)",
+    "source_locator": "P0112",
+    "source_omml_sha256": "852deb271cfbf733dcc13b561e89c5a7f62fd3c6b990393c6aef138ea995ab32",
+    "typographic_changes": []
+  },
+  "M0178": {
+    "latex": "\\Delta R_{bid,m,\\tau}^{(k)}(\\tau)",
+    "raw_pandoc_latex": "\\Delta R_{bid,m,\\tau}^{(k)}(\\tau)",
+    "source_locator": "P0112",
+    "source_omml_sha256": "25ed6e914b8925dc01855b9c208e8e36d604421be26b87a8127b3bd2a2d4858b",
+    "typographic_changes": []
+  },
+  "M0179": {
+    "latex": "n",
+    "raw_pandoc_latex": "n",
+    "source_locator": "P0112",
+    "source_omml_sha256": "4b8d507a3a8e8f0d1a818f976bb845b0279389717e72a9d26739ba414eb37a36",
+    "typographic_changes": []
+  },
+  "M0180": {
+    "latex": "j",
+    "raw_pandoc_latex": "j",
+    "source_locator": "P0114",
+    "source_omml_sha256": "841be363a49087cf16421668371445bb5a9863599c6e972718657a2c3b0b0619",
+    "typographic_changes": []
+  },
+  "M0181": {
+    "latex": "g \\in G_{j}",
+    "raw_pandoc_latex": "g \\in G_{j}",
+    "source_locator": "P0114",
+    "source_omml_sha256": "ce3ea40ebc9f4f6a3aa08b0d58d25c9376200921aaccde5f7b0af35d598067f4",
+    "typographic_changes": []
+  },
+  "M0182": {
+    "latex": "{Curve}_{GO - j}(\\tau) = \\left\\{ \\left( \\Delta R_{bid,m,\\tau}^{(k)}(\\tau),\\lambda_{GO - j}^{(k)}(\\tau) \\right) \\mid k = 1,2,\\ldots,K \\right\\}",
+    "raw_pandoc_latex": "{Curve}_{GO - j}(\\tau) = \\left\\{ \\left( \\Delta R_{bid,m,\\tau}^{(k)}(\\tau),\\lambda_{GO - j}^{(k)}(\\tau) \\right) \\mid k = 1,2,\\ldots,K \\right\\}",
+    "source_locator": "P0115",
+    "source_omml_sha256": "e5e3972d877975b9a13b1307e8d486c9a53f39cc097ae5fd963d04b7c1135935",
+    "typographic_changes": []
+  },
+  "M0183": {
+    "latex": "\\Delta R_{bid,m,\\tau}^{(k)}",
+    "raw_pandoc_latex": "\\Delta R_{bid,m,\\tau}^{(k)}",
+    "source_locator": "P0116",
+    "source_omml_sha256": "3f8bc677bf27a48766780bd8b08f8f54eea2b49b1a12c67a383cf0d6e342b044",
+    "typographic_changes": []
+  },
+  "M0184": {
+    "latex": "g",
+    "raw_pandoc_latex": "g",
+    "source_locator": "P0116",
+    "source_omml_sha256": "0d3acafbd3109c7788f319f6704cb59e25d19b60c6aef5a2f22ee32e37529563",
+    "typographic_changes": []
+  },
+  "M0185": {
+    "latex": "n",
+    "raw_pandoc_latex": "n",
+    "source_locator": "P0116",
+    "source_omml_sha256": "4b8d507a3a8e8f0d1a818f976bb845b0279389717e72a9d26739ba414eb37a36",
+    "typographic_changes": []
+  },
+  "M0186": {
+    "latex": "\\lambda_{GO - j}^{(k)}(\\tau)",
+    "raw_pandoc_latex": "\\lambda_{GO - j}^{(k)}(\\tau)",
+    "source_locator": "P0116",
+    "source_omml_sha256": "745d5efd7cf1a2ca85bdaa08547b36131990c1223ecde2c9ddc8fddc599e91ba",
+    "typographic_changes": []
+  },
+  "M0187": {
+    "latex": "\\lambda_{GO - j}^{1}(t) < \\lambda_{GO - j}^{2}(\\tau) < \\ldots < \\lambda_{GO - j}^{K}(\\tau)",
+    "raw_pandoc_latex": "\\lambda_{GO - j}^{1}(t) < \\lambda_{GO - j}^{2}(\\tau) < \\ldots < \\lambda_{GO - j}^{K}(\\tau)",
+    "source_locator": "P0116",
+    "source_omml_sha256": "3dae1c557cfafa82c612e0ef01c2ec331d269ffb38dfab0fdc6c4ed3cc7e6060",
+    "typographic_changes": []
+  },
+  "M0188": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0118",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0189": {
+    "latex": "R_{bid}^{i \\leftarrow j}(\\tau)",
+    "raw_pandoc_latex": "R_{bid}^{i \\leftarrow j}(\\tau)",
+    "source_locator": "P0120",
+    "source_omml_sha256": "e8815fdafbb583b532d5e97fd0b3e8d4213679e7212892217ad898d03e09f0c8",
+    "typographic_changes": []
+  },
+  "M0190": {
+    "latex": "R_{bid}^{i \\leftarrow j}(\\tau) \\leq R_{virtual}^{i \\leftarrow j \\ast}(\\tau)",
+    "raw_pandoc_latex": "R_{bid}^{i \\leftarrow j}(\\tau) \\leq R_{virtual}^{i \\leftarrow j \\ast}(\\tau)",
+    "source_locator": "P0121",
+    "source_omml_sha256": "a311a48a4a115560f5a74c5fb41cad4d0363d452b24742733b9ffd1df3fc4de2",
+    "typographic_changes": []
+  },
+  "M0191": {
+    "latex": "R_{virtual}^{i \\leftarrow j \\ast}(t)",
+    "raw_pandoc_latex": "R_{virtual}^{i \\leftarrow j \\ast}(t)",
+    "source_locator": "P0122",
+    "source_omml_sha256": "c862b143a5eed1c91704da95bfeeeea62f32544e6bf7dbc56253844d014a78ee",
+    "typographic_changes": []
+  },
+  "M0192": {
+    "latex": "i",
+    "raw_pandoc_latex": "i",
+    "source_locator": "P0124",
+    "source_omml_sha256": "76cfeb797c9e228d156dbf09c14bdb052f6cb855159386a61500e4034c29bedc",
+    "typographic_changes": []
+  },
+  "M0193": {
+    "latex": "t",
+    "raw_pandoc_latex": "t",
+    "source_locator": "P0124",
+    "source_omml_sha256": "a058901cea8a99a72cc04ceb41d25c673fdbcc1525a4019c7100a92715a0c41c",
+    "typographic_changes": []
+  },
+  "M0194": {
+    "latex": "Curve_{m}(t) = \\{\\left( R_{m}^{k}(\\tau),\\lambda_{m}^{k}(\\tau) \\right) \\mid k = 1,2,\\ldots,K_{m}\\}",
+    "raw_pandoc_latex": "Curve_{m}(t) = \\{\\left( R_{m}^{k}(\\tau),\\lambda_{m}^{k}(\\tau) \\right) \\mid k = 1,2,\\ldots,K_{m}\\}",
+    "source_locator": "P0125",
+    "source_omml_sha256": "ec0d695455a6fc0f0ff806befd9c452a0ed235e05d80d7dea56fbfe2da147456",
+    "typographic_changes": []
+  },
+  "M0195": {
+    "latex": "R_{m}^{k}(t)",
+    "raw_pandoc_latex": "R_{m}^{k}(t)",
+    "source_locator": "P0127",
+    "source_omml_sha256": "353b6b62160b745b93b0b83520dba49bcda3c3ec5f8e5bdf4731c6eb7f2ac0b9",
+    "typographic_changes": []
+  },
+  "M0196": {
+    "latex": "m",
+    "raw_pandoc_latex": "m",
+    "source_locator": "P0127",
+    "source_omml_sha256": "c7fabda8cfa09829c52a461d5411ff178454adc073ef2101e2d471177d583185",
+    "typographic_changes": []
+  },
+  "M0197": {
+    "latex": "k",
+    "raw_pandoc_latex": "k",
+    "source_locator": "P0127",
+    "source_omml_sha256": "663573b0edfbfe70a12b5a86b0541182c4b338390af684e4dc41eb11fb89da66",
+    "typographic_changes": []
+  },
+  "M0198": {
+    "latex": "\\lambda_{m}^{k}(t)",
+    "raw_pandoc_latex": "\\lambda_{m}^{k}(t)",
+    "source_locator": "P0127",
+    "source_omml_sha256": "819ef44533998cea4c3723dd0ed7b144f4d9aec77efb540ac6a3ac252ed280ca",
+    "typographic_changes": []
+  },
+  "M0199": {
+    "latex": "\\lambda_{m}^{(k)}(\\tau) = \\lambda_{DCO,m,\\tau}^{(k)} + \\lambda_{GO - j,m,\\tau}^{(k)} + \\lambda_{profit,m,\\tau}^{(k)}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\lambda_{m}^{(k)}(\\tau) = \\lambda_{DCO,m,\\tau}^{(k)} + \\lambda_{GO - j,m,\\tau}^{(k)} + \\lambda_{profit,m,\\tau}^{(k)}\n\\end{array}",
+    "source_locator": "P0129",
+    "source_omml_sha256": "ad9ba5b9afad12f88a70d19f615c6b29f846210bfee138ba1a18f0307d576313",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0200": {
+    "latex": "k",
+    "raw_pandoc_latex": "k",
+    "source_locator": "P0130",
+    "source_omml_sha256": "663573b0edfbfe70a12b5a86b0541182c4b338390af684e4dc41eb11fb89da66",
+    "typographic_changes": []
+  },
+  "M0201": {
+    "latex": "r_{m}^{k}(t)",
+    "raw_pandoc_latex": "r_{m}^{k}(t)",
+    "source_locator": "P0130",
+    "source_omml_sha256": "ca71d16b11aebae7dd3eacbfad6bae9fc2de80ac3850ed0556372d991b7fae66",
+    "typographic_changes": []
+  },
+  "M0202": {
+    "latex": "R_{revenue}^{m,k}(\\tau) = \\lambda_{clear}(\\tau) \\cdot r_{m}^{k}(\\tau)",
+    "raw_pandoc_latex": "\\begin{array}{r}\nR_{revenue}^{m,k}(\\tau) = \\lambda_{clear}(\\tau) \\cdot r_{m}^{k}(\\tau)\n\\end{array}\n",
+    "source_locator": "P0131",
+    "source_omml_sha256": "93b81f354ac80ded1bc7f0a9274e3cd2ccd6912df36f3f4831360f6f5d0582b1",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0203": {
+    "latex": "\\lambda_{clear}(t)",
+    "raw_pandoc_latex": "\\lambda_{clear}(t)",
+    "source_locator": "P0132",
+    "source_omml_sha256": "ec75cbea8d607fbf4b7bc5ef83b484a03b30c2b92f5b642e47f247dfe1bfc2fb",
+    "typographic_changes": []
+  },
+  "M0204": {
+    "latex": "\\Delta t =",
+    "raw_pandoc_latex": "\\Delta t =",
+    "source_locator": "P0134",
+    "source_omml_sha256": "3046e9dfddaa2f6fce27e9621a17479f0a22b1dea23b7ff9914dc90d800705f8",
+    "typographic_changes": []
+  },
+  "M0205": {
+    "latex": "C_{DCO,m,t}",
+    "raw_pandoc_latex": "C_{DCO,m,t}",
+    "source_locator": "P0137",
+    "source_omml_sha256": "4dd234d1b611e5861f484bfc98b666373f1d2d7912fb66036c1d6d6837eeeba0",
+    "typographic_changes": []
+  },
+  "M0206": {
+    "latex": "C_{GO,m,t}",
+    "raw_pandoc_latex": "C_{GO,m,t}",
+    "source_locator": "P0137",
+    "source_omml_sha256": "d3ec931a5fd7c86d326ae150ab587bf10106c027630b098851b331d3ab71ab37",
+    "typographic_changes": []
+  },
+  "M0207": {
+    "latex": "\\phi_{DCO,m,t}",
+    "raw_pandoc_latex": "\\phi_{DCO,m,t}",
+    "source_locator": "P0137",
+    "source_omml_sha256": "55cf211c188e4ca13055172a76ea196df5b5957bae260c6fe6c1b92820fba54e",
+    "typographic_changes": []
+  },
+  "M0208": {
+    "latex": "k",
+    "raw_pandoc_latex": "k",
+    "source_locator": "P0137",
+    "source_omml_sha256": "663573b0edfbfe70a12b5a86b0541182c4b338390af684e4dc41eb11fb89da66",
+    "typographic_changes": []
+  },
+  "M0209": {
+    "latex": "R_{revenue}^{DCO,m,k}(\\tau) = \\phi_{DCO}^{m,k} \\cdot R_{revenue}^{m,k}(\\tau)",
+    "raw_pandoc_latex": "\\begin{array}{r}\nR_{revenue}^{GO - j,m,k}(\\tau) = \\phi_{2}^{m,k} \\cdot R_{revenue}^{m,k}(\\tau)\n\\end{array}",
+    "source_locator": "P0138",
+    "source_omml_sha256": "d8be5886d39bc099b7d66db474a64cf0b00baf7e688e05566c58b2d0b4c8a474",
+    "typographic_changes": [
+      "Removed single-row array wrapper",
+      "Author correction: Equation 40 uses DCO allocation factor from Equation 42"
+    ]
+  },
+  "M0210": {
+    "latex": "R_{revenue}^{GO - j,m,k}(\\tau) = \\phi_{GO - j}^{m,k} \\cdot R_{revenue}^{m,k}(\\tau)",
+    "raw_pandoc_latex": "\\begin{array}{r}\nR_{revenue}^{GO - j,m,k}(\\tau) = \\phi_{2}^{m,k} \\cdot R_{revenue}^{m,k}(\\tau)\n\\end{array}",
+    "source_locator": "P0140",
+    "source_omml_sha256": "d8be5886d39bc099b7d66db474a64cf0b00baf7e688e05566c58b2d0b4c8a474",
+    "typographic_changes": [
+      "Removed single-row array wrapper",
+      "Author correction: Equation 41 uses GO-j allocation factor from Equation 43"
+    ]
+  },
+  "M0211": {
+    "latex": "\\phi_{DCO}^{m,k} = \\frac{\\lambda_{DCO,m,\\tau}^{(k)}}{\\lambda_{DCO,m,\\tau}^{(k)} + \\lambda_{GO - j}^{(k)}(\\tau)}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\phi_{DCO}^{m,k} = \\frac{\\lambda_{DCO,m,\\tau}^{(k)}}{\\lambda_{DCO,m,\\tau}^{(k)} + \\lambda_{GO - j}^{(k)}(\\tau)}\n\\end{array}",
+    "source_locator": "P0141",
+    "source_omml_sha256": "0fa3a75a378ff81709905ca41380b7ad9dcef3c896b5adb4cf48648f28dad8da",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0212": {
+    "latex": "\\phi_{GO - j}^{m,k} = \\frac{\\lambda_{GO - j}^{(k)}(\\tau)}{\\lambda_{DCO,m,\\tau}^{(k)}\\  + \\lambda_{GO - j}^{(k)}(\\tau)}",
+    "raw_pandoc_latex": "\\begin{array}{r}\n\\phi_{GO - j}^{m,k} = \\frac{\\lambda_{GO}^{(k)}(\\tau)}{\\lambda_{DCO,m,\\tau}^{(k)}\\  + \\lambda_{GO - j}^{(k)}(\\tau)}\n\\end{array}",
+    "source_locator": "P0142",
+    "source_omml_sha256": "ef0e29ce6ab91eda04477fb6daefec1a39d64b1a9f00af4ff6fc2386c39fc201",
+    "typographic_changes": [
+      "Removed single-row array wrapper",
+      "Author correction: numerator uses GO-j as in denominator"
+    ]
+  },
+  "M0213": {
+    "latex": "R_{revenue}^{DCO,m}(\\tau) = \\overset{K_{m}}{\\sum_{k = 1}}R_{revenue}^{DCO,m,k}(\\tau)",
+    "raw_pandoc_latex": "\\begin{array}{r}\nR_{revenue}^{DCO,m}(\\tau) = \\overset{K_{m}}{\\sum_{k = 1}}R_{revenue}^{DCO,m,k}(\\tau)\n\\end{array}",
+    "source_locator": "P0144",
+    "source_omml_sha256": "6b2e86a2ab86757fe780bb227d8fba4448a5d02f29b5f91a9aed633b5ebe7baa",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  },
+  "M0214": {
+    "latex": "R_{revenue}^{GO - j,m}(\\tau) = \\overset{K_{m}}{\\sum_{k = 1}}R_{revenue}^{GO - j,m,k}(\\tau)",
+    "raw_pandoc_latex": "\\begin{array}{r}\nR_{revenue}^{GO - j,m}(\\tau) = \\overset{K_{m}}{\\sum_{k = 1}}R_{revenue}^{GO - j,m,k}(\\tau)\n\\end{array}",
+    "source_locator": "P0145",
+    "source_omml_sha256": "e6dc1f5ef7c28c58fa85064a93502d6d6ff5aa416db558846da007e5381b6e3c",
+    "typographic_changes": [
+      "Removed single-row array wrapper"
+    ]
+  }
+}

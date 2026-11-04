@@ -116,7 +116,7 @@
     "section": "2.1 迁移能力与约束建模",
     "role": "prose",
     "zh_original": "式（1）为数据中心的任务传输带宽约束，其中，⟦M0043⟧为单位任务量占用的带宽，单位为GB/任务，⟦M0044⟧为数据中心⟦M0045⟧和⟦M0046⟧之间的带宽上限，单位为 GB/h。",
-    "en": "Equation (1) is the task transmission bandwidth constraint for data centers, where ⟦M0043⟧ is the bandwidth occupied per unit task quantity, measured in GB/task, and ⟦M0044⟧ is the bandwidth limit between data centers ⟦M0045⟧ and ⟦M0046⟧, measured in GB/h.",
+    "en": "Equation (1) is the task transmission bandwidth constraint for data centers, where ⟦M0043⟧ is the data volume per task, measured in GB/task, and ⟦M0044⟧ is the bandwidth limit between data centers ⟦M0045⟧ and ⟦M0046⟧, measured in GB/h.",
     "status": "translated_awaiting_user_review"
   },
   {
