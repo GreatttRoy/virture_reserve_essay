@@ -170,7 +170,7 @@ Here, $P_{\omega,t}^{base}(p_{\omega,t}^{base})$ is the power baseline correspon
 % P0253-S01
 The parameters for data center participation in demand response and data center cost parameters are presented in Tables~\ref{tab:8}--11.
 % P0253-S02
-The case study includes two data centers, with task arrival profiles shown in Figure~\ref{fig:2} and the random samples used to calculate risk cost shown in Figure~\ref{fig:3}, and hour 14 is selected to generate the virtual reserve capacity-price curve.
+The case study includes two data centers, with task arrival and power profiles and the random samples used to calculate risk cost shown in Figure~\ref{fig:2}, and hour 14 is selected to generate the virtual reserve capacity-price curve.
 
 % P0254-S01
 For testing, the consortium selects the thermal generating unit at bus 2 as the supporting unit for the data center at bus 2, with bus 2 serving as the connection bus of the data center on the task-importing side and bus 10 as the connection bus of the data center on the task-exporting side, which is also the connection bus of the virtual reserve unit.
@@ -178,17 +178,10 @@ For testing, the consortium selects the thermal generating unit at bus 2 as the 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\begin{minipage}[t]{8cm}
-\centering
-\includegraphics[width=8cm]{figures/figure_02.pdf}
-\caption{Typical AI computing task arrivals and power profiles of data centers.\label{fig:2}}
-\end{minipage}\hspace{0.6cm}%
-\begin{minipage}[t]{8cm}
-\centering
-\includegraphics[width=8cm]{figures/figure_03.pdf}
-\caption{Random samples for risk cost calculation.\label{fig:3}}
-\end{minipage}
+\includegraphics[width=16.6cm]{figures/figure_02_combined.pdf}
 \end{adjustwidth}
+\caption{Typical AI computing task arrivals and baseline power profiles, and random samples used for risk cost calculation. (a) Task arrivals, (b) baseline power, (c) data center 1 samples, and (d) data center 2 samples.\label{fig:2}}
+
 \end{figure}
 
 \begin{table}[H]
@@ -325,7 +318,7 @@ Thus, the increase in G3 output and the decreases in G8 and G9 output raise ener
 % P0274-S01
 In terms of reserve offer cost, the cost in region 1 decreases from CNY 22,087.11 to CNY 20,074.00, a reduction of CNY 2,013.11, while that in region 2 increases from CNY 21,254.56 to CNY 21,709.40, an increase of CNY 454.84.
 % P0274-S02
-Comparing Figures~\ref{fig:6}(b) and 6(f), the cost reduction in region 1 is mainly attributable to G2 no longer providing conventional upward reserve in Scheme S2, for which its original 30 MW of upward reserve cost CNY 5,400.00; meanwhile, the awarded upward reserve capacity of G8 increases from 20 MW to 30 MW, increasing cost by CNY 2,840.00, and the downward reserve offer cost of G3 increases by approximately CNY 546.89.
+Comparing Figures~\ref{fig:6}(b) and \ref{fig:6}(f), the cost reduction in region 1 is mainly attributable to G2 no longer providing conventional upward reserve in Scheme S2, for which its original 30 MW of upward reserve cost CNY 5,400.00; meanwhile, the awarded upward reserve capacity of G8 increases from 20 MW to 30 MW, increasing cost by CNY 2,840.00, and the downward reserve offer cost of G3 increases by approximately CNY 546.89.
 % P0274-S03
 After these changes offset one another, reserve offer cost in region 1 decreases.
 
@@ -463,7 +456,7 @@ To prevent the capacity offer block limit from masking the effect of increased b
 \end{figure}
 
 % P0310-S01
-Figures~\ref{fig:12} and 13 show that relaxing bandwidth and increasing the offered capacity limit generally help reduce total system clearing cost and increase data center net profit.
+Figures~\ref{fig:12} and \ref{fig:13} show that relaxing bandwidth and increasing the offered capacity limit generally help reduce total system clearing cost and increase data center net profit.
 % P0310-S02
 With a capacity limit of 40 MW, increasing bandwidth from 3000 GB/h to 4000 GB/h raises the awarded virtual reserve capacity from 30 MW to 40 MW and reduces total system clearing cost from CNY 127,603.60 to CNY 126,257.71.
 % P0310-S03
@@ -504,7 +497,7 @@ As shown in Figure~\ref{fig:14}, the upward reserve clearing price decreases fro
 \end{figure}
 
 % P0319-S01
-As shown in Figures~\ref{fig:15} and 16, task arrivals on the two sides affect virtual reserve capability through different mechanisms.
+As shown in Figures~\ref{fig:15} and \ref{fig:16}, task arrivals on the two sides affect virtual reserve capability through different mechanisms.
 % P0319-S02
 The task quantity on the task-exporting side determines the quantity available for export: under the original constraints, increasing its arrival multiplier from 0.25 to 0.45 raises the offerable capacity from 27.87 MW to 50 MW; further increases leave capacity unchanged because bandwidth, supporting generating units, offered capacity limits, and nodal limits jointly constrain it.
 % P0319-S03
@@ -536,7 +529,7 @@ Thus, unchanged capacity does not mean that the task-importing side incurs no ad
 \end{figure}
 
 % P0326-S01
-As shown in Figures~\ref{fig:17} and 18, increasing total system upward reserve requirements from 20 MW to 180 MW raises the joint clearing cost of Scheme 2 from CNY 95,009.93 to CNY 139,618.15 and the marginal upward reserve price in region 2 from CNY 155.00/(MW·h) to CNY 431.00/(MW·h).
+As shown in Figures~\ref{fig:17} and \ref{fig:18}, increasing total system upward reserve requirements from 20 MW to 180 MW raises the joint clearing cost of Scheme 2 from CNY 95,009.93 to CNY 139,618.15 and the marginal upward reserve price in region 2 from CNY 155.00/(MW·h) to CNY 431.00/(MW·h).
 % P0326-S02
 At requirements of 20--50 MW, virtual reserve is not awarded capacity and data center net profit is 0; when requirements increase to 60 MW, virtual reserve is awarded capacity for the first time, at 10 MW, yielding net profit of CNY 10.66.
 % P0326-S03
@@ -572,7 +565,7 @@ To analyze the effects of consortium offers on awarded virtual reserve capacity 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\includegraphics[width=13.5cm]{figures/figure_20.pdf}
+\includegraphics[width=14.5cm]{figures/figure_20.pdf}
 \end{adjustwidth}
 \caption{Effects of data center offers and the consortium profit term on data center net profit.\label{fig:20}}
 \end{figure}
@@ -602,7 +595,7 @@ This result indicates that increasing joint bidding prices does not necessarily 
 \end{figure}
 
 % P0339-S01
-Figures~\ref{fig:21} and 22 show that, with the profit term held at 1 times its baseline value, increasing the data center offer multiplier from 1 to 7 leaves awarded virtual reserve capacity at 30 MW and increases net profit from CNY 438.27 to CNY 1,419.90; increasing it further to 12 still leaves awarded capacity at 30 MW, but the increase in offer cost exceeds the increase in allocated revenue, reducing net profit to CNY 1,098.60.
+Figures~\ref{fig:21} and \ref{fig:22} show that, with the profit term held at 1 times its baseline value, increasing the data center offer multiplier from 1 to 7 leaves awarded virtual reserve capacity at 30 MW and increases net profit from CNY 438.27 to CNY 1,419.90; increasing it further to 12 still leaves awarded capacity at 30 MW, but the increase in offer cost exceeds the increase in allocated revenue, reducing net profit to CNY 1,098.60.
 % P0339-S02
 With the data center offer multiplier held at 1, increasing the profit-term multiplier from 1 to 8 leaves net profit at CNY 438.27; increasing it to 11 reduces awarded virtual reserve capacity to 26 MW and net profit to CNY 415.76.
 % P0339-S03

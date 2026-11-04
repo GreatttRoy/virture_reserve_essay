@@ -38,6 +38,8 @@ for i,cell in enumerate(notebook['cells']):
         heading=source.splitlines()[0].lstrip('# ').strip() if source.strip() else heading
         continue
     if not source.strip():continue
+    if cell.get('id') == 'combined-arrivals':
+        continue
     if i==1:
         import os
         os.chdir(ROOT)

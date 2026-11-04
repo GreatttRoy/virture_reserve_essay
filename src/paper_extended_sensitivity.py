@@ -7,8 +7,10 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 from src.paper_figure_style import STYLE, cm
 
 
-def plot_heatmaps(data, source, target, cost, axis_labels, path, *, annotate=False, baseline=None):
-    with plt.rc_context(STYLE):
+def plot_heatmaps(data, source, target, cost, axis_labels, path, *, annotate=False, baseline=None, font_size=8):
+    style = {**STYLE, "axes.labelsize": font_size, "axes.titlesize": font_size,
+             "xtick.labelsize": font_size, "ytick.labelsize": font_size}
+    with plt.rc_context(style):
         fig, axes = plt.subplots(1, 2, figsize=cm(18 if annotate else 14, 6), sharey=True, layout="constrained")
         panels = [(cost, "(a) System clearing cost", "Cost (CNY)"),
                   ("dco_profit_yuan", "(b) Data center net profit", "Net profit (CNY)")]
