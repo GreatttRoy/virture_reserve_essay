@@ -927,7 +927,7 @@
     "role": "heading",
     "zh_original": "3 基于数据中心空间可转移负荷的虚拟备用服务设计",
     "en": "Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0068-S01",
@@ -937,7 +937,7 @@
     "role": "prose",
     "zh_original": "本章依次讨论虚拟负荷备用的辅助服务品种定义与市场准入、交易申报、结算与收益分摊，并分析策略性申报的激励风险。",
     "en": "This section discusses, in sequence, the ancillary service product definition and market eligibility requirements for virtual reserve, trading offer submission, settlement, and revenue allocation, and analyzes the incentive risks associated with strategic offer submission.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0068-S02",
@@ -947,7 +947,7 @@
     "role": "prose",
     "zh_original": "本章提出一种跨区域虚拟备用联合体（Cross—Regional Virtual Reserve Consortium, CRVRC）商业模式，通过联合报量报价机制参与备用市场。",
     "en": "This section proposes a Cross-Regional Virtual Reserve Consortium (CRVRC) business model that participates in the reserve market through a joint capacity and price offer submission mechanism.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0069-S01",
@@ -957,7 +957,7 @@
     "role": "heading",
     "zh_original": "3.1 跨区域虚拟备用辅助服务品种定义、主体与准入条件",
     "en": "Product Definition, Participants, and Eligibility Conditions for Cross-Regional Virtual Reserve Ancillary Services",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0070-S01",
@@ -967,7 +967,7 @@
     "role": "heading",
     "zh_original": "3.1.1 跨区域虚拟备用辅助服务品种定义",
     "en": "Product Definition of Cross-Regional Virtual Reserve Ancillary Services",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0071-S01",
@@ -977,7 +977,7 @@
     "role": "prose",
     "zh_original": "虚拟负荷备用是数据中心运营商（DCO）按调度指令暂停并迁移可中断智算任务，使任务迁出侧（任务迁出侧，区域 ⟦M0116⟧）在规定时间内形成可核验的净负荷下降，同时由任务迁入侧（任务迁入侧，区域 ⟦M0117⟧）火电机组预留配套正备用容量，覆盖迁入后的新增负荷。",
     "en": "Virtual reserve involves a data center operator (DCO) suspending and migrating interruptible AI computing tasks in accordance with dispatch instructions so that a verifiable net load reduction is achieved on the task-exporting side (the task-exporting side, region ⟦M0116⟧) within the specified time, while thermal generating units on the task-importing side (the task-importing side, region ⟦M0117⟧) reserve supporting upward reserve capacity to cover the additional load after migration.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0071-S02",
@@ -987,7 +987,7 @@
     "role": "prose",
     "zh_original": "CRVRC由数据中心运营商（DCO）和区域⟦M0118⟧备用机组运营商（GO—j）组成，数据中心运营商在区域⟦M0119⟧和区域⟦M0120⟧均拥有数据中心设施。",
     "en": "The CRVRC consists of a data center operator (DCO) and a reserve generating unit operator in region ⟦M0118⟧ (GO-j), with the data center operator owning data center facilities in both region ⟦M0119⟧ and region ⟦M0120⟧.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0072-S01",
@@ -997,7 +997,7 @@
     "role": "heading",
     "zh_original": "3.1.2 跨区域虚拟备用辅助服务主体",
     "en": "Participants in Cross-Regional Virtual Reserve Ancillary Services",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0073-S01",
@@ -1007,7 +1007,7 @@
     "role": "prose",
     "zh_original": "联合体内部通过合约明确各方权责：",
     "en": "The rights and responsibilities of the parties within the consortium are specified through contracts:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0074-S01",
@@ -1017,7 +1017,7 @@
     "role": "prose",
     "zh_original": "DCO：在区域⟦M0121⟧数据中心集合⟦M0122⟧，在区域⟦M0123⟧数据中心集合⟦M0124⟧，提供可迁移任务量⟦M0125⟧；在区域⟦M0126⟧数据中心接收来自区域⟦M0127⟧的迁移任务；提供带宽资源⟦M0128⟧；负责数据迁移技术实施和服务质量保障；分享备用服务收益，承担迁移成本和运营成本。",
     "en": "DCO: with data center set ⟦M0122⟧ in region ⟦M0121⟧ and data center set ⟦M0124⟧ in region ⟦M0123⟧, provides the migratable task quantity ⟦M0125⟧; receives tasks migrated from region ⟦M0127⟧ at data centers in region ⟦M0126⟧; provides bandwidth resources ⟦M0128⟧; is responsible for the technical implementation of data migration and quality of service assurance; and shares reserve service revenues while bearing migration and operating costs.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0075-S01",
@@ -1027,7 +1027,7 @@
     "role": "prose",
     "zh_original": "GO—j：提供发电备用容量，支撑区域⟦M0129⟧增加电力负荷；保障电网安全运行；享备用服务收益，获得备用容量费。",
     "en": "GO-j: provides generation reserve capacity to support the additional electrical load in region ⟦M0129⟧; ensures secure grid operation; shares reserve service revenues and receives reserve capacity payments.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0075-S02",
@@ -1037,7 +1037,7 @@
     "role": "prose",
     "zh_original": "备用机组参与虚拟备用的时候，不能参加该区域的备用服务。",
     "en": "When reserve generating units participate in virtual reserve, they cannot participate in reserve services in that region.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0076-S01",
@@ -1047,7 +1047,7 @@
     "role": "heading",
     "zh_original": "3.1.3 跨区域虚拟备用辅助服务准入条件",
     "en": "Eligibility Conditions for Cross-Regional Virtual Reserve Ancillary Services",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0077-S01",
@@ -1057,7 +1057,7 @@
     "role": "prose",
     "zh_original": "CRVRC可以同时与多个数据中心和多台机组签约。",
     "en": "A CRVRC can contract with multiple data centers and generating units simultaneously.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0077-S02",
@@ -1067,7 +1067,7 @@
     "role": "prose",
     "zh_original": "DCO 与 GO 分别按拟申报容量提交数据中心迁移能力和机组运行能力，申报前须经联合性能测试核定。",
     "en": "The DCO and GO submit their data center migration capability and generating unit operating capability, respectively, according to the capacity they intend to offer, and these capabilities must be verified through joint performance testing before offer submission.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0077-S03",
@@ -1077,7 +1077,7 @@
     "role": "prose",
     "zh_original": "本文设置五类准入指标，见表1。",
     "en": "This paper specifies five categories of eligibility indicators, as shown in Table 1.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0077-S04",
@@ -1087,7 +1087,7 @@
     "role": "prose",
     "zh_original": "后续交易与出清机制均以联合体满足上述准入条件为前提。",
     "en": "The subsequent trading and clearing mechanisms are conditional on the consortium satisfying the above eligibility conditions.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0078-S01",
@@ -1097,7 +1097,7 @@
     "role": "caption",
     "zh_original": "表1 虚拟负荷备用产品的各主体准入技术指标",
     "en": "Technical eligibility indicators for participants in the virtual reserve product",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R01C01-P01-S01",
@@ -1107,7 +1107,7 @@
     "role": "table_cell",
     "zh_original": "准入项目",
     "en": "Eligibility item",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R01C02-P01-S01",
@@ -1117,7 +1117,7 @@
     "role": "table_cell",
     "zh_original": "迁出端数据中心技术指标",
     "en": "Technical indicators for data centers on the task-exporting side",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R01C03-P01-S01",
@@ -1127,7 +1127,7 @@
     "role": "table_cell",
     "zh_original": "迁入端配套火电机组技术指标",
     "en": "Technical indicators for supporting thermal generating units on the task-importing side",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R02C01-P01-S01",
@@ -1137,7 +1137,7 @@
     "role": "table_cell",
     "zh_original": "激活时间",
     "en": "Activation time",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R02C02-P01-S01",
@@ -1147,7 +1147,7 @@
     "role": "table_cell",
     "zh_original": "迁出端净削减量达到申报容量：≤30 min",
     "en": "Net reduction on the task-exporting side reaches the offered capacity: ≤30 min",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R02C03-P01-S01",
@@ -1157,7 +1157,7 @@
     "role": "table_cell",
     "zh_original": "机组配套正备用达到申报容量：≤30 min",
     "en": "Supporting upward reserve from generating units reaches the offered capacity: ≤30 min",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R03C01-P01-S01",
@@ -1167,7 +1167,7 @@
     "role": "table_cell",
     "zh_original": "响应速度",
     "en": "Response rate",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R03C02-P01-S01",
@@ -1177,7 +1177,7 @@
     "role": "table_cell",
     "zh_original": "实测净削减速率：≥0.50 MW/min；",
     "en": "Measured net reduction rate: ≥0.50 MW/min;",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R03C03-P01-S01",
@@ -1187,7 +1187,7 @@
     "role": "table_cell",
     "zh_original": "机组上爬坡率：⟦M0130⟧；可用正备用容量：≤30 min 内可爬坡容量及剩余出力裕度",
     "en": "Generating unit upward ramping rate: ⟦M0130⟧; available upward reserve capacity: no greater than the rampable capacity within ≤30 min and the remaining generation headroom",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R04C01-P01-S01",
@@ -1197,7 +1197,7 @@
     "role": "table_cell",
     "zh_original": "持续时间",
     "en": "Sustained delivery duration",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R04C02-P01-S01",
@@ -1207,7 +1207,7 @@
     "role": "table_cell",
     "zh_original": "迁出端净削减连续交付：≥1 h",
     "en": "Continuous delivery of net reduction on the task-exporting side: ≥1 h",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R04C03-P01-S01",
@@ -1217,7 +1217,7 @@
     "role": "table_cell",
     "zh_original": "机组正备用连续交付：≥1 h",
     "en": "Continuous delivery of generating unit upward reserve: ≥1 h",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R05C01-P01-S01",
@@ -1227,7 +1227,7 @@
     "role": "table_cell",
     "zh_original": "恢复过程",
     "en": "Recovery process",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R05C02-P01-S01",
@@ -1237,7 +1237,7 @@
     "role": "table_cell",
     "zh_original": "≤90 min",
     "en": "≤90 min",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R05C03-P01-S01",
@@ -1247,7 +1247,7 @@
     "role": "table_cell",
     "zh_original": "≤90 min",
     "en": "≤90 min",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R06C01-P01-S01",
@@ -1257,7 +1257,7 @@
     "role": "table_cell",
     "zh_original": "基线验证",
     "en": "Baseline verification",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R06C02-P01-S01",
@@ -1267,7 +1267,7 @@
     "role": "table_cell",
     "zh_original": "迁出端数据中心功率记录间隔：≤1 min；结算时段：1 h",
     "en": "Power recording interval for data centers on the task-exporting side: ≤1 min; settlement period: 1 h",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T01-R06C03-P01-S01",
@@ -1277,7 +1277,7 @@
     "role": "table_cell",
     "zh_original": "机组有功功率记录间隔：≤1 min；结算时段：1 h",
     "en": "Generating unit active power recording interval: ≤1 min; settlement period: 1 h",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0079-S01",
@@ -1287,7 +1287,7 @@
     "role": "prose",
     "zh_original": "激活时间从指令下达起算，任务迁出侧须完成检查点保存、任务传输和任务迁入侧加载，任务迁入侧还须具备相应算力、内存与存储。",
     "en": "Activation time is measured from the issuance of the instruction, and the task-exporting side must complete checkpoint saving, task transmission, and loading on the task-importing side, which must also have the corresponding computing capacity, memory, and storage.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0079-S02",
@@ -1297,7 +1297,7 @@
     "role": "prose",
     "zh_original": "迁移耗时按⟦M0131⟧+⟦M0132⟧ 校核，并网机组的配套增发应先于或同步于迁入端任务激活时的负荷增加。",
     "en": "Migration duration is checked using ⟦M0131⟧+⟦M0132⟧, and the supporting increase in output from grid-connected generating units must precede or coincide with the load increase when tasks are activated on the task-importing side.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0079-S03",
@@ -1307,7 +1307,7 @@
     "role": "prose",
     "zh_original": "激活窗口参考 IESO 的时间等级，任务保存与异地恢复能力参考 NVIDIA 技术文件，具体性能以联合测试为准[28,29]。",
     "en": "The activation window follows the time categories used by IESO, while task saving and remote restoration capabilities follow NVIDIA technical documentation, with actual performance determined by joint testing [28,29].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0079-S04",
@@ -1317,7 +1317,7 @@
     "role": "prose",
     "zh_original": "我国辅助服务经营主体应具备接收、执行市场出清结果或调度指令的技术能力，市场准入与注册要求参照《电力辅助服务市场基本规则》[30]。",
     "en": "Ancillary service market participants in China should have the technical capability to receive and execute market clearing results or dispatch instructions, and market eligibility and registration requirements follow the Basic Rules for the Electricity Ancillary Services Market [30].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0080-S01",
@@ -1327,7 +1327,7 @@
     "role": "prose",
     "zh_original": "响应速度按实际功率变化核定：任务迁出侧以关口净功率下降计量，不以 GPU 利用率代替；配套机组在参与虚拟备用的交易时段内不参与常规备用市场，其配套正备用容量不得超过激活时间内的可爬坡容量及剩余出力裕度。",
     "en": "The response rate is verified from actual power changes: the task-exporting side is measured by the reduction in net power at the metering boundary, rather than by GPU utilization; supporting generating units do not participate in the conventional reserve market during trading periods in which they participate in virtual reserve, and their supporting upward reserve capacity must not exceed the rampable capacity within the activation time or the remaining generation headroom.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0080-S02",
@@ -1337,7 +1337,7 @@
     "role": "prose",
     "zh_original": "表中的申报容量还须满足整个激活窗口的交付测试；机组爬坡核定参考 IESO 规则[31]。",
     "en": "The offered capacity in the table must also pass delivery testing throughout the activation window; generating unit ramping capability is verified with reference to IESO rules [31].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0081-S01",
@@ -1347,7 +1347,7 @@
     "role": "prose",
     "zh_original": "持续时间从全量交付时起算，逐时段核验任务迁出侧净削减及机组配套容量，不能仅核对累计电量。",
     "en": "Sustained delivery duration is measured from the time of full delivery, with the net reduction on the task-exporting side and the capacity of supporting generating units verified period by period, rather than merely checking cumulative electrical energy.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0081-S02",
@@ -1357,7 +1357,7 @@
     "role": "prose",
     "zh_original": "迁入端处理量不得超过 ⟦M0133⟧，任务存量、到达时段与截止时间须支持持续迁移，名义样本满足 ⟦M0134⟧；机组还须具备维持出力的燃料运行条件。",
     "en": "The processed task quantity on the task-importing side must not exceed ⟦M0133⟧, task inventories, arrival periods, and deadlines must support sustained migration, and the nominal sample must satisfy ⟦M0134⟧; generating units must also have the fuel and operating conditions required to sustain their output.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0081-S03",
@@ -1367,7 +1367,7 @@
     "role": "prose",
     "zh_original": "交付时长参考 IESO与山西试行细则[31,32]。",
     "en": "The delivery duration follows IESO rules and the Shanxi trial rules [31,32].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0082-S01",
@@ -1377,7 +1377,7 @@
     "role": "prose",
     "zh_original": "恢复时间从调用解除到重新具备申报能力止。",
     "en": "Recovery time is measured from the termination of activation until the capability to submit another offer is restored.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0082-S02",
@@ -1387,7 +1387,7 @@
     "role": "prose",
     "zh_original": "迁移任务在任务迁入侧完成，任务迁出侧以新到达的真实任务逐步恢复负荷，并核验供电容量、回补峰值和速率；机组按调度基点下调出力，遵守机组 ⟦M0135⟧最大向下爬坡速率 ⟦M0136⟧ 和 ⟦M0137⟧。",
     "en": "Migrated tasks are completed on the task-importing side, while the task-exporting side gradually restores its load using newly arriving actual tasks and verifies supply capacity and the load rebound peak and rate; generating units reduce output according to the dispatch setpoint while complying with the maximum downward ramping rate ⟦M0136⟧ and ⟦M0137⟧ of generating unit ⟦M0135⟧.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0082-S03",
@@ -1397,7 +1397,7 @@
     "role": "prose",
     "zh_original": "恢复处理与负荷回补风险分别参考 PJM、LBNL；表中的时间门槛尚待运营测试确认，双方能力复核后方可再次申报[33,34]。",
     "en": "Recovery handling and load rebound risks follow PJM and LBNL references, respectively; the time thresholds in the table remain subject to confirmation through operational testing, and another offer can be submitted only after the capabilities of both parties have been reassessed [33,34].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0083-S01",
@@ -1407,7 +1407,7 @@
     "role": "prose",
     "zh_original": "基线为无调用时的参考功率，任务迁出侧按登记基线与关口实测功率之差核定交付，机组按调度基点与实测有功出力之差核验配套容量。",
     "en": "The baseline is the reference power without activation, with delivery on the task-exporting side verified from the difference between the registered baseline and measured power at the metering boundary, and supporting generating unit capacity verified from the difference between the dispatch setpoint and measured active power output.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0083-S02",
@@ -1417,7 +1417,7 @@
     "role": "prose",
     "zh_original": "两侧保存带同步时间戳的指令、功率及任务日志，数据中心配置关口和分项计量并保持计量器具检定或校准有效；计量配置与监测方法参考 JJF 1356.1—2023、GB/T 32127—2024[35,36]。",
     "en": "Both sides retain instruction, power, and task logs with synchronized timestamps, and data centers install metering at the boundary and for individual components while maintaining valid verification or calibration of the metering instruments; metering configuration and monitoring methods follow JJF 1356.1-2023 and GB/T 32127-2024 [35,36].",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0084-S01",
@@ -1427,7 +1427,7 @@
     "role": "heading",
     "zh_original": "3.2 联合体交易申报方法",
     "en": "Consortium Trading Offer Submission Method",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0085-S01",
@@ -1437,7 +1437,7 @@
     "role": "heading",
     "zh_original": "3.2.1 虚拟备用服务综合成本分析",
     "en": "Comprehensive Cost Analysis of Virtual Reserve Services",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0086-S01",
@@ -1447,7 +1447,7 @@
     "role": "prose",
     "zh_original": "跨区域虚拟备用服务总成本由数据中心迁移成本、机会成本、风险成本和备用机组成本组成：",
     "en": "The total cost of cross-regional virtual reserve services consists of data center migration costs, opportunity costs, risk costs, and reserve generating unit costs:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0088-S01",
@@ -1457,7 +1457,7 @@
     "role": "prose",
     "zh_original": "其中, ⟦M0139⟧分别存在和不存在任务迁移的情况的数据中心调度量⟦M0140⟧为迁移成本，包括迁移能耗成本；⟦M0141⟧为机会成本，定义为区域⟦M0142⟧的数据中心的迁入任务导致拒绝的其他到达计算任务的利润；⟦M0143⟧为风险成本，定义为区域⟦M0144⟧的数据中心的迁入任务导致的任务截止时间前未完成产生的服务质量降级的成本；⟦M0145⟧为备用机组成本，为CRVRC向备用机组购买备用服务需要支付的成本。",
     "en": "Here, ⟦M0139⟧ denote the data center scheduling quantities with and without task migration, ⟦M0140⟧ is the migration cost, including migration energy consumption costs; ⟦M0141⟧ is the opportunity cost, defined as the profit from other arriving computational tasks rejected because of imported tasks at data centers in region ⟦M0142⟧; ⟦M0143⟧ is the risk cost, defined as the cost of quality of service degradation caused by tasks not being completed before their deadlines because of imported tasks at data centers in region ⟦M0144⟧; and ⟦M0145⟧ is the reserve generating unit cost, namely the cost that the CRVRC must pay to purchase reserve services from reserve generating units.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0089-S01",
@@ -1467,7 +1467,7 @@
     "role": "prose",
     "zh_original": "⟦M0146⟧计算方法为迁移能耗乘以数据中心所处节点的电能量价格，在报量的时候取定值。",
     "en": "The cost ⟦M0146⟧ is calculated as migration energy consumption multiplied by the energy price at the node where the data center is located, with the price held fixed during capacity offer submission.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0091-S01",
@@ -1477,7 +1477,7 @@
     "role": "prose",
     "zh_original": "⟦M0148⟧计算方法为任务迁入侧拒绝任务量的增量与盈利率的乘积。",
     "en": "The cost ⟦M0148⟧ is calculated as the product of the increase in rejected task quantity on the task-importing side and the profit rate.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0094-S01",
@@ -1487,7 +1487,7 @@
     "role": "prose",
     "zh_original": "分析风险成本时，需要考虑任务到达曲线的不确定性，任务到达量表示为预测值⟦M0151⟧与预测误差⟦M0152⟧之和。",
     "en": "Risk cost analysis must consider uncertainty in the task arrival profile, with task arrivals expressed as the sum of the forecast ⟦M0151⟧ and forecast error ⟦M0152⟧.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0094-S02",
@@ -1497,7 +1497,7 @@
     "role": "prose",
     "zh_original": "假设预测误差服从正态分布⟦M0153⟧，其中，⟦M0154⟧，⟦M0155⟧为预测误差标准差缩放系数。",
     "en": "The forecast error is assumed to follow a normal distribution, ⟦M0153⟧, where ⟦M0154⟧ and ⟦M0155⟧ is the scaling coefficient for the standard deviation of the forecast error.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0094-S03",
@@ -1507,7 +1507,7 @@
     "role": "prose",
     "zh_original": "采用等概率抽样生成⟦M0156⟧个随机样本，样本编号⟦M0157⟧，对应的概率为⟦M0158⟧；e=0为名义样本。",
     "en": "Equal-probability sampling is used to generate ⟦M0156⟧ random samples, indexed by ⟦M0157⟧ with corresponding probability ⟦M0158⟧; e=0 is the nominal sample.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0096-S01",
@@ -1517,7 +1517,7 @@
     "role": "prose",
     "zh_original": "设用户设定的任务截止时间为⟦M0160⟧，任务逾期时，数据中心需向用户支付违约赔偿，对于单个数据中心任务到达情景e，数据中心运营商的逾期未完成任务量：",
     "en": "Let ⟦M0160⟧ be the user-specified task deadline, with the data center required to pay compensation to the user when tasks become overdue; for an individual data center task arrival scenario e, the data center operator's overdue unfinished task quantity is:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0098-S01",
@@ -1527,7 +1527,7 @@
     "role": "prose",
     "zh_original": "未完成处理的任务量的增量CVaR计算方法：",
     "en": "The incremental CVaR of the unfinished task quantity is calculated as follows:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0100-S01",
@@ -1537,7 +1537,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0163⟧为便于求解而引入的辅助变量，⟦M0164⟧为置信度，⟦M0165⟧为未完成处理的任务量的阈值。",
     "en": "Here, ⟦M0163⟧ is an auxiliary variable introduced to facilitate solution, ⟦M0164⟧ is the confidence level, and ⟦M0165⟧ is the threshold for the unfinished task quantity.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0101-S01",
@@ -1547,7 +1547,7 @@
     "role": "prose",
     "zh_original": "⟦M0166⟧计算方法为，风险成本系数与逾期未完成处理的任务量的CVaR(条件风险价值)的增量的乘积。",
     "en": "The cost ⟦M0166⟧ is calculated as the product of the risk cost coefficient and the increase in the CVaR (conditional value at risk) of the overdue unfinished task quantity.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0104-S01",
@@ -1557,7 +1557,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0168⟧为随着推迟等级d增大的风险成本系数。",
     "en": "Here, ⟦M0168⟧ is the risk cost coefficient, which increases with delay level d.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0105-S01",
@@ -1567,7 +1567,7 @@
     "role": "heading",
     "zh_original": "3.2.2 数据中心运营商（DCO）的阶梯定价",
     "en": "Stepwise Pricing by the Data Center Operator (DCO)",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0106-S01",
@@ -1577,7 +1577,7 @@
     "role": "prose",
     "zh_original": "数据中心运营商按照单位边际成本由低到高对传输途径进行排序，形成阶梯型的备用迁移—成本曲线。",
     "en": "The data center operator ranks transmission paths in ascending order of unit marginal cost to form a stepwise reserve migration-cost curve.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0107-S01",
@@ -1587,7 +1587,7 @@
     "role": "prose",
     "zh_original": "每档的价格形成方法：",
     "en": "The price for each block is determined as follows:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0110-S01",
@@ -1597,7 +1597,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0171⟧为报量报价的时段。",
     "en": "Here, ⟦M0171⟧ is the capacity and price offer submission period.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0110-S02",
@@ -1607,7 +1607,7 @@
     "role": "prose",
     "zh_original": "随着报量值的增加，联合主体中数据中心的任务迁移量⟦M0172⟧也会增加，进而抬升风险成本⟦M0173⟧和机会成本⟦M0174⟧，进而抬高⟦M0175⟧。",
     "en": "As the offered capacity increases, the task migration quantity ⟦M0172⟧ of data centers within the joint entity also increases, raising the risk cost ⟦M0173⟧ and opportunity cost ⟦M0174⟧ and thereby increasing ⟦M0175⟧.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0110-S03",
@@ -1617,7 +1617,7 @@
     "role": "prose",
     "zh_original": "所以DCO的报量报价曲线为",
     "en": "Therefore, the DCO's capacity and price offer curve is",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0112-S01",
@@ -1627,7 +1627,7 @@
     "role": "prose",
     "zh_original": "曲线满足非递减性。",
     "en": "The curve is nondecreasing.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0112-S02",
@@ -1637,7 +1637,7 @@
     "role": "prose",
     "zh_original": "为了统一，数据中心的报量档位⟦M0177⟧与备用机组采用相同的报量档位宽度⟦M0178⟧，共用档位序号变量⟦M0179⟧。",
     "en": "For consistency, the data center capacity offer blocks ⟦M0177⟧ use the same capacity block width ⟦M0178⟧ as reserve generating units and share the block index variable ⟦M0179⟧.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0113-S01",
@@ -1647,7 +1647,7 @@
     "role": "heading",
     "zh_original": "3.2.3 备用机组运营商（GO—j）的阶梯定价",
     "en": "Stepwise Pricing by the Reserve Generating Unit Operator (GO-j)",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0114-S01",
@@ -1657,7 +1657,7 @@
     "role": "prose",
     "zh_original": "区域⟦M0180⟧的备用机组运营商采用阶梯报价机制。",
     "en": "The reserve generating unit operator in region ⟦M0180⟧ uses a stepwise offer mechanism.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0114-S02",
@@ -1667,7 +1667,7 @@
     "role": "prose",
     "zh_original": "每台机组⟦M0181⟧根据其运行成本和容量约束，将自身的备用容量划分为多个档位，形成机组级的阶梯报价曲线：",
     "en": "Each generating unit ⟦M0181⟧ divides its reserve capacity into multiple blocks according to its operating costs and capacity constraints, forming a generating unit-level stepwise offer curve:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0116-S01",
@@ -1677,7 +1677,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0183⟧为机组⟦M0184⟧第⟦M0185⟧档增量备用容量，⟦M0186⟧为第档单位备用成本，⟦M0187⟧，阶梯价格满足递增性。",
     "en": "Here, ⟦M0183⟧ is the incremental reserve capacity in block ⟦M0185⟧ of generating unit ⟦M0184⟧, ⟦M0186⟧ is the unit reserve offer cost of the block, ⟦M0187⟧, and the stepwise prices are increasing.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0117-S01",
@@ -1687,7 +1687,7 @@
     "role": "heading",
     "zh_original": "3.2.4 跨区域虚拟备用联合体（CRVRC）的阶梯定价",
     "en": "Stepwise Pricing by the Cross-Regional Virtual Reserve Consortium (CRVRC)",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0118-S01",
@@ -1697,7 +1697,7 @@
     "role": "prose",
     "zh_original": "CRVRC以统一主体身份参与区域⟦M0188⟧备用市场，报量报价遵循以下原则：",
     "en": "The CRVRC participates in the reserve market in region ⟦M0188⟧ as a single entity, with capacity and price offer submission following these principles:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0119-S01",
@@ -1707,7 +1707,7 @@
     "role": "prose",
     "zh_original": "一、联合报量约束：",
     "en": "First, the joint capacity offer constraint:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0120-S01",
@@ -1717,7 +1717,7 @@
     "role": "prose",
     "zh_original": "联合体申报备用容量⟦M0189⟧需满足公式（23）的求解结果：",
     "en": "The consortium's offered reserve capacity ⟦M0189⟧ must satisfy the solution of Equation (23):",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0122-S01",
@@ -1727,7 +1727,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0191⟧为公式（23）的最优解。",
     "en": "Here, ⟦M0191⟧ is the optimal solution of Equation (23).",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0123-S01",
@@ -1737,7 +1737,7 @@
     "role": "prose",
     "zh_original": "二、阶梯分级报量报价约束：",
     "en": "Second, the constraints on stepwise capacity and price offer submission:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0124-S01",
@@ -1747,7 +1747,7 @@
     "role": "prose",
     "zh_original": "联合体在参与备用市场时，作为任务迁出侧区域⟦M0192⟧的备用机组，向调度机构申报⟦M0193⟧时段备用容量—价格曲线（Capacity—Price Curve），用于市场出清：",
     "en": "When participating in the reserve market, the consortium acts as a reserve generating unit in region ⟦M0192⟧ on the task-exporting side and submits a reserve capacity-price curve (Capacity-Price Curve) for period ⟦M0193⟧ to the dispatch agency for market clearing:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0127-S01",
@@ -1757,7 +1757,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0195⟧为联合体⟦M0196⟧第⟦M0197⟧档累计备用容量，⟦M0198⟧为对应的报价。",
     "en": "Here, ⟦M0195⟧ is the cumulative reserve capacity in block ⟦M0197⟧ of consortium ⟦M0196⟧, and ⟦M0198⟧ is the corresponding offer price.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0128-S01",
@@ -1767,7 +1767,7 @@
     "role": "prose",
     "zh_original": "通过曲线合并构建联合体的统一量价曲线。",
     "en": "A unified consortium capacity-price curve is constructed by combining the curves.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0128-S02",
@@ -1777,7 +1777,7 @@
     "role": "prose",
     "zh_original": "对于第个容量区间，联合体的备用服务报价为：",
     "en": "For the capacity interval, the consortium's reserve service offer price is:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0130-S01",
@@ -1787,7 +1787,7 @@
     "role": "prose",
     "zh_original": "联合体在第⟦M0200⟧档中标容量⟦M0201⟧，该档收益为：",
     "en": "The consortium has awarded capacity ⟦M0201⟧ in block ⟦M0200⟧, and the revenue from that block is:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0132-S01",
@@ -1797,7 +1797,7 @@
     "role": "prose",
     "zh_original": "其中，⟦M0203⟧为市场统一备用出清价格。",
     "en": "Here, ⟦M0203⟧ is the uniform market reserve clearing price.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0133-S01",
@@ -1807,7 +1807,7 @@
     "role": "heading",
     "zh_original": "3.3 边际出清结算与联合体收益分摊",
     "en": "Marginal Clearing Settlement and Consortium Revenue Allocation",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0134-S01",
@@ -1817,7 +1817,7 @@
     "role": "prose",
     "zh_original": "电能量与备用采用联合优化方式出清，交易时间颗粒度与电能量交易一致，本文设为 ⟦M0204⟧1h。",
     "en": "Energy and reserve are cleared through joint optimization, with the trading time resolution matching that of energy trading and set in this paper to ⟦M0204⟧1 h.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0134-S02",
@@ -1827,7 +1827,7 @@
     "role": "prose",
     "zh_original": "该产品与常规正备用共同满足负荷波动及新能源出力偏差引起的正向负荷备用需求，并参与输电阻塞条件下的备用资源调整，具体联合出清与调用设计见第四章。",
     "en": "Together with conventional upward reserve, this product meets upward load reserve requirements caused by load fluctuations and renewable energy output forecast deviations and participates in reserve resource adjustments under transmission congestion, with the detailed joint clearing and activation design presented in Section 4.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0135-S01",
@@ -1837,7 +1837,7 @@
     "role": "prose",
     "zh_original": "上述结算收入由 DCO 与 GO 共同提供资源获得，需在双方之间分配。",
     "en": "The above settlement revenue is earned through the resources jointly provided by the DCO and GO and must be allocated between the two parties.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0135-S02",
@@ -1847,7 +1847,7 @@
     "role": "prose",
     "zh_original": "Aumann–Shapley（A–S）是共同成本分摊的一种代表性方法，沿各资源数量从零同比例增长至给定数量的路径，对边际成本积分以分摊共同成本，适用于连续可微的非线性成本函数（Aumann 和 Shapley，1974[37]）。",
     "en": "Aumann-Shapley (A-S) is a representative method for allocating common costs, integrating marginal costs along a path on which the quantities of all resources increase proportionally from zero to the given quantities to allocate common costs, and is applicable to continuously differentiable nonlinear cost functions (Aumann and Shapley, 1974 [37]).",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0136-S01",
@@ -1857,7 +1857,7 @@
     "role": "prose",
     "zh_original": "本文采用离散路径和机组档位申报；固定中选组合及报价后，双方成本关于各自中选容量的线性可分离延拓构成 A–S 的简化特例。",
     "en": "This paper uses discrete paths and generating unit block offers; once the selected combination and offer prices are fixed, the linearly separable extension of the costs of the two parties with respect to their respective selected capacities constitutes a simplified special case of A-S.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0136-S02",
@@ -1867,7 +1867,7 @@
     "role": "prose",
     "zh_original": "Ju 和 Zhang（2006）[38]将 A–S 用于电能量与备用的共同成本和收益归因，并据此形成备用定价，为备用产品采用该理论提供了实例。",
     "en": "Ju and Zhang (2006) [38] applied A-S to the attribution of common costs and revenues for energy and reserve and derived reserve pricing accordingly, providing an example of applying this theory to reserve products.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0136-S03",
@@ -1877,7 +1877,7 @@
     "role": "prose",
     "zh_original": "其分摊对象是电能量与备用两类产品，本文则在 DCO 与 GO 两类主体之间分配收入，收益分配权重与归一化 A–S 成本分摊值一致。",
     "en": "Their allocation concerns two products, energy and reserve, whereas this paper allocates revenue between two types of participants, the DCO and GO, with revenue allocation weights equal to the normalized A-S cost allocation values.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0137-S01",
@@ -1887,7 +1887,7 @@
     "role": "prose",
     "zh_original": "令 ⟦M0205⟧ 与 ⟦M0206⟧ 为聚合商选中资源的申报成本贡献，⟦M0207⟧ 为 DCO 的分配权重，在该成本结构下，A–S 分摊额分别等于双方成本贡献，在报量报价的第⟦M0208⟧档，联合体按双方申报成本贡献占比分配收入：",
     "en": "Let ⟦M0205⟧ and ⟦M0206⟧ be the offered cost contributions of the resources selected by the aggregator, and ⟦M0207⟧ the DCO's allocation weight; under this cost structure, the A-S allocations equal the cost contributions of the two parties, respectively, and the consortium allocates revenue in block ⟦M0208⟧ of the capacity and price offer according to their shares of the offered cost contributions:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0143-S01",
@@ -1897,7 +1897,7 @@
     "role": "prose",
     "zh_original": "联合体各方总收益为：",
     "en": "The total revenues of the consortium parties are:",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0146-S01",
@@ -1907,7 +1907,7 @@
     "role": "heading",
     "zh_original": "3.4 策略性申报与市场力边界",
     "en": "Strategic Offer Submission and Market Power Boundaries",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0147-S01",
@@ -1917,7 +1917,7 @@
     "role": "prose",
     "zh_original": "当大型 DCO 控制较多可迁移任务或关键任务迁移路径时，且任务迁出侧缺乏替代备用供应时，其报价与容量申报可能改变中标组合及备用出清价格。",
     "en": "When a large DCO controls a substantial quantity of migratable tasks or key task migration paths and the task-exporting side lacks alternative reserve supply, its price and capacity offers may alter the awarded resource mix and reserve clearing price.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0148-S01",
@@ -1927,7 +1927,7 @@
     "role": "caption",
     "zh_original": "表2 DCO 策略性申报的作用渠道与对应措施",
     "en": "Channels of influence and corresponding measures for strategic offer submission by DCOs",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R01C01-P01-S01",
@@ -1937,7 +1937,7 @@
     "role": "table_cell",
     "zh_original": "申报行为",
     "en": "Offer submission behavior",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R01C02-P01-S01",
@@ -1947,7 +1947,7 @@
     "role": "table_cell",
     "zh_original": "作用渠道",
     "en": "Channel of influence",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R01C03-P01-S01",
@@ -1957,7 +1957,7 @@
     "role": "table_cell",
     "zh_original": "可能影响",
     "en": "Potential effect",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R01C04-P01-S01",
@@ -1967,7 +1967,7 @@
     "role": "table_cell",
     "zh_original": "对应措施",
     "en": "Corresponding measure",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R02C01-P01-S01",
@@ -1977,7 +1977,7 @@
     "role": "table_cell",
     "zh_original": "提高报价",
     "en": "Increasing the offer price",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R02C02-P01-S01",
@@ -1987,7 +1987,7 @@
     "role": "table_cell",
     "zh_original": "提高进入联合出清的申报成本",
     "en": "Increases the offered cost entering joint clearing",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R02C03-P01-S01",
@@ -1997,7 +1997,7 @@
     "role": "table_cell",
     "zh_original": "改变中标组合及边际价格，也可能失去中标机会",
     "en": "Changes the awarded resource mix and marginal price, but may also eliminate the opportunity to receive awarded capacity",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R02C04-P01-S01",
@@ -2007,7 +2007,7 @@
     "role": "table_cell",
     "zh_original": "对具有市场力的报价开展可核验成本审核",
     "en": "Conduct verifiable cost reviews of offers from participants with market power",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R03C01-P01-S01",
@@ -2017,7 +2017,7 @@
     "role": "table_cell",
     "zh_original": "保留可申报容量",
     "en": "Withholding available offer capacity",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R03C02-P01-S01",
@@ -2027,7 +2027,7 @@
     "role": "table_cell",
     "zh_original": "少报已核验的实际可用能力，减少市场供应",
     "en": "Underreports verified actual available capability, reducing market supply",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R03C03-P01-S01",
@@ -2037,7 +2037,7 @@
     "role": "table_cell",
     "zh_original": "替代供应紧张时可能提高系统出清价格，同时减少自身中标量",
     "en": "May increase the system clearing price when alternative supply is tight, while reducing the participant's own awarded capacity",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R03C04-P01-S01",
@@ -2047,7 +2047,7 @@
     "role": "table_cell",
     "zh_original": "登记可用任务与容量，披露关联主体并核查容量保留",
     "en": "Register available tasks and capacity, disclose affiliated entities, and investigate capacity withholding",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R04C01-P01-S01",
@@ -2057,7 +2057,7 @@
     "role": "table_cell",
     "zh_original": "选择性申报",
     "en": "Selective offer submission",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R04C02-P01-S01",
@@ -2067,7 +2067,7 @@
     "role": "table_cell",
     "zh_original": "改变市场可选择的迁移组合及任务迁入侧配套资源",
     "en": "Changes the migration combinations and supporting resources on the task-importing side available to the market",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R04C03-P01-S01",
@@ -2077,7 +2077,7 @@
     "role": "table_cell",
     "zh_original": "缩小替代空间，改变配套机组选择与采购费用",
     "en": "Narrows alternatives and changes supporting generating unit selection and procurement costs",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R04C04-P01-S01",
@@ -2087,7 +2087,7 @@
     "role": "table_cell",
     "zh_original": "披露可行迁移路径和容量，核查未申报路径的运营原因",
     "en": "Disclose feasible migration paths and capacities, and investigate the operating reasons for unoffered paths",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R05C01-P01-S01",
@@ -2097,7 +2097,7 @@
     "role": "table_cell",
     "zh_original": "提高申报成本占比",
     "en": "Increasing the share of offered costs",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R05C02-P01-S01",
@@ -2107,7 +2107,7 @@
     "role": "table_cell",
     "zh_original": "通过选成本较高的 DCO 进行报价提高内部分配权重",
     "en": "Increases the internal allocation weight by selecting a higher-cost DCO to submit the offer",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R05C03-P01-S01",
@@ -2117,7 +2117,7 @@
     "role": "table_cell",
     "zh_original": "在总收入与中标量固定时增加 DCO 分配比例",
     "en": "Increases the DCO's allocation share when total revenue and awarded capacity are fixed",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "T02-R05C04-P01-S01",
@@ -2127,7 +2127,7 @@
     "role": "table_cell",
     "zh_original": "考虑核验成本或事前合同权重",
     "en": "Consider verified costs or ex ante contractual weights",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0149-S01",
@@ -2137,7 +2137,7 @@
     "role": "prose",
     "zh_original": "实际迁移还可能通过两侧负荷变化影响电能量价格，其购电收益取决于调用时序、购电合同及电能量结算规则，不能直接由备用收益推得。",
     "en": "Actual migration may also affect energy prices through load changes on both sides, and its electricity procurement benefits depend on activation timing, electricity purchase contracts, and energy settlement rules and cannot be inferred directly from reserve revenues.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0149-S02",
@@ -2147,7 +2147,7 @@
     "role": "prose",
     "zh_original": "表中措施为市场实施建议，本文未对策略性申报开展数值检验。",
     "en": "The measures in the table are recommendations for market implementation, and this paper does not numerically test strategic offer submission.",
-    "status": "translated_awaiting_user_review"
+    "status": "approved_by_user"
   },
   {
     "id": "P0151-S01",
@@ -2156,8 +2156,8 @@
     "section": "4 电能量和备用联合优化模型",
     "role": "heading",
     "zh_original": "4 电能量和备用联合优化模型",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Joint Optimization Model for Energy and Reserve",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0152-S01",
@@ -2166,8 +2166,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "heading",
     "zh_original": "4.1 电能量和备用联合优化基本模型",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Basic Joint Optimization Model for Energy and Reserve",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0153-S01",
@@ -2176,8 +2176,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "⟦M0215⟧为区域集合，令⟦M0216⟧为所有节点⟦M0217⟧的集合，为简化公式，节点⟦M0218⟧上有发电机⟦M0219⟧，⟦M0220⟧为参与虚拟备用机组的集合，⟦M0221⟧为任务迁入侧的机组的集合，⟦M0222⟧为常规火电机组的集合,⟦M0223⟧为区域a的机组的集合。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Let ⟦M0215⟧ be the set of regions and ⟦M0216⟧ the set of all nodes ⟦M0217⟧; to simplify the equations, node ⟦M0218⟧ has a generator ⟦M0219⟧, ⟦M0220⟧ is the set of units participating in virtual reserve, ⟦M0221⟧ is the set of generating units on the task-importing side, ⟦M0222⟧ is the set of conventional thermal generating units, and ⟦M0223⟧ is the set of generating units in region a.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0154-S01",
@@ -2186,8 +2186,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "本文将市场效率限定为电能量与备用联合市场的短期资源配置效率，即在满足既定电能量需求、备用需求、网络安全及计算任务服务要求的条件下，通过协调发电资源与数据中心负荷灵活性，降低提供同等服务所需的综合资源成本。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper defines market efficiency as short-term resource allocation efficiency in the joint energy and reserve market, namely, reducing the overall resource cost of providing the same services by coordinating generation resources and data center load flexibility while meeting the specified energy demand, reserve requirements, network security requirements, and computational task service requirements.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0154-S02",
@@ -2196,8 +2196,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "考虑到市场出清依据经营主体申报报价进行，本文采用按申报报价计算的联合出清成本评价出清经济性，并结合备用配置与网络阻塞变化分析资源配置效果。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Because market clearing is based on offers submitted by market participants, this paper uses the joint clearing cost calculated from submitted offers to evaluate clearing cost performance and analyzes resource allocation outcomes in conjunction with changes in reserve allocation and network congestion.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0154-S03",
@@ -2206,8 +2206,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "当申报报价能够合理反映边际资源成本及机会成本时，该指标的下降可作为配置效率改善的证据。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "When submitted offers reasonably reflect marginal resource costs and opportunity costs, a reduction in this indicator can serve as evidence of improved resource allocation efficiency.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0154-S04",
@@ -2216,8 +2216,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "参与主体利润用于评价参与经济性，不直接作为市场效率指标。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Participant profits are used to evaluate the economic viability of participation and are not directly used as indicators of market efficiency.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0154-S05",
@@ -2226,8 +2226,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "电能量和备用联合优化的目标函数为电能量和备用费用最低[39]",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The objective of the joint optimization of energy and reserve is to minimize energy and reserve costs [39]:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0156-S01",
@@ -2236,8 +2236,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "其中，⟦M0225⟧为电能量的报量报价曲线，⟦M0226⟧为包含了虚拟备用机组的所有机组的正备用报量报价曲线，⟦M0227⟧为负备用报量报价曲线，不含虚拟备用。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0225⟧ is the energy quantity and price offer curve, ⟦M0226⟧ is the upward reserve capacity and price offer curve of all units, including virtual reserve units, and ⟦M0227⟧ is the downward reserve capacity and price offer curve, which excludes virtual reserve.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0157-S01",
@@ -2246,8 +2246,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "约束条件如下：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The constraints are as follows:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0167-S01",
@@ -2256,8 +2256,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "式(47)为系统负荷平衡约束，设非负拉格朗日乘子是⟦M0237⟧，式(48)—(49)为机组出力限值、式(50)—(51)为备用申报容量限值，式(52)表示虚拟备用机组仅提供上调备用，式(53)—(54)为爬坡限值约束；式(55)为网络安全约束，区域互联电网可通过区域间联络线交易电能量和传输备用容量，在满足式(47)-(55)的情况下可以实现多区域功率平衡；⟦M0238⟧表示在节点 ⟦M0239⟧ 上的新能源机组⟦M0240⟧的实际功率；⟦M0241⟧ 为在节点⟦M0242⟧的母线负荷预测功率；⟦M0243⟧ 、⟦M0244⟧ 分别为机组⟦M0245⟧的最小、最大出力；⟦M0246⟧、⟦M0247⟧分别为机组⟦M0248⟧在该时段可供的负荷正备用、负荷负备用最大申报容量； ⟦M0249⟧ 为机组⟦M0250⟧ 的最大上爬坡限值； ⟦M0251⟧ 为机组⟦M0252⟧ 的最大下爬坡限值；⟦M0253⟧表示机组机组⟦M0254⟧的上一时刻出力； ⟦M0255⟧ 、⟦M0256⟧为线路或断面 ⟦M0257⟧ 的潮流限值，⟦M0258⟧ 为节点 ⟦M0259⟧ 对线路或断面 ⟦M0260⟧ 的转移分布因子，其中⟦M0261⟧ 包含了区域间联络线路。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (47) is the system load balance constraint, with ⟦M0237⟧ taken as its Lagrange multiplier; Equations (48)–(49) specify generating unit output limits, Equations (50)–(51) specify offered reserve capacity limits, Equation (52) indicates that virtual reserve units provide only upward reserve, and Equations (53)–(54) are ramping limit constraints; Equation (55) is the network security constraint, and interconnected regional grids can trade energy and transfer reserve capacity through interregional tie lines, achieving multiregional power balance when Equations (47)–(55) are satisfied; ⟦M0238⟧ denotes the actual power of renewable energy unit ⟦M0240⟧ at node ⟦M0239⟧; ⟦M0241⟧ is the forecast bus load power at node ⟦M0242⟧; ⟦M0243⟧ and ⟦M0244⟧ are the maximum and minimum outputs of generating unit ⟦M0245⟧, respectively; ⟦M0246⟧ and ⟦M0247⟧ are the maximum offered capacities of upward and downward load reserve available from generating unit ⟦M0248⟧ in that period, respectively; ⟦M0249⟧ is the maximum upward ramping limit of generating unit ⟦M0250⟧; ⟦M0251⟧ is the maximum downward ramping limit of generating unit ⟦M0252⟧; ⟦M0253⟧ denotes the output of generating unit ⟦M0254⟧ in the preceding period; ⟦M0255⟧ and ⟦M0256⟧ are the power flow limits of line or interface ⟦M0257⟧, and ⟦M0258⟧ is the power transfer distribution factor (PTDF) from node ⟦M0259⟧ to line or interface ⟦M0260⟧, where ⟦M0261⟧ includes interregional tie lines.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0167-S02",
@@ -2266,8 +2266,8 @@
     "section": "4.1 电能量和备用联合优化基本模型",
     "role": "prose",
     "zh_original": "⟦M0262⟧和⟦M0263⟧为机组⟦M0264⟧向统提供的备用容量。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "⟦M0262⟧ and ⟦M0263⟧ are the reserve capacities provided to the system by generating unit ⟦M0264⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0168-S01",
@@ -2276,8 +2276,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "heading",
     "zh_original": "4.2 区域备用约束与备用定价",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Regional Reserve Constraints and Reserve Pricing",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0172-S01",
@@ -2286,8 +2286,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "式（56）、（57）表示区域正负备用可以由全网资源提供[40]。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equations (56) and (57) indicate that regional upward and downward reserve can be provided by resources throughout the grid [40].",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0172-S02",
@@ -2296,8 +2296,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "将式（56）、（57）写为⟦M0268⟧，设各自的非负拉格朗日乘子是⟦M0269⟧：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Writing Equations (56) and (57) as ⟦M0268⟧, let their respective nonnegative Lagrange multipliers be ⟦M0269⟧:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0173-S01",
@@ -2306,8 +2306,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "本文将新能源波动的负荷备用调整建模为仿射控制策略，即通过机组负荷备用的参与调整系数⟦M0270⟧来维持功率平衡，常规机组通过自动发电控制(automatic generation control，AGC)实现，虚拟备用通过数据中心下调负荷功率实现正备用：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "This paper models load reserve adjustment for renewable energy fluctuations as an affine control policy, which maintains power balance through the load reserve participation adjustment coefficients ⟦M0270⟧ of generating units; conventional units implement this through automatic generation control (AGC), while virtual reserve provides upward reserve by reducing data center load power:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0180-S01",
@@ -2316,8 +2316,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "式中： ⟦M0277⟧机组 ⟦M0278⟧ 在备用调用后出力；⟦M0279⟧为机组⟦M0280⟧ 的负荷备用调整系数；⟦M0281⟧ 为区域 a 的新能源整体预测偏差； ⟦M0282⟧为新能源机组的实际出力；式(63)表示在备用调用场景下需满足网络安全约束，保证负荷备用可用性。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0277⟧ is the output of generating unit ⟦M0278⟧ after reserve activation; ⟦M0279⟧ is the load reserve adjustment coefficient of generating unit ⟦M0280⟧; ⟦M0281⟧ is the aggregate renewable energy forecast deviation in region a; ⟦M0282⟧ is the actual output of a renewable energy unit; and Equation (63) indicates that network security constraints must be satisfied under reserve activation scenarios to ensure load reserve availability.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0180-S02",
@@ -2326,8 +2326,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "式(64)表示虚拟备用机组无法下调来响应可再生能源正偏。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Equation (64) indicates that virtual reserve units cannot adjust downward in response to a positive renewable energy deviation.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0180-S03",
@@ -2336,8 +2336,8 @@
     "section": "4.2 区域备用约束与备用定价",
     "role": "prose",
     "zh_original": "易从市场定价理论推导得到，区域⟦M0283⟧的正、负备用边际价格为",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "It follows readily from market pricing theory that the marginal upward and downward reserve prices in region ⟦M0283⟧ are",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0182-S01",
@@ -2346,8 +2346,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "heading",
     "zh_original": "4.3 问题的鲁棒转换",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Robust Reformulation of the Problem",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0183-S01",
@@ -2356,8 +2356,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "新能源实际功率包括两个分量，如下",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Actual renewable energy power consists of two components, as follows:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0185-S01",
@@ -2366,8 +2366,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "式中：⟦M0286⟧ 为新能源机组 ⟦M0287⟧ 的预测误差；⟦M0288⟧为满足调度指标要求的新能源出力区间。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0288⟧ is the renewable energy output interval that satisfies the dispatch criteria, and ⟦M0286⟧ is the forecast error of renewable energy unit ⟦M0287⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0187-S01",
@@ -2376,8 +2376,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "对于式(67)，对于任意 ⟦M0290⟧ 都要满足，可得",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Requiring satisfaction for every ⟦M0290⟧ in Equation (67) yields",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0190-S01",
@@ -2386,8 +2386,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "考虑式(63)的最大值约束，代入式(59)，可转化为关于⟦M0293⟧、⟦M0294⟧的表达式",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Considering the upper-bound constraint in Equation (63), substitution of Equation (59) gives an expression in terms of ⟦M0293⟧ and ⟦M0294⟧:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0192-S01",
@@ -2396,8 +2396,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "式(70)左项为确定性变量表达式，右项为不确定性变量表达式，通过代入式(67)，右项可以表达成关于⟦M0296⟧的乘积项，以输电容量上限约束为例：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The left term of Equation (70) is an expression involving deterministic variables, while the right term is an expression involving uncertain variables; by substituting Equation (67), the right term can be expressed as a product term involving ⟦M0296⟧, taking the transmission capacity upper-bound constraint as an example:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0194-S01",
@@ -2406,8 +2406,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "在鲁棒优化理论中，该约束旨在寻求一个解决方案以满足不确定集合内任何给定实现要求的所有约束，即在最不利情况下仍然满足约束。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "In robust optimization theory, this constraint seeks a solution that satisfies all constraints required for any given realization within the uncertainty set, that is, the constraints remain satisfied under the worst-case conditions.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0194-S02",
@@ -2416,8 +2416,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "设 ⟦M0298⟧的系数项：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Define the coefficient of ⟦M0298⟧ as",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0196-S01",
@@ -2426,8 +2426,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "对公式（72）进行放缩，潮流最大值情况为⟦M0300⟧取正值的时候预测偏差取正偏最大值同时正备用被调用或者⟦M0301⟧取负值的时候预测偏差取负偏最小值同时负备用被调用。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Analyzing the coefficients in Equation (72), with other conditions held constant, when ⟦M0300⟧ is positive, ⟦A0401⟧ takes its upper positive bound ⟦A0402⟧; when ⟦M0301⟧ is negative, ⟦A0403⟧ takes its lower negative bound ⟦A0404⟧, thereby determining the worst-case line power flow.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0197-S01",
@@ -2436,8 +2436,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "构造辅助变量令⟦M0302⟧=⟦M0303⟧，⟦M0304⟧=⟦M0305⟧，有以下式子：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Introducing auxiliary variables such that ⟦M0302⟧=⟦M0303⟧ and ⟦M0304⟧=⟦M0305⟧ gives the following equations:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0201-S01",
@@ -2446,8 +2446,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "同理，线路潮流下限约束可写为",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Similarly, the line power flow lower-bound constraint can be written as",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0203-S01",
@@ -2456,8 +2456,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "从市场定价理论推导得到的节点⟦M0310⟧的边际电能量价格计算方法：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The marginal energy price at node ⟦M0310⟧, derived from market pricing theory, is calculated as follows:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0205-S01",
@@ -2466,8 +2466,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "其中⟦M0312⟧分别为线路潮流上下限约束⟦M0313⟧的非负拉格朗日乘子。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0312⟧ are the nonnegative Lagrange multipliers of the line power flow upper- and lower-bound constraints ⟦M0313⟧, respectively.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0206-S01",
@@ -2476,8 +2476,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "接下来构造鲁棒优化问题，子问题为",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The robust optimization problem is then formulated, with the subproblem given by",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0208-S01",
@@ -2486,8 +2486,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "⟦M0315⟧（48）-（52）、（56）-（58）、（60）-（62）、（68）-（69）、（73）-（76）",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "⟦M0315⟧ Equations (48)–(52), (56)–(58), (60)–(62), (68)–(69), and (73)–(76).",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0209-S01",
@@ -2496,8 +2496,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "把单时段子问题约束写成线性规划的标准形式，再引入辅助变量⟦M0316⟧ 可以用Benders分解算法来求解问题",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Writing the single-period subproblem constraints in standard linear programming form and introducing the auxiliary variable ⟦M0316⟧ allows the problem to be solved using the Benders decomposition algorithm:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0212-S01",
@@ -2506,8 +2506,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "其中，⟦M0319⟧",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Here, ⟦M0319⟧.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0213-S01",
@@ -2516,8 +2516,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "\t\t对子问题进行对偶变换，得到",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "Taking the dual of the subproblem gives",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0216-S01",
@@ -2526,8 +2526,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "子问题可行时：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "When the subproblem is feasible:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0219-S01",
@@ -2536,8 +2536,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "子问题不可行时：",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "When the subproblem is infeasible:",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0221-S01",
@@ -2546,8 +2546,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "主问题为",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The master problem is",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0223-S01",
@@ -2556,8 +2556,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "⟦M0326⟧（47）（53）-（54）",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "⟦M0326⟧ Equations (47) and (53)–(54).",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0226-S01",
@@ -2566,8 +2566,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "主问题的目标值提供了下限，使用子问题的解计算上限。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The objective value of the master problem provides a lower bound, and an upper bound is calculated using the subproblem solution.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0226-S02",
@@ -2576,8 +2576,8 @@
     "section": "4.3 问题的鲁棒转换",
     "role": "prose",
     "zh_original": "当上下界间隙满足收敛容差要求时，算法终止。",
-    "en": "",
-    "status": "awaiting_terminology_approval"
+    "en": "The algorithm terminates when the upper–lower bound gap satisfies the convergence tolerance requirement.",
+    "status": "translated_awaiting_user_review"
   },
   {
     "id": "P0227-S01",

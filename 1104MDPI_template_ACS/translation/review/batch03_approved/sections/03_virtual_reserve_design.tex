@@ -1,0 +1,399 @@
+% Chapter 3, translated sentence by sentence; unresolved source equations are retained.
+
+% P0067-S01
+\section{Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers}
+\label{sec:service-design}
+
+% P0068-S01
+This section discusses, in sequence, the ancillary service product definition and market eligibility requirements for virtual reserve, trading offer submission, settlement, and revenue allocation, and analyzes the incentive risks associated with strategic offer submission.
+% P0068-S02
+This section proposes a Cross-Regional Virtual Reserve Consortium (CRVRC) business model that participates in the reserve market through a joint capacity and price offer submission mechanism.
+
+% P0069-S01
+\subsection{Product Definition, Participants, and Eligibility Conditions for Cross-Regional Virtual Reserve Ancillary Services}
+
+% P0070-S01
+\subsubsection{Product Definition of Cross-Regional Virtual Reserve Ancillary Services}
+
+% P0071-S01
+Virtual reserve involves a data center operator (DCO) suspending and migrating interruptible AI computing tasks in accordance with dispatch instructions so that a verifiable net load reduction is achieved on the task-exporting side (the task-exporting side, region $i$) within the specified time, while thermal generating units on the task-importing side (the task-importing side, region $j$) reserve supporting upward reserve capacity to cover the additional load after migration.
+% P0071-S02
+The CRVRC consists of a data center operator (DCO) and a reserve generating unit operator in region $j$ (GO-j), with the data center operator owning data center facilities in both region $i$ and region $j$.
+
+% P0072-S01
+\subsubsection{Participants in Cross-Regional Virtual Reserve Ancillary Services}
+
+% P0073-S01
+The rights and responsibilities of the parties within the consortium are specified through contracts:
+
+% P0074-S01
+DCO: with data center set $U_{i}$ in region $i$ and data center set $V_{j}$ in region $j$, provides the migratable task quantity $\sum_{u,v:(u,v)\in\mathcal{E}}y_{u \rightarrow v,t}$; receives tasks migrated from region $i$ at data centers in region $j$; provides bandwidth resources ${\overset{-}{B}}_{uv}$; is responsible for the technical implementation of data migration and quality of service assurance; and shares reserve service revenues while bearing migration and operating costs.
+
+% P0075-S01
+GO-j: provides generation reserve capacity to support the additional electrical load in region $j$; ensures secure grid operation; shares reserve service revenues and receives reserve capacity payments.
+% P0075-S02
+When reserve generating units participate in virtual reserve, they cannot participate in reserve services in that region.
+
+% P0076-S01
+\subsubsection{Eligibility Conditions for Cross-Regional Virtual Reserve Ancillary Services}
+
+% P0077-S01
+A CRVRC can contract with multiple data centers and generating units simultaneously.
+% P0077-S02
+The DCO and GO submit their data center migration capability and generating unit operating capability, respectively, according to the capacity they intend to offer, and these capabilities must be verified through joint performance testing before offer submission.
+% P0077-S03
+This paper specifies five categories of eligibility indicators, as shown in Table~\ref{tab:1}.
+% P0077-S04
+The subsequent trading and clearing mechanisms are conditional on the consortium satisfying the above eligibility conditions.
+
+\begin{table}[H]
+\small
+\caption{Technical eligibility indicators for participants in the virtual reserve product.\label{tab:1}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{0.16\fulllength}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Eligibility item} & \textbf{Technical indicators for data centers on the task-exporting side} & \textbf{Technical indicators for supporting thermal generating units on the task-importing side}\\
+\midrule
+Activation time & Net reduction on the task-exporting side reaches the offered capacity: $\leq$30 min & Supporting upward reserve from generating units reaches the offered capacity: $\leq$30 min\\
+Response rate & Measured net reduction rate: $\geq$0.50 MW/min; & Generating unit upward ramping rate: $RU_{g}$; available upward reserve capacity: no greater than the rampable capacity within $\leq$30 min and the remaining generation headroom\\
+Sustained delivery duration & Continuous delivery of net reduction on the task-exporting side: $\geq$1 h & Continuous delivery of generating unit upward reserve: $\geq$1 h\\
+Recovery process & $\leq$90 min & $\leq$90 min\\
+Baseline verification & Power recording interval for data centers on the task-exporting side: $\leq$1 min; settlement period: 1 h & Generating unit active power recording interval: $\leq$1 min; settlement period: 1 h\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+% P0079-S01
+Activation time is measured from the issuance of the instruction, and the task-exporting side must complete checkpoint saving, task transmission, and loading on the task-importing side, which must also have the corresponding computing capacity, memory, and storage.
+% P0079-S02
+Migration duration is checked using $\tau_{tx,uv,t}$+$\tau_{prop,uv}$, and the supporting increase in output from grid-connected generating units must precede or coincide with the load increase when tasks are activated on the task-importing side.
+% P0079-S03
+The activation window follows the time categories used by IESO, while task saving and remote restoration capabilities follow NVIDIA technical documentation, with actual performance determined by joint testing~\cite{ref28,ref29}.
+% P0079-S04
+Ancillary service market participants in China should have the technical capability to receive and execute market clearing results or dispatch instructions, and market eligibility and registration requirements follow the Basic Rules for the Electricity Ancillary Services Market~\cite{ref30}.
+
+% P0080-S01
+The response rate is verified from actual power changes: the task-exporting side is measured by the reduction in net power at the metering boundary, rather than by GPU utilization; supporting generating units do not participate in the conventional reserve market during trading periods in which they participate in virtual reserve, and their supporting upward reserve capacity must not exceed the rampable capacity within the activation time or the remaining generation headroom.
+% P0080-S02
+The offered capacity in the table must also pass delivery testing throughout the activation window; generating unit ramping capability is verified with reference to IESO rules~\cite{ref31}.
+
+% P0081-S01
+Sustained delivery duration is measured from the time of full delivery, with the net reduction on the task-exporting side and the capacity of supporting generating units verified period by period, rather than merely checking cumulative electrical energy.
+% P0081-S02
+The processed task quantity on the task-importing side must not exceed ${\overline{p}}_{v,t}$, task inventories, arrival periods, and deadlines must support sustained migration, and the nominal sample must satisfy $H_{u,t_{D},0} = 0$; generating units must also have the fuel and operating conditions required to sustain their output.
+% P0081-S03
+The delivery duration follows IESO rules and the Shanxi trial rules~\cite{ref31,ref32}.
+
+% P0082-S01
+Recovery time is measured from the termination of activation until the capability to submit another offer is restored.
+% P0082-S02
+Migrated tasks are completed on the task-importing side, while the task-exporting side gradually restores its load using newly arriving actual tasks and verifies supply capacity and the load rebound peak and rate; generating units reduce output according to the dispatch setpoint while complying with the maximum downward ramping rate $RD_{g}$ and $P_{g}^{\min}$ of generating unit $g$.
+% P0082-S03
+Recovery handling and load rebound risks follow PJM and LBNL references, respectively; the time thresholds in the table remain subject to confirmation through operational testing, and another offer can be submitted only after the capabilities of both parties have been reassessed~\cite{ref33,ref34}.
+
+% P0083-S01
+The baseline is the reference power without activation, with delivery on the task-exporting side verified from the difference between the registered baseline and measured power at the metering boundary, and supporting generating unit capacity verified from the difference between the dispatch setpoint and measured active power output.
+% P0083-S02
+Both sides retain instruction, power, and task logs with synchronized timestamps, and data centers install metering at the boundary and for individual components while maintaining valid verification or calibration of the metering instruments; metering configuration and monitoring methods follow JJF 1356.1-2023 and GB/T 32127-2024~\cite{ref35,ref36}.
+
+% P0084-S01
+\subsection{Consortium Trading Offer Submission Method}
+
+% P0085-S01
+\subsubsection{Comprehensive Cost Analysis of Virtual Reserve Services}
+
+% P0086-S01
+The total cost of cross-regional virtual reserve services consists of data center migration costs, opportunity costs, risk costs, and reserve generating unit costs:
+
+% P0087 / M0138
+\begin{equation}
+\label{eq:24}
+\begin{aligned}
+C_{total,t}(x^{c};x^{base}) &= C_{mig,t}\left( x^{c};x^{base} \right) + C_{opp,t}\left( x^{c};x^{base} \right)\\
+&+ C_{risk,t}\left( x^{c};x^{base} \right) + C_{gen,t}\left( x^{c};x^{base} \right)
+\end{aligned}
+\end{equation}
+
+% P0088-S01
+Here, $x^{c},\quad x^{base}$ denote the data center scheduling quantities with and without task migration, $\left\{ p,q,r,y \right\} $, respectively, and $C_{mig,t}\left( x^{c};x^{base} \right)$ is the migration cost, including migration energy consumption costs; $C_{opp,t}\left( x^{c};x^{base} \right)$ is the opportunity cost, defined as the profit from other arriving computational tasks rejected because of imported tasks at data centers in region $j$; $C_{risk,t}\left( x^{c};x^{base} \right)$ is the risk cost, defined as the cost of quality of service degradation caused by tasks not being completed before their deadlines because of imported tasks at data centers in region $j$; and $C_{gen,t}\left( x^{c};x^{base} \right)$ is the reserve generating unit cost, namely the cost that the CRVRC must pay to purchase reserve services from reserve generating units.
+
+% P0089-S01
+The cost $C_{mig,t}\left( x^{c};x^{base} \right)$ is calculated as migration energy consumption multiplied by the energy price at the node where the data center is located, with the price held fixed during capacity offer submission.
+
+% P0090 / M0147
+\begin{equation}
+\label{eq:25}
+C_{mig,t}\left( x^{c};x^{base} \right) = \sum_{(u,v) \in \mathcal{E}_{m}}^{}\left\lbrack \pi_{u,t}P_{send,u,t,e}(x^{c}){\Delta}t + \pi_{v,t}P_{recv,v,t,e}(x^{c}){\Delta}t \right\rbrack.
+\end{equation}
+
+% P0091-S01
+The cost $C_{opp}(t)$ is calculated as the product of the increase in rejected task quantity on the task-importing side and the profit rate.
+
+% P0092 / M0149
+\begin{equation}
+\label{eq:26}
+\Delta a_{v}^{rej} = a_{v}^{rej,c} - a_{v,t_{0},e}^{rej,base} \geq 0.
+\end{equation}
+
+% P0093 / M0150
+\begin{equation}
+\label{eq:27}
+C_{opp,t}\left( x^{c};x^{base} \right) = \sum_{v \in V_{j}}^{}{\overline{g}\Delta a}_{v,}^{rej}.
+\end{equation}
+
+% P0094-S01
+Risk cost analysis must consider uncertainty in the task arrival profile, with task arrivals expressed as the sum of the forecast ${\widetilde{a}}_{u,t}$ and forecast error $\xi_{u,t,e}$.
+% P0094-S02
+The forecast error is assumed to follow a normal distribution, $\xi_{u,t,e} \sim N\left( 0,\sigma_{u}^{2} \right)$, where $\sigma_{u} = k_{\sigma}Std\left( {\widetilde{a}}_{u,1},\ldots,{\widetilde{a}}_{u,24} \right)$ and $k_{\sigma}$ is the scaling coefficient for the standard deviation of the forecast error.
+% P0094-S03
+Equal-probability sampling is used to generate $L$ random samples, indexed by $e \in S\{ 0,1,2,...,L\}$ with corresponding probability $\pi_{e} = 1/L$; e=0 is the nominal sample.
+
+% P0095 / M0159
+\begin{equation}
+\label{eq:28}
+a_{u,t,e} = {\widetilde{a}}_{u,t} + \xi_{u,t,e}
+\end{equation}
+
+% P0096-S01
+Let $D$ be the user-specified task deadline, with the data center required to pay compensation to the user when tasks become overdue; for an individual data center task arrival scenario e, the data center operator's overdue unfinished task quantity is:
+
+% P0097 / M0161
+\begin{equation}
+\label{eq:29}
+H_{m,t,e}^{(d)}\left( x^{c} \right) = \sum_{v \in V_{m}}^{}r_{v,t,e}^{(d)}\left( x^{c} \right),\quad d \geq D,\quad e = 1,2,...,L.
+\end{equation}
+
+% P0098-S01
+The incremental CVaR of the unfinished task quantity is calculated as follows:
+
+% P0099 / M0162
+\begin{equation}
+\label{eq:30}
+\begin{aligned}
+\mathcal{R}_m^{(d)}(x^c)&=\min_{\eta_m,\zeta_{m,e}}\left\{\eta_m+\frac{1}{(1-\theta)L}\sum_{e=1}^{L}\zeta_{m,e}\;\middle|\;\right.\\
+&\left.\zeta_{m,e}\ge H_{m,t,e}^{(d)}(x^c)-\eta_m,\ \zeta_{m,e}\ge0\right\},\\
+&e=1,2,\ldots,L,\quad d\ge D
+\end{aligned}
+\end{equation}
+
+% P0100-S01
+Here, $\zeta_{m,e}$ is an auxiliary variable introduced to facilitate solution, $\theta$ is the confidence level, and $\eta_{m}$ is the threshold for the unfinished task quantity.
+
+% P0101-S01
+The cost $C_{risk,t}\left( x^{c};x^{base} \right)$ is calculated as the product of the risk cost coefficient and the increase in the CVaR (conditional value at risk) of the overdue unfinished task quantity.
+
+% P0103 / M0167
+\begin{equation}
+\label{eq:31}
+C_{risk,t}\left( x^{c};x^{base} \right) = \sum_{d}^{}{\kappa_{m}^{(d)}max\{\left\lbrack \mathcal{R}_{m}^{(d)}\left( x^{c} \right) - \mathcal{R}_{m}\left( x^{base} \right) \right\rbrack},0\},\forall d \geq D
+\end{equation}
+
+% P0104-S01
+Here, $\kappa_{m}^{(d)}$ is the risk cost coefficient, which increases with delay level d.
+
+% P0105-S01
+\subsubsection{Stepwise Pricing by the Data Center Operator (DCO)}
+
+% P0106-S01
+The data center operator ranks transmission paths in ascending order of unit marginal cost to form a stepwise reserve migration-cost curve.
+
+% P0107-S01
+The price for each block is determined as follows:
+
+% P0108 / M0169
+\begin{equation}
+\label{eq:32}
+\resizebox{0.84\linewidth}{!}{$\displaystyle C_{DCO,m,t}\left( x^{c};x^{base} \right) =  
+C_{mig,m,t}\left( x^{c};x^{base} \right) + C_{opp,m,t}\left( x^{c};x^{base} \right) + C_{risk,m,t}\left( x^{c};x^{base} \right)$}
+\end{equation}
+
+% P0109 / M0170
+\begin{equation}
+\label{eq:33}
+\lambda_{DCO,m,\tau}^{(k)} = \frac{\Delta C_{DCO,m,\tau}^{(k)}}{\Delta R_{bid,m,\tau}^{(k)}\Delta t},\quad\Delta R_{bid,m,\tau}^{(k)} > 0.
+\end{equation}
+
+% P0110-S01
+Here, $\tau$ is the capacity and price offer submission period.
+% P0110-S02
+As the offered capacity increases, the task migration quantity $y_{u \rightarrow v,t,e}\Delta t$ of data centers within the joint entity also increases, raising the risk cost $C_{risk,t}$ and opportunity cost $C_{risk,t}$ and thereby increasing $\lambda_{bid,m,\tau}^{(k)}$.
+% P0110-S03
+Therefore, the DCO's capacity and price offer curve is
+
+% P0111 / M0176
+\begin{equation}
+\label{eq:34}
+{Curve}_{DCO,m}(\tau) = \left\{ \left( \Delta R_{bid,m,\tau}^{(k)}(\tau),\lambda_{DCO,m,\tau}^{(k)}(\tau) \right) \mid k = 1,2,\ldots,K \right\}
+\end{equation}
+
+% P0112-S01
+The curve is nondecreasing.
+% P0112-S02
+For consistency, the data center capacity offer blocks $\lambda_{DCO}^{1}(t) < \lambda_{DCO}^{2}(\tau) < \ldots < \lambda_{DCO}^{K}(\tau)$ use the same capacity block width $\Delta R_{bid,m,\tau}^{(k)}(\tau)$ as reserve generating units and share the block index variable $n$.
+
+% P0113-S01
+\subsubsection{Stepwise Pricing by the Reserve Generating Unit Operator (GO-j)}
+
+% P0114-S01
+The reserve generating unit operator in region $j$ uses a stepwise offer mechanism.
+% P0114-S02
+Each generating unit $g \in G_{j}$ divides its reserve capacity into multiple blocks according to its operating costs and capacity constraints, forming a generating unit-level stepwise offer curve:
+
+% P0115 / M0182
+\begin{equation}
+\label{eq:35}
+{Curve}_{GO - j}(\tau) = \left\{ \left( \Delta R_{bid,m,\tau}^{(k)}(\tau),\lambda_{GO - j}^{(k)}(\tau) \right) \mid k = 1,2,\ldots,K \right\}
+\end{equation}
+
+% P0116-S01
+Here, $\Delta R_{bid,m,\tau}^{(k)}$ is the incremental reserve capacity in block $n$ of generating unit $g$, $\lambda_{GO - j}^{(k)}(\tau)$ is the unit reserve offer cost of the block, $\lambda_{GO - j}^{1}(t) < \lambda_{GO - j}^{2}(\tau) < \ldots < \lambda_{GO - j}^{K}(\tau)$, and the stepwise prices are increasing.
+
+% P0117-S01
+\subsubsection{Stepwise Pricing by the Cross-Regional Virtual Reserve Consortium (CRVRC)}
+
+% P0118-S01
+The CRVRC participates in the reserve market in region $i$ as a single entity, with capacity and price offer submission following these principles:
+
+% P0119-S01
+First, the joint capacity offer constraint:
+
+% P0120-S01
+The consortium's offered reserve capacity $R_{bid}^{i \leftarrow j}(\tau)$ must satisfy the solution of Equation~\eqref{eq:23}:
+
+% P0121 / M0190
+\begin{equation}
+\label{eq:36}
+R_{bid}^{i \leftarrow j}(\tau) \leq R_{virtual}^{i \leftarrow j \ast}(\tau)
+\end{equation}
+
+% P0122-S01
+Here, $R_{virtual}^{i \leftarrow j \ast}(t)$ is the optimal solution of Equation~\eqref{eq:23}.
+
+% P0123-S01
+Second, the constraints on stepwise capacity and price offer submission:
+
+% P0124-S01
+When participating in the reserve market, the consortium acts as a reserve generating unit in region $i$ on the task-exporting side and submits a reserve capacity-price curve (Capacity-Price Curve) for period $t$ to the dispatch agency for market clearing:
+
+% P0125 / M0194
+\begin{equation}
+\label{eq:37}
+Curve_{m}(t) = \{\left( R_{m}^{k}(\tau),\lambda_{m}^{k}(\tau) \right) \mid k = 1,2,\ldots,K_{m}\}
+\end{equation}
+
+% P0127-S01
+Here, $R_{m}^{k}(t)$ is the cumulative reserve capacity in block $k$ of consortium $m$, and $\lambda_{m}^{k}(t)$ is the corresponding offer price.
+
+% P0128-S01
+A unified consortium capacity-price curve is constructed by combining the curves.
+% P0128-S02
+For the capacity interval, the consortium's reserve service offer price is:
+
+% P0129 / M0199
+\begin{equation}
+\label{eq:38}
+\lambda_{m}^{(k)}(\tau) = \lambda_{DCO,m,\tau}^{(k)} + \lambda_{GO - j,m,\tau}^{(k)} + \lambda_{profit,m,\tau}^{(k)}
+\end{equation}
+
+% P0130-S01
+The consortium has awarded capacity $r_{m}^{k}(t)$ in block $k$, and the revenue from that block is:
+
+% P0131 / M0202
+\begin{equation}
+\label{eq:39}
+R_{revenue}^{m,k}(\tau) = \lambda_{clear}(\tau) \cdot r_{m}^{k}(\tau)
+\end{equation}
+
+% P0132-S01
+Here, $\lambda_{clear}(t)$ is the uniform market reserve clearing price.
+
+% P0133-S01
+\subsection{Marginal Clearing Settlement and Consortium Revenue Allocation}
+
+% P0134-S01
+Energy and reserve are cleared through joint optimization, with the trading time resolution matching that of energy trading and set in this paper to $\Delta t =$1 h.
+% P0134-S02
+Together with conventional upward reserve, this product meets upward load reserve requirements caused by load fluctuations and renewable energy output forecast deviations and participates in reserve resource adjustments under transmission congestion, with the detailed joint clearing and activation design presented in Section 4.
+
+% P0135-S01
+The above settlement revenue is earned through the resources jointly provided by the DCO and GO and must be allocated between the two parties.
+% P0135-S02
+Aumann-Shapley (A-S) is a representative method for allocating common costs, integrating marginal costs along a path on which the quantities of all resources increase proportionally from zero to the given quantities to allocate common costs, and is applicable to continuously differentiable nonlinear cost functions (Aumann and Shapley, 1974~\cite{ref37}).
+
+% P0136-S01
+This paper uses discrete paths and generating unit block offers; once the selected combination and offer prices are fixed, the linearly separable extension of the costs of the two parties with respect to their respective selected capacities constitutes a simplified special case of A-S.
+% P0136-S02
+Ju and Zhang (2006)~\cite{ref38} applied A-S to the attribution of common costs and revenues for energy and reserve and derived reserve pricing accordingly, providing an example of applying this theory to reserve products.
+% P0136-S03
+Their allocation concerns two products, energy and reserve, whereas this paper allocates revenue between two types of participants, the DCO and GO, with revenue allocation weights equal to the normalized A-S cost allocation values.
+
+% P0137-S01
+Let $C_{DCO,m,t}$ and $C_{GO,m,t}$ be the offered cost contributions of the resources selected by the aggregator, and $\phi_{DCO,m,t}$ the DCO's allocation weight; under this cost structure, the A-S allocations equal the cost contributions of the two parties, respectively, and the consortium allocates revenue in block $k$ of the capacity and price offer according to their shares of the offered cost contributions:
+
+% P0138 / M0209
+\begin{equation}
+\label{eq:40}
+R_{revenue}^{DCO,m,k}(\tau) = \phi_{DCO}^{m,k} \cdot R_{revenue}^{m,k}(\tau)
+\end{equation}
+
+% P0140 / M0210
+\begin{equation}
+\label{eq:41}
+R_{revenue}^{GO - j,m,k}(\tau) = \phi_{GO - j}^{m,k} \cdot R_{revenue}^{m,k}(\tau)
+\end{equation}
+
+% P0141 / M0211
+\begin{equation}
+\label{eq:42}
+\phi_{DCO}^{m,k} = \frac{\lambda_{DCO,m,\tau}^{(k)}}{\lambda_{DCO,m,\tau}^{(k)} + \lambda_{GO - j}^{(k)}(\tau)}
+\end{equation}
+
+% P0142 / M0212
+\begin{equation}
+\label{eq:43}
+\phi_{GO - j}^{m,k} = \frac{\lambda_{GO - j}^{(k)}(\tau)}{\lambda_{DCO,m,\tau}^{(k)}\  + \lambda_{GO - j}^{(k)}(\tau)}
+\end{equation}
+
+% P0143-S01
+The total revenues of the consortium parties are:
+
+% P0144 / M0213
+\begin{equation}
+\label{eq:44}
+R_{revenue}^{DCO,m}(\tau) = \overset{K_{m}}{\sum_{k = 1}}R_{revenue}^{DCO,m,k}(\tau)
+\end{equation}
+
+% P0145 / M0214
+\begin{equation}
+\label{eq:45}
+R_{revenue}^{GO - j,m}(\tau) = \overset{K_{m}}{\sum_{k = 1}}R_{revenue}^{GO - j,m,k}(\tau)
+\end{equation}
+
+% P0146-S01
+\subsection{Strategic Offer Submission and Market Power Boundaries}
+
+% P0147-S01
+When a large DCO controls a substantial quantity of migratable tasks or key task migration paths and the task-exporting side lacks alternative reserve supply, its price and capacity offers may alter the awarded resource mix and reserve clearing price.
+
+\begin{table}[H]
+\small
+\caption{Channels of influence and corresponding measures for strategic offer submission by DCOs.\label{tab:2}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{0.17\fulllength}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Offer submission behavior} & \textbf{Channel of influence} & \textbf{Potential effect} & \textbf{Corresponding measure}\\
+\midrule
+Increasing the offer price & Increases the offered cost entering joint clearing & Changes the awarded resource mix and marginal price, but may also eliminate the opportunity to receive awarded capacity & Conduct verifiable cost reviews of offers from participants with market power\\
+Withholding available offer capacity & Underreports verified actual available capability, reducing market supply & May increase the system clearing price when alternative supply is tight, while reducing the participant's own awarded capacity & Register available tasks and capacity, disclose affiliated entities, and investigate capacity withholding\\
+Selective offer submission & Changes the migration combinations and supporting resources on the task-importing side available to the market & Narrows alternatives and changes supporting generating unit selection and procurement costs & Disclose feasible migration paths and capacities, and investigate the operating reasons for unoffered paths\\
+Increasing the share of offered costs & Increases the internal allocation weight by selecting a higher-cost DCO to submit the offer & Increases the DCO's allocation share when total revenue and awarded capacity are fixed & Consider verified costs or ex ante contractual weights\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+% P0149-S01
+Actual migration may also affect energy prices through load changes on both sides, and its electricity procurement benefits depend on activation timing, electricity purchase contracts, and energy settlement rules and cannot be inferred directly from reserve revenues.
+% P0149-S02
+The measures in the table are recommendations for market implementation, and this paper does not numerically test strategic offer submission.

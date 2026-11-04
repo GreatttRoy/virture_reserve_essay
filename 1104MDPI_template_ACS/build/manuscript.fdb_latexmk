@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex build/manuscript"] 1793750551.86314 "build/manuscript.aux" "build/manuscript.bbl" "build/manuscript" 1793750553.85727 0
+["bibtex build/manuscript"] 1793759421.6046 "build/manuscript.aux" "build/manuscript.bbl" "build/manuscript" 1793759701.37741 0
   "./Definitions/mdpi.bst" 1793744404.99614 23683 4afe8e0b352a18c39ff91c43fd26f4b2 ""
-  "./references.bib" 1793750547.99078 14200 2cb460ae0cc8ea4b58871755cd99703b ""
-  "build/manuscript.aux" 1793750553.58112 22200 ee601d7b1dacd23acb1911819fe98d71 "pdflatex"
+  "./references.bib" 1793759688.20212 14871 1e6bdd3606602b80dfba1d3f27fb5ff4 ""
+  "build/manuscript.aux" 1793759700.85291 30650 f95d03050a5336e9899c21eea4620ae4 "pdflatex"
   (generated)
   "build/manuscript.bbl"
   "build/manuscript.blg"
   (rewritten before read)
-["pdflatex"] 1793750551.98522 "manuscript.tex" "build/manuscript.pdf" "manuscript" 1793750553.8574 0
+["pdflatex"] 1793759696.41358 "manuscript.tex" "build/manuscript.pdf" "manuscript" 1793759701.37777 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -251,15 +251,16 @@
   "Definitions/journalnames.tex" 1793744404.98828 137891 110ef345f8836102935482961524a2f9 ""
   "Definitions/logo-mdpi.eps" 1793744404.99351 563678 6065ff936803124b091b05458e057116 ""
   "Definitions/mdpi.cls" 1793744404.99718 58995 3bc10da6601cf3206924da12dcf540ef ""
-  "appendices/nomenclature.tex" 1793750547.99209 17372 24a8f16bf0443309361814afeeec4f88 ""
-  "build/manuscript.aux" 1793750553.58112 22200 ee601d7b1dacd23acb1911819fe98d71 "pdflatex"
-  "build/manuscript.bbl" 1793750551.98189 13968 43558a515eb8aa1462bbd1a60ed51ca6 "bibtex build/manuscript"
-  "build/manuscript.out" 1793750553.58228 11462 85e179234b3242e8ebc4858bde52132d "pdflatex"
-  "manuscript.tex" 1793749525.23052 1891 7d26f6e578a678b25b8822e68c3f43f6 ""
+  "appendices/nomenclature.tex" 1793759688.20583 24194 4c19f756676cb62a5acb962c4546859d ""
+  "build/manuscript.aux" 1793759700.85291 30650 f95d03050a5336e9899c21eea4620ae4 "pdflatex"
+  "build/manuscript.bbl" 1793759421.79611 14623 655a19b849c52ff6481821a621ab7dd2 "bibtex build/manuscript"
+  "build/manuscript.out" 1793759700.85962 12657 8b8d66d35be3c419f53d5ebc0382428c "pdflatex"
+  "manuscript.tex" 1793750767.30442 1930 6272180fa8ec9c8af415e14dcd9a26d8 ""
   "sections/00_abstract.tex" 1793746280.9981 1574 bad6c269a1b53007d3b43896abed2d19 ""
   "sections/01_introduction.tex" 1793746281.00018 13375 eb4f1a8df7885cae8ac3fee9366b4ad0 ""
   "sections/02_data_center_model.tex" 1793749019.51903 12375 8f8ca68f50ed2b5408d907aaaff3c482 ""
   "sections/03_virtual_reserve_design.tex" 1793750547.98861 24666 50e10831a7e3e682f52de48b05f476e0 ""
+  "sections/04_joint_optimization.tex" 1793759688.19865 16158 7815d3daf2caa1acdd8cd47a23a10c06 ""
   (generated)
   "build/manuscript.aux"
   "build/manuscript.log"

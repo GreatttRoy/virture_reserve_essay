@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 08:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 10:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1293,7 +1293,7 @@ Package epstopdf Info: Source file: <Definitions/logo-mdpi.eps>
 converted-to.pdf Definitions/logo-mdpi.eps>
 (epstopdf)             \includegraphics on input line 46.
 Package epstopdf Info: Output file is already uptodate.
-<Definitions/logo-mdpi-eps-converted-to.pdf, id=174, 74.2775pt x 49.18375pt>
+<Definitions/logo-mdpi-eps-converted-to.pdf, id=190, 74.2775pt x 49.18375pt>
 File: Definitions/logo-mdpi-eps-converted-to.pdf Graphic file (type pdf)
 <use Definitions/logo-mdpi-eps-converted-to.pdf>
 Package pdftex.def Info: Definitions/logo-mdpi-eps-converted-to.pdf  used on in
@@ -1332,7 +1332,7 @@ eps-converted-to.pdf>]
 
 [11]
 
-[12]) (./appendices/nomenclature.tex
+[12]) (./sections/04_joint_optimization.tex
 
 [13]
 
@@ -1342,13 +1342,29 @@ eps-converted-to.pdf>]
 
 [16]
 
-[17]) (build/manuscript.bbl
+[17]) (./appendices/nomenclature.tex
 
 [18]
 
-[19])
+[19]
 
-[20] 
+[20]
+
+[21]
+
+[22]
+
+[23]
+
+[24])
+
+[25] (build/manuscript.bbl
+
+[26]
+
+[27])
+
+[28] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (build/manuscript.aux)
  ***********
@@ -1356,16 +1372,16 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 85E179234B3242E8EBC4858BDE52132D;11462.
+(rerunfilecheck)             Checksum: 8B8D66D35BE3C419F53D5EBC0382428C;12657.
  ) 
 Here is how much of TeX's memory you used:
- 34633 strings out of 473190
- 640849 string characters out of 5715800
- 1129396 words of memory out of 5000000
- 56685 multiletter control sequences out of 15000+600000
- 627648 words of font info for 390 fonts, out of 8000000 for 9000
+ 34824 strings out of 473190
+ 643047 string characters out of 5715800
+ 1129397 words of memory out of 5000000
+ 56788 multiletter control sequences out of 15000+600000
+ 628829 words of font info for 405 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,16n,121p,1007b,800s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 123i,16n,121p,1661b,832s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></
@@ -1376,10 +1392,10 @@ texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/te
 xlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2
 025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2025/tex
 mf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on build/manuscript.pdf (20 pages, 235653 bytes).
+Output written on build/manuscript.pdf (28 pages, 265320 bytes).
 PDF statistics:
- 566 PDF objects out of 1000 (max. 8388607)
- 515 compressed objects within 6 object streams
- 165 named destinations out of 1000 (max. 500000)
- 85338 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 720 PDF objects out of 1000 (max. 8388607)
+ 660 compressed objects within 7 object streams
+ 228 named destinations out of 1000 (max. 500000)
+ 85370 words of extra memory for PDF output out of 89155 (max. 10000000)
 

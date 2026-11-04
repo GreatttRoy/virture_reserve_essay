@@ -291,4 +291,17 @@ Ju, G.; Zhang, L.
   Technology,  2006.
 \newblock {\url{https://doi.org/10.1109/ICPST.2006.321498}}.
 
+\bibitem[Liu et~al.(2022)Liu, Zhang, Xia, Yang, and Chen]{ref39}
+Liu, S.; Zhang, M.; Xia, Q.; Yang, Z.; Chen, Q.
+\newblock {Design of Spot Market Mechanism Based on Demand Bidding of Reserve
+  Ancillary Service}.
+\newblock {\em Autom. Electr. Power Syst.} {\bf 2022}, {\em 46},~72--82.
+
+\bibitem[Cai et~al.(2023)Cai, Ding, Cui, Dai, Li, and Li]{ref40}
+Cai, Z.; Ding, Q.; Cui, H.; Dai, S.; Li, Q.; Li, Y.
+\newblock {Configuration Scheme of Provincial Reserve Capacity in Regional
+  Power Grid (Part II): Optimization Model}.
+\newblock {\em Proc. CSEE} {\bf 2023}, {\em 43},~1037--1047.
+\newblock {\url{https://doi.org/10.13334/j.0258-8013.pcsee.212547}}.
+
 \end{thebibliography}

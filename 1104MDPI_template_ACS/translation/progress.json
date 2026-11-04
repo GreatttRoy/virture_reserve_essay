@@ -1,5 +1,5 @@
 {
-  "phase": "awaiting_batch_03_review",
+  "phase": "awaiting_batch_04_review",
   "gate_1": "approved_in_conversation",
   "gate_2": "approved_with_user_overrides",
   "gate_3": "not_started",
@@ -33,7 +33,12 @@
     "batch_03_source_and_approved_chapters_integrity": true,
     "batch_03_latex_warnings": 0,
     "batch_03_all_20_pages_visually_inspected": true,
-    "batch_03_all_pages_portrait_rotation_zero": true
+    "batch_03_all_pages_portrait_rotation_zero": true,
+    "batch_04_source_and_approved_chapters_integrity": true,
+    "batch_04_latex_warnings": 0,
+    "batch_04_all_27_pages_visually_inspected": false,
+    "batch_04_all_pages_portrait_rotation_zero": true,
+    "batch_04_revised_affected_pages_visually_inspected": true
   },
   "batches": [
     {
@@ -46,11 +51,11 @@
     },
     {
       "chapter": 3,
-      "status": "translated_verified_awaiting_user_review"
+      "status": "approved_by_user"
     },
     {
       "chapter": 4,
-      "status": "not_started"
+      "status": "translated_verified_awaiting_user_review"
     },
     {
       "chapter": 5,
@@ -82,15 +87,32 @@
   },
   "third_batch": {
     "chapter": 3,
-    "status": "awaiting_user_review",
+    "status": "approved_by_user",
     "aligned_units": 123,
     "prose_units": 71,
     "equations": 22,
     "body_tables": 2,
     "symbol_entries_cumulative": 99,
     "references_cumulative": 38,
-    "pdf": "manuscript_ch03_review.pdf",
+    "pdf": "translation/review/batch03_approved/manuscript.pdf",
     "cumulative_pdf_pages": 20,
     "review_report": "translation/review/第3章校核报告.md"
+  },
+  "fourth_batch": {
+    "chapter": 4,
+    "status": "awaiting_user_review",
+    "aligned_units": 43,
+    "prose_units": 39,
+    "headings": 4,
+    "equations": 43,
+    "math_objects": 114,
+    "body_tables": 0,
+    "body_figures": 0,
+    "symbol_entries_cumulative": 146,
+    "references_cumulative": 40,
+    "pdf": "manuscript_ch04_review.pdf",
+    "cumulative_pdf_pages": 28,
+    "review_report": "translation/review/第4章校核报告.md",
+    "revision_report": "translation/review/第4章修订记录.md"
   }
 }

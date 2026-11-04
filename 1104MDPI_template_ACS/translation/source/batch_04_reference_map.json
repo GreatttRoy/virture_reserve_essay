@@ -1,0 +1,33 @@
+[
+  {
+    "key": "ref39",
+    "source_locator": "P0390",
+    "original_entry": "[39] Liu, S.; Zhang, M.; Xia, Q.; Yang, Z.; Chen, Q. Design of Spot Market Mechanism Based on Demand Bidding of Reserve Ancillary Service. Autom. Electr. Power Syst. 2022, 46(22), 72–82.",
+    "fields": {
+      "author": "Liu, S. and Zhang, M. and Xia, Q. and Yang, Z. and Chen, Q.",
+      "title": "{Design of Spot Market Mechanism Based on Demand Bidding of Reserve Ancillary Service}",
+      "journal": "Autom. Electr. Power Syst.",
+      "year": "2022",
+      "volume": "46",
+      "number": "22",
+      "pages": "72--82"
+    },
+    "verification": "designated Word source only"
+  },
+  {
+    "key": "ref40",
+    "source_locator": "P0391",
+    "original_entry": "[40] Cai, Z.; Ding, Q.; Cui, H.; Dai, S.; Li, Q.; Li, Y. Configuration Scheme of Provincial Reserve Capacity in Regional Power Grid (Part II): Optimization Model. Proc. CSEE 2023, 43(3), 1037–1047. https://doi.org/10.13334/j.0258-8013.pcsee.212547.",
+    "fields": {
+      "author": "Cai, Z. and Ding, Q. and Cui, H. and Dai, S. and Li, Q. and Li, Y.",
+      "title": "{Configuration Scheme of Provincial Reserve Capacity in Regional Power Grid (Part II): Optimization Model}",
+      "journal": "Proc. CSEE",
+      "year": "2023",
+      "volume": "43",
+      "number": "3",
+      "pages": "1037--1047",
+      "doi": "10.13334/j.0258-8013.pcsee.212547"
+    },
+    "verification": "designated Word source only"
+  }
+]

@@ -1,0 +1,48 @@
+# primary|secondary|symbol|definition|unit|source|first use|notes
+集合与索引|电网与备用|\mathrm{A},\ A|Set of regions.|1|P0153|Sec.~4.1|Original uses Greek capital Alpha in prose and Latin A in sums; retained visually
+集合与索引|电网与备用|a|Region index.|1|P0153|Sec.~4.1|Original region summation ranges are retained
+集合与索引|电网与备用|\mathcal G,\ G|Set of nodes, with one generator at each node in the simplified formulation.|1|P0153|Sec.~4.1|Plain and calligraphic G occur in source; not merged
+集合与索引|电网与备用|g,\ h|Node and generating unit indices.|1|P0153|Sec.~4.1|Same node and generator index is assumed in source
+集合与索引|电网与备用|\mathcal G^V|Set of units participating in virtual reserve.|1|P0153|Sec.~4.1|Virtual units provide upward reserve only
+集合与索引|电网与备用|\mathcal G^C|Set of generating units on the task-importing side.|1|P0153|Sec.~4.1|Retained as defined
+集合与索引|电网与备用|\mathcal G^T|Set of conventional thermal generating units.|1|P0153|Sec.~4.1|Retained as defined
+集合与索引|电网与备用|\mathcal G^a|Set of generating units in region $a$.|1|P0153|Sec.~4.1|Not substituted for unqualified G in source sums
+集合与索引|电网与备用|F|Set of lines or transmission interfaces.|1|P0204|Eq.~(77)|Inferred from the summation index; no separate source definition
+集合与索引|电网与备用|f,\ l|Line or transmission interface indices, including interregional tie lines.|1|P0166|Eq.~(55)|Source mixes f and l; not unified
+参数|电网与备用|\widetilde d_g|Forecast bus load power at node $g$.|MW|P0158|Eq.~(47)|Tilde retained for forecast values
+参数|电网与备用|P_g^{\max},\ P_g^{\min}|Generation output upper and lower limits, respectively, as used in the constraints.|MW|P0159|Eq.~(48)|Maximum and minimum prose descriptions corrected per author
+参数|电网与备用|R_g^+,\ R_g^-|Maximum offered upward and downward load reserve capacities, respectively.|MW|P0161|Eq.~(50)|Per-period offered capacity bounds
+参数|电网与备用|P_g^{up},\ P_g^{down}|Upward and downward ramping limits, respectively.|MW|P0161|Eq.~(50)|Bounds are power changes per model period, not independently specified ramp rates
+参数|电网与备用|P_{g,0}|Generating unit output in the preceding period.|MW|P0164|Eq.~(53)|Given in a single-period problem
+参数|电网与备用|P_f^{\min},\ P_f^{\max}|Lower and upper line or transmission interface power flow limits, respectively.|MW|P0166|Eq.~(55)|Interregional tie lines are included
+参数|电网与备用|G_{f-g},\ G_{f-h}|Power transfer distribution factors from a node to a line or interface.|1|P0166|Eq.~(55)|Same mapping is indexed by g or h
+参数|电网与备用|R_a^+,\ R_a^-|Regional upward and downward reserve requirements, respectively.|MW|P0169|Eq.~(56)|Inferred from the regional reserve constraints
+参数|市场交易与成本|F(\cdot)|Energy quantity and price offer cost function.|Not stated|P0155|Eq.~(46)|Source calls it an offer curve and uses it as a cost in the objective; currency and time basis not specified here
+参数|市场交易与成本|R(\cdot)|Reserve capacity and price offer cost function.|Not stated|P0155|Eq.~(46)|Distinct from reserve quantities R_g and R_a; source cost time basis is not specified
+参数|不确定性与求解算法|\widetilde w_g|Forecast renewable energy output.|MW|P0184|Eq.~(66)|Forecast symbol retained with tilde
+参数|不确定性与求解算法|W_{g,min},\ W_{g,max}|Lower and upper bounds of renewable energy forecast error.|MW|P0184|Eq.~(66)|Output interval adds forecast output to both forecast-error bounds
+参数|不确定性与求解算法|q|Subproblem objective coefficient vector.|Mixed|P0210|Eq.~(79)|Distinct from data center queue variables; individual component units are not specified
+参数|不确定性与求解算法|W|Subproblem constraint matrix.|Mixed|P0211|Eq.~(80)|Distinct from renewable energy forecast error W_g and W_a
+参数|不确定性与求解算法|b|Subproblem right-hand-side vector.|Mixed|P0211|Eq.~(80)|Component definitions are not supplied in source
+参数|不确定性与求解算法|T|Matrix coupling master problem decisions to subproblem constraints.|Mixed|P0211|Eq.~(80)|Distinct from the scheduling horizon symbol in earlier chapters
+变量|电网与备用|P_g|Scheduled generating unit output.|MW|P0155|Eq.~(46)|Capitalized per author correction
+变量|电网与备用|r_g^+,\ r_g^-|Upward and downward reserve capacities provided by generating unit $g$.|MW|P0155|Eq.~(46)|Virtual reserve units have zero downward reserve
+变量|电网与备用|r_{ga}^+,\ r_{ga}^-|Upward and downward reserve capacities assigned from unit $g$ to region $a$.|MW|P0169|Eq.~(56)|Regional assignment variables
+变量|电网与备用|P_g^w|Generating unit output after reserve activation.|MW|P0174|Eq.~(59)|Superscript w retained from source
+变量|电网与备用|\chi_g|Load reserve participation adjustment coefficient of generating unit $g$.|1|P0173|Sec.~4.2|Affine control participation coefficient
+变量|市场交易与成本|\lambda|Lagrange multiplier of system load balance.|Cost/MW|P0158|Eq.~(47)|Equality-constraint multiplier is unrestricted in sign; price sign depends on Lagrangian convention
+变量|市场交易与成本|\rho_a^+,\ \rho_a^-|Nonnegative Lagrange multipliers of regional upward and downward reserve requirements.|Cost/MW|P0169|Eq.~(56)|Divide by Delta t to obtain reserve marginal prices
+变量|市场交易与成本|\pi_a^{R+},\ \pi_a^{R-}|Regional marginal upward and downward reserve prices, respectively.|Cost/(MW h)|P0181|Eq.~(65)|Cost currency follows offer functions; time unit follows Delta t in hours
+变量|市场交易与成本|\overline\mu_f,\ \underline\mu_f|Nonnegative Lagrange multipliers of upper and lower line power flow constraints.|Cost/MW|P0198|Eq.~(73)|Constraint signs and price expression retained
+变量|市场交易与成本|\pi_g^E|Marginal energy price at node $g$.|Cost/(MW h)|P0204|Eq.~(77)|Source price expression retained
+变量|不确定性与求解算法|w_g^w|Actual renewable energy output.|MW|P0158|Eq.~(47)|Uncertain input in the robust formulation
+变量|不确定性与求解算法|W_g|Renewable energy forecast error at node $g$.|MW|P0184|Eq.~(66)|Uncertain input, not a controllable dispatch variable
+变量|不确定性与求解算法|W_a|Aggregate renewable energy forecast deviation in region $a$.|MW|P0174|Eq.~(59)|Original unqualified generator sum retained
+变量|不确定性与求解算法|A_{f,g}|Coefficient of renewable energy forecast error in the robust flow reformulation.|1|P0195|Eq.~(72)|Equation 72 index corrected by author
+变量|不确定性与求解算法|y_{f,g+},\ y_{f,g-}|Positive and negative auxiliary parts of the robust power flow coefficient.|1|P0197|Sec.~4.3|Source definitions and inequality directions preserved
+变量|不确定性与求解算法|x|Master problem decision vector, containing scheduled generation $P$.|MW|P0211|Eq.~(80)|Distinct from data center schedule x in earlier chapters
+变量|不确定性与求解算法|y|Subproblem decision vector containing reserve capacities, participation coefficients, and flow auxiliaries; its nonnegative last component is $-y^-$.|Mixed|P0210|Eq.~(79)|Distinct from task migration rate; objective coefficients and matrix columns follow the substitution
+变量|不确定性与求解算法|\theta|Auxiliary variable representing subproblem cost in the master problem.|Cost|P0209|Sec.~4.3|Distinct from the CVaR confidence level in Section 3
+变量|不确定性与求解算法|\lambda|Dual vector of the linear programming subproblem.|Mixed|P0214|Eq.~(81)|Distinct from the scalar system load balance multiplier
+变量|不确定性与求解算法|\lambda_P|Optimal extreme point of the dual subproblem when a finite optimum exists; used for Benders optimality cuts.|Mixed|P0217|Eq.~(83)|Definition supplied by the author
+变量|不确定性与求解算法|\lambda_R|Extreme ray of the dual subproblem when the subproblem is infeasible; used for Benders feasibility cuts.|Mixed|P0220|Eq.~(85)|Definition supplied by author; symbol lambda_R confirmed

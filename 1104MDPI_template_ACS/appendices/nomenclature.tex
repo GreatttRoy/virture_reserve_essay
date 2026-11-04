@@ -55,6 +55,29 @@ $V_m$ & Data center set used in the unfinished-task aggregation for consortium $
 $i$,\newline $j$ & Task-exporting and task-importing region indices, respectively. & 1 & Sec.~2.1\\
 $G_j$ & Set of reserve generating units in region $j$. & 1 & Eq.~(22)\\
 $g$ & Generating unit index. & 1 & Eq.~(22)\\
+$\mathrm{A}$,\newline $A$ & Set of regions. & 1 & Sec.~4.1\\
+$a$ & Region index. & 1 & Sec.~4.1\\
+$\mathcal G$,\newline $G$ & Set of nodes, with one generator at each node in the simplified formulation. & 1 & Sec.~4.1\\
+$g$,\newline $h$ & Node and generating unit indices. & 1 & Sec.~4.1\\
+$\mathcal G^V$ & Set of units participating in virtual reserve. & 1 & Sec.~4.1\\
+$\mathcal G^C$ & Set of generating units on the task-importing side. & 1 & Sec.~4.1\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Sets and Indices for power grid and reserve (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\mathcal G^T$ & Set of conventional thermal generating units. & 1 & Sec.~4.1\\
+$\mathcal G^a$ & Set of generating units in region $a$. & 1 & Sec.~4.1\\
+$F$ & Set of lines or transmission interfaces. & 1 & Eq.~(77)\\
+$f$,\newline $l$ & Line or transmission interface indices, including interregional tie lines. & 1 & Eq.~(55)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -148,6 +171,27 @@ $\overline p_{v,t}$ & Processing limit on the task-importing side used in the de
 $R_{g,t}^{gen}$ & Available reserve capacity of generating unit $g$. & MW & Eq.~(22)\\
 $RU_g$,\newline $RD_g$ & Upward and downward ramping rates of generating unit $g$. & MW/h & Table~1\\
 $P_g^{\min}$ & Minimum generating unit output. & MW & Sec.~3.1.3\\
+$\widetilde d_g$ & Forecast bus load power at node $g$. & MW & Eq.~(47)\\
+$P_g^{\max}$,\newline $P_g^{\min}$ & Generation output upper and lower limits, respectively, as used in the constraints. & MW & Eq.~(48)\\
+$R_g^+$,\newline $R_g^-$ & Maximum offered upward and downward load reserve capacities, respectively. & MW & Eq.~(50)\\
+$P_g^{up}$,\newline $P_g^{down}$ & Upward and downward ramping limits, respectively. & MW & Eq.~(50)\\
+$P_{g,0}$ & Generating unit output in the preceding period. & MW & Eq.~(53)\\
+$P_f^{\min}$,\newline $P_f^{\max}$ & Lower and upper line or transmission interface power flow limits, respectively. & MW & Eq.~(55)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Parameters for power grid and reserve (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$G_{f-g}$,\newline $G_{f-h}$ & Power transfer distribution factors from a node to a line or interface. & 1 & Eq.~(55)\\
+$R_a^+$,\newline $R_a^-$ & Regional upward and downward reserve requirements, respectively. & MW & Eq.~(56)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -167,6 +211,8 @@ $\overline g$ & Profit rate used to value additional rejected tasks. & CNY/task 
 $K$,\newline $K_m$ & Number of offer blocks, including the consortium-specific count. & 1 & Eq.~(34)\\
 $\lambda_{GO-j}^{(k)}(\tau)$ & Reserve generating unit offer price in block $k$. & CNY/(MW h) & Eq.~(35)\\
 $\lambda_{profit,m,\tau}^{(k)}$ & Consortium profit component in the block offer price. & CNY/(MW h) & Eq.~(38)\\
+$F(\cdot)$ & Energy quantity and price offer cost function. & Not stated & Eq.~(46)\\
+$R(\cdot)$ & Reserve capacity and price offer cost function. & Not stated & Eq.~(46)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -188,6 +234,25 @@ $L$ & Number of random task arrival samples. & 1 & Sec.~3.2.1\\
 $\pi_e$ & Probability assigned to random sample $e$. & 1 & Sec.~3.2.1\\
 $\theta$ & CVaR confidence level. & 1 & Eq.~(30)\\
 $\kappa_m^{(d)}$ & Risk cost coefficient increasing with delay level $d$. & CNY/(task h) & Eq.~(31)\\
+$\widetilde w_g$ & Forecast renewable energy output. & MW & Eq.~(66)\\
+$W_{g,min}$,\newline $W_{g,max}$ & Lower and upper bounds of renewable energy forecast error. & MW & Eq.~(66)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Parameters for uncertainty and solution algorithms (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$q$ & Subproblem objective coefficient vector. & Mixed & Eq.~(79)\\
+$W$ & Subproblem constraint matrix. & Mixed & Eq.~(80)\\
+$b$ & Subproblem right-hand-side vector. & Mixed & Eq.~(80)\\
+$T$ & Matrix coupling master problem decisions to subproblem constraints. & Mixed & Eq.~(80)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -250,6 +315,24 @@ $R_{release}^{i}(t)$ & Load that can be released by all data centers in region $
 $R_{consume}^{j,v}(t)$ & Additional electricity consumption of data center $v$ in region $j$ due to migrated tasks. & MW & Eq.~(20)\\
 $R_{consume}^{j}(t)$ & Additional electricity consumption of all data centers in region $j$ due to migrated tasks. & MW & Eq.~(21)\\
 $R_{virtual}^{i\leftarrow j}(t)$ & Virtual reserve capacity obtained by region $i$ from region $j$. & MW & Eq.~(23)\\
+$P_g$ & Scheduled generating unit output. & MW & Eq.~(46)\\
+$r_g^+$,\newline $r_g^-$ & Upward and downward reserve capacities provided by generating unit $g$. & MW & Eq.~(46)\\
+$r_{ga}^+$,\newline $r_{ga}^-$ & Upward and downward reserve capacities assigned from unit $g$ to region $a$. & MW & Eq.~(56)\\
+$P_g^w$ & Generating unit output after reserve activation. & MW & Eq.~(59)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for power grid and reserve (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\chi_g$ & Load reserve participation adjustment coefficient of generating unit $g$. & 1 & Sec.~4.2\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -315,6 +398,24 @@ $R_{revenue}^{m,k}(\tau)$ & Consortium revenue from offer block $k$. & Not state
 $\phi_{DCO}^{m,k}$,\newline $\phi_{GO-j}^{m,k}$ & DCO and GO revenue allocation weights. & 1 & Sec.~3.3\\
 $R_{revenue}^{DCO,m,k}(\tau)$,\newline $R_{revenue}^{GO-j,m,k}(\tau)$ & DCO and GO block revenues, respectively. & Not stated & Eq.~(40)\\
 $R_{revenue}^{DCO,m}(\tau)$,\newline $R_{revenue}^{GO-j,m}(\tau)$ & Total revenues allocated to the DCO and GO. & Not stated & Eq.~(44)\\
+$\lambda$ & Lagrange multiplier of system load balance. & Cost/MW & Eq.~(47)\\
+$\rho_a^+$,\newline $\rho_a^-$ & Nonnegative Lagrange multipliers of regional upward and downward reserve requirements. & Cost/MW & Eq.~(56)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for market transactions and costs (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$\pi_a^{R+}$,\newline $\pi_a^{R-}$ & Regional marginal upward and downward reserve prices, respectively. & Cost/(MW h) & Eq.~(65)\\
+$\overline\mu_f$,\newline $\underline\mu_f$ & Nonnegative Lagrange multipliers of upper and lower line power flow constraints. & Cost/MW & Eq.~(73)\\
+$\pi_g^E$ & Marginal energy price at node $g$. & Cost/(MW h) & Eq.~(77)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -335,6 +436,30 @@ $H_{m,t,e}^{(d)}(x^c)$ & Overdue unfinished task quantity for consortium $m$ in 
 $\mathcal{R}_m^{(d)}(x^c)$ & CVaR quantity used to evaluate unfinished-task risk. & task & Eq.~(30)\\
 $\eta_m$ & Threshold for unfinished task quantity in the CVaR representation. & task & Eq.~(30)\\
 $\zeta_{m,e}$ & Auxiliary variable for the CVaR representation. & task & Eq.~(30)\\
+$w_g^w$ & Actual renewable energy output. & MW & Eq.~(47)\\
+$W_g$ & Renewable energy forecast error at node $g$. & MW & Eq.~(66)\\
+$W_a$ & Aggregate renewable energy forecast deviation in region $a$. & MW & Eq.~(59)\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\small
+\caption{Variables for uncertainty and solution algorithms (continued).}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}p{0.25\fulllength}Xp{0.16\fulllength}p{0.105\fulllength}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} & \textbf{First use}\\
+\midrule
+$A_{f,g}$ & Coefficient of renewable energy forecast error in the robust flow reformulation. & 1 & Eq.~(72)\\
+$y_{f,g+}$,\newline $y_{f,g-}$ & Positive and negative auxiliary parts of the robust power flow coefficient. & 1 & Sec.~4.3\\
+$x$ & Master problem decision vector, containing scheduled generation $P$. & MW & Eq.~(80)\\
+$y$ & Subproblem decision vector containing reserve capacities, participation coefficients, and flow auxiliaries; its nonnegative last component is $-y^-$. & Mixed & Eq.~(79)\\
+$\theta$ & Auxiliary variable representing subproblem cost in the master problem. & Cost & Sec.~4.3\\
+$\lambda$ & Dual vector of the linear programming subproblem. & Mixed & Eq.~(81)\\
+$\lambda_P$ & Optimal extreme point of the dual subproblem when a finite optimum exists; used for Benders optimality cuts. & Mixed & Eq.~(83)\\
+$\lambda_R$ & Extreme ray of the dual subproblem when the subproblem is infeasible; used for Benders feasibility cuts. & Mixed & Eq.~(85)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -347,7 +472,7 @@ $\zeta_{m,e}$ & Auxiliary variable for the CVaR representation. & task & Eq.~(30
 \subsection{Data Centers}
 \begin{table}[H]
 \small
-\caption{Numerical assumptions explicitly stated in Sections 2 and 3.}
+\caption{Numerical assumptions explicitly stated in Sections 2--4.}
 \begin{adjustwidth}{-\extralength}{0cm}
 \begin{tabularx}{\fulllength}{@{}p{0.30\fulllength}p{0.13\fulllength}Xp{0.105\fulllength}@{}}
 \toprule
