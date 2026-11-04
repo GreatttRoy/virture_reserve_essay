@@ -1,0 +1,37 @@
+{
+  "source_values": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2
+  ],
+  "target_values": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2
+  ],
+  "bandwidth_gb_h": 50.0,
+  "bid_cap_mw": 30.0,
+  "offer_step_mw": 10.0,
+  "paired_go_curve": [
+    [
+      10.0,
+      150.0
+    ],
+    [
+      10.0,
+      160.0
+    ],
+    [
+      10.0,
+      180.0
+    ]
+  ],
+  "capacity_search_iterations": 40,
+  "capacity_search_tolerance_mw": 1e-05,
+  "tolerance": 1e-05,
+  "output_dir": "outputs/ch6_power_coefficient_1104_626"
+}

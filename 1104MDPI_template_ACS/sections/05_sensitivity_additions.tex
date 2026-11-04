@@ -1,0 +1,51 @@
+% Author-supplied additions from Chinese V2; figures are matched by content.
+\subsubsection{Power Consumption Coefficients}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_23_v2.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of power consumption coefficients.\label{fig:23}}
+\end{figure}
+As shown in Figure~\ref{fig:23}, as the power consumption coefficient on the task-exporting side increases and that on the task-importing side decreases, the joint clearing cost generally decreases and data center net profit generally increases, with small fluctuations at some grid points.
+This is because an increase in the load released per task on the task-exporting side and a decrease in the supporting reserve requirement on the task-importing side make virtual reserve more competitive; for example, when the coefficients on the two sides change from (0.8, 1.2) to (1.2, 0.8), the joint clearing cost decreases from CNY 137,424.90 to CNY 131,684.90 and data center net profit increases from CNY 197.62 to CNY 718.99.
+
+\subsubsection{Electricity Prices for Migration Energy Consumption}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_24_v2.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of electricity prices for migration energy consumption.\label{fig:24}}
+\end{figure}
+As shown in Figure~\ref{fig:24}, as electricity prices for migration energy consumption on the task-exporting and task-importing sides increase, both the joint clearing cost and data center net profit gradually increase.
+This is because higher electricity prices increase migration energy costs, thereby raising the reserve offers of the data center and consortium; meanwhile, the increase in revenue allocated to the data center under the existing allocation rule exceeds the increase in its offer cost.
+For example, when the electricity prices on both sides increase from (0, 0) CNY/MWh to (2000, 2000) CNY/MWh, the joint clearing cost rises from CNY 133,501.60 to CNY 133,741.60 and data center net profit increases from CNY 386.56 to CNY 627.41.
+
+\subsubsection{Opportunity Cost Coefficient}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_25_v2.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of the opportunity cost coefficient.\label{fig:25}}
+\end{figure}
+As shown in Figure~\ref{fig:25}, as the opportunity cost coefficient $\overline{g}$ increases, both the joint clearing cost and data center net profit gradually increase: when $\overline{g}$ increases from 0 to 20 CNY per equivalent task, they rise from CNY 133,370.98 and CNY 236.19 to CNY 134,085.47 and CNY 902.53, respectively.
+This is because an increase in $\overline{g}$ raises the data center opportunity cost and the consortium reserve offer.
+
+\subsubsection{Risk Cost Coefficient}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_26_v2.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of the risk cost coefficient.\label{fig:26}}
+\end{figure}
+As shown in Figure~\ref{fig:26}, as the risk cost coefficients $K_m$ on the task-exporting and task-importing sides increase simultaneously, both the joint clearing cost and data center net profit gradually increase: when $K_m$ increases from 5 to 50 CNY/(equivalent task\,$\cdot$\,overdue hour), they rise from CNY 133,447.01 and CNY 326.95 to CNY 133,754.77 and CNY 636.86, respectively.
+This is because the increase in the risk cost coefficient raises the reserve offers of the data center and consortium; meanwhile, under the existing revenue allocation rule, the revenue allocated to the data center increases from CNY 587.77 to CNY 1,205.44, an increase greater than that in its offer cost from CNY 260.82 to CNY 568.58, resulting in higher net profit.
+
+\subsubsection{Generating Unit Reserve Offer Cost}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\includegraphics[width=\fulllength,height=0.64\textheight,keepaspectratio]{figures/figure_27_v2.pdf}
+\end{adjustwidth}
+\caption{Sensitivity analysis of generating unit reserve offer cost.\label{fig:27}}
+\end{figure}
+As shown in Figure~\ref{fig:27}, as the supporting generating unit's reserve offer increases, the joint clearing cost gradually increases and data center net profit gradually decreases.
+This is because higher supporting unit offers raise the consortium's reserve offer and reduce the revenue allocated to the data center under the existing allocation rule; when the offer multiplier increases from 0.5 to 2, the joint clearing cost rises from CNY 131,099.60 to CNY 138,426.75, while the revenue allocated to the data center decreases from CNY 1,499.42 to CNY 367.93 and net profit decreases from CNY 1,136.01 to CNY 55.38.

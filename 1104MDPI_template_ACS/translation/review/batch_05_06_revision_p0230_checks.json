@@ -1,0 +1,10 @@
+{
+  "revision": "P0230-S01 and P0230-S02 author replacement",
+  "source_word_unchanged": true,
+  "author_revised_chinese": "source/chapter_05_author_revisions.json",
+  "numeric_check": "passed against author-provided revised text",
+  "visual_inspection": "page 18 reviewed",
+  "pdf_pages": 54,
+  "latex_warnings": [],
+  "pdf_sha256": "2f3305b31232d262de43002961badc1ec798823597954723704eb99b20179a47"
+}

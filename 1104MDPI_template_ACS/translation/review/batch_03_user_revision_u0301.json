@@ -1,0 +1,12 @@
+{
+  "sections/03_virtual_reserve_design.tex": {
+    "previous_sha256": "0b810edceb3357afe42298fd72b46b8a54bf85d92a77f640730b44e261495adf",
+    "updated_sha256": "4d8cf5f6446834fd365ef4923737b348860529906a00e78fd501a696a639e911",
+    "reason": "User authorized Eq. 27 opportunity cost coefficient clarification."
+  },
+  "appendices/chapter_03_symbols.txt": {
+    "previous_sha256": "57e1908325636ec71e4161faf88efeaf2f7a081541fed78a16d6981d0afec488",
+    "updated_sha256": "d7738bc9a8ea6af909281083bb1514f7045a41f6f2c977354d4857f5e238113f",
+    "reason": "User authorized Eq. 27 opportunity cost coefficient clarification."
+  }
+}

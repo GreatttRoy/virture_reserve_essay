@@ -56,7 +56,7 @@
     "section": "系统与参数设置",
     "role": "prose",
     "zh_original": "系统包括：1) 区域1：负荷与可再生能源富集地，备用需求较大，备用成本较低，包含1个数据中心和4个传统机组；2) 区域2：电源中心，备用资源充裕，备用成本较高，包含1个数据中心和2台常规机组。",
-    "en": "The system comprises: 1) region 1, which has concentrated load and renewable energy resources, high reserve requirements, and low reserve offer costs, and contains 1 data center and 4 conventional units; and 2) region 2, a generation center with abundant reserve resources and high reserve offer costs, containing 1 data center and 2 conventional units.",
+    "en": "The system comprises: 1) region 1, a generation center with abundant reserve resources and high reserve offer costs, containing 1 data center, 1 wind farm, and 4 conventional generating units; and 2) region 2, an area with concentrated load and renewable energy resources, high reserve requirements, and high reserve offer costs, containing 1 data center, 1 wind farm, and 2 conventional generating units.",
     "status": "translated_awaiting_user_review"
   },
   {
@@ -66,7 +66,7 @@
     "section": "系统与参数设置",
     "role": "prose",
     "zh_original": "区域联络线5-6、7-9和4-9共同形成断面。",
-    "en": "Interregional tie lines 5-6, 7-9, and 4-9 jointly form a transmission interface.",
+    "en": "Interregional tie lines 5-6, 7-9, and 4-9 jointly form the interface between regions 1 and 2.",
     "status": "translated_awaiting_user_review"
   },
   {
@@ -3966,7 +3966,7 @@
     "section": "任务到达",
     "role": "prose",
     "zh_original": "固定任务迁出侧倍率为 1，任务迁入侧倍率由 0.75 增至 1 时，可申报容量仍为 50 MW，但全容量调用时本地任务接收比例由 100% 降至 92.57%，相对于无迁移基线新增拒绝约 6377 个等效任务，机会成本增加至 318.83 元；同期数据中心净利润由 58.34 元增至 353.55 元，这一变化还受到收益分成机制影响。",
-    "en": "With the task-exporting-side arrival multiplier fixed at 1, increasing the task-importing-side arrival multiplier from 0.75 to 1 leaves the offerable capacity at 50 MW, but reduces the local task acceptance ratio under full-capacity activation from 100% to 92.57%, causing approximately 6377 additional equivalent tasks to be rejected relative to the no-migration baseline and increasing opportunity cost to CNY 318.83; data center net profit increases from CNY 58.34 to CNY 353.55 over the same range, a change also affected by the revenue allocation mechanism.",
+    "en": "With the task-exporting-side arrival multiplier fixed at 1, increasing the task-importing-side arrival multiplier from 0.75 to 1 leaves the offerable capacity at 50 MW, but reduces the local task acceptance ratio under full-capacity activation from 100% to 92.57%, causing additional equivalent tasks to be rejected relative to the no-migration baseline and increasing opportunity cost to CNY 318.83; data center net profit increases from CNY 58.34 to CNY 353.55 over the same range, a change also affected by the revenue allocation mechanism.",
     "status": "translated_awaiting_user_review"
   },
   {
@@ -4286,7 +4286,7 @@
     "section": "6 结论",
     "role": "prose",
     "zh_original": "进一步分析传输带宽、任务到达量、备用需求、机组可用性及报价参数对出清结果与参与收益的影响。",
-    "en": "The effects of transmission bandwidth, task arrivals, reserve requirements, generating unit availability, and offer parameters on clearing results and participation revenues are further analyzed.",
+    "en": "The effects of transmission bandwidth, task arrivals, reserve requirements, generating unit availability, offer parameters, power consumption coefficients, electricity prices for migration energy consumption, opportunity cost coefficients, risk cost coefficients, and supporting generating unit reserve offer costs on clearing results and participation revenues are further analyzed.",
     "status": "translated_awaiting_user_review"
   },
   {

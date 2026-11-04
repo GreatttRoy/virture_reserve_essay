@@ -1,0 +1,11 @@
+{
+  "revision": "U0501 author-supplied paragraph at beginning of Section 5.3.4",
+  "original_word_unchanged": true,
+  "added_chinese_and_english": "source/chapter_05_author_additions.json",
+  "numeric_check": "166 MW and 150 MW preserved",
+  "numeric_parameter_groups": 57,
+  "visual_inspection": "page 36 reviewed",
+  "pdf_pages": 54,
+  "latex_warnings": [],
+  "pdf_sha256": "42dad1ca02646f7c45e857f55a15b3cbe94ae7d8808d782305d9b881f0c7e6f3"
+}

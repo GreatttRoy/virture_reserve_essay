@@ -8,7 +8,7 @@
 参数|电网与备用|RU_g,\ RD_g|Upward and downward ramping rates of generating unit $g$.|MW/h|T01-R03C03-P01|Table~1|Units follow source generating-unit parameters; eligibility table also uses MW/min for measured response
 参数|电网与备用|P_g^{\min}|Minimum generating unit output.|MW|P0082|Sec.~3.1.3|Source minimum-output symbol retained
 参数|市场交易与成本|\pi_{u,t},\ \pi_{v,t}|Energy prices at the sending and receiving data center nodes.|CNY/MWh|P0090|Eq.~(25)|Held fixed during capacity offer submission
-参数|市场交易与成本|\overline g|Profit rate used to value additional rejected tasks.|CNY/task|P0093|Eq.~(27)|The source numerical parameter table writes g without an overbar
+参数|市场交易与成本|\overline g|Opportunity cost coefficient.|CNY/task|P0093|Eq.~(27)|The source numerical parameter table writes g without an overbar
 参数|市场交易与成本|K,\ K_m|Number of offer blocks, including the consortium-specific count.|1|P0111|Eq.~(34)|Original generic and consortium-specific forms retained
 参数|市场交易与成本|\lambda_{GO-j}^{(k)}(\tau)|Reserve generating unit offer price in block $k$.|CNY/(MW h)|P0115|Eq.~(35)|Source also uses GO and GO-j,m variants
 参数|市场交易与成本|\lambda_{profit,m,\tau}^{(k)}|Consortium profit component in the block offer price.|CNY/(MW h)|P0129|Eq.~(38)|No additional profit-allocation rule inferred

@@ -227,6 +227,10 @@ def main():
             n=int(re.search(r"\((\d+)\)\s*$",p["text"])[1]);mid,=p["math_ids"]
             out += [f"% {p['id']} / {mid}",r"\begin{equation}",r"\label{eq:"+str(n)+"}",mapping[mid]["latex"],r"\end{equation}",""]
             review += [f"## {p['id']} · 公式({n})","","```latex",mapping[mid]["latex"],"```",""]
+            if n==27 and (BASE/"source/chapter_03_author_additions.json").exists():
+                note=load(BASE/"source/chapter_03_author_additions.json")[0]
+                out += ["% U0301: author-supplied clarification.",note["en"],""]
+                review += ["## U0301 · 用户新增释义","","中文："+note["zh"],"","英文："+note["en"],""]
             continue
         if role=="caption":
             n=1 if p["id"]=="P0078" else 2;tid=f"T{n:02}";caption=by[p["id"]][0]["en"]

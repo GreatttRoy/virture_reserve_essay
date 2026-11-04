@@ -1,0 +1,10 @@
+{
+  "author_addition": "U0301",
+  "source": "chapter_03_author_additions.json",
+  "location": "after equation 27",
+  "symbol_registry": "Opportunity cost coefficient.",
+  "latex_warnings": [],
+  "pdf_pages": 54,
+  "visual_inspection": "page 10 reviewed",
+  "pdf_sha256": "6aff899c8712b330702b95420097804047abe6a75c24ec859aa85b2e34feed91"
+}

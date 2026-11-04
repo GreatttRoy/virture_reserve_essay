@@ -735,12 +735,12 @@
           "primary": "参数",
           "secondary": "市场交易与成本",
           "symbol_latex": "\\overline g",
-          "definition_en": "Profit rate used to value additional rejected tasks.",
+          "definition_en": "Opportunity cost coefficient.",
           "unit": "CNY/task",
           "first_source_locator": "P0093",
           "first_occurrence": "Eq.~(27)",
           "chapter": "3",
-          "notes": "The source numerical parameter table writes g without an overbar"
+          "notes": "The source numerical parameter table writes g without an overbar; user supplied explicit definition after Eq. (27)"
         },
         {
           "primary": "参数",

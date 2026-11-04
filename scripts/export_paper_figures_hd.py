@@ -71,5 +71,5 @@ for r in records:
               f"  \\includegraphics[scale=1]{{outputs/paper_figures/latex_hd/{r['pdf']}}}",
               r'  \caption{Replace with the final manuscript caption.}',f"  \\label{{fig:{r['stem'].replace('_','-')}}}",r'\end{figure}','']
 (OUT/'include_figures.tex').write_text('\n'.join(lines))
-(OUT/'README.txt').write_text('本文件夹包含论文图片.ipynb的全部23幅图片：正文图2—图22共21幅，补充图2幅。\n每幅提供矢量PDF和600 dpi PNG，依据笔记本绘图代码及已保存数据重新生成，未重新运行仿真。\nLaTeX优先使用PDF，坐标、曲线与文字保持矢量；热力图数据层可含栅格，按600 dpi导出。\nfigure_manifest.csv/json记录图号、标题、笔记本单元格、像素及原路径。\ninclude_figures.tex为插图示例，路径以项目根目录为编译目录，caption需要替换为正文图注。\n图1以本目录的最新 figure_01.png 为源图，7 cm 方形版另存于 edited/figure_01_topology.png。\n重新导出：/opt/anaconda3/bin/python scripts/export_paper_figures_hd.py\n')
+(OUT/'README.txt').write_text('本文件夹包含论文图片.ipynb的图2—图27及两幅补充图。\n每幅提供矢量PDF和600 dpi PNG，依据笔记本绘图代码及已保存数据重新生成，未重新运行仿真。\nLaTeX优先使用PDF，坐标、曲线与文字保持矢量；热力图数据层可含栅格，按600 dpi导出。\nfigure_manifest.csv/json记录图号、标题、笔记本单元格、像素及原路径。\ninclude_figures.tex为插图示例，路径以项目根目录为编译目录，caption需要替换为正文图注。\n图1以本目录的最新 figure_01.png 为源图，7 cm 方形版另存于 edited/figure_01_topology.png。\n重新导出：/opt/anaconda3/bin/python scripts/export_paper_figures_hd.py\n')
 print(f'COMPLETE: {len(records)} figures, {len(records)*2} image files; {OUT}',flush=True)

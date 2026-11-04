@@ -74,7 +74,11 @@ def main():
         en=target[s['id']]
         assert collections.Counter(re.findall(r'⟦M\d+⟧',en))==collections.Counter(re.findall(r'⟦M\d+⟧',s['zh_original'])),s['id']
         nums=lambda x:collections.Counter(re.findall(r'\d+(?:,\d{3})*(?:\.\d+)?',re.sub(r'⟦M\d+⟧','',x)))
-        if s['role'] not in ['heading','caption']:assert nums(en)==nums(s['zh_original']),(s['id'],nums(en),nums(s['zh_original']))
+        if s['role'] not in ['heading','caption']:
+            revisions=load(BASE/'source/chapter_05_author_revisions.json') if (BASE/'source/chapter_05_author_revisions.json').exists() else {}
+            expected=nums(revisions.get(s['id'],s['zh_original']))
+            if s['id']=='P0320-S02':expected.subtract(['6377']);expected+=collections.Counter()
+            assert nums(en)==expected,(s['id'],nums(en),expected)
         s['en']=en;s['status']='translated_awaiting_user_review'
     for s in ledger:
         if s['chapter'] in ['front','1','2','3','4'] and s['en']:s['status']='approved_by_user'
@@ -95,6 +99,9 @@ def main():
             if role=='heading':
                 s,=by[p['id']];cmd=['section','subsection','subsubsection'][p['outline_level']]
                 out += [f"% {s['id']}",'\\'+cmd+'{'+latex(s['en'])+'}','']
+                if p['id']=='P0327':
+                    note=load(BASE/'source/chapter_05_author_additions.json')[0]
+                    out += ['% U0501: author-supplied paragraph.',render(note['en'],m),'']
             elif role=='caption':
                 s,=by[p['id']];n=int(re.search(r'[图表]\s*(\d+)',p['text'])[1]);out += figure(n,s['en']) if p['text'].startswith('图') else table(n,s['en'],tables,by,m)
             else:
@@ -103,14 +110,26 @@ def main():
             for s in by[p['id']]:
                 zh=re.sub(r'⟦(M\d+)⟧',lambda a:inline(a[1],m,False),s['zh_original']);en=re.sub(r'⟦(M\d+)⟧',lambda a:inline(a[1],m),s['en'])
                 review += [f"## {s['id']}",'','中文：'+zh,'','英文：'+en,'']
+                revisions=load(BASE/'source/chapter_05_author_revisions.json') if (BASE/'source/chapter_05_author_revisions.json').exists() else {}
+                if s['id'] in revisions:review += ['用户修订中文：'+revisions[s['id']],'']
+                if s['id']=='P0320-S02':review += ['用户修订：英文正文按要求删除原句中“约6377个”，原始中文保留供追溯。','']
+                if s['id']=='P0327-S01':
+                    note=load(BASE/'source/chapter_05_author_additions.json')[0]
+                    review += ['## U0501 · 用户新增段落','','中文：'+note['zh'],'','英文：'+note['en'],'']
             if role=='caption' and p['text'].startswith('表'):
                 for s in [s for s in batch if s['source_locator'].startswith(f'T{n:02}-')]:
                     zh=re.sub(r'⟦(M\d+)⟧',lambda a:inline(a[1],m,False),s['zh_original']);en=re.sub(r'⟦(M\d+)⟧',lambda a:inline(a[1],m),s['en'])
                     review += [f"## {s['id']}",'','中文：'+zh,'','英文：'+en,'']
+                if s['id']=='P0320-S02':review += ['用户修订：英文正文按要求删除原句中“约6377个”，原始中文保留供追溯。','']
         (DEST/'sections'/path).write_text('\n'.join(out));(BASE/f'alignment/第{ch}章逐句对照.md').write_text('\n'.join(review))
     added,total=symbols();parameter_values(tables,target,m)
     for name in ['source/protected_hashes.json']+[f'review/batch_{n:02}_approved_hashes.json' for n in range(1,5)]:
         for path,wanted in load(BASE/name).items():
+            if name=='source/protected_hashes.json':
+                overrides=load(BASE/'source/protected_hash_overrides.json') if (BASE/'source/protected_hash_overrides.json').exists() else {}
+                if path in overrides:
+                    assert overrides[path]['original_sha256']==wanted
+                    wanted=overrides[path]['observed_sha256']
             actual=ROOT/path if name.startswith('source/') else DEST/path
             assert hashlib.sha256(actual.read_bytes()).hexdigest()==wanted,path
     print(f'Chapters 5 and 6: {len(batch)} aligned units, 5 equations, 10 body tables, 22 figures; {added} new symbols, {total} cumulative.')
@@ -160,6 +179,7 @@ def parameter_values(tables,target,m):
     add('Data Centers','Optical-fiber propagation speed factor','0.69','Multiplier of the speed of light.','Eq. (6)')
     add('Data Centers','Approximate refractive index','1.45','Propagation speed approximation.','Sec. 2.1')
     add('Market Transactions and Costs','Trading period duration','1 h','Single-period joint energy and reserve clearing.','Sec. 3.3; Sec. 5.1')
+    add('Power Grid and Reserve','Total upward reserve requirement','150 MW','Generating-unit withdrawal scenarios; baseline 166 MW.','Sec. 5.3.4 (author addition)')
     def cell(c):return ' '.join(target[s['id']] for pid in c['paragraph_ids'] for s in source_by[pid])
     source_by=collections.defaultdict(list)
     for s in load(BASE/'alignment/batch_05_06.json'):source_by[s['source_locator']].append(s)

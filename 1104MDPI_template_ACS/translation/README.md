@@ -19,7 +19,7 @@
 - `review/摘要与第1章校核报告.md`：本批完整性、术语、引用及5页PDF视觉校核结果。
 - `alignment/第2章逐句对照.md`、`review/第2章校核报告.md`：第二章文字、23个公式及当前附录的对照与校核。
 - `source/chapter_02_math_map.json`：115个数学对象的原始转换、目标LaTeX、排版变更说明和OMML哈希。
-- `../appendices/nomenclature.tex`、`../appendices/registry.json`：159个符号条目，以及56组已明确数值的登记与排版；式(23)后原有疑似错误的q条目已按用户指示移除。
+- `../appendices/nomenclature.tex`、`../appendices/registry.json`：159个符号条目，以及57组已明确数值的登记与排版；式(23)后原有疑似错误的q条目已按用户指示移除。
 - `review/待确认问题.md`：术语以外的原稿问题，不自动修正。
 - `source/figure_assets.json`：图片副本的初始路径和哈希；术语修订后的导出路径和哈希见 `source/english_figure_exports.json`。
 - `review/自校核0至4.md`：当前阶段校核结果与指标。

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 import matplotlib.patheffects as pe
 
-from src.paper_figure_style import STYLE, cm
+from src.paper_figure_style import STYLE, cm, finish_figure
 SOURCE=[.25,.30,.35,.40,.45,.50,.75,1.,1.25,1.5,1.75,2.]
 TARGET=[.25,.50,.75,.80,.85,.90,.95,1.,1.05,1.10,1.15,1.20,1.25,1.5,1.75,2.]
 
@@ -39,6 +39,7 @@ def plot_capacity_profit(root):
             if i%2==1:
                 bar=fig.colorbar(im,ax=axes[i//2,:],shrink=.90,pad=.025,aspect=24)
                 bar.set_label('Capacity (MW)' if i==1 else 'Net profit (CNY)');bar.ax.tick_params(length=3,width=.6)
+        finish_figure(fig)
         fig.savefig(out,dpi=300);plt.close(fig)
     return out
 
@@ -62,5 +63,6 @@ def plot_target_effect(root):
             ax.set_title(title,loc='left',pad=4);ax.set_xlabel('Target arrival multiplier')
             ax.set_xticks([.25,1.,1.5,2.]);ax.tick_params(length=3,width=.7)
             ax.grid(color='#c6c6c6',alpha=.4,lw=.5);ax.set_axisbelow(True)
+        finish_figure(fig)
         fig.savefig(out,dpi=300);plt.close(fig)
     return out

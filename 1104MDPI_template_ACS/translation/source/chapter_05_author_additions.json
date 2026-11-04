@@ -1,0 +1,8 @@
+[
+  {
+    "id": "U0501",
+    "insert_after": "P0327-S01",
+    "zh": "为考察机组退出后的市场出清结果，适当降低备用需求以满足部分机组退出情景的备用容量约束，将系统正备用需求由基准工况的166 MW调整为150 MW，并同步调整新能源预测误差范围及负备用需求，其余物理和经济参数保持不变。",
+    "en": "To examine market clearing results after generating units withdraw, reserve requirements are appropriately reduced to satisfy reserve capacity constraints in scenarios involving the withdrawal of some units; the total system upward reserve requirement is adjusted from 166 MW in the baseline case to 150 MW, while the renewable energy forecast error range and downward reserve requirement are adjusted accordingly, and all other physical and economic parameters remain unchanged."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "source_docx": "/Users/roy/Downloads/博士开题/【1104】energies 论文_中文V2边翻译边改.docx",
+  "source_sha256": "aabdef89c522008367a55a96374439909dc8288c40492ebe3da297c186866e30",
+  "risk_text": "user supplied in conversation",
+  "figure_mapping": {
+    "23": 23,
+    "24": 24,
+    "25": 26,
+    "26": 25,
+    "27": 27
+  },
+  "pdf_pages": 57,
+  "risk_user_values_preserved": true,
+  "latex_warnings": []
+}

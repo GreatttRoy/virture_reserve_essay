@@ -28,6 +28,13 @@
     "source": "Sec. 3.3; Sec. 5.1"
   },
   {
+    "group": "Power Grid and Reserve",
+    "quantity_en": "Total upward reserve requirement",
+    "value": "150 MW",
+    "scenario": "Generating-unit withdrawal scenarios; baseline 166 MW.",
+    "source": "Sec. 5.3.4 (author addition)"
+  },
+  {
     "group": "Market Transactions and Costs",
     "quantity_en": "Energy offer prices",
     "value": "186, 211, 236, 261, 286 CNY/(MW·h)",

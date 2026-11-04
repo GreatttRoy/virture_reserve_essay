@@ -1,0 +1,87 @@
+{
+  "revision": "P0320-S02 remove approximately 6377",
+  "source_word_unchanged": true,
+  "notebook_previous_and_current_hashes_recorded": "source/protected_hash_overrides.json",
+  "figure_assets_changed_since_previous_review": [
+    "figures/figure_02.pdf",
+    "figures/figure_02.png",
+    "figures/figure_03.pdf",
+    "figures/figure_03.png",
+    "figures/figure_04.pdf",
+    "figures/figure_04.png",
+    "figures/figure_07.pdf",
+    "figures/figure_07.png",
+    "figures/figure_08.pdf",
+    "figures/figure_08.png",
+    "figures/figure_09.pdf",
+    "figures/figure_09.png",
+    "figures/figure_10.pdf",
+    "figures/figure_10.png",
+    "figures/figure_11.pdf",
+    "figures/figure_11.png",
+    "figures/figure_12.pdf",
+    "figures/figure_12.png",
+    "figures/figure_13.pdf",
+    "figures/figure_13.png",
+    "figures/supplement_01.pdf",
+    "figures/supplement_01.png",
+    "figures/supplement_02.pdf",
+    "figures/supplement_02.png",
+    "figures/figure_15.pdf",
+    "figures/figure_15.png",
+    "figures/figure_16.pdf",
+    "figures/figure_16.png",
+    "figures/figure_17.pdf",
+    "figures/figure_17.png",
+    "figures/figure_18.pdf",
+    "figures/figure_18.png",
+    "figures/figure_19.pdf",
+    "figures/figure_19.png",
+    "figures/figure_20.pdf",
+    "figures/figure_20.png",
+    "figures/figure_21.pdf",
+    "figures/figure_21.png",
+    "figures/figure_05.pdf",
+    "figures/figure_05.png",
+    "figures/figure_06.pdf",
+    "figures/figure_06.png",
+    "figures/figure_14.pdf",
+    "figures/figure_14.png",
+    "figures/figure_22.pdf",
+    "figures/figure_22.png"
+  ],
+  "figure_terms_requiring_review": {
+    "12": [
+      "System offer cost",
+      "Task transfer bandwidth"
+    ],
+    "13": [
+      "Task transfer bandwidth"
+    ],
+    "15": [
+      "Source arrival",
+      "Target arrival"
+    ],
+    "16": [
+      "Target arrival"
+    ],
+    "17": [
+      "System dispatch offer cost"
+    ],
+    "19": [
+      "System dispatch cost"
+    ]
+  },
+  "pdf_pages": 54,
+  "latex_warnings": [],
+  "changed_text_present": true,
+  "user_removed_number_absent_from_pdf_text": true,
+  "affected_pages_rendered_and_viewed": [
+    31,
+    32,
+    34,
+    35,
+    37
+  ],
+  "pdf_sha256": "4053b498820a1d3e9253fa9fdf1bf317a3e814422be229be5ed64461354f1dd1"
+}

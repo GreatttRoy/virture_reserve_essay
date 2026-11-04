@@ -41,7 +41,7 @@
     "batch_04_revised_affected_pages_visually_inspected": true,
     "batch_05_06_all_55_pages_visually_inspected": true,
     "batch_05_06_latex_warnings": 0,
-    "portable_project_compilation": "passed_55_pages_text_matches"
+    "portable_project_compilation": "passed_54_pages_text_matches_current_figure_assets"
   },
   "batches": [
     {
@@ -99,7 +99,8 @@
     "references_cumulative": 38,
     "pdf": "translation/review/batch03_approved/manuscript.pdf",
     "cumulative_pdf_pages": 20,
-    "review_report": "translation/review/第3章校核报告.md"
+    "review_report": "translation/review/第3章校核报告.md",
+    "author_revision": "translation/review/batch_03_revision_u0301_checks.json"
   },
   "fourth_batch": {
     "chapter": 4,
@@ -125,13 +126,14 @@
     ],
     "status": "translated_awaiting_user_review",
     "pdf": "manuscript_ch05_06_review.pdf",
-    "cumulative_pdf_pages": 55,
+    "cumulative_pdf_pages": 54,
     "aligned_units": 433,
-    "notes": "Sentence alignments, chapter review reports, source issues and reviewed PDF are available; chapters 5 and 6 await user review.",
+    "notes": "User-supplied Section 5.3.4 scenario paragraph added; current workspace figures preserved.",
     "chapter_5_report": "translation/review/第5章校核报告.md",
     "chapter_6_report": "translation/review/第6章校核报告.md",
     "source_issues": "translation/review/第5-6章原稿疑点.md",
     "full_review_report": "translation/review/全文校对报告_待审阅.md",
-    "portable_project": "Energies_English_Review_Project.zip"
+    "portable_project": "Energies_English_Review_Project.zip",
+    "latest_revision_checks": "translation/review/batch_05_06_addition_u0501_checks.json"
   }
 }
