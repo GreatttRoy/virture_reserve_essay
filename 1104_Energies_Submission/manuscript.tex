@@ -1,0 +1,76 @@
+% English translation of the specified 1104 Word manuscript.
+% Current review batch: Sections 5-6; Abstract and Sections 1-4 approved.
+% Title and keywords supplied by the user in the conversation.
+% Authors, affiliations, and funding remain absent from the source.
+\documentclass[energies,article,submit,moreauthors]{Definitions/mdpi}
+\usepackage{placeins}
+% Explicit portrait-page rotation metadata for PDF viewers.
+\pdfpageattr{/Rotate 0}
+
+% Template internal commands, retained from the supplied example.
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+% Accommodate the template's two-line submission header without moving body text.
+\setlength{\headheight}{20pt}
+\addtolength{\topmargin}{-8pt}
+
+% No manuscript DOI was supplied; suppress the template's example DOI footer.
+% Bibliographic DOI links remain enabled.
+\fancyfoot[R]{}
+\makeatletter
+\apptocmd{\ps@plain}{\fancyfoot[R]{}}{}{%
+  \PackageError{manuscript}{Could not suppress example DOI footer}{}%
+}
+\makeatother
+
+\Title{Design of Virtual Reserve Services Based on Spatially Transferable Loads in Data Centers}
+\newcommand{\orcidauthorA}{0009-0001-1704-0725} % Jiaming Lu
+\newcommand{\orcidauthorB}{0009-0005-4288-9543} % Ping Yang
+
+\Author{Jing Zuo $^{1}$, Jiaming Lu $^{2,}$*\orcidA{}, Haoyang Feng $^{1}$, Qingling Wang $^{1}$, Yibo Wang $^{1}$, Wenjiao Du $^{1}$, Zhenyang Zeng $^{2}$ and Ping Yang $^{2,}$*\orcidB{}}
+
+\AuthorNames{Jing Zuo, Jiaming Lu, Haoyang Feng, Qingling Wang, Yibo Wang, Wenjiao Du, Zhenyang Zeng and Ping Yang}
+
+\address{%
+$^{1}$ \quad Management Science Research Institute of Guangdong Power Grid Co., Ltd., Guangzhou 510220, China\\
+$^{2}$ \quad South China University of Technology, Guangzhou 510641, China}
+
+\corres{Correspondence: 202511083602@mail.scut.edu.cn (J.L.); eppyang@scut.edu.cn (P.Y.)}
+\keyword{virtual reserve service; AI computing center; spatial task migration; conditional value-at-risk; joint pricing; robust optimization}
+
+\input{sections/00_abstract}
+
+\begin{document}
+
+\input{sections/01_introduction}
+\input{sections/02_data_center_model}
+\input{sections/03_virtual_reserve_design}
+\input{sections/04_joint_optimization}
+\input{sections/05_case_study}
+\input{sections/05_sensitivity_additions}
+\FloatBarrier
+\input{sections/06_conclusions}
+
+\input{appendices/nomenclature}
+
+% All source chapters are translated; final author review is pending.
+% References follow the supplied template's external BibTeX route.
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\raggedright
+\bibliography{references}
+\end{adjustwidth}
+
+\end{document}

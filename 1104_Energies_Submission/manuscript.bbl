@@ -1,0 +1,307 @@
+\begin{thebibliography}{999}
+
+\bibitem[Holttinen et~al.(2012)Holttinen, Milligan, Ela, Menemenlis,
+  Dobschinski, Rawn, Bessa, Flynn, Gómez-Lázaro, and Detlefsen]{ref01}
+Holttinen, H.; Milligan, M.; Ela, E.; Menemenlis, N.; Dobschinski, J.; Rawn,
+  B.; Bessa, R.J.; Flynn, D.; Gómez-Lázaro, E.; Detlefsen, N.
+\newblock {Methodologies to Determine Operating Reserves Due to Increased Wind
+  Power}.
+\newblock {\em IEEE Trans. Sustain. Energy} {\bf 2012}, {\em 3},~713--723.
+\newblock {\url{https://doi.org/10.1109/TSTE.2012.2208207}}.
+
+\bibitem[Lechl et~al.(2023)Lechl, Fürmann, de~Meer, and Weidlich]{ref02}
+Lechl, M.; Fürmann, T.; de~Meer, H.; Weidlich, A.
+\newblock {A Review of Models for Energy System Flexibility Requirements and
+  Potentials Using the New FLEXBLOX Taxonomy}.
+\newblock {\em Renew. Sustain. Energy Rev.} {\bf 2023}, {\em 184},~113570.
+\newblock {\url{https://doi.org/10.1016/j.rser.2023.113570}}.
+
+\bibitem[Gulotta et~al.(2023)Gulotta, Daccò, Bosisio, and Falabretti]{ref03}
+Gulotta, F.; Daccò, E.; Bosisio, A.; Falabretti, D.
+\newblock {Opening of Ancillary Service Markets to Distributed Energy
+  Resources: A Review}.
+\newblock {\em Energies} {\bf 2023}, {\em 16},~2814.
+\newblock {\url{https://doi.org/10.3390/en16062814}}.
+
+\bibitem[Aikema et~al.(2013)Aikema, Simmonds, and Zareipour]{ref04}
+Aikema, D.; Simmonds, R.; Zareipour, H.
+\newblock {Delivering Ancillary Services with Data Centres}.
+\newblock {\em Sustain. Comput. Inform. Syst.} {\bf 2013}, {\em 3},~172--182.
+\newblock {\url{https://doi.org/10.1016/j.suscom.2013.01.012}}.
+
+\bibitem[Wang et~al.(2019)Wang, Abdolrashidi, Yu, and Wong]{ref05}
+Wang, W.; Abdolrashidi, A.; Yu, N.; Wong, D.
+\newblock {Frequency Regulation Service Provision in Data Center with
+  Computational Flexibility}.
+\newblock {\em Appl. Energy} {\bf 2019}, {\em 251},~113304.
+\newblock {\url{https://doi.org/10.1016/j.apenergy.2019.05.107}}.
+
+\bibitem[Fu et~al.(2020)Fu, Han, Baker, and Zuo]{ref06}
+Fu, Y.; Han, X.; Baker, K.; Zuo, W.
+\newblock {Assessments of Data Centers for Provision of Frequency Regulation}.
+\newblock {\em Appl. Energy} {\bf 2020}, {\em 277},~115621.
+\newblock {\url{https://doi.org/10.1016/j.apenergy.2020.115621}}.
+
+\bibitem[Senga et~al.(2026)Senga, Wang, and Knittel]{ref07}
+Senga, J.R.L.; Wang, S.; Knittel, C.R.
+\newblock {Flexible Data Centers Reduce Power System Costs but Can Increase
+  Emissions}.
+\newblock {\em iScience} {\bf 2026}, {\em 29},~116497.
+\newblock {\url{https://doi.org/10.1016/j.isci.2026.116497}}.
+
+\bibitem[Yang et~al.(2023)Yang, Jiang, Hou, and Geng]{ref08}
+Yang, T.; Jiang, H.; Hou, Y.; Geng, Y.
+\newblock {Carbon Management of Multi-Datacenter Based on Spatio-Temporal Task
+  Migration}.
+\newblock {\em IEEE Trans. Cloud Comput.} {\bf 2023}, {\em 11},~1078--1090.
+\newblock {\url{https://doi.org/10.1109/TCC.2021.3130644}}.
+
+\bibitem[Lindberg et~al.(2022)Lindberg, Lesieutre, and Roald]{ref09}
+Lindberg, J.; Lesieutre, B.C.; Roald, L.A.
+\newblock {Using Geographic Load Shifting to Reduce Carbon Emissions}.
+\newblock {\em Electr. Power Syst. Res.} {\bf 2022}, {\em 212},~108586.
+\newblock {\url{https://doi.org/10.1016/j.epsr.2022.108586}}.
+
+\bibitem[Zhu et~al.(2023)Zhu, Wu, Liu, Wang, and Tang]{ref10}
+Zhu, L.; Wu, S.; Liu, H.; Wang, Q.; Tang, Y.
+\newblock {Spatio-Temporal Load Migration Potential of Data Centers: Evaluation
+  and Application}.
+\newblock {\em Front. Energy Res.} {\bf 2023}, {\em 11},~1289275.
+\newblock {\url{https://doi.org/10.3389/fenrg.2023.1289275}}.
+
+\bibitem[Hogade et~al.(2022)Hogade, Pasricha, and Siegel]{ref11}
+Hogade, N.; Pasricha, S.; Siegel, H.J.
+\newblock {Energy and Network Aware Workload Management for Geographically
+  Distributed Data Centers}.
+\newblock {\em IEEE Trans. Sustain. Comput.} {\bf 2022}, {\em 7},~400--413.
+\newblock {\url{https://doi.org/10.1109/TSUSC.2021.3086087}}.
+
+\bibitem[Wang et~al.(2023)Wang, Deng, Liu, Guo, and Wang]{ref12}
+Wang, J.; Deng, H.; Liu, Y.; Guo, Z.; Wang, Y.
+\newblock {Coordinated Optimal Scheduling of Integrated Energy System for Data
+  Center Based on Computing Load Shifting}.
+\newblock {\em Energy} {\bf 2023}, {\em 267},~126585.
+\newblock {\url{https://doi.org/10.1016/j.energy.2022.126585}}.
+
+\bibitem[Li et~al.(2023)Li, Zheng, Guo, Cai, and Chen]{ref13}
+Li, C.; Zheng, K.; Guo, H.; Cai, Y.; Chen, Q.
+\newblock {Intra-Day Optimal Power Flow Considering Flexible Workload
+  Scheduling of IDCs}.
+\newblock {\em Energy Rep.} {\bf 2023}, {\em 9},~1149--1159.
+\newblock {\url{https://doi.org/10.1016/j.egyr.2023.04.139}}.
+
+\bibitem[Han et~al.(2026)Han, Du, Du, Li, Guo, Zhang, and Kang]{ref14}
+Han, J.; Du, E.; Du, B.; Li, Y.; Guo, J.; Zhang, N.; Kang, C.
+\newblock {Evaluating the Dispatchable Capacity of Cross-Regional Data Center
+  Clusters Toward Power System Operation}.
+\newblock {\em IEEE Trans. Smart Grid} {\bf 2026}, {\em 17},~1180--1193.
+\newblock {\url{https://doi.org/10.1109/TSG.2025.3623107}}.
+
+\bibitem[Wan et~al.(2023)Wan, Tao, Qiu, and Lai]{ref15}
+Wan, T.; Tao, Y.; Qiu, J.; Lai, S.
+\newblock {Internet Data Centers Participating in Electricity Network
+  Transition Considering Carbon-Oriented Demand Response}.
+\newblock {\em Appl. Energy} {\bf 2023}, {\em 329},~120305.
+\newblock {\url{https://doi.org/10.1016/j.apenergy.2022.120305}}.
+
+\bibitem[Acun et~al.(2024)Acun, Paschalidis, and Coskun]{ref16}
+Acun, F.; Paschalidis, I.C.; Coskun, A.K.
+\newblock {Conductor: A Collaboration Framework for Multi-Data-Center Demand
+  Response}.
+\newblock In Proceedings of the 2024 IEEE 15th International Green and
+  Sustainable Computing Conference (IGSC), Austin, TX, USA,  2024; pp. 22--28.
+\newblock 2--3 November 2024,
+  {\url{https://doi.org/10.1109/IGSC64514.2024.00013}}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Tsiligkaridis, Paschalidis, and
+  Coskun]{ref17}
+Zhang, Y.; Tsiligkaridis, A.; Paschalidis, I.C.; Coskun, A.K.
+\newblock {Data Center and Load Aggregator Coordination towards Electricity
+  Demand Response}.
+\newblock {\em Sustain. Comput. Inform. Syst.} {\bf 2024}, {\em 42},~100957.
+\newblock {\url{https://doi.org/10.1016/j.suscom.2024.100957}}.
+
+\bibitem[Tsiligkaridis et~al.(2025)Tsiligkaridis, Andrianesis, Coskun,
+  Caramanis, and Paschalidis]{ref18}
+Tsiligkaridis, A.; Andrianesis, P.; Coskun, A.K.; Caramanis, M.C.; Paschalidis,
+  I.C.
+\newblock {Distributed Economic Dispatch in Power Networks Incorporating Data
+  Center Flexibility}.
+\newblock {\em IEEE Trans. Sustain. Comput.} {\bf 2025}, {\em 10},~768--783.
+\newblock {\url{https://doi.org/10.1109/TSUSC.2025.3538817}}.
+
+\bibitem[Liu et~al.(2023)Liu, Weng, Yang, Tran, and Nguyen]{ref19}
+Liu, Y.; Weng, Y.; Yang, R.; Tran, Q.T.; Nguyen, H.D.
+\newblock {Gaussian Process-Based Bilevel Optimization with Critical Load
+  Restoration for System Resilience Improvement through Data Centers-to-Grid
+  Scheme}.
+\newblock {\em Sustain. Energy Grids Netw.} {\bf 2023}, {\em 34},~101007.
+\newblock {\url{https://doi.org/10.1016/j.segan.2023.101007}}.
+
+\bibitem[Brenner et~al.(2026)Brenner, Roald, and Amin]{ref20}
+Brenner, A.; Roald, L.; Amin, S.
+\newblock {Strategic Data Center Load Shifting: Implications for Market
+  Efficiency and Transmission Value}.
+\newblock In Proceedings of the 2026 IEEE Power \& Energy Society General
+  Meeting (PESGM), Montreal, QC, Canada,  2026; pp. 1--5.
+\newblock 19--23 July 2026,
+  {\url{https://doi.org/10.1109/PESGM58988.2026.11693176}}.
+
+\bibitem[Mei et~al.(2023)Mei, Tan, Liu, Trivedi, and Srinivasan]{ref21}
+Mei, S.; Tan, Q.; Liu, Y.; Trivedi, A.; Srinivasan, D.
+\newblock {Optimal Bidding Strategy for Virtual Power Plant Participating in
+  Combined Electricity and Ancillary Services Market Considering Dynamic Demand
+  Response Price and Integrated Consumption Satisfaction}.
+\newblock {\em Energy} {\bf 2023}, {\em 284},~128592.
+\newblock {\url{https://doi.org/10.1016/j.energy.2023.128592}}.
+
+\bibitem[Wang et~al.(2023)Wang, Ilea, Bovo, Xie, and Wang]{ref22}
+Wang, J.; Ilea, V.; Bovo, C.; Xie, N.; Wang, Y.
+\newblock {Optimal Self-Scheduling for a Multi-Energy Virtual Power Plant
+  Providing Energy and Reserve Services under a Holistic Market Framework}.
+\newblock {\em Energy} {\bf 2023}, {\em 278},~127903.
+\newblock {\url{https://doi.org/10.1016/j.energy.2023.127903}}.
+
+\bibitem[Li et~al.(2023)Li, Deng, Wang, Jiang, and Shahidehpour]{ref23}
+Li, Y.; Deng, Y.; Wang, Y.; Jiang, L.; Shahidehpour, M.
+\newblock {Robust Bidding Strategy for Multi-Energy Virtual Power Plant in
+  Peak-Regulation Ancillary Service Market Considering Uncertainties}.
+\newblock {\em Int. J. Electr. Power Energy Syst.} {\bf 2023}, {\em
+  151},~109101.
+\newblock {\url{https://doi.org/10.1016/j.ijepes.2023.109101}}.
+
+\bibitem[Wu et~al.(2023)Wu, Chen, Wang, Zhou, Li, and Xia]{ref24}
+Wu, Z.; Chen, L.; Wang, J.; Zhou, M.; Li, G.; Xia, Q.
+\newblock {Incentivizing the Spatiotemporal Flexibility of Data Centers Toward
+  Power System Coordination}.
+\newblock {\em IEEE Trans. Netw. Sci. Eng.} {\bf 2023}, {\em 10},~1766--1778.
+\newblock {\url{https://doi.org/10.1109/TNSE.2023.3234445}}.
+
+\bibitem[Palais(2005)]{ref25}
+Palais, J.C.
+\newblock {\em {Fiber Optic Communications}}, 5th ed.; Pearson/Prentice Hall:
+  Upper Saddle River, NJ, USA,  2005.
+\newblock ISBN 978-0-13-008510-8.
+
+\bibitem[Chen et~al.(2021{\natexlab{a}})Chen, Gao, Shahidehpour, and Li]{ref26}
+Chen, M.; Gao, C.; Shahidehpour, M.; Li, Z.
+\newblock {Incentive-Compatible Demand Response for Spatially Coupled Internet
+  Data Centers in Electricity Markets}.
+\newblock {\em IEEE Trans. Smart Grid} {\bf 2021}, {\em 12},~3056--3069.
+\newblock {\url{https://doi.org/10.1109/TSG.2021.3053433}}.
+
+\bibitem[Chen et~al.(2021{\natexlab{b}})]{ref27}
+Chen, M.;  et~al.
+\newblock {Aggregated Model of Data Network for the Provision of Demand
+  Response in Generation and Transmission Expansion Planning}.
+\newblock {\em IEEE Trans. Smart Grid} {\bf 2021}, {\em 12},~512--523.
+\newblock {\url{https://doi.org/10.1109/TSG.2020.3015475}}.
+
+\bibitem[{Independent Electricity System Operator (IESO)}(2024)]{ref28}
+{Independent Electricity System Operator (IESO)}.
+\newblock {Operating Reserve Markets}.
+\newblock Available online:
+  \url{https://www.ieso.ca/en/sector-participants/market-operations/markets-and-related-programs/operating-reserve-markets},
+   2024.
+
+\bibitem[{NVIDIA}(2025)]{ref29}
+{NVIDIA}.
+\newblock {NeMo Distributed Checkpoint User Guide}.
+\newblock Available online:
+  \url{https://docs.nvidia.com/nemo-framework/user-guide/25.04/nemotoolkit/checkpoints/dist_ckpt.html},
+   2025.
+\newblock NeMo Framework 25.04.
+
+\bibitem[{National Development and Reform Commission and National Energy
+  Administration}(2025)]{ref30}
+{National Development and Reform Commission and National Energy
+  Administration}.
+\newblock {Basic Rules for the Electricity Ancillary Services Market}.
+\newblock Available online:
+  \url{https://www.nea.gov.cn/20250429/df8e465e859245039b24fbbe21f04c5f/1590532f26ed4320ab7f6c86757f5c42.pdf},
+   2025.
+
+\bibitem[{Independent Electricity System Operator (IESO)}(2024)]{ref31}
+{Independent Electricity System Operator (IESO)}.
+\newblock {Renewed Market Rules for the Ontario Electricity Market}.
+\newblock Available online:
+  \url{https://www.ieso.ca/-/media/Files/IESO/Document-Library/Renewed-Market-Rules-and-Manuals/market-rules/ieso-consolidated-renewed-market-rules.pdf},
+   2024.
+\newblock Chapter 0.5, Appendix 5.1, Sections 1.2.4--1.2.6, Issue 1.0, November
+  11.
+
+\bibitem[{Shanxi Regulatory Office of the National Energy
+  Administration}(2023)]{ref32}
+{Shanxi Regulatory Office of the National Energy Administration}.
+\newblock {Implementation Rules for Trading in the Shanxi Upward Reserve
+  Ancillary Services Market (Trial)}.
+\newblock Available online:
+  \url{https://sxb.nea.gov.cn/xxgk/zcjd/202401/P020240119400749251760.pdf},
+  2023.
+\newblock Articles 4 and 7.
+
+\bibitem[{PJM Interconnection}(2024)]{ref33}
+{PJM Interconnection}.
+\newblock {Manual 12: Balancing Operations}.
+\newblock Available online:
+  \url{https://www.pjm.com/-/media/DotCom/committees-groups/task-forces/rcstf/2024/20240717/20240717-item-02%E2%80%94rcstf-manual-12-revisions%E2%80%94clean.pdf},
+   2024.
+\newblock Revision 52, Section 4.
+
+\bibitem[{Lawrence Berkeley National Laboratory}(2010)]{ref34}
+{Lawrence Berkeley National Laboratory}.
+\newblock {Demand Response and Open Automated Demand Response Opportunities for
+  Data Centers}.
+\newblock Available online:
+  \url{https://eta-publications.lbl.gov/sites/default/files/demand_response_and_open_automated_demand_response_opportunities_for_data_centers_lbnl-3047e.pdf},
+   2010.
+\newblock LBNL-3047E.
+
+\bibitem[{Hunan Administration for Market Regulation}(2024)]{ref35}
+{Hunan Administration for Market Regulation}.
+\newblock {Notice on Energy Metering Reviews of Key Energy-Consuming
+  Universities and Data Centers in 2024}.
+\newblock Available online:
+  \url{https://amr.hunan.gov.cn/amr/zwx/xxgkmlx/ywx/jlx/202404/t20240428_33288306.html},
+   2024.
+\newblock Parts 2 and 3 (review based on JJF 1356.1--2023).
+
+\bibitem[{State Administration for Market Regulation and Standardization
+  Administration of China}(2024)]{ref36}
+{State Administration for Market Regulation and Standardization Administration
+  of China}.
+\newblock {Guidelines for Monitoring and Evaluating Electricity Demand
+  Response}.
+\newblock Available online:
+  \url{https://std.samr.gov.cn/gb/search/gbDetailed?id=E4c4xKKjp8g%3D&mode=p},
+  2024.
+\newblock GB/T 32127--2024. National Public Service Platform for Standards
+  Information.
+
+\bibitem[Aumann and Shapley(1974)]{ref37}
+Aumann, R.J.; Shapley, L.S.
+\newblock {\em {Values of Non-Atomic Games}}; Princeton University Press:
+  Princeton, NJ, USA,  1974.
+
+\bibitem[Ju and Zhang(2006)]{ref38}
+Ju, G.; Zhang, L.
+\newblock {A Study of Reserve Aumann-Shapley Pricing Mechanism in a Competitive
+  Electricity Market}.
+\newblock In Proceedings of the 2006 International Conference on Power System
+  Technology,  2006.
+\newblock {\url{https://doi.org/10.1109/ICPST.2006.321498}}.
+
+\bibitem[Liu et~al.(2022)Liu, Zhang, Xia, Yang, and Chen]{ref39}
+Liu, S.; Zhang, M.; Xia, Q.; Yang, Z.; Chen, Q.
+\newblock {Design of Spot Market Mechanism Based on Demand Bidding of Reserve
+  Ancillary Service}.
+\newblock {\em Autom. Electr. Power Syst.} {\bf 2022}, {\em 46},~72--82.
+
+\bibitem[Cai et~al.(2023)Cai, Ding, Cui, Dai, Li, and Li]{ref40}
+Cai, Z.; Ding, Q.; Cui, H.; Dai, S.; Li, Q.; Li, Y.
+\newblock {Configuration Scheme of Provincial Reserve Capacity in Regional
+  Power Grid (Part II): Optimization Model}.
+\newblock {\em Proc. CSEE} {\bf 2023}, {\em 43},~1037--1047.
+\newblock {\url{https://doi.org/10.13334/j.0258-8013.pcsee.212547}}.
+
+\end{thebibliography}
