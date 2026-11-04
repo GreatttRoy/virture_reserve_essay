@@ -6,8 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 import matplotlib.patheffects as pe
 
-from src.paper_figure_style import STYLE, cm, compact_y_ticks, top_legend
-
+from src.paper_figure_style import STYLE, cm
 SOURCE=[.25,.30,.35,.40,.45,.50,.75,1.,1.25,1.5,1.75,2.]
 TARGET=[.25,.50,.75,.80,.85,.90,.95,1.,1.05,1.10,1.15,1.20,1.25,1.5,1.75,2.]
 
@@ -54,15 +53,14 @@ def plot_target_effect(root):
         ax.plot(e.target_scale,e.available_capacity_mw,'-o',label='Offerable',color='#173A63',lw=1.35,ms=2.8)
         ax.plot(e.target_scale,e.awarded_mw,'--x',label='Awarded',color='#E69F00',lw=1.35,ms=3.4)
         ax.set_ylim(0,70);ax.set_ylabel('Capacity (MW)')
+        ax.legend(loc='lower right',frameon=True,edgecolor='#777777',framealpha=1,borderpad=.3)
         axes[1].plot(e.target_scale,e.dco_profit_yuan,'-o',color='#285943',lw=1.35,ms=2.8)
         axes[1].set_ylabel('Net profit (CNY)')
         axes[2].plot(e.target_scale,e.full_activation_additional_rejected/1000,'-o',color='#D62728',lw=1.35,ms=2.8)
         axes[2].set_ylabel('Rejected tasks (×10³)')
-        for ax,title in zip(axes,['(a) Capacity','(b) Net profit','(c) Task rejection']):
-            ax.set_title(title,loc='left',pad=4)
-            compact_y_ticks(ax);ax.set_xticks([.25,1.,2.], ["0.25", "1", "2"]);ax.tick_params(length=3,width=.7)
+        for ax,title in zip(axes,['(a) Capacity','(b) Net profit','(c) Additional rejection']):
+            ax.set_title(title,loc='left',pad=4);ax.set_xlabel('Target arrival multiplier')
+            ax.set_xticks([.25,1.,1.5,2.]);ax.tick_params(length=3,width=.7)
             ax.grid(color='#c6c6c6',alpha=.4,lw=.5);ax.set_axisbelow(True)
-        fig.supxlabel('Target arrival multiplier', fontsize=10)
-        top_legend(axes[0], data_top=52)
         fig.savefig(out,dpi=300);plt.close(fig)
     return out

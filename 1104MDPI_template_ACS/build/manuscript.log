@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 12:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.11)  4 NOV 2026 12:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1492,19 +1492,19 @@ File: figures/figure_04.pdf Graphic file (type pdf)
 <use figures/figure_04.pdf>
 Package pdftex.def Info: figures/figure_04.pdf  used on input line 339.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-<figures/figure_05.pdf, id=684, 398.3386pt x 369.88583pt>
+<figures/figure_05.pdf, id=684, 512.1496pt x 369.88583pt>
 File: figures/figure_05.pdf Graphic file (type pdf)
 <use figures/figure_05.pdf>
 Package pdftex.def Info: figures/figure_05.pdf  used on input line 347.
-(pdftex.def)             Requested size: 398.33762pt x 369.88492pt.
+(pdftex.def)             Requested size: 512.14835pt x 369.88492pt.
 
 
 [24 <./figures/figure_04.pdf>]
-<figures/figure_06.pdf, id=697, 398.3386pt x 654.41339pt>
+<figures/figure_06.pdf, id=697, 512.1496pt x 654.41339pt>
 File: figures/figure_06.pdf Graphic file (type pdf)
 <use figures/figure_06.pdf>
 Package pdftex.def Info: figures/figure_06.pdf  used on input line 355.
-(pdftex.def)             Requested size: 398.33762pt x 654.41179pt.
+(pdftex.def)             Requested size: 512.14835pt x 654.41179pt.
 
 
 [25 <./figures/figure_05.pdf>]
@@ -1524,103 +1524,103 @@ Package pdftex.def Info: figures/figure_08.pdf  used on input line 390.
 
 
 [27 <./figures/figure_07.pdf>]
-<figures/figure_09.pdf, id=761, 398.3386pt x 142.26378pt>
+<figures/figure_09.pdf, id=762, 398.3386pt x 142.26378pt>
 File: figures/figure_09.pdf Graphic file (type pdf)
 <use figures/figure_09.pdf>
-Package pdftex.def Info: figures/figure_09.pdf  used on input line 398.
+Package pdftex.def Info: figures/figure_09.pdf  used on input line 418.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-<figures/figure_10.pdf, id=762, 398.3386pt x 142.26378pt>
+<figures/figure_10.pdf, id=763, 398.3386pt x 142.26378pt>
 File: figures/figure_10.pdf Graphic file (type pdf)
 <use figures/figure_10.pdf>
-Package pdftex.def Info: figures/figure_10.pdf  used on input line 406.
+Package pdftex.def Info: figures/figure_10.pdf  used on input line 426.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
 
 
-[28 <./figures/figure_08.pdf> <./figures/figure_09.pdf> <./figures/figure_10.pd
-f>]
-<figures/figure_11.pdf, id=799, 398.3386pt x 142.26378pt>
+[28 <./figures/figure_08.pdf> <./figures/figure_09.pdf>]
+<figures/figure_11.pdf, id=793, 398.3386pt x 142.26378pt>
 File: figures/figure_11.pdf Graphic file (type pdf)
 <use figures/figure_11.pdf>
-Package pdftex.def Info: figures/figure_11.pdf  used on input line 422.
+Package pdftex.def Info: figures/figure_11.pdf  used on input line 442.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-<figures/figure_12.pdf, id=800, 341.43306pt x 199.1693pt>
+<figures/figure_12.pdf, id=794, 341.43306pt x 199.1693pt>
 File: figures/figure_12.pdf Graphic file (type pdf)
 <use figures/figure_12.pdf>
-Package pdftex.def Info: figures/figure_12.pdf  used on input line 446.
+Package pdftex.def Info: figures/figure_12.pdf  used on input line 466.
 (pdftex.def)             Requested size: 341.4322pt x 199.1688pt.
-<figures/figure_13.pdf, id=801, 341.43306pt x 227.62204pt>
+
+
+[29 <./figures/figure_10.pdf> <./figures/figure_11.pdf>]
+<figures/figure_13.pdf, id=816, 341.43306pt x 227.62204pt>
 File: figures/figure_13.pdf Graphic file (type pdf)
 <use figures/figure_13.pdf>
-Package pdftex.def Info: figures/figure_13.pdf  used on input line 454.
+Package pdftex.def Info: figures/figure_13.pdf  used on input line 474.
 (pdftex.def)             Requested size: 341.4322pt x 227.62148pt.
-
-
-[29 <./figures/figure_11.pdf> <./figures/figure_12.pdf>]
-<figures/figure_14.pdf, id=829, 398.3386pt x 284.52756pt>
+<figures/figure_14.pdf, id=818, 398.3386pt x 284.52756pt>
 File: figures/figure_14.pdf Graphic file (type pdf)
 <use figures/figure_14.pdf>
-Package pdftex.def Info: figures/figure_14.pdf  used on input line 469.
+Package pdftex.def Info: figures/figure_14.pdf  used on input line 489.
 (pdftex.def)             Requested size: 398.33762pt x 284.52686pt.
 
 
-[30 <./figures/figure_13.pdf> <./figures/figure_14.pdf>]
-<figures/figure_15.pdf, id=861, 398.3386pt x 284.52756pt>
+[30 <./figures/figure_12.pdf> <./figures/figure_13.pdf>]
+<figures/figure_15.pdf, id=850, 398.3386pt x 284.52756pt>
 File: figures/figure_15.pdf Graphic file (type pdf)
 <use figures/figure_15.pdf>
-Package pdftex.def Info: figures/figure_15.pdf  used on input line 487.
+Package pdftex.def Info: figures/figure_15.pdf  used on input line 507.
 (pdftex.def)             Requested size: 398.33762pt x 284.52686pt.
-<figures/figure_16.pdf, id=862, 398.3386pt x 142.26378pt>
+
+
+[31 <./figures/figure_14.pdf>]
+<figures/figure_16.pdf, id=869, 398.3386pt x 142.26378pt>
 File: figures/figure_16.pdf Graphic file (type pdf)
 <use figures/figure_16.pdf>
-Package pdftex.def Info: figures/figure_16.pdf  used on input line 495.
+Package pdftex.def Info: figures/figure_16.pdf  used on input line 515.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
 
 
-[31 <./figures/figure_15.pdf> <./figures/figure_16.pdf>]
-<figures/figure_17.pdf, id=905, 398.3386pt x 142.26378pt>
+[32 <./figures/figure_15.pdf> <./figures/figure_16.pdf>]
+<figures/figure_17.pdf, id=911, 398.3386pt x 142.26378pt>
 File: figures/figure_17.pdf Graphic file (type pdf)
 <use figures/figure_17.pdf>
-Package pdftex.def Info: figures/figure_17.pdf  used on input line 520.
+Package pdftex.def Info: figures/figure_17.pdf  used on input line 540.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-<figures/figure_18.pdf, id=906, 398.3386pt x 142.26378pt>
+<figures/figure_18.pdf, id=912, 398.3386pt x 142.26378pt>
 File: figures/figure_18.pdf Graphic file (type pdf)
 <use figures/figure_18.pdf>
-Package pdftex.def Info: figures/figure_18.pdf  used on input line 528.
+Package pdftex.def Info: figures/figure_18.pdf  used on input line 548.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-
-
-[32 <./figures/figure_17.pdf> <./figures/figure_18.pdf>]
-<figures/figure_19.pdf, id=931, 394.35521pt x 252.945pt>
+<figures/figure_19.pdf, id=914, 394.35521pt x 252.945pt>
 File: figures/figure_19.pdf Graphic file (type pdf)
 <use figures/figure_19.pdf>
-Package pdftex.def Info: figures/figure_19.pdf  used on input line 546.
+Package pdftex.def Info: figures/figure_19.pdf  used on input line 566.
 (pdftex.def)             Requested size: 394.35423pt x 252.94438pt.
-<figures/figure_20.pdf, id=933, 384.1122pt x 227.62204pt>
+
+
+[33 <./figures/figure_17.pdf> <./figures/figure_18.pdf>]
+<figures/figure_20.pdf, id=939, 384.1122pt x 227.62204pt>
 File: figures/figure_20.pdf Graphic file (type pdf)
 <use figures/figure_20.pdf>
-Package pdftex.def Info: figures/figure_20.pdf  used on input line 567.
+Package pdftex.def Info: figures/figure_20.pdf  used on input line 587.
 (pdftex.def)             Requested size: 384.11125pt x 227.62148pt.
 
 
-[33 <./figures/figure_19.pdf>]
-<figures/figure_21.pdf, id=949, 398.3386pt x 142.26378pt>
+[34 <./figures/figure_19.pdf>]
+<figures/figure_21.pdf, id=955, 398.3386pt x 142.26378pt>
 File: figures/figure_21.pdf Graphic file (type pdf)
 <use figures/figure_21.pdf>
-Package pdftex.def Info: figures/figure_21.pdf  used on input line 575.
+Package pdftex.def Info: figures/figure_21.pdf  used on input line 595.
 (pdftex.def)             Requested size: 398.33762pt x 142.26343pt.
-<figures/figure_22.pdf, id=951, 398.3386pt x 426.79132pt>
+<figures/figure_22.pdf, id=957, 398.3386pt x 426.79132pt>
 File: figures/figure_22.pdf Graphic file (type pdf)
 <use figures/figure_22.pdf>
-Package pdftex.def Info: figures/figure_22.pdf  used on input line 590.
+Package pdftex.def Info: figures/figure_22.pdf  used on input line 610.
 (pdftex.def)             Requested size: 398.33762pt x 426.79028pt.
 
 
-[34 <./figures/figure_20.pdf> <./figures/figure_21.pdf>])
+[35 <./figures/figure_20.pdf> <./figures/figure_21.pdf>])
 (./sections/06_conclusions.tex
 
-[35 <./figures/figure_22.pdf>]) (./appendices/nomenclature.tex
-
-[36]
+[36 <./figures/figure_22.pdf>]) (./appendices/nomenclature.tex
 
 [37]
 
@@ -1632,21 +1632,23 @@ Package pdftex.def Info: figures/figure_22.pdf  used on input line 590.
 
 [41]
 
-[42] (./appendices/parameter_values.tex
+[42]
 
-[43]
+[43] (./appendices/parameter_values.tex
 
 [44]
 
 [45]
 
-[46])) (build/manuscript.bbl
+[46]
 
-[47]
+[47])) (build/manuscript.bbl
 
-[48])
+[48]
 
-[49] 
+[49])
+
+[50] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (build/manuscript.aux)
  ***********
@@ -1657,10 +1659,10 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: E600A103FFDD2CC105059F3CE9DCDAB1;15780.
  ) 
 Here is how much of TeX's memory you used:
- 35173 strings out of 473190
- 650885 string characters out of 5715800
- 1129397 words of memory out of 5000000
- 57059 multiletter control sequences out of 15000+600000
+ 35179 strings out of 473190
+ 651019 string characters out of 5715800
+ 1130397 words of memory out of 5000000
+ 57063 multiletter control sequences out of 15000+600000
  628065 words of font info for 395 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  123i,16n,121p,1661b,810s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1674,10 +1676,10 @@ texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/te
 xlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2
 025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2025/tex
 mf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on build/manuscript.pdf (49 pages, 1482350 bytes).
+Output written on build/manuscript.pdf (50 pages, 1509618 bytes).
 PDF statistics:
- 1395 PDF objects out of 1440 (max. 8388607)
- 1069 compressed objects within 11 object streams
- 312 named destinations out of 1000 (max. 500000)
+ 1402 PDF objects out of 1440 (max. 8388607)
+ 1075 compressed objects within 11 object streams
+ 314 named destinations out of 1000 (max. 500000)
  97896 words of extra memory for PDF output out of 106986 (max. 10000000)
 
