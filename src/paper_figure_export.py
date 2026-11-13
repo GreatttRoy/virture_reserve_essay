@@ -1,6 +1,7 @@
 """Mirror notebook figure saves to the LaTeX folder without cleaning its contents."""
 from pathlib import Path
 from matplotlib.figure import Figure
+from src.paper_figure_style import normalize_figure_text
 
 
 def install_hd_export(root, figures):
@@ -10,11 +11,13 @@ def install_hd_export(root, figures):
     out.mkdir(parents=True, exist_ok=True)
     mapping = {(root / item['current']).resolve(): f'figure_{number:02d}'
                for number, item in figures.items() if isinstance(number, int) and number >= 2}
+    mapping[(root / 'outputs/paper_figures/edited/figure_02_combined.png').resolve()] = 'figure_02_combined'
     mapping[(root / 'outputs/paper_figures/edited/arrival_detail/capacity_detail.png').resolve()] = 'supplement_01'
     mapping[(root / 'outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png').resolve()] = 'supplement_02'
     original = getattr(Figure.savefig, '_paper_hd_original', Figure.savefig)
 
     def save_and_export(figure, filename, *args, **kwargs):
+        normalize_figure_text(figure)
         result = original(figure, filename, *args, **kwargs)
         if not isinstance(filename, (str, Path)):
             return result

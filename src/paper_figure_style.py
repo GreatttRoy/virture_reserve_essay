@@ -80,3 +80,19 @@ def finish_figure(fig, *, shared_legend=False):
             fig.canvas.draw()
             margin = (legend.get_window_extent().height + fig.dpi * 8 / 72) / fig.bbox.height
             fig.get_layout_engine().set(rect=(0, 0, 1, 1 - margin))
+
+
+def normalize_figure_text(fig):
+    """Use 8 pt for axes and panel titles, and 6 pt for labels inside plots."""
+    from matplotlib.text import Text
+
+    for text in fig.findobj(Text):
+        text.set_fontsize(6)
+    for ax in fig.axes:
+        for title in (ax.title, ax._left_title, ax._right_title):
+            title.set_fontsize(8)
+        ax.xaxis.label.set_fontsize(8)
+        ax.yaxis.label.set_fontsize(8)
+        ax.tick_params(axis="both", which="both", labelsize=8)
+        ax.xaxis.get_offset_text().set_fontsize(8)
+        ax.yaxis.get_offset_text().set_fontsize(8)

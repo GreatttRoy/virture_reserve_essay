@@ -11,8 +11,19 @@
     "png": "figure_02.png"
   },
   {
+    "stem": "figure_02_combined",
+    "notebook_cell": 6,
+    "title": "图片 2 · Combined arrivals and samples",
+    "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_02_combined.png",
+    "width_px": 3921,
+    "height_px": 1653,
+    "dpi": 600,
+    "pdf": "figure_02_combined.pdf",
+    "png": "figure_02_combined.png"
+  },
+  {
     "stem": "figure_03",
-    "notebook_cell": 7,
+    "notebook_cell": 8,
     "title": "图片 3 · Arrival scenarios and forecasts",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_02.png",
     "width_px": 1889,
@@ -23,7 +34,7 @@
   },
   {
     "stem": "figure_04",
-    "notebook_cell": 9,
+    "notebook_cell": 10,
     "title": "图片 4 · Regional and system dispatch costs",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03_cost.png",
     "width_px": 3307,
@@ -34,7 +45,7 @@
   },
   {
     "stem": "figure_05",
-    "notebook_cell": 11,
+    "notebook_cell": 12,
     "title": "图片 5 · Energy offers, awards and demand",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03.png",
     "width_px": 4251,
@@ -45,7 +56,7 @@
   },
   {
     "stem": "figure_06",
-    "notebook_cell": 13,
+    "notebook_cell": 14,
     "title": "图片 6 · Reserve offers, demand and allocation",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_04.png",
     "width_px": 4251,
@@ -56,7 +67,7 @@
   },
   {
     "stem": "figure_07",
-    "notebook_cell": 15,
+    "notebook_cell": 16,
     "title": "图片 7 · Benders convergence",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_benders.png",
     "width_px": 3307,
@@ -67,7 +78,7 @@
   },
   {
     "stem": "figure_08",
-    "notebook_cell": 17,
+    "notebook_cell": 18,
     "title": "图片 8 · 九场景联络线潮流与断面功率分解",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_four_decomposition.png",
     "width_px": 3307,
@@ -78,7 +89,7 @@
   },
   {
     "stem": "figure_09",
-    "notebook_cell": 19,
+    "notebook_cell": 20,
     "title": "图片 9 · Tie-line flows and interregional transfers",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_05.png",
     "width_px": 3307,
@@ -89,7 +100,7 @@
   },
   {
     "stem": "figure_10",
-    "notebook_cell": 21,
+    "notebook_cell": 22,
     "title": "图片 10 · Energy prices at tie-line buses",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_07.png",
     "width_px": 3307,
@@ -100,7 +111,7 @@
   },
   {
     "stem": "figure_11",
-    "notebook_cell": 23,
+    "notebook_cell": 24,
     "title": "图片 11 · Data center income, costs and profit",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_09_profit.png",
     "width_px": 3307,
@@ -111,7 +122,7 @@
   },
   {
     "stem": "figure_12",
-    "notebook_cell": 25,
+    "notebook_cell": 26,
     "title": "图片 12",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_13_bandwidth.png",
     "width_px": 2834,
@@ -122,7 +133,7 @@
   },
   {
     "stem": "figure_13",
-    "notebook_cell": 27,
+    "notebook_cell": 28,
     "title": "图片 13",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_bandwidth.png",
     "width_px": 2834,
@@ -133,7 +144,7 @@
   },
   {
     "stem": "figure_14",
-    "notebook_cell": 29,
+    "notebook_cell": 30,
     "title": "图片 14",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_bandwidth.png",
     "width_px": 3307,
@@ -144,7 +155,7 @@
   },
   {
     "stem": "supplement_01",
-    "notebook_cell": 31,
+    "notebook_cell": 32,
     "title": "补充图 · 允许排队的可申报容量",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_detail/capacity_detail.png",
     "width_px": 4360,
@@ -155,7 +166,7 @@
   },
   {
     "stem": "supplement_02",
-    "notebook_cell": 33,
+    "notebook_cell": 34,
     "title": "补充图 · 配套机组备用容量敏感性",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png",
     "width_px": 4360,
@@ -166,7 +177,7 @@
   },
   {
     "stem": "figure_15",
-    "notebook_cell": 35,
+    "notebook_cell": 36,
     "title": "图片 15 · Arrival sensitivity: capacity and data center profit",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_arrival_capacity_profit.png",
     "width_px": 3307,
@@ -177,7 +188,7 @@
   },
   {
     "stem": "figure_16",
-    "notebook_cell": 37,
+    "notebook_cell": 38,
     "title": "图片 16 · Target arrival sensitivity: capacity, net profit and rejected local tasks",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_arrival_target_effect.png",
     "width_px": 3307,
@@ -188,7 +199,7 @@
   },
   {
     "stem": "figure_17",
-    "notebook_cell": 39,
+    "notebook_cell": 40,
     "title": "图片 17 · 方案2系统调度成本",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_17_reserve_system_cost.png",
     "width_px": 3307,
@@ -199,7 +210,7 @@
   },
   {
     "stem": "figure_18",
-    "notebook_cell": 41,
+    "notebook_cell": 42,
     "title": "图片 18 · 区域 2 正备用价格与数据中心净利润",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_18_region2_price_profit.png",
     "width_px": 3307,
@@ -210,7 +221,7 @@
   },
   {
     "stem": "figure_19",
-    "notebook_cell": 43,
+    "notebook_cell": 44,
     "title": "图片 19 · 机组退出对系统调度成本及数据中心净收益的影响",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_19_generator_withdrawal.png",
     "width_px": 3274,
@@ -221,18 +232,18 @@
   },
   {
     "stem": "figure_20",
-    "notebook_cell": 45,
+    "notebook_cell": 46,
     "title": "图片 20 · 数据中心净利润热力图",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_20_dco_profit_heatmap.png",
-    "width_px": 3188,
-    "height_px": 1889,
+    "width_px": 3425,
+    "height_px": 2031,
     "dpi": 600,
     "pdf": "figure_20.pdf",
     "png": "figure_20.png"
   },
   {
     "stem": "figure_21",
-    "notebook_cell": 47,
+    "notebook_cell": 48,
     "title": "图片 21 · 典型情景下的数据中心净利润对比",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_21_dco_profit_scenarios.png",
     "width_px": 3307,
@@ -243,7 +254,7 @@
   },
   {
     "stem": "figure_22",
-    "notebook_cell": 49,
+    "notebook_cell": 50,
     "title": "图片 22 · 典型报价情景下的正备用出清结果",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_22_reserve_clearing_scenarios.png",
     "width_px": 3307,
@@ -254,7 +265,7 @@
   },
   {
     "stem": "figure_23",
-    "notebook_cell": 51,
+    "notebook_cell": 52,
     "title": "图片 23 · Power coefficient sensitivity",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_23.png",
     "width_px": 4251,
@@ -265,7 +276,7 @@
   },
   {
     "stem": "figure_24",
-    "notebook_cell": 53,
+    "notebook_cell": 54,
     "title": "图片 24 · Migration energy price sensitivity",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_24.png",
     "width_px": 3307,
@@ -276,7 +287,7 @@
   },
   {
     "stem": "figure_25",
-    "notebook_cell": 55,
+    "notebook_cell": 56,
     "title": "图片 25 · Risk cost coefficient sensitivity",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_25.png",
     "width_px": 3307,
@@ -287,7 +298,7 @@
   },
   {
     "stem": "figure_26",
-    "notebook_cell": 57,
+    "notebook_cell": 58,
     "title": "图片 26 · Opportunity cost coefficient sensitivity",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_26.png",
     "width_px": 3307,
@@ -298,7 +309,7 @@
   },
   {
     "stem": "figure_27",
-    "notebook_cell": 59,
+    "notebook_cell": 60,
     "title": "图片 27 · Supporting generator reserve offer sensitivity",
     "original_save_path": "/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_27.png",
     "width_px": 3307,

@@ -7,6 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
+from src.paper_figure_style import normalize_figure_text
 from PIL import Image
 
 OUT=ROOT/'outputs/paper_figures/latex_hd'
@@ -19,6 +20,7 @@ records=[]
 current={}
 def save_hd(fig,filename,*args,**kwargs):
     stem=current['stem']
+    normalize_figure_text(fig)
     assert not any(r['stem']==stem for r in records),f'Duplicate figure: {stem}'
     options={k:v for k,v in kwargs.items() if k not in ('dpi','format','metadata')}
     for extension in ('pdf','png'):
@@ -38,13 +40,16 @@ for i,cell in enumerate(notebook['cells']):
         heading=source.splitlines()[0].lstrip('# ').strip() if source.strip() else heading
         continue
     if not source.strip():continue
-    if cell.get('id') == 'combined-arrivals':
-        continue
     if i==1:
         import os
         os.chdir(ROOT)
         exec(compile(source,f'论文图片.ipynb:cell_{i}','exec'),namespace)
         namespace['display']=lambda *args,**kwargs:None
+        continue
+    if cell.get('id') == 'combined-arrivals':
+        current.update(stem='figure_02_combined', cell=i, title='图片 2 · Combined arrivals and samples')
+        exec(compile(source, f'论文图片.ipynb:cell_{i}', 'exec'), namespace)
+        plt.close('all')
         continue
     match=re.match(r'图片\s*(\d+)',heading)
     if match:stem=f'figure_{int(match[1]):02d}'

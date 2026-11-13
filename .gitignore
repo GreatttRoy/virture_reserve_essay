@@ -1,4 +1,5 @@
 # Large generated simulation details (kept locally)
+/outputs/**/*.csv.gz
 /outputs/results/ch3/plans/*.npz
 /outputs/results/ch3/ch3_runtime_trajectories.csv
 /outputs/ch3_1029/age_layers.csv

@@ -156,9 +156,9 @@ $a_{\omega,t}$ & Task arrivals at data center $\omega$ in period $t$. & task & E
 $\tau_{prop,uv}$ & Propagation delay between data centers $u$ and $v$. & Time & Eq.~(6)\\
 $\overline p_{v,t}$ & Processing limit on the task-importing side used in the delivery eligibility condition. & task/h & Sec.~3.1.3\\
 $D$ & Delay setting reported in the case-study parameter tables. & h (source tables) & Table~8\\
-$\alpha$,\newline $\beta$ & Coefficients of task processing power in the case study. & MW/(equivalent tasks/h); MW & Table~9\\
-$\varepsilon_{send,u}$,\newline $\varepsilon_{recv,v}$ & Migration energy consumption per equivalent task at sending and receiving data centers. & MWh/equivalent task & Table~9\\
-$s$ & Data volume per equivalent task in the case study. & GB/equivalent task & Table~9\\
+$\alpha$,\newline $\beta$ & Coefficients of task processing power in the case study. & MW/(tasks/h); MW & Table~9\\
+$\varepsilon_{send,u}$,\newline $\varepsilon_{recv,v}$ & Migration energy consumption per task at sending and receiving data centers. & MWh/task & Table~9\\
+$s$ & Data volume per task in the case study. & GB/task & Table~9\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -274,7 +274,7 @@ $W$ & Subproblem constraint matrix. & Mixed & Eq.~(80)\\
 $b$ & Subproblem right-hand-side vector. & Mixed & Eq.~(80)\\
 $T$ & Matrix coupling master problem decisions to subproblem constraints. & Mixed & Eq.~(80)\\
 $k_\sigma$ & Scaling coefficient for task arrival forecast-error standard deviation. & 1 & Table~10\\
-$\kappa_m^{(0)}$ & Base risk cost coefficient in the case study. & CNY/(equivalent task overdue hour) & Table~11\\
+$\kappa_m^{(0)}$ & Base risk cost coefficient in the case study. & CNY/(task overdue hour) & Table~11\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -491,4 +491,3 @@ $\lambda_R$ & Extreme ray of the dual subproblem when the subproblem is infeasib
 \end{adjustwidth}
 \end{table}
 
-\input{appendices/parameter_values}

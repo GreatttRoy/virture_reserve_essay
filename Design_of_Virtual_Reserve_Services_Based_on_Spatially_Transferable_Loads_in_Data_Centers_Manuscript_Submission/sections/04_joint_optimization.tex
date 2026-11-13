@@ -1,0 +1,394 @@
+% Chapter 4: sentence-aligned translation; source model ambiguities retained.
+
+% P0151-S01
+\section{Joint Optimization Model for Energy and Reserve}
+\label{sec:joint-optimization}
+
+% P0152-S01
+\subsection{Basic Joint Optimization Model for Energy and Reserve}
+
+% P0153-S01
+Let $\mathrm{A}$ be the set of regions and $\mathcal{G}$ the set of all nodes $g$; to simplify the equations, node $g$ has a generator $g$, $\mathcal{G}^{V}$ is the set of units participating in virtual reserve, $\mathcal{G}^{C}$ is the set of generating units on the task-importing side, $\mathcal{G}^{T}$ is the set of conventional thermal generating units, and $\mathcal{G}^{a}$ is the set of generating units in region a.
+
+% P0154-S01
+This paper defines market efficiency as short-term resource allocation efficiency in the joint energy and reserve market, namely, reducing the overall resource cost of providing the same services by coordinating generation resources and data center load flexibility while meeting the specified energy demand, reserve requirements, network security requirements, and computational task service requirements~\cite{nobel1996efficiency,ferc_electricity_markets}.
+% P0154-S02
+Because market clearing is based on offers submitted by market participants, this paper uses the joint clearing cost calculated from submitted offers to evaluate clearing cost performance and analyzes resource allocation outcomes in conjunction with changes in reserve allocation and network congestion.
+% P0154-S03
+When submitted offers reasonably reflect marginal resource costs and opportunity costs, a reduction in this indicator can serve as evidence of improved resource allocation efficiency.
+% P0154-S04
+Participant profits are used to evaluate the economic viability of participation and are not directly used as indicators of market efficiency.
+% P0154-S05
+The objective of the joint optimization of energy and reserve is to minimize energy and reserve costs~\cite{ref39}:
+
+% P0155 / M0224
+\begin{equation}
+\label{eq:46}
+\min\sum_{g \in \mathcal{G}}^{}\left\lbrack F(P_{g}) + R(r_{g}^{+}) + R(r_{g}^{-}) \right\rbrack
+\end{equation}
+
+% P0156-S01
+Here, $F(P_{g})$ is the energy quantity and price offer curve, $R(r_{g}^{+})$ is the upward reserve capacity and price offer curve of all units, including virtual reserve units, and $R(r_{g}^{-})$ is the downward reserve capacity and price offer curve, which excludes virtual reserve.
+
+% P0157-S01
+The constraints are as follows:
+
+% P0158 / M0228
+\begin{equation}
+\label{eq:47}
+\sum_{g \in \mathcal{G}}^{}P_{g} + \sum_{g \in \mathcal{G}}^{}w_{g}^{w} = \sum_{g \in \mathcal{G}}^{}{\widetilde{d}}_{g}:\lambda
+\end{equation}
+
+% P0159 / M0229
+\begin{equation}
+\label{eq:48}
+P_{g} + r_{g}^{+} \leq P_{g}^{\max},\forall g
+\end{equation}
+
+% P0160 / M0230
+\begin{equation}
+\label{eq:49}
+P_{g} - r_{g}^{-} \geq P_{g}^{\min},\forall g
+\end{equation}
+
+% P0161 / M0231
+\begin{equation}
+\label{eq:50}
+0 \leq r_{g}^{+} \leq min(R_{g}^{+},P_{g}^{up}),\forall g
+\end{equation}
+
+% P0162 / M0232
+\begin{equation}
+\label{eq:51}
+0 \leq r_{g}^{-} \leq min(R_{g}^{-},P_{g}^{down}),\forall g
+\end{equation}
+
+% P0163 / M0233
+\begin{equation}
+\label{eq:52}
+r_{g}^{-} = 0,\forall g \in \mathcal{G}^{V}
+\end{equation}
+
+% P0164 / M0234
+\begin{equation}
+\label{eq:53}
+P_{g} - P_{g,0} \leq P_{g}^{up},\ \ \ \ \forall g
+\end{equation}
+
+% P0165 / M0235
+\begin{equation}
+\label{eq:54}
+P_{g,0} - P_{g} \leq P_{g}^{down},\quad\ \ \ \ \ \forall g
+\end{equation}
+
+% P0166 / M0236
+\begin{equation}
+\label{eq:55}
+P_{f}^{\min} \leq \sum_{g \in \mathcal{G}}^{}{G_{f - g}\left( P_{g} + w_{g}^{w} - {\widetilde{d}}_{g} \right)} \leq P_{f}^{\max},\quad\forall f
+\end{equation}
+
+% P0167-S01
+Equation~\eqref{eq:47} is the system load balance constraint, with $\lambda$ taken as its Lagrange multiplier; Equations~\eqref{eq:48}--\eqref{eq:49} specify generating unit output limits, Equations~\eqref{eq:50}--\eqref{eq:51} specify offered reserve capacity limits, Equation~\eqref{eq:52} indicates that virtual reserve units provide only upward reserve, and Equations~\eqref{eq:53}--\eqref{eq:54} are ramping limit constraints; Equation~\eqref{eq:55} is the network security constraint, and interconnected regional grids can trade energy and transfer reserve capacity through interregional tie lines, achieving multiregional power balance when Equations~\eqref{eq:47}--\eqref{eq:55} are satisfied; $w_{g}^{w}$ denotes the actual power of renewable energy unit $g$ at node $g$; ${\widetilde{d}}_{g}$ is the forecast bus load power at node $g$; $P_{g}^{\max}$ and $P_{g}^{\min}$ are the maximum and minimum outputs of generating unit $g$, respectively; $R_{g}^{+}$ and $R_{g}^{-}$ are the maximum offered capacities of upward and downward load reserve available from generating unit $g$ in that period, respectively; $P_{g}^{up}$ is the maximum upward ramping limit of generating unit $g$; $P_{g}^{down}$ is the maximum downward ramping limit of generating unit $g$; $P_{g,0}$ denotes the output of generating unit $g$ in the preceding period; $P_{f}^{\min}$ and $P_{f}^{\max}$ are the power flow limits of line or interface $f$, and $G_{f - g}$ is the power transfer distribution factor (PTDF) from node $g$ to line or interface $f$, where $f$ includes interregional tie lines.
+% P0167-S02
+$r_{g}^{+}$ and $r_{g}^{-}$ are the reserve capacities provided to the system by generating unit $g$.
+
+% P0168-S01
+\subsection{Regional Reserve Constraints and Reserve Pricing}
+
+% P0169 / M0265
+\begin{equation}
+\label{eq:56}
+\sum_{g \in G}^{}r_{ga}^{+} \geq R_{a}^{+}\ :\ \rho_{a}^{+},\quad\forall a
+\end{equation}
+
+% P0170 / M0266
+\begin{equation}
+\label{eq:57}
+\sum_{g \in G}^{}r_{ga}^{-} \geq R_{a}^{-}\ :\ \rho_{a}^{-},\quad\forall a
+\end{equation}
+
+% P0171 / M0267
+\begin{equation}
+\label{eq:58}
+\sum_{a \in A}^{}{r_{ga}^{+} = r_{g}^{+}},\ \sum_{a \in A}^{}{r_{ga}^{-} = r_{g}^{-}},\quad\forall g
+\end{equation}
+
+% P0172-S01
+Equations~\eqref{eq:56} and \eqref{eq:57} indicate that regional upward and downward reserve can be provided by resources throughout the grid~\cite{ref40}.
+% P0172-S02
+Writing Equations~\eqref{eq:56} and \eqref{eq:57} as $\sum_{g \in G}^{}r_{ga}^{+} - R_{a}^{+} \geq 0$ and $\sum_{g \in G}^{}r_{ga}^{-} - R_{a}^{-} \geq 0$, let their respective nonnegative Lagrange multipliers be $\rho_{a}^{+},\ \rho_{a}^{-}$:
+
+% P0173-S01
+This paper models load reserve adjustment for renewable energy fluctuations as an affine control policy, which maintains power balance through the load reserve participation adjustment coefficients $\chi_{g}$ of generating units; conventional units implement this through automatic generation control (AGC), while virtual reserve provides upward reserve by reducing data center load power:
+
+% P0174 / M0271
+\begin{equation}
+\label{eq:59}
+P_{g}^{w} = P_{g} - \sum_{a \in A}^{}{\chi_{g}W_{a}},\forall a
+\end{equation}
+
+% P0175 / M0272
+\begin{equation}
+\label{eq:60}
+\sum_{g \in \mathcal{G}}^{}\chi_{g} = 1,\forall g
+\end{equation}
+
+% P0176 / M0273
+\begin{equation}
+\label{eq:61}
+0 \leq \chi_{g} \leq 1,\quad\forall g
+\end{equation}
+
+% P0177 / M0274
+\begin{equation}
+\label{eq:62}
+- r_{g}^{+} \leq \chi_{g}W_{a} \leq r_{g}^{-},\quad\forall g,\ \ \ \forall a
+\end{equation}
+
+% P0178 / M0275
+\begin{equation}
+\label{eq:63}
+P_{f}^{\min} \leq \sum_{g \in \mathcal{G}}^{}{G_{f - g}\left( P_{g}^{w} + w_{g}^{w} - {\widetilde{d}}_{g} \right)} \leq P_{f}^{\max},\quad\forall f,
+\end{equation}
+
+% P0179 / M0276
+\begin{equation}
+\label{eq:64}
+- r_{g}^{+} \leq \chi_{g}W_{a} \leq 0,\quad\forall g \in \mathcal{G}^{V}
+\end{equation}
+
+% P0180-S01
+Here, $P_{g}^{w}$ is the output of generating unit $g$ after reserve activation; $\chi_{g}$ is the load reserve adjustment coefficient of generating unit $\ g$; $W_{a}$ is the aggregate renewable energy forecast deviation in region a; $w_{g}^{w}$ is the actual output of a renewable energy unit; and Equation~\eqref{eq:63} indicates that network security constraints must be satisfied under reserve activation scenarios to ensure load reserve availability.
+% P0180-S02
+Equation~\eqref{eq:64} indicates that virtual reserve units cannot adjust downward in response to a positive renewable energy deviation.
+% P0180-S03
+It follows readily from market pricing theory that the marginal upward and downward reserve prices in region $a$ are
+
+% P0181 / M0284
+\begin{equation}
+\label{eq:65}
+\pi_{a}^{R +} = \frac{\rho_{a}^{+}}{\Delta t},\pi_{a}^{R -} = \frac{\rho_{a}^{-}}{\Delta t},\ \forall a
+\end{equation}
+
+% P0182-S01
+\subsection{Robust Reformulation of the Problem}
+
+% P0183-S01
+Actual renewable energy power consists of two components, as follows:
+
+% P0184 / M0285
+\begin{equation}
+\label{eq:66}
+w_{g}^{w} = {\widetilde{w}}_{g} + W_{g},\quad W_{g} \in \left\lbrack W_{g,min},W_{g,max} \right\rbrack,\quad\forall g
+\end{equation}
+
+% P0185-S01
+Here, $\left\lbrack {\widetilde{w}}_{g}+W_{g,min},{\widetilde{w}}_{g}+W_{g,max} \right\rbrack$ is the renewable energy output interval that satisfies the dispatch criteria, and $W_{g}$ is the forecast error of renewable energy unit $g$.
+
+% P0186 / M0289
+\begin{equation}
+\label{eq:67}
+W_{a} = \sum_{g \in \mathcal{G}}^{}W_{g},W_{a} \in \left\lbrack \sum_{g \in \mathcal{G}}^{}W_{g,min},\sum_{g \in \mathcal{G}}^{}W_{g,max} \right\rbrack\forall a,\quad\forall g
+\end{equation}
+
+% P0187-S01
+Requiring satisfaction for every $W_{a}$ in Equation~\eqref{eq:67} yields
+
+% P0188 / M0291
+\begin{equation}
+\label{eq:68}
+\chi_{g}\sum_{g \in \mathcal{G}}^{}W_{g,max} \leq r_{g}^{-},\quad\forall a
+\end{equation}
+
+% P0189 / M0292
+\begin{equation}
+\label{eq:69}
+\chi_{g}\sum_{g \in \mathcal{G}}^{}W_{g,min} \geq - r_{g}^{+},\quad\forall a
+\end{equation}
+
+% P0190-S01
+Considering the upper-bound constraint in Equation~\eqref{eq:63}, substitution of Equation~\eqref{eq:59} gives an expression in terms of $\chi_{g}$ and $W_{g}$:
+
+% P0191 / M0295
+\begin{equation}
+\label{eq:70}
+\sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( P_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) + G_{f - g}\left( - \chi_{g}W_{a} + W_{g} \right) \right\rbrack \leq P_{f}^{\max},\quad\forall a
+\end{equation}
+
+% P0192-S01
+The left term of Equation~\eqref{eq:70} is an expression involving deterministic variables, while the right term is an expression involving uncertain variables; by substituting Equation~\eqref{eq:67}, the right term can be expressed as a product term involving $W_{a}$, taking the transmission capacity upper-bound constraint as an example:
+
+% P0193 / M0297
+\begin{equation}
+\label{eq:71}
+\begin{aligned}
+&\sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( P_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack\\
+&+ \sum_{g \in \mathcal{G}}^{}\left\lbrack \left( - \sum_{h \in \mathcal{G}}^{}{G_{f - h}\chi_{h}} + G_{f - g} \right)W_{g} \right\rbrack \leq P_{f}^{\max}\forall a
+\end{aligned}
+\end{equation}
+
+% P0194-S01
+In robust optimization theory, this constraint seeks a solution that satisfies all constraints required for any given realization within the uncertainty set, that is, the constraints remain satisfied under the worst-case conditions.
+% P0194-S02
+Define the coefficient of $W_{g}$ as
+
+% P0195 / M0299
+\begin{equation}
+\label{eq:72}
+A_{f,g} = - \sum_{h \in \mathcal{G}}^{}{G_{f - h}\chi_{h}} + G_{f - g},\ \ \forall a
+\end{equation}
+
+% P0196-S01
+Analyzing the coefficients in Equation~\eqref{eq:72}, with other conditions held constant, when $A_{f,g}$ is positive, $W_g$ takes its upper positive bound $W_{g,\max}$; when $A_{f,g}$ is negative, $W_g$ takes its lower negative bound $W_{g,\min}$, thereby determining the worst-case line power flow.
+
+% P0197-S01
+Introducing auxiliary variables such that $y_{f,g +}$=$\max\left( A_{f,g},0 \right)$ and $y_{f,g -}$=$\min\left( A_{f,g},0 \right)$ gives the following equations:
+
+% P0198 / M0306
+\begin{equation}
+\label{eq:73}
+\begin{aligned}
+&\sum_{g \in \mathcal{G}}^{}\left( y_{f,g +}W_{g,max} + y_{f,g -}W_{g,min} \right)\\
+&\leq P_{f}^{\max} - \sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( P_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack:{\overline{\mu}}_{f}
+\end{aligned}
+\end{equation}
+
+% P0199 / M0307
+\begin{equation}
+\label{eq:74}
+y_{f,g +} \geq 0,y_{f,g +} \geq A_{f,g}
+\end{equation}
+
+% P0200 / M0308
+\begin{equation}
+\label{eq:75}
+y_{f,g -} \leq 0,y_{f,g -} \leq A_{f,g}
+\end{equation}
+
+% P0201-S01
+Similarly, the line power flow lower-bound constraint can be written as
+
+% P0202 / M0309
+\begin{equation}
+\label{eq:76}
+\begin{aligned}
+&\sum_{g \in \mathcal{G}}^{}\left( y_{f,g +}W_{g,min} + y_{f,g -}W_{g,max} \right)\\
+&\geq P_{f}^{\min} - \sum_{g \in \mathcal{G}}^{}\left\lbrack G_{f - g}\left( P_{g} + {\widetilde{w}}_{g} - {\widetilde{d}}_{g} \right) \right\rbrack:{\underline{\mu}}_{f}
+\end{aligned}
+\end{equation}
+
+% P0203-S01
+The marginal energy price at node $g$, derived from market pricing theory, is calculated as follows:
+
+% P0204 / M0311
+\begin{equation}
+\label{eq:77}
+\pi_{g}^{E} = \frac{\lambda - \sum_{f \in F}^{}G_{f - g}\left( {\overline{\mu}}_{f} - {\underline{\mu}}_{f} \right)}{\Delta t},\ \forall g
+\end{equation}
+
+% P0205-S01
+Here, ${\overline{\mu}}_{f},{\underline{\mu}}_{f}$ are the nonnegative Lagrange multipliers of the line power flow upper- and lower-bound constraints $(73)$ and $(76)$, respectively.
+
+% P0206-S01
+The robust optimization problem is then formulated, with the subproblem given by
+
+% P0207 / M0314
+\begin{equation}
+\label{eq:78}
+SP:\min\sum_{g \in \mathcal{G}}^{}{R(r_{g}^{+}) + R(r_{g}^{-})}
+\end{equation}
+
+% P0208-S01
+$\mathrm{s.t.}$ Equations~\eqref{eq:48}--\eqref{eq:52}, \eqref{eq:56}--\eqref{eq:58}, \eqref{eq:60}--\eqref{eq:62}, \eqref{eq:68}--\eqref{eq:69}, and \eqref{eq:73}--\eqref{eq:76}.
+
+% P0209-S01
+Writing the single-period subproblem constraints in standard linear programming form and introducing the auxiliary variable $\theta$ allows the problem to be solved using the Benders decomposition algorithm:
+
+% P0210 / M0317
+\begin{equation}
+\label{eq:79}
+\min q^{T}y
+\end{equation}
+
+% P0211 / M0318
+\begin{equation}
+\label{eq:80}
+s.t.Wy = b - Tx,\quad y \geq 0
+\end{equation}
+
+% P0212-S01
+Here, $y = \left\lbrack r^{+},r^{-},\chi,y^{+},-y^{-} \right\rbrack ,\quad x = \lbrack P\rbrack$.
+
+% Author-approved standard-form substitution.
+The nonnegative component $-y^{-}$ represents the negative auxiliary variable $y^{-}$; the corresponding coefficients in $q$ and the columns of $W$ are expressed in terms of $-y^{-}$, so their signs are reversed relative to a formulation using $y^{-}$.
+
+% P0213-S01
+Taking the dual of the subproblem gives
+
+% P0214 / M0320
+\begin{equation}
+\label{eq:81}
+\max_{\lambda}\lambda^{T}(b - Tx)
+\end{equation}
+
+% P0215 / M0321
+\begin{equation}
+\label{eq:82}
+s.t.W^{T}\lambda \leq q
+\end{equation}
+
+% P0216-S01
+When the subproblem is feasible:
+
+% P0217 / M0322
+\begin{equation}
+\label{eq:83}
+\theta \geq \lambda_{P}^{T}(b - Tx)
+\end{equation}
+
+% P0218 / M0323
+\begin{equation}
+\label{eq:84}
+\lambda_{P}^{T}b \leq \theta + \lambda_{P}^{T}Tx
+\end{equation}
+
+% P0219-S01
+When the subproblem is infeasible:
+
+% P0220 / M0324
+\begin{equation}
+\label{eq:85}
+\lambda_{R}^{T}(b - Tx) \leq 0
+\end{equation}
+
+% P0221-S01
+The master problem is
+
+% P0222 / M0325
+\begin{equation}
+\label{eq:86}
+MP:\min{\quad\sum_{g \in \mathcal{G}}^{}\left\lbrack F(P_{g}) \right\rbrack} + \theta
+\end{equation}
+
+% P0223-S01
+$\mathrm{s.t.}$ Equations~\eqref{eq:47} and \eqref{eq:53}--\eqref{eq:54}.
+
+% P0224 / M0327
+\begin{equation}
+\label{eq:87}
+\lambda_{P}^{T}b \leq \theta + \lambda_{P}^{T}Tx
+\end{equation}
+
+% P0225 / M0328
+\begin{equation}
+\label{eq:88}
+\lambda_{R}^{T}(b - Tx) \leq 0
+\end{equation}
+
+% Author-supplied clarification, not present in the original Word.
+Here, $\lambda_P$ is an optimal extreme point of the dual subproblem when the subproblem has a finite optimal solution, and $\lambda_R$ is an extreme ray of its dual when the subproblem is infeasible; they are used to construct Benders optimality and feasibility cuts, respectively.
+
+% P0226-S01
+The objective value of the master problem provides a lower bound, and an upper bound is calculated using the subproblem solution.
+% P0226-S02
+The algorithm terminates when the upper--lower bound gap satisfies the convergence tolerance requirement.

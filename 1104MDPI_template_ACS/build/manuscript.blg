@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: manuscript.aux
 The style file: Definitions/mdpi.bst
 Database file #1: references.bib
-You've used 40 entries,
+You've used 42 entries,
             2887 wiz_defined-function locations,
-            823 strings with 13868 characters,
-and the built_in function-call counts, 16358 in all, are:
-= -- 1411
+            829 strings with 14378 characters,
+and the built_in function-call counts, 16734 in all, are:
+= -- 1449
 > -- 1040
 < -- 15
-+ -- 461
++ -- 465
 - -- 280
-* -- 1416
-:= -- 2552
-add.period$ -- 154
-call.type$ -- 40
-change.case$ -- 41
-chr.to.int$ -- 39
-cite$ -- 40
-duplicate$ -- 704
-empty$ -- 1290
+* -- 1432
+:= -- 2590
+add.period$ -- 158
+call.type$ -- 42
+change.case$ -- 43
+chr.to.int$ -- 41
+cite$ -- 44
+duplicate$ -- 726
+empty$ -- 1346
 format.name$ -- 355
-if$ -- 3417
+if$ -- 3511
 int.to.chr$ -- 2
-int.to.str$ -- 40
+int.to.str$ -- 42
 missing$ -- 33
-newline$ -- 237
+newline$ -- 245
 num.names$ -- 120
-pop$ -- 394
+pop$ -- 414
 preamble$ -- 0
-purify$ -- 40
+purify$ -- 42
 quote$ -- 0
-skip$ -- 435
+skip$ -- 455
 stack$ -- 0
-substring$ -- 699
-swap$ -- 144
+substring$ -- 705
+swap$ -- 148
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 274
+type$ -- 288
 warning$ -- 0
 while$ -- 124
 width$ -- 0
-write$ -- 559
+write$ -- 577

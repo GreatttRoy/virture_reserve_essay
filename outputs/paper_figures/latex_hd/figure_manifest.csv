@@ -1,29 +1,30 @@
 ﻿stem,notebook_cell,title,original_save_path,width_px,height_px,dpi,pdf,png
 figure_02,5,图片 2 · Data center arrival and power baselines,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_01.png,1889,1653,600,figure_02.pdf,figure_02.png
-figure_03,7,图片 3 · Arrival scenarios and forecasts,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_02.png,1889,1653,600,figure_03.pdf,figure_03.png
-figure_04,9,图片 4 · Regional and system dispatch costs,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03_cost.png,3307,1181,600,figure_04.pdf,figure_04.png
-figure_05,11,"图片 5 · Energy offers, awards and demand",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03.png,4251,3070,600,figure_05.pdf,figure_05.png
-figure_06,13,"图片 6 · Reserve offers, demand and allocation",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_04.png,4251,5433,600,figure_06.pdf,figure_06.png
-figure_07,15,图片 7 · Benders convergence,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_benders.png,3307,1181,600,figure_07.pdf,figure_07.png
-figure_08,17,图片 8 · 九场景联络线潮流与断面功率分解,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_four_decomposition.png,3307,2362,600,figure_08.pdf,figure_08.png
-figure_09,19,图片 9 · Tie-line flows and interregional transfers,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_05.png,3307,2362,600,figure_09.pdf,figure_09.png
-figure_10,21,图片 10 · Energy prices at tie-line buses,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_07.png,3307,1181,600,figure_10.pdf,figure_10.png
-figure_11,23,"图片 11 · Data center income, costs and profit",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_09_profit.png,3307,1181,600,figure_11.pdf,figure_11.png
-figure_12,25,图片 12,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_13_bandwidth.png,2834,1653,600,figure_12.pdf,figure_12.png
-figure_13,27,图片 13,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_bandwidth.png,2834,1889,600,figure_13.pdf,figure_13.png
-figure_14,29,图片 14,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_bandwidth.png,3307,2362,600,figure_14.pdf,figure_14.png
-supplement_01,31,补充图 · 允许排队的可申报容量,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_detail/capacity_detail.png,4360,2700,600,supplement_01.pdf,supplement_01.png
-supplement_02,33,补充图 · 配套机组备用容量敏感性,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png,4360,2880,600,supplement_02.pdf,supplement_02.png
-figure_15,35,图片 15 · Arrival sensitivity: capacity and data center profit,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_arrival_capacity_profit.png,3307,2362,600,figure_15.pdf,figure_15.png
-figure_16,37,"图片 16 · Target arrival sensitivity: capacity, net profit and rejected local tasks",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_arrival_target_effect.png,3307,1181,600,figure_16.pdf,figure_16.png
-figure_17,39,图片 17 · 方案2系统调度成本,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_17_reserve_system_cost.png,3307,1181,600,figure_17.pdf,figure_17.png
-figure_18,41,图片 18 · 区域 2 正备用价格与数据中心净利润,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_18_region2_price_profit.png,3307,1181,600,figure_18.pdf,figure_18.png
-figure_19,43,图片 19 · 机组退出对系统调度成本及数据中心净收益的影响,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_19_generator_withdrawal.png,3274,2100,600,figure_19.pdf,figure_19.png
-figure_20,45,图片 20 · 数据中心净利润热力图,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_20_dco_profit_heatmap.png,3188,1889,600,figure_20.pdf,figure_20.png
-figure_21,47,图片 21 · 典型情景下的数据中心净利润对比,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_21_dco_profit_scenarios.png,3307,1181,600,figure_21.pdf,figure_21.png
-figure_22,49,图片 22 · 典型报价情景下的正备用出清结果,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_22_reserve_clearing_scenarios.png,3307,2834,600,figure_22.pdf,figure_22.png
-figure_23,51,图片 23 · Power coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_23.png,4251,1417,600,figure_23.pdf,figure_23.png
-figure_24,53,图片 24 · Migration energy price sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_24.png,3307,1417,600,figure_24.pdf,figure_24.png
-figure_25,55,图片 25 · Risk cost coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_25.png,3307,1417,600,figure_25.pdf,figure_25.png
-figure_26,57,图片 26 · Opportunity cost coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_26.png,3307,1417,600,figure_26.pdf,figure_26.png
-figure_27,59,图片 27 · Supporting generator reserve offer sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_27.png,3307,1417,600,figure_27.pdf,figure_27.png
+figure_02_combined,6,图片 2 · Combined arrivals and samples,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_02_combined.png,3921,1653,600,figure_02_combined.pdf,figure_02_combined.png
+figure_03,8,图片 3 · Arrival scenarios and forecasts,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_02.png,1889,1653,600,figure_03.pdf,figure_03.png
+figure_04,10,图片 4 · Regional and system dispatch costs,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03_cost.png,3307,1181,600,figure_04.pdf,figure_04.png
+figure_05,12,"图片 5 · Energy offers, awards and demand",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_03.png,4251,3070,600,figure_05.pdf,figure_05.png
+figure_06,14,"图片 6 · Reserve offers, demand and allocation",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_04.png,4251,5433,600,figure_06.pdf,figure_06.png
+figure_07,16,图片 7 · Benders convergence,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_benders.png,3307,1181,600,figure_07.pdf,figure_07.png
+figure_08,18,图片 8 · 九场景联络线潮流与断面功率分解,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_06_four_decomposition.png,3307,2362,600,figure_08.pdf,figure_08.png
+figure_09,20,图片 9 · Tie-line flows and interregional transfers,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_05.png,3307,2362,600,figure_09.pdf,figure_09.png
+figure_10,22,图片 10 · Energy prices at tie-line buses,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_07.png,3307,1181,600,figure_10.pdf,figure_10.png
+figure_11,24,"图片 11 · Data center income, costs and profit",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_09_profit.png,3307,1181,600,figure_11.pdf,figure_11.png
+figure_12,26,图片 12,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_13_bandwidth.png,2834,1653,600,figure_12.pdf,figure_12.png
+figure_13,28,图片 13,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_bandwidth.png,2834,1889,600,figure_13.pdf,figure_13.png
+figure_14,30,图片 14,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_bandwidth.png,3307,2362,600,figure_14.pdf,figure_14.png
+supplement_01,32,补充图 · 允许排队的可申报容量,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_detail/capacity_detail.png,4360,2700,600,supplement_01.pdf,supplement_01.png
+supplement_02,34,补充图 · 配套机组备用容量敏感性,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/arrival_paired_capacity/capacity_heatmap.png,4360,2880,600,supplement_02.pdf,supplement_02.png
+figure_15,36,图片 15 · Arrival sensitivity: capacity and data center profit,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_14_arrival_capacity_profit.png,3307,2362,600,figure_15.pdf,figure_15.png
+figure_16,38,"图片 16 · Target arrival sensitivity: capacity, net profit and rejected local tasks",/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_15_arrival_target_effect.png,3307,1181,600,figure_16.pdf,figure_16.png
+figure_17,40,图片 17 · 方案2系统调度成本,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_17_reserve_system_cost.png,3307,1181,600,figure_17.pdf,figure_17.png
+figure_18,42,图片 18 · 区域 2 正备用价格与数据中心净利润,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_18_region2_price_profit.png,3307,1181,600,figure_18.pdf,figure_18.png
+figure_19,44,图片 19 · 机组退出对系统调度成本及数据中心净收益的影响,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_19_generator_withdrawal.png,3274,2100,600,figure_19.pdf,figure_19.png
+figure_20,46,图片 20 · 数据中心净利润热力图,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_20_dco_profit_heatmap.png,3425,2031,600,figure_20.pdf,figure_20.png
+figure_21,48,图片 21 · 典型情景下的数据中心净利润对比,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_21_dco_profit_scenarios.png,3307,1181,600,figure_21.pdf,figure_21.png
+figure_22,50,图片 22 · 典型报价情景下的正备用出清结果,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_22_reserve_clearing_scenarios.png,3307,2834,600,figure_22.pdf,figure_22.png
+figure_23,52,图片 23 · Power coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_23.png,4251,1417,600,figure_23.pdf,figure_23.png
+figure_24,54,图片 24 · Migration energy price sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_24.png,3307,1417,600,figure_24.pdf,figure_24.png
+figure_25,56,图片 25 · Risk cost coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_25.png,3307,1417,600,figure_25.pdf,figure_25.png
+figure_26,58,图片 26 · Opportunity cost coefficient sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_26.png,3307,1417,600,figure_26.pdf,figure_26.png
+figure_27,60,图片 27 · Supporting generator reserve offer sensitivity,/Users/roy/virture_reserve_essay/outputs/paper_figures/edited/figure_27.png,3307,1417,600,figure_27.pdf,figure_27.png
